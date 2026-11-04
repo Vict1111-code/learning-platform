@@ -1,0 +1,12 @@
+# Piscines (the glowing hub nodes on the map)
+
+| Folder | Piscine | Source / notes | Exercises |
+|---|---|---|---|
+| `piscine-go` | Piscine Go | Your zip | 118 |
+| `piscine-js` | Piscine JS | Your zip | 98 |
+| `piscine-rust` | Piscine Rust | Your zip | 88 |
+| `piscine-ai` | Piscine AI | Repo `subjects/ai` (all AI folders except the 5 map projects) + older `Branch-AI` piscine (weeks 1-3, raids) in `_older-version-Branch-AI-repo` | 22 |
+| `piscine-ux` | Piscine UX | Repo `subjects/user-experience/piscine-ux` | 7 |
+| `piscine-ui` | Piscine UI | Repo `subjects/user-experience/piscine-ui` | 5 |
+| `piscine-flutter` | Piscine Flutter | Repo `subjects/mobile-dev` (all except the 6 map projects). Matched by location, not by an official list | 22 |
+| `piscine-blockchain` | Piscine Blockchain | Repo `subjects/blockchain` (all except the 4 map projects), quests and raids | 44 |
