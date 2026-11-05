@@ -48,3 +48,38 @@ $ jobs
 $ exit
 student$
 ```
+
+---
+
+## Reconstruction learning guide
+
+> **Editorial supplement, not the original 01edu grading contract.** The historical source instructions above and the [original peer audit](./audit/README.md) are retained without changes.
+
+### Prerequisites
+
+Rust ownership and error handling, OS process IDs, process groups, terminal foreground/background states, POSIX signals and a working shell foundation.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated difficulty:** Advanced Unix process-control extension (editorial).
+- **Tech stack:** Rust/Cargo, Unix command-line, source-permitted OS facilities.
+- **Core concepts:** Background jobs, job table, PID/status tracking, `jobs` and `jobs -l`, `fg`, `bg`, `kill`, Ctrl+Z suspend and process/terminal coordination.
+
+### Suggested implementation milestones
+
+Design an explicit job-state model; integrate background execution; implement job listing and transitions; add foreground/background switching and signal handling with cleanup.
+
+### Independent validation and audit considerations
+
+Original audit's jobs/jobs -l PID display, background and foreground transitions, suspend/resume with Ctrl+Z, process termination, multiple concurrent jobs and cleanup after exit.
+
+**Contract extension warning:** The official job-control example starts external commands such as `sleep` and uses redirection/background notation. This exceeds what the base 0-shell is required to support and partially conflicts with its ban on external binaries. Treat the additional behavior as belonging to this extension; document the permitted command execution approach and peer-audit interpretation rather than silently weakening the base project contract.
+
+### Learning Resources
+
+- [Rust std::process](https://doc.rust-lang.org/std/process/)
+- [Rust std::os::unix](https://doc.rust-lang.org/std/os/unix/)
+- [Linux process groups](https://man7.org/linux/man-pages/man2/setpgid.2.html)
+- [Linux waitpid](https://man7.org/linux/man-pages/man2/waitpid.2.html)
+- [Linux signal](https://man7.org/linux/man-pages/man7/signal.7.html)
+- [Original peer audit](./audit/README.md)
