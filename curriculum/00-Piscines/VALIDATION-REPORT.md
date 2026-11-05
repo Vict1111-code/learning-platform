@@ -47,6 +47,12 @@ This pass used the connected GitHub repository on `feat/piscine-progressive-ques
 
 **Outstanding:** no execution of `python3 scripts/validate_curriculum.py` has been confirmed on the complete feature-branch checkout; file and audit blob integrity against the original tree has not been rechecked after the latest documentation edits. End-to-end external-link validation, source assets and final semantic prerequisites are also pending. The previous 403-folder/602-blob/60-audit counts remain earlier structural baseline checks, not new checks performed during this pass.
 
+## Repository-wide quest index cross-check — 2026-11-05
+
+Connected GitHub file reads verified that all **43** quest guides across the eight Piscines have the same exercise name sequence as their parent `QUESTS.md` indexes. The indexed counts are Go 118, JavaScript 98, Rust 88, AI 21, Flutter 22, Blockchain 44, UI 5 and UX 7, totaling **403 listed exercises**. This is a **navigation/index consistency check**, not an independent source-blob or full local filesystem verification.
+
+The GitHub Actions curriculum workflow now runs `tools/validate_piscines.py --strict` under `set -o pipefail`; broken local Markdown links, missing exercise READMEs and validator warnings can therefore fail CI instead of being printed without a failing exit code. The revised workflow's **actual result is not yet confirmed**: connected status endpoints currently did not provide an associated successful run.
+
 ## Content-quality findings
 
 - Initial generic Go learning annotations incorrectly described Bash, Git, JSON and filesystem exercises as Go syntax or algorithm problems. Source-specific corrections were committed for `introduction`, `to-git-or-not-to-git`, `who-are-you`, `now-get-to-work`, `make-it-better` and `pilot`.
