@@ -15,21 +15,20 @@ Work progressively through the required programming or software-engineering conc
 3. [`who-are-you`](./who-are-you/README.md) — complete the original instructions; review any assessment materials provided with the task.
 4. [`now-get-to-work`](./now-get-to-work/README.md) — complete the original instructions; review any assessment materials provided with the task.
 5. [`make-it-better`](./make-it-better/README.md) — complete the original instructions; review any assessment materials provided with the task.
-6. [`pilot`](./pilot/README.md) — complete the original instructions; review any assessment materials provided with the task.
-7. [`cl-camp1`](./cl-camp1/README.md) — complete the original instructions; review any assessment materials provided with the task.
-8. [`cl-camp2`](./cl-camp2/README.md) — complete the original instructions; review any assessment materials provided with the task.
-9. [`cl-camp3`](./cl-camp3/README.md) — complete the original instructions; review any assessment materials provided with the task.
-10. [`cl-camp4`](./cl-camp4/README.md) — complete the original instructions; review any assessment materials provided with the task.
-11. [`cl-camp5`](./cl-camp5/README.md) — complete the original instructions; review any assessment materials provided with the task.
-12. [`cl-camp6`](./cl-camp6/README.md) — complete the original instructions; review any assessment materials provided with the task.
-13. [`cl-camp7`](./cl-camp7/README.md) — complete the original instructions; review any assessment materials provided with the task.
-14. [`cl-camp8`](./cl-camp8/README.md) — complete the original instructions; review any assessment materials provided with the task.
-15. [`printalphabet`](./printalphabet/README.md) — complete the original instructions; review any assessment materials provided with the task.
-16. [`printreversealphabet`](./printreversealphabet/README.md) — complete the original instructions; review any assessment materials provided with the task.
-17. [`printdigits`](./printdigits/README.md) — complete the original instructions; review any assessment materials provided with the task.
-18. [`printstr`](./printstr/README.md) — complete the original instructions; review any assessment materials provided with the task.
-19. [`printnbr`](./printnbr/README.md) — complete the original instructions; review any assessment materials provided with the task.
-20. [`printprogramname`](./printprogramname/README.md) — complete the original instructions; review any assessment materials provided with the task.
+6. [`cl-camp1`](./cl-camp1/README.md) — complete the original instructions; review any assessment materials provided with the task.
+7. [`cl-camp2`](./cl-camp2/README.md) — complete the original instructions; review any assessment materials provided with the task.
+8. [`cl-camp3`](./cl-camp3/README.md) — complete the original instructions; review any assessment materials provided with the task.
+9. [`cl-camp4`](./cl-camp4/README.md) — complete the original instructions; review any assessment materials provided with the task.
+10. [`cl-camp5`](./cl-camp5/README.md) — complete the original instructions; review any assessment materials provided with the task.
+11. [`cl-camp6`](./cl-camp6/README.md) — complete the original instructions; review any assessment materials provided with the task.
+12. [`cl-camp7`](./cl-camp7/README.md) — complete the original instructions; review any assessment materials provided with the task.
+13. [`cl-camp8`](./cl-camp8/README.md) — complete the original instructions; review any assessment materials provided with the task.
+14. [`printalphabet`](./printalphabet/README.md) — complete the original instructions; review any assessment materials provided with the task.
+15. [`printreversealphabet`](./printreversealphabet/README.md) — complete the original instructions; review any assessment materials provided with the task.
+16. [`printdigits`](./printdigits/README.md) — complete the original instructions; review any assessment materials provided with the task.
+17. [`printstr`](./printstr/README.md) — complete the original instructions; review any assessment materials provided with the task.
+18. [`printnbr`](./printnbr/README.md) — complete the original instructions; review any assessment materials provided with the task.
+19. [`printprogramname`](./printprogramname/README.md) — complete the original instructions; review any assessment materials provided with the task.
 
 ## Completion criteria
 
