@@ -80,6 +80,12 @@ jobs:
       - name: Inventory AdminSys external links and VM archives (offline)
         run: python3 scripts/audit_adminsys_resources.py
 
+      - name: Regression-test Inner Ring original sources and Tetris fixtures
+        run: python3 -m unittest scripts.test_inner_ring_validators -v
+
+      - name: Verify Inner Ring official sources, audits, fixtures and guides
+        run: python3 scripts/validate_inner_ring.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
