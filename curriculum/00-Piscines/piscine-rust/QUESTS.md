@@ -1,142 +1,109 @@
-# RUST Piscine — Ordered Quest Roadmap
+# RUST Piscine — Ordered Quests
 
-> **Proposed learning path:** the sequence below is intentional (NOT alphabetical). All exercises and audit questions remain source-authoritative. Quest grouping and difficulty estimates are editorial and subject to full content/audit verification.
+> The sequence is recommended based on educational prerequisites and difficulty, **not alphabetical**. The original specifications and audits remain authoritative. The final quest is provisional for exercises needing deeper audit review.
 
-## Quest 01 — Syntax, values and control flow
+## [Quest 01 — Syntax, values and control flow](./quest-01-syntax-values-and-control-flow/README.md)
 
-**Entry skills:** Basic computer use and willingness to learn.  
-**Difficulty:** Foundation  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`adding`](./quest-01-syntax-values-and-control-flow/adding/README.md)
+2. [`adding_twice`](./quest-01-syntax-values-and-control-flow/adding_twice/README.md)
+3. [`expected_variable`](./quest-01-syntax-values-and-control-flow/expected_variable/README.md)
+4. [`bigger`](./quest-01-syntax-values-and-control-flow/bigger/README.md)
+5. [`strings`](./quest-01-syntax-values-and-control-flow/strings/README.md)
+6. [`string_literals`](./quest-01-syntax-values-and-control-flow/string_literals/README.md)
+7. [`arrays`](./quest-01-syntax-values-and-control-flow/arrays/README.md)
+8. [`looping`](./quest-01-syntax-values-and-control-flow/looping/README.md)
+9. [`tuples_refs`](./quest-01-syntax-values-and-control-flow/tuples_refs/README.md)
+10. [`division_and_remainder`](./quest-01-syntax-values-and-control-flow/division_and_remainder/README.md)
+11. [`fibonacci2`](./quest-01-syntax-values-and-control-flow/fibonacci2/README.md)
+12. [`find_factorial`](./quest-01-syntax-values-and-control-flow/find_factorial/README.md)
 
-1. [`adding`](./adding/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`adding_twice`](./adding_twice/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`expected_variable`](./expected_variable/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`bigger`](./bigger/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`strings`](./strings/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`string_literals`](./string_literals/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`arrays`](./arrays/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`looping`](./looping/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`tuples_refs`](./tuples_refs/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`division_and_remainder`](./division_and_remainder/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`fibonacci2`](./fibonacci2/README.md) — read its instructions, complete the exercise, and review its audit.
-12. [`find_factorial`](./find_factorial/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 02 — Ownership, borrowing and error handling](./quest-02-ownership-borrowing-and-error-handling/README.md)
 
-## Quest 02 — Ownership, borrowing and error handling
+1. [`copy`](./quest-02-ownership-borrowing-and-error-handling/copy/README.md)
+2. [`ownership`](./quest-02-ownership-borrowing-and-error-handling/ownership/README.md)
+3. [`borrow`](./quest-02-ownership-borrowing-and-error-handling/borrow/README.md)
+4. [`borrow_me_the_reference`](./quest-02-ownership-borrowing-and-error-handling/borrow_me_the_reference/README.md)
+5. [`borrow_box`](./quest-02-ownership-borrowing-and-error-handling/borrow_box/README.md)
+6. [`how_many_references`](./quest-02-ownership-borrowing-and-error-handling/how_many_references/README.md)
+7. [`lifetimes`](./quest-02-ownership-borrowing-and-error-handling/lifetimes/README.md)
+8. [`handling`](./quest-02-ownership-borrowing-and-error-handling/handling/README.md)
+9. [`unwrap_or_expect`](./quest-02-ownership-borrowing-and-error-handling/unwrap_or_expect/README.md)
+10. [`question_mark`](./quest-02-ownership-borrowing-and-error-handling/question_mark/README.md)
+11. [`error_types`](./quest-02-ownership-borrowing-and-error-handling/error_types/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Beginner  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 03 — Collections, iteration and algorithms](./quest-03-collections-iteration-and-algorithms/README.md)
 
-1. [`copy`](./copy/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`ownership`](./ownership/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`borrow`](./borrow/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`borrow_me_the_reference`](./borrow_me_the_reference/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`borrow_box`](./borrow_box/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`how_many_references`](./how_many_references/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`lifetimes`](./lifetimes/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`handling`](./handling/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`unwrap_or_expect`](./unwrap_or_expect/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`question_mark`](./question_mark/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`error_types`](./error_types/README.md) — read its instructions, complete the exercise, and review its audit.
+1. [`collect`](./quest-03-collections-iteration-and-algorithms/collect/README.md)
+2. [`iterators`](./quest-03-collections-iteration-and-algorithms/iterators/README.md)
+3. [`vector_operations`](./quest-03-collections-iteration-and-algorithms/vector_operations/README.md)
+4. [`matrix`](./quest-03-collections-iteration-and-algorithms/matrix/README.md)
+5. [`matrix_ops`](./quest-03-collections-iteration-and-algorithms/matrix_ops/README.md)
+6. [`matrix_mult`](./quest-03-collections-iteration-and-algorithms/matrix_mult/README.md)
+7. [`matrix_transposition`](./quest-03-collections-iteration-and-algorithms/matrix_transposition/README.md)
+8. [`searching`](./quest-03-collections-iteration-and-algorithms/searching/README.md)
+9. [`hashing`](./quest-03-collections-iteration-and-algorithms/hashing/README.md)
+10. [`edit_distance`](./quest-03-collections-iteration-and-algorithms/edit_distance/README.md)
 
-## Quest 03 — Collections, iteration and algorithms
+## [Quest 04 — Abstractions, generic code and traits](./quest-04-abstractions-generic-code-and-traits/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`closures`](./quest-04-abstractions-generic-code-and-traits/closures/README.md)
+2. [`traits`](./quest-04-abstractions-generic-code-and-traits/traits/README.md)
+3. [`easy_traits`](./quest-04-abstractions-generic-code-and-traits/easy_traits/README.md)
+4. [`generics`](./quest-04-abstractions-generic-code-and-traits/generics/README.md)
+5. [`generics_list`](./quest-04-abstractions-generic-code-and-traits/generics_list/README.md)
+6. [`macro_calculator`](./quest-04-abstractions-generic-code-and-traits/macro_calculator/README.md)
 
-1. [`collect`](./collect/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`iterators`](./iterators/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`vector_operations`](./vector_operations/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`matrix`](./matrix/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`matrix_ops`](./matrix_ops/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`matrix_mult`](./matrix_mult/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`matrix_transposition`](./matrix_transposition/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`searching`](./searching/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`hashing`](./hashing/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`edit_distance`](./edit_distance/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 05 — Applied systems challenges](./quest-05-applied-systems-challenges/README.md)
 
-## Quest 04 — Abstractions, generic code and traits
+1. [`box_it`](./quest-05-applied-systems-challenges/box_it/README.md)
+2. [`box_recursion`](./quest-05-applied-systems-challenges/box_recursion/README.md)
+3. [`ref_cell`](./quest-05-applied-systems-challenges/ref_cell/README.md)
+4. [`tic_tac_toe`](./quest-05-applied-systems-challenges/tic_tac_toe/README.md)
+5. [`card_deck`](./quest-05-applied-systems-challenges/card_deck/README.md)
+6. [`cipher`](./quest-05-applied-systems-challenges/cipher/README.md)
+7. [`scytale_cipher`](./quest-05-applied-systems-challenges/scytale_cipher/README.md)
+8. [`commits_stats`](./quest-05-applied-systems-challenges/commits_stats/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate–Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 06 — Consolidation and additional challenges (placement pending detailed audit)](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
 
-1. [`closures`](./closures/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`traits`](./traits/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`easy_traits`](./easy_traits/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`generics`](./generics/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`generics_list`](./generics_list/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`macro_calculator`](./macro_calculator/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 05 — Applied systems challenges
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`box_it`](./box_it/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`box_recursion`](./box_recursion/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`ref_cell`](./ref_cell/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`tic_tac_toe`](./tic_tac_toe/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`card_deck`](./card_deck/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`cipher`](./cipher/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`scytale_cipher`](./scytale_cipher/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`commits_stats`](./commits_stats/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 06 — Consolidation and additional challenges (placement pending detailed audit)
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`arrange_it`](./arrange_it/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`banner`](./banner/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`blood_types`](./blood_types/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`border_cross`](./border_cross/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`boxing_todo`](./boxing_todo/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`capitalizing`](./capitalizing/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`changes`](./changes/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`circle`](./circle/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`delete_prefix`](./delete_prefix/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`diamond_creation`](./diamond_creation/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`does_it_fit`](./does_it_fit/README.md) — read its instructions, complete the exercise, and review its audit.
-12. [`doubtful`](./doubtful/README.md) — read its instructions, complete the exercise, and review its audit.
-13. [`events`](./events/README.md) — read its instructions, complete the exercise, and review its audit.
-14. [`get_products`](./get_products/README.md) — read its instructions, complete the exercise, and review its audit.
-15. [`groceries`](./groceries/README.md) — read its instructions, complete the exercise, and review its audit.
-16. [`highest`](./highest/README.md) — read its instructions, complete the exercise, and review its audit.
-17. [`lalgebra_vector`](./lalgebra_vector/README.md) — read its instructions, complete the exercise, and review its audit.
-18. [`logic_number`](./logic_number/README.md) — read its instructions, complete the exercise, and review its audit.
-19. [`middle_day`](./middle_day/README.md) — read its instructions, complete the exercise, and review its audit.
-20. [`mobs`](./mobs/README.md) — read its instructions, complete the exercise, and review its audit.
-21. [`name_initials`](./name_initials/README.md) — read its instructions, complete the exercise, and review its audit.
-22. [`ordinal`](./ordinal/README.md) — read its instructions, complete the exercise, and review its audit.
-23. [`pangram`](./pangram/README.md) — read its instructions, complete the exercise, and review its audit.
-24. [`panic`](./panic/README.md) — read its instructions, complete the exercise, and review its audit.
-25. [`pig_latin`](./pig_latin/README.md) — read its instructions, complete the exercise, and review its audit.
-26. [`profanity_filter`](./profanity_filter/README.md) — read its instructions, complete the exercise, and review its audit.
-27. [`reverse_string`](./reverse_string/README.md) — read its instructions, complete the exercise, and review its audit.
-28. [`rgb_match`](./rgb_match/README.md) — read its instructions, complete the exercise, and review its audit.
-29. [`roman_numbers`](./roman_numbers/README.md) — read its instructions, complete the exercise, and review its audit.
-30. [`rot`](./rot/README.md) — read its instructions, complete the exercise, and review its audit.
-31. [`sales`](./sales/README.md) — read its instructions, complete the exercise, and review its audit.
-32. [`scores`](./scores/README.md) — read its instructions, complete the exercise, and review its audit.
-33. [`shopping_mall`](./shopping_mall/README.md) — read its instructions, complete the exercise, and review its audit.
-34. [`simple_hash`](./simple_hash/README.md) — read its instructions, complete the exercise, and review its audit.
-35. [`speed_transformation`](./speed_transformation/README.md) — read its instructions, complete the exercise, and review its audit.
-36. [`spelling`](./spelling/README.md) — read its instructions, complete the exercise, and review its audit.
-37. [`stars`](./stars/README.md) — read its instructions, complete the exercise, and review its audit.
-38. [`string_permutation`](./string_permutation/README.md) — read its instructions, complete the exercise, and review its audit.
-39. [`talking`](./talking/README.md) — read its instructions, complete the exercise, and review its audit.
-40. [`temperature_conv`](./temperature_conv/README.md) — read its instructions, complete the exercise, and review its audit.
-41. [`to_url`](./to_url/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Learning resources
-
-- [The Rust Book](https://doc.rust-lang.org/book/)
-- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
-
-## Verification notes
-
-The final group contains exercises not yet individually classified after reading their complete specifications. Do not interpret it as an official advanced tier. Some source folders (particularly UX/UI) contain several subtasks and AI includes an older archived copy.
+1. [`arrange_it`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/arrange_it/README.md)
+2. [`banner`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/banner/README.md)
+3. [`blood_types`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/blood_types/README.md)
+4. [`border_cross`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/border_cross/README.md)
+5. [`boxing_todo`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/boxing_todo/README.md)
+6. [`capitalizing`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/capitalizing/README.md)
+7. [`changes`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/changes/README.md)
+8. [`circle`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/circle/README.md)
+9. [`delete_prefix`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/delete_prefix/README.md)
+10. [`diamond_creation`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/diamond_creation/README.md)
+11. [`does_it_fit`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/does_it_fit/README.md)
+12. [`doubtful`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/doubtful/README.md)
+13. [`events`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/events/README.md)
+14. [`get_products`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/get_products/README.md)
+15. [`groceries`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/groceries/README.md)
+16. [`highest`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/highest/README.md)
+17. [`lalgebra_vector`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/lalgebra_vector/README.md)
+18. [`logic_number`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/logic_number/README.md)
+19. [`middle_day`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/middle_day/README.md)
+20. [`mobs`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/mobs/README.md)
+21. [`name_initials`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/name_initials/README.md)
+22. [`ordinal`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/ordinal/README.md)
+23. [`pangram`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/pangram/README.md)
+24. [`panic`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/panic/README.md)
+25. [`pig_latin`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/pig_latin/README.md)
+26. [`profanity_filter`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/profanity_filter/README.md)
+27. [`reverse_string`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/reverse_string/README.md)
+28. [`rgb_match`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/rgb_match/README.md)
+29. [`roman_numbers`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/roman_numbers/README.md)
+30. [`rot`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/rot/README.md)
+31. [`sales`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/sales/README.md)
+32. [`scores`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/scores/README.md)
+33. [`shopping_mall`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/shopping_mall/README.md)
+34. [`simple_hash`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/simple_hash/README.md)
+35. [`speed_transformation`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/speed_transformation/README.md)
+36. [`spelling`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/spelling/README.md)
+37. [`stars`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/stars/README.md)
+38. [`string_permutation`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/string_permutation/README.md)
+39. [`talking`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/talking/README.md)
+40. [`temperature_conv`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/temperature_conv/README.md)
+41. [`to_url`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/to_url/README.md)
