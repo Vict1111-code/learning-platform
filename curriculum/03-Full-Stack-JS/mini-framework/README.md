@@ -131,3 +131,53 @@ This project will help you learn about:
 - Routing
 - State of an Application
 - Event Handling
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning and audit supplement. The original 01edu instructions above and [canonical peer audit](./audit/README.md) remain unchanged; this is not a reference implementation.
+
+### Prerequisites
+
+JavaScript closures, modules, arrays and objects, DOM manipulation, HTML/CSS, browser events, URL/history routing and client-side application state. The [Social Network](../social-network/README.md) project provides experience **using** a framework; Mini Framework now asks you to build one yourself, not embed an existing framework.
+
+### Skills, Tech Stack & Concepts
+
+- **Required implementation:** Create your own framework with DOM abstraction, a routing system, shared state management and custom event handling. The subject **prohibits React, Angular, Vue and comparable libraries/frameworks as implementation dependencies**.
+- **Core engineering:** Element creation, nested children, attributes and class IDs; incremental DOM updates or another deliberate abstraction; event registration/delegation; URL-to-view synchronization; observable shared state and predictable re-renders.
+- **Deliverables:** Markdown user documentation with explanation and code examples for creating/nesting elements, attributes and events, plus a functional **TodoMVC built with your framework**. The benchmark implementation's DOM structure, classes and IDs matter, not just its appearance.
+
+### Suggested implementation milestones
+
+1. Define a minimal, documented API for element creation, nested children, attributes, events, state and route transitions. Decide what controls DOM updates and keep rendering deterministic.
+2. Implement the DOM abstraction; verify node creation, nesting, event binding and updates without delegating the framework to React/Vue/Angular or a similar library.
+3. Add URL-aware routing with browser history/back-forward behavior and shared state that updates relevant views. Expose an event API higher level than calling `addEventListener()` directly in application code.
+4. Write Markdown examples showing every required primitive and explain why they work. Ensure an auditor can install/run the framework and its example from the project root.
+5. Build TodoMVC with create, toggle, delete, edit-on-double-click, active/completed filtering, clear completed, remaining counter, route URL updates and correct CSS classes/IDs.
+6. Compare functionality, DOM inspection and performance with the [official TodoMVC reference](https://todomvc.com/), and execute the [original audit](./audit/README.md).
+
+### Independent test matrix
+
+- [ ] No React/Vue/Angular or comparable framework/library is used to implement the framework; its own API controls DOM updates, events, state and routes.
+- [ ] Docs are Markdown and explain creation, attributes, event binding, nesting and the framework's operating model with working code examples.
+- [ ] TodoMVC contains expected visible components **and** correct DOM classes/IDs, verifiable via DevTools.
+- [ ] Add, toggle, delete and **double-click edit** work; footer visibility and remaining-count behavior match TodoMVC.
+- [ ] Active shows unchecked items, Completed shows checked items; Clear Completed deletes checked items only and updates the list/counter.
+- [ ] Filtering modifies the URL consistently; browser back/forward returns the correct route and filtered view.
+- [ ] Stress-test state changes, duplicate event bindings, empty lists and predictable cleanup without stale listeners.
+
+### Source and dependency caveats
+
+The source's opening statement references **prior experience using a framework** (Social Network), but its actual implementation prohibits using a prebuilt framework *inside* Mini Framework. Its source allows several possible DOM abstraction strategies: virtual DOM, data binding and templating are **examples, not requirements to implement all three**. The TodoMVC must match behavior and hidden DOM attributes as well as visible UI.
+
+The [Bomberman DOM](../bomberman-dom/README.md) project explicitly depends on the custom Mini Framework you build here, so the API should remain usable for animation, event binding and complex state transitions.
+
+### Learning Resources
+
+- [MDN Document Object Model](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)
+- [MDN History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API)
+- [MDN EventTarget](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget)
+- [MDN JavaScript closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures)
+- [TodoMVC](https://todomvc.com/)
+- [Original peer audit](./audit/README.md)
