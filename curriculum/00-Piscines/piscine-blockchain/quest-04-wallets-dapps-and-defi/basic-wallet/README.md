@@ -35,3 +35,22 @@ console.log(transaction)
 - [Node.js _crypto_ sign](https://nodejs.org/docs/latest-v14.x/api/crypto.html#crypto_class_sign)
 - [Node.js _fs_ writeFileSync](https://nodejs.org/docs/latest-v14.x/api/fs.html#fs_fs_writefilesync_file_data_options)
 - [Node.js _fs_ readFileSync](https://nodejs.org/docs/latest-v14.x/api/fs.html#fs_fs_readfilesync_path_options)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Focus and concepts:** wallet UX, keys, transaction signing and account management, smart contract interfaces, testing and security.
+- **Tech stack:** Solidity/Web3 and wallet or local-node tools only where required by the original task.
+- **Prerequisites:** Accounts and transactions, public/private keys, smart contract invocation, test networks and validation.
+- **Expected learning:** Translate the original specification into secure contract and client behavior, verify state changes, handle errors and justify design decisions.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Curated Learning Resources
+
+- [Ethereum developer documentation](https://ethereum.org/en/developers/docs/)
+- [Solidity by Example](https://solidity-by-example.org/)
+- [OpenZeppelin contracts documentation](https://docs.openzeppelin.com/contracts/)
+- [MetaMask developer documentation](https://docs.metamask.io/)
+
+Original instructions and audit material remain intact.
