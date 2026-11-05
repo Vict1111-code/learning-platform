@@ -41,7 +41,7 @@ const AIRCRAFT1 = 1
 
 ### Implementation considerations
 
-This task requires structs and should be relocated later in the sequence once its prerequisite placement is reviewed.
+This task follows `point` in the current quest, reinforcing struct declarations and compiler-guided completion. Its placement remains subject to the full prerequisite audit.
 
 ## Learning Resources
 
