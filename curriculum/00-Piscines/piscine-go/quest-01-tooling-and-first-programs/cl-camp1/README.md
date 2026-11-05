@@ -24,17 +24,14 @@ Read the man...
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** A little voice speaks in your head: "Now that you know who you are. You need to remember what you can do..." The instincts are coming back... Put in a file mastertheLS the command line that will: - list the files and directories of the curr
-- **Concepts:** shell commands, files, terminal workflows and Git.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner (estimated).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Bash, Unix shell, Git/GitHub and task-specific standard commands or jq/curl.
+- **Skills and concepts:** Inspect files using `ls`, sort by access time, print comma-separated names and mark directories.
+- **Prerequisites:** Bash terminal basics, directory navigation, `ls` options and file metadata.
+- **Expected learning outcomes:** Write a command line in `mastertheLS` satisfying the exact original ordering and display requirements; this is a shell command challenge, not a Go syntax exercise.
+- **Validation and edge cases:** Check directories, files, no hidden entries, separators, trailing slashes and access-time sorting; access times can change during inspection.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://git-scm.com/book/en/v2)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [GNU ls manual](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
+- [GNU ls sort and formatting](https://www.gnu.org/software/coreutils/manual/html_node/Sorting-the-output.html)
