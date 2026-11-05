@@ -103,3 +103,45 @@ This project will help you learn about:
 - Computer generated imagery (CGI)
 - Algorithms
 - Geometry and maths
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: source instructions and [original peer audit](./audit/README.md) above are preserved unchanged. These notes are not a reference solution.
+
+### Prerequisites
+
+Rust vectors/structs, floating-point arithmetic, file I/O, unit testing, 3-D vector operations, coordinate frames, quadratic equations, ray–surface intersections and basic lighting. The prior Rust Piscine mathematics exercises are useful; no specific preceding Architecture project is mandated by the original subject.
+
+### Skills, Tech Stack & Concepts
+
+Ray origin/direction, camera basis and view rays, hit distance and surface normals, sphere/plane/axis-aligned box/cylinder intersections, nearest-hit selection, occlusion and shadow rays, light intensity, RGB clamping, ASCII PPM (`P3`), deterministic scene configuration, resolution/performance tradeoffs. Reflection/refraction, textures, particles and fluids are **bonuses**.
+
+### Suggested implementation milestones
+
+1. Implement a tested `Vec3`, rays, hit records and 3-D transformations; correctly handle zero-length directions, parallel surfaces and intersections behind the camera.
+2. Add sphere, flat plane, cube and cylinder geometry with configurable position; choose the closest positive ray hit.
+3. Implement a movable/orientable camera and simple lighting with different brightness and hard shadows.
+4. Write valid `P3` PPM output with the configured width/height and clamped 0–255 RGB values. Allow small preview images and 800×600 final images.
+5. Produce **four required 800×600 .ppm files**: sphere; dimmer plane plus cube; all four object types; same all-object scene from a distinct camera viewpoint. Document object creation, brightness and camera controls for an auditor.
+
+### Independent test matrix
+
+- [ ] Validate PPM `P3` header, width/height, max-color 255, exactly width×height pixel triplets and channels in 0–255; preview resolution must be configurable.
+- [ ] Test geometry ray hits/misses, nearest-hit priority, tangent sphere, inside-object origin, parallel plane rays, object translation and surface normal direction.
+- [ ] Validate differing brightness, occluding shadows, transformed camera views and all four required object types.
+- [ ] Check all four output images are 800×600 and correspond to the distinct source-defined scenes; document reproducible commands/settings.
+- [ ] Ensure bonus effects are not presented as required: the original sample illustration includes reflection, but the subject explicitly labels reflection a **bonus**.
+
+### Source and dependency caveats
+
+The original historical PPM example includes a malformed-looking `015 175` line and an imprecise explanation of scanline order. Preserve that historical example; follow the `P3` specification when generating actual output. The source example's reflected object is a **bonus demonstration**, not mandatory for passing. The original `raytrace.png` must remain preserved and source-verified.
+
+### Learning Resources
+
+- [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html)
+- [PPM specification (Netpbm)](https://netpbm.sourceforge.net/doc/ppm.html)
+- [Rust std::io::Write](https://doc.rust-lang.org/std/io/trait.Write.html)
+- [Rust floating-point functions](https://doc.rust-lang.org/std/primitive.f64.html)
+- [Original peer audit](./audit/README.md)
