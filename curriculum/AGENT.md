@@ -1,0 +1,150 @@
+# Curriculum Reconstruction — Agent Handoff & Working Protocol
+
+> **Read this file first when resuming curriculum work, including in a new chat or with another coding agent.** This is a maintained project-status document, not an exercise specification.
+>
+> **Last substantive update:** 2026-11-05 (Africa/Lagos).
+> **Repository:** [Vict1111-code/learning-platform](https://github.com/Vict1111-code/learning-platform)
+> **Working branch:** `feat/piscine-progressive-quests`
+> **Protected baseline:** `master` — do **not** merge, move or overwrite without explicit user instruction.
+> **Most recent verified pre-handoff CI:** [run 41955790596](https://github.com/Vict1111-code/learning-platform/actions/runs/41955790596), successful on commit `b1adb51369def51aa0f76e0bbe47ef228a0bf391`. Subsequent commits must be checked independently.
+
+## 1. Mission and user expectations
+
+Reconstruct the public 01edu curriculum into a practical, progressively ordered, self-directed learning repository. Preserve original exercise instructions, actual contracts and audits, while enriching them with correct prerequisites, learning outcomes, technology concepts, test/edge-case guidance and primary learning resources.
+
+**The user expects actual GitHub implementation and commits when saying “Next”, not proposals alone.** Each completed implementation must also update this `curriculum/AGENT.md` to capture exactly what changed and what remains. This protocol is intended to let another agent resume even if the current conversation is lost.
+
+Follow the Galaxy learning progression and catalog research already captured in this project; do not confuse arbitrary folder order with the authoritative dependency order. The core foundations are Imperative (Go), Architecture (Rust) and Full Stack (JavaScript), followed by branches and specializations. Piscines are the present active phase.
+
+## 2. Scope and progress snapshot
+
+### Eight Piscines — present workstream
+
+| Piscine | Current indexed exercises | Quests | Status |
+| --- | ---: | ---: | --- |
+| Go | 118 | 8 | All exercise READMEs accessible and enriched; Quest 01 GitHub adaptations; full semantic/prerequisite review not certified |
+| JavaScript | 98 | 8 | Structured/indexed; detailed exercise-by-exercise audit remains |
+| Rust | 89 | 5 | Structured/indexed; missing original `lalgebra_scalar` prerequisite restored (original baseline was 88) |
+| AI | 21 | 5 | Structured/indexed; recovered assets and provenance documented; substitution and runtime equivalence remain |
+| Flutter | 22 | 4 | Structured/indexed; synthetic `movie-list/movies.json` is a demo fixture, not official data |
+| Blockchain | 44 | 6 | Structured/indexed; content-quality and links still need verification |
+| UI | 5 | 3 | Structured/indexed; exercises can contain multiple subtasks |
+| UX | 7 | 4 | Structured/indexed; exercises can contain multiple subtasks |
+| **Total** | **404** | **43** | Structural CI passed; semantic certification outstanding |
+
+**Count caveat:** 403 original exercise folders were reorganized. The previously omitted official Rust `lalgebra_scalar` task was then restored, bringing the current working tree to **404**. Do not revert to the older count of 403 in new reports.
+
+### Go Piscine in more detail
+
+- `curriculum/00-Piscines/piscine-go/QUESTS.md` has the explicit 8-quest, 118-exercise order. All 118 individual exercise README paths were fetched and checked for an original instruction heading and sections `Skills, Tech Stack & Concepts` and `Learning Resources`; section presence does **not** guarantee full semantic correctness.
+- Quest 01: `introduction` adapted from Gitea to GitHub, with the historical original retained. Public Superhero API versions of `to-git-or-not-to-git`, `who-are-you` and `cl-camp4` are documented, with original instructions preserved. Other shell/Unix tasks received source-specific guidance. `now-get-to-work` still needs thorough source-repository/data-path verification.
+- Quest 02: pointers, conversion and math READMEs enriched; `printcomb`, `printcomb2`, `printcombn` had irrelevant Unicode objectives corrected.
+- Quest 03: 21 string/rune READMEs enriched.
+- Quest 04: 11 slice/higher-order READMEs enriched.
+- Quest 05: 24 list/tree READMEs enriched. `btreetransplant` and `btreedeletenode` examples reference `BTreeSearchItem`; check whether the missing helper exists in the authoritative curriculum. Do not fabricate an official exercise.
+- Quest 06: 9 algorithms READMEs enriched; corrected quest link formatting and synchronized index with conceptual order. Its `enigma`, `comcheck`, `doop` placement may cross-reference other quests.
+- Quest 07: 8 CLI/filesystem READMEs enriched, guide/index synchronized. `cat` and `ztail` original examples contain inconsistencies; retain source and independently verify official expected behavior.
+- Quest 08: 4 READMEs enriched, **provisional** grouping. `printwordstables`, `sortwordarr`, `advancedsortwordarr`, `abort` likely fit earlier string/slice quests. Do not move directories without an audit of links, indexes and prerequisites.
+
+### Fourteen main paths and tracks — queued, not yet reorganized in this phase
+
+1. 01 — Imperative (Go): **62**
+2. 02 — Architecture (Rust): **20**
+3. 03 — Full Stack (JavaScript): **29**
+4. 04 — Algorithm: **9**
+5. 05 — AdminSys: **17**
+6. 06 — Inner Ring: **22**
+7. 07 — Architecture Outer Branch: **14**
+8. 08 — Full Stack Side Branch: **9**
+9. 09 — Artificial Intelligence: **27**
+10. 10 — Video Games: **25**
+11. 11 — Mobile & Applications: **28**
+12. 12 — Cybersecurity: **25**
+13. 13 — Blockchain & Crypto: **10**
+14. 14 — Cloud DevOps: **47**
+
+These are the user's planning counts; independently verify before treating them as immutable exercise-folder totals.
+
+## 3. Current validation evidence
+
+- GitHub Actions workflow: `.github/workflows/validate-curriculum.yml`; triggers on the active branch. It runs:
+  - `python3 scripts/validate_curriculum.py` — quest membership, order consistency, index links and selected exercise links;
+  - `python3 tools/validate_piscines.py --strict` with `set -o pipefail` — README coverage and broader local Markdown links/assets.
+- **Most recent pre-handoff success:** run [41955790596](https://github.com/Vict1111-code/learning-platform/actions/runs/41955790596) on `b1adb513`; both stages passed. This is evidence for that commit, not a guarantee that a later commit passes.
+- Across all eight Piscines, the parent `QUESTS.md` lists matched their quest README sequences; now 43 quests / 404 exercises after Rust recovery.
+- Nine recovered `Branch-AI` data/image assets had byte-identical Git blob SHAs in a direct complete-tree comparison. A tenth asset, the NumPy wine-quality CSV, was also independently matched against its original `Branch-AI` blob.
+- Original S&P 500 `sp500.csv` and `stock_prices.csv` were found in `Vict1111-code/Branch-AI`; two historical archive copies of each have matching blob SHAs. The large originals are linked from the backtesting README rather than embedded in the curriculum.
+- Repaired CI-detected relative links and missing assets, including JS Docker guidance, Rust scalar dependency, Flutter Secure Notes, AI files, and additional local resource links.
+- **Structural CI success is not a certification of all external URLs, assessment/audit behavior or learning-path accuracy.**
+
+## 4. Primary source-of-truth files
+
+Read these before changing structure or reporting a completed audit:
+
+- `curriculum/AGENT.md` — this continuously maintained handoff.
+- `curriculum/00-Piscines/VALIDATION-REPORT.md` — detailed evidence, historical checks, limitations and remaining verification.
+- `curriculum/00-Piscines/ASSET-PROVENANCE.md` — recovered original blobs, third-party datasets and synthetic samples.
+- `curriculum/00-Piscines/QUEST-REDESIGN.md` — original redesign remit.
+- `curriculum/00-Piscines/RESOURCES.md` — curated study resources (not an exhaustive live-link audit).
+- `curriculum/00-Piscines/piscine-go/QUESTS.md` and each other `piscine-*/QUESTS.md` — learner-facing main indexes.
+- `scripts/validate_curriculum.py`, `tools/validate_piscines.py`, `.github/workflows/validate-curriculum.yml` — automated checks.
+- Original source archives: `Vict1111-code/01edu_public`, `Vict1111-code/Branch-AI`; authoritative official subjects when available: `01-edu/public`. Confirm each source path before writing that it is official or unchanged.
+
+## 5. Non-negotiable editorial and engineering rules
+
+1. **Preserve originals.** Do not silently rewrite original task instructions or audits for convenience. Append clear editorial guidance; if adapting obsolete Gitea URLs or course-only datasets, label the adaptation prominently and preserve an unaltered historical source appendix.
+2. **Verify dependencies.** Prefer the actual source and audits over speculation. Distinguish a confirmed requirement, an editorial recommendation and an unresolved assumption.
+3. **No invented files/links.** Check source asset existence; identify placeholders and fixture substitutions explicitly. Do not pass synthetic data off as authentic coursework.
+4. **Keep placement consistent.** When moving an exercise, atomically update quest guides, root `QUESTS.md`, prerequisites, relative links and navigation; validate afterward. Never confuse a renamed/moved directory with a genuinely new original exercise.
+5. **Enrich specifically.** Each README must have accurate technical concepts, prerequisites, expected results, edge cases, and relevant credible resources. Do not repeat generic template text across unrelated exercises.
+6. **Never overclaim verification.** Differentiate directory counts, README-section checks, Git blob comparisons, link CI, live URL tests and actual task execution. Report exact branch/commit/run IDs.
+7. **Work on `feat/piscine-progressive-quests`.** Do not merge to `master` without the user's approval. Avoid editing production code or unrelated repositories.
+8. **Update this AGENT.md at the end of EVERY implementation batch**, including corrections, commits, newly discovered defects, current remaining tasks, and the first concrete next action. Prefer a concise cumulative log rather than rewriting earlier verified history. When multiple commits are needed, the final commit of the batch should update this file, then verify the resulting CI run.
+9. **Respect sources and licenses.** Prefer linking large datasets to verified original archives; document provenance and license assumptions, especially where third-party substitution is involved.
+
+## 6. Remaining work — prioritized, actionable queue
+
+### P0 — Finalize Piscines before announcing completion
+
+- [ ] Audit external URLs in all current README files and `RESOURCES.md` (HTTP responses, redirects, stale hosts, offline fixtures); preserve historical URLs in historical appendices while fixing current learner-facing links.
+- [ ] Cross-check restored original source statements, audit files, resource blobs and dependency names against the authoritative archive, beyond presence checks and the 9+1 spot-verified original assets.
+- [ ] Verify datasets end-to-end for required schema/content. `movie-list/movies.json` is explicitly synthetic; locate an official equivalent if possible. Backtesting S&P 500 originals are linked, not locally embedded.
+- [ ] Resolve Go Quest 08 provisional placement; review Go Quest 06 CLI placement and Rust trait prerequisites. Revalidate all cross-links after any move.
+- [ ] Continue semantic exercise-by-exercise audit of JS, Rust, AI, Flutter, Blockchain, UI and UX; repair generic objectives and broken resources.
+- [ ] Verify the original counts/catalog after adding `lalgebra_scalar`; distinguish 403 original reorganized folders from 404 current exercises.
+- [ ] Review the whole diff and open a pull request for review **without merging** once validation and editorial checks are complete.
+
+### P1 — Extend the same method to the 14 paths/tracks
+
+Reconstruct each path in the order and counts listed above, respecting the original Galaxy concepts and prerequisites, source/audit preservation, quest learning roadmaps, curated resources and CI checks. Record progress here per path.
+
+## 7. Exact pickup procedure for any new agent or chat
+
+1. Open this file and `VALIDATION-REPORT.md`; fetch the latest state of `feat/piscine-progressive-quests` from GitHub. Do not assume the latest commit is the one shown in this file.
+2. Inspect recent commits and GitHub Actions runs, especially failures; update the last confirmed passing run only when it is actually successful.
+3. Select the first incomplete item from Section 6. Read the relevant exercise originals and audit specifications *before* changing them.
+4. Implement verified improvements directly in the feature branch, not merely as a suggestion.
+5. Run or inspect both validation stages and verify new files/links; record unresolved issues and exactly what was tested.
+6. **Update `curriculum/AGENT.md` as the final implementation step** with progress, evidence, latest commits, next action and remaining blockers.
+7. Give the user a brief change summary and GitHub commit/file links; no claim of completion until checks support it.
+
+### Example future handoff entry format
+
+```md
+### YYYY-MM-DD — <short batch title>
+- Changed: <specific files and why>
+- Source/provenance: <archive paths, citations, expected hashes if relevant>
+- Commit(s): <full SHA(s)>
+- Validation: <exact commands or Actions run and result; say pending if not done>
+- Blockers: <remaining missing material>
+- Next: <one concrete, unambiguous implementation task>
+```
+
+## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Initial agent handoff established
+- Changed: created `curriculum/AGENT.md` as the durable project brief and mandatory per-batch handoff/update protocol.
+- Current branch: `feat/piscine-progressive-quests`. Latest verified pre-handoff CI: run `41955790596`, success on `b1adb51369def51aa0f76e0bbe47ef228a0bf391`.
+- Recent verified work: GitHub adaptation of Go Quest 01; per-task enrichment of Go Quests 02–08; strict curriculum and relative-link validation; restored Rust `lalgebra_scalar`; resolved CI errors; recovered AI source assets and linked exact original financial datasets.
+- Validation: No new curriculum change in this handoff batch; subsequent CI for the AGENT file commit requires inspection.
+- Next: audit external learning URLs and remaining source-vs-substitute dataset equivalence, then continue full semantic and placement review.
