@@ -97,15 +97,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function ListRemoveIf that removes all elements that are equal to the data_ref in the argument of the function.
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Intermediate–Advanced (editorial classification).
+- **Tech stack:** Go, Go compiler and terminal; follow the original exercise restrictions.
+- **Skills and concepts:** Deleting matching nodes, skipping consecutive matches, relinking around removed nodes and updating the tail.
+- **Prerequisites:** `listreverse`, list traversal, comparison of stored data and pointer updates.
+- **Expected learning outcomes:** Remove every node whose data equals the reference while keeping the remaining order.
+- **Validation and edge cases:** Test matches at head and tail, consecutive matches, all matches and no matches; interface equality may be restricted by dynamic type comparability.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go specification — Struct types](https://go.dev/ref/spec#Struct_types)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
