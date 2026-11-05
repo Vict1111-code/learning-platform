@@ -53,15 +53,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task requirements in focus:** Write a function that applies a given function f , in order , to each element in the tree.
-- **Core concepts:** binary-tree invariants, recursion and structural relationships.
-- **Tech stack:** Go, structs, pointers and functions, terminal.
-- **Prerequisites:** Struct types, pointers, recursion, loops, data structure invariants.
-- **Expected learning:** Preserve valid links and ordering in a structure, implement the requested traversal or mutation, test empty and one-node cases and explain time/space complexity.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go compiler and terminal; respect source constraints.
+- **Skills and concepts:** Left-root-right traversal, recursion and variadic callback signature `func(...interface{}) (int,error)`.
+- **Prerequisites:** `btreeinsertdata`, recursive functions and callbacks.
+- **Expected learning outcomes:** Visit each node in in-order sequence and invoke `f` as instructed.
+- **Validation and edge cases:** Test nil root, singleton and balanced/unbalanced trees; preserve left-root-right order.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go methods and interfaces](https://go.dev/tour/methods/1)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [Go specification — Pointer types](https://go.dev/ref/spec#Pointer_types)
+- [Tree traversal — reference](https://en.wikipedia.org/wiki/Tree_traversal)
