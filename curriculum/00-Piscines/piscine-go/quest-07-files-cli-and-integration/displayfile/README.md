@@ -20,15 +20,14 @@ Almost there!!
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a program that displays, on the standard output, the content of a file given as argument.
-- **Concepts:** filesystem traversal, reading/writing streams and CLI argument validation.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, terminal, standard libraries only where the original task allows.
+- **Skills and concepts:** Exactly-one-argument validation, file reading, stdout output and CLI error messaging.
+- **Prerequisites:** `printparams`, `os.Args`, file-reading basics and output functions.
+- **Expected learning outcomes:** Print the content of a single specified file; emit the exact provided messages for missing filename or too many arguments.
+- **Validation and edge cases:** Test no arguments, multiple arguments, a valid file and an inaccessible file; the source provides no explicit failure-message contract for inaccessible files.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [os.ReadFile reference](https://pkg.go.dev/os#ReadFile)
+- [Go by Example — Reading Files](https://gobyexample.com/reading-files)
