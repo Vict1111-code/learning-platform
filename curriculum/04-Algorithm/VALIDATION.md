@@ -32,3 +32,13 @@ Read all eight local source/audit Git blob SHAs and their official `01-edu/publi
 The pinned manifest at [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json) enables exact Git blob verification. [QUESTS.md](./QUESTS.md) and [PREREQUISITES.md](./PREREQUISITES.md) describe recommended quests and source-explicit dependencies.
 
 Outstanding: automate the source/structure checks, run GitHub Actions, perform live external URL and binary tester validation, inspect Galaxy node data and compare all exercise/audit semantics for edge cases. Source-preserving documentation does **not** constitute completed learner solutions.
+
+
+## Initial automated validation — 2026-11-05
+
+- Added `scripts/validate_algorithm.py` to enforce exact four-project roster, original README/audit Git blob SHA preservation, exactly one Reconstruction learning guide per subject, all six required headings, new editorial local-link integrity and existence of index, quests, prerequisite matrix and validation log. Historical original/audit relative links remain warnings rather than rewriting upstream source.
+- Added `scripts/test_algorithm_validators.py` with **nine** isolated fixture tests covering pristine subjects, original statement and audit tampering, missing/malformed guides, editorial broken links, historical links, incorrect subject roster and permissible guide edits. Both tools are wired into `.github/workflows/validate-curriculum.yml`.
+- First runner with the Algorithm source validator at [run 41977048945](https://github.com/Vict1111-code/learning-platform/actions/runs/41977048945) completed **successfully**; earlier [run 41977030257](https://github.com/Vict1111-code/learning-platform/actions/runs/41977030257) also passed at the script commit. The run carrying the regression-suite invocation is [41977116468](https://github.com/Vict1111-code/learning-platform/actions/runs/41977116468); **its conclusion needs checking**.
+- Binary tester ZIPs are not text documents; text-based browser opening is not a full asset download or integrity check. The stats tester endpoint responded with an unsupported `application/zip` content type in a text-fetch attempt, consistent with binary delivery but not proof of zip validity or safety. Guess It tester status is still unverified. Do not claim either binary archive has been downloaded or executed.
+- Current scope remains **4/4 source-backed exercises enriched and verified**, while official Galaxy confirmation of the historical nine-planning count, hands-on tester execution and full external resource audit remain open.
+
