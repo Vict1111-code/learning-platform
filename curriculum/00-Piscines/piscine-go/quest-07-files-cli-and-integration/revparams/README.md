@@ -20,15 +20,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a program that prints the arguments received in the command line in reverse order. Example of output :
-- **Concepts:** command-line arguments, strings, program invocation and correct output.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, terminal, standard libraries only where the original task allows.
+- **Skills and concepts:** Reverse iteration through a slice, command-line argument order and index boundaries.
+- **Prerequisites:** `printparams`, slices, descending loops.
+- **Expected learning outcomes:** Print only the supplied arguments, one per line, in reverse order.
+- **Validation and edge cases:** Test zero, one and several arguments, including quoted strings.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [Command-line arguments](https://gobyexample.com/command-line-arguments)
+- [Go slices](https://go.dev/tour/moretypes/7)
