@@ -79,15 +79,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function SortedListMerge that merges two lists n1 and n2 in ascending order. - During the tests n1 and n2 will already be initially sorted.
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Advanced (editorial, not official).
+- **Tech stack:** Go, Go compiler and terminal; respect source constraints.
+- **Skills and concepts:** Merging pre-sorted `NodeI` chains, stable ordering and efficient head selection.
+- **Prerequisites:** `listsort`, `listmerge`, two-pointer traversal and sorted-list invariants.
+- **Expected learning outcomes:** Return an ascending merged linked list from two already sorted inputs.
+- **Validation and edge cases:** Test nil input, duplicates, negative values and interleaved lists; pre-sorted inputs are guaranteed.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [Go specification — Pointer types](https://go.dev/ref/spec#Pointer_types)
+- [Tree traversal — reference](https://en.wikipedia.org/wiki/Tree_traversal)
