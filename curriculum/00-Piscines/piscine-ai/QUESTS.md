@@ -1,75 +1,43 @@
-# AI Piscine — Ordered Quest Roadmap
+# AI Piscine — Ordered Quests
 
-> **Proposed learning path:** the sequence below is intentional (NOT alphabetical). All exercises and audit questions remain source-authoritative. Quest grouping and difficulty estimates are editorial and subject to full content/audit verification.
+> The sequence is recommended based on educational prerequisites and difficulty, **not alphabetical**. The original specifications and audits remain authoritative. The final quest is provisional for exercises needing deeper audit review.
 
-## Quest 01 — Python data tooling
+## [Quest 01 — Python data tooling](./quest-01-python-data-tooling/README.md)
 
-**Entry skills:** Basic computer use and willingness to learn.  
-**Difficulty:** Foundation  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`numpy`](./quest-01-python-data-tooling/numpy/README.md)
+2. [`pandas`](./quest-01-python-data-tooling/pandas/README.md)
+3. [`data-wrangling`](./quest-01-python-data-tooling/data-wrangling/README.md)
+4. [`visualizations`](./quest-01-python-data-tooling/visualizations/README.md)
 
-1. [`numpy`](./numpy/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`pandas`](./pandas/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`data-wrangling`](./data-wrangling/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`visualizations`](./visualizations/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 02 — Statistical learning fundamentals](./quest-02-statistical-learning-fundamentals/README.md)
 
-## Quest 02 — Statistical learning fundamentals
+1. [`linear-regression`](./quest-02-statistical-learning-fundamentals/linear-regression/README.md)
+2. [`classification`](./quest-02-statistical-learning-fundamentals/classification/README.md)
+3. [`model-selection`](./quest-02-statistical-learning-fundamentals/model-selection/README.md)
+4. [`forest-prediction`](./quest-02-statistical-learning-fundamentals/forest-prediction/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Beginner  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 03 — Models and evaluation pipelines](./quest-03-models-and-evaluation-pipelines/README.md)
 
-1. [`linear-regression`](./linear-regression/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`classification`](./classification/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`model-selection`](./model-selection/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`forest-prediction`](./forest-prediction/README.md) — read its instructions, complete the exercise, and review its audit.
+1. [`pipeline`](./quest-03-models-and-evaluation-pipelines/pipeline/README.md)
+2. [`training`](./quest-03-models-and-evaluation-pipelines/training/README.md)
+3. [`time-series`](./quest-03-models-and-evaluation-pipelines/time-series/README.md)
+4. [`backtesting-sp500`](./quest-03-models-and-evaluation-pipelines/backtesting-sp500/README.md)
+5. [`matrix-factorization`](./quest-03-models-and-evaluation-pipelines/matrix-factorization/README.md)
+6. [`spectral-learning`](./quest-03-models-and-evaluation-pipelines/spectral-learning/README.md)
 
-## Quest 03 — Models and evaluation pipelines
+## [Quest 04 — Deep learning foundations](./quest-04-deep-learning-foundations/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`neural-networks`](./quest-04-deep-learning-foundations/neural-networks/README.md)
+2. [`keras`](./quest-04-deep-learning-foundations/keras/README.md)
+3. [`keras-2`](./quest-04-deep-learning-foundations/keras-2/README.md)
 
-1. [`pipeline`](./pipeline/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`training`](./training/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`time-series`](./time-series/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`backtesting-sp500`](./backtesting-sp500/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`matrix-factorization`](./matrix-factorization/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`spectral-learning`](./spectral-learning/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 05 — NLP and computer vision](./quest-05-nlp-and-computer-vision/README.md)
 
-## Quest 04 — Deep learning foundations
+1. [`nlp`](./quest-05-nlp-and-computer-vision/nlp/README.md)
+2. [`nlp-spacy`](./quest-05-nlp-and-computer-vision/nlp-spacy/README.md)
+3. [`document-categorization`](./quest-05-nlp-and-computer-vision/document-categorization/README.md)
+4. [`vision-track`](./quest-05-nlp-and-computer-vision/vision-track/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate–Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`neural-networks`](./neural-networks/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`keras`](./keras/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`keras-2`](./keras-2/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 05 — NLP and computer vision
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`nlp`](./nlp/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`nlp-spacy`](./nlp-spacy/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`document-categorization`](./document-categorization/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`vision-track`](./vision-track/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 06 — Consolidation and additional challenges (placement pending detailed audit)
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 06 — Consolidation and additional challenges (placement pending detailed audit)](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
 
 
-## Learning resources
-
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [scikit-learn Guide](https://scikit-learn.org/stable/user_guide.html)
-
-## Verification notes
-
-The final group contains exercises not yet individually classified after reading their complete specifications. Do not interpret it as an official advanced tier. Some source folders (particularly UX/UI) contain several subtasks and AI includes an older archived copy.
