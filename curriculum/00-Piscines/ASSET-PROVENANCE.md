@@ -26,8 +26,8 @@ The following blobs were restored byte-for-byte from the indicated locations in 
 
 ## Public third-party sources and reconstructed samples
 
-- `piscine-ai/quest-01-python-data-tooling/numpy/data/winequality-red.csv` — imported from the publicly accessible [CUNY-CISC-3225 mirror](https://github.com/CUNY-CISC-3225/datasets/blob/main/wine_quality/winequality-red.csv) of the [UCI Wine Quality dataset](https://archive.ics.uci.edu/dataset/186/wine+quality), 1,600 CSV lines. The UCI dataset is CC BY 4.0. This is a public replacement, not a verified SHA match with the missing course asset.
-- `piscine-ai/quest-03-models-and-evaluation-pipelines/backtesting-sp500/README.md` — links to the two large CSVs in [elhaouchomar/backtesting-sp500/data](https://github.com/elhaouchomar/backtesting-sp500/tree/main/data) rather than embedding them. Exact equivalence with original course assets remains unverified.
+- `piscine-ai/quest-01-python-data-tooling/numpy/data/winequality-red.csv` — initially obtained from a public [CUNY-CISC-3225 mirror](https://github.com/CUNY-CISC-3225/datasets/blob/main/wine_quality/winequality-red.csv) of the [UCI Wine Quality dataset](https://archive.ics.uci.edu/dataset/186/wine+quality). **Subsequently verified identical** to the archived `Vict1111-code/Branch-AI@master` original `subjects/ai/numpy/data/winequality-red.csv`, Git blob SHA `9bb4e3cd10475593334526fd8deb9e809800f061` (84,199 bytes).
+- `piscine-ai/quest-03-models-and-evaluation-pipelines/backtesting-sp500/README.md` — previously linked external copies; now points to the **original archived datasets** in [Vict1111-code/Branch-AI](https://github.com/Vict1111-code/Branch-AI/tree/master/subjects/ai/backtesting-on-the-sp500/data). The large original inputs are linked rather than duplicated in this reconstructed repository; learners must retrieve them locally for a standalone execution.
 - `piscine-flutter/quest-02-flutter-widgets-and-layout/movie-list/movies.json` — an explicitly **synthetic demonstration fixture** with four records, supplied because no verified official movie dataset could be located. Demo ratings and descriptions are illustrative, not authoritative. The exercise README states this limitation.
 - `piscine-js/quest-08-applied-algorithms-and-capstones/filler/audit/README.md` — its missing relative good-practices reference now points to the [verified official 01edu document](https://github.com/01-edu/public/blob/master/subjects/good-practices/README.md).
 
@@ -36,6 +36,20 @@ The following blobs were restored byte-for-byte from the indicated locations in 
 Compared the complete Git tree on `Vict1111-code/Branch-AI@master` (tree `97c1d1b7030d2e7057d938d4e6ecc8e40fd764fa`) with `Vict1111-code/learning-platform@feat/piscine-progressive-quests` (commit `1d15d34148f4351be7c3665d83a2cb29bebedebb`). Both recursive tree responses were complete (`truncated: false`). **All nine** source-to-reconstructed pairs in the original-assets table above had matching Git blob SHA values (9/9).
 
 This validates byte-for-byte identity for those nine specifically enumerated assets. It does not attest to other files or guarantee that public replacements and synthetic demonstration fixtures match original course data.
+
+## Newly recovered original data — 2026-11-05
+
+The original `Vict1111-code/Branch-AI@master` recursive Git tree exposes the following data assets in `subjects/ai/backtesting-on-the-sp500/data/`. Their identity as archived blobs is verified by the source repository tree; **they have not been copied into the reconstructed repo**.
+
+| Archived path | Git blob SHA | Size |
+| --- | --- | ---: |
+| `sp500.csv` | `6a17f3d697fdd7b7a62c544239a8417b6a3d6474` | 307,659 bytes |
+| `stock_prices.csv` | `2407d17174f323e24d435836a22039748261a2bc` | 26,721,857 bytes |
+| `fundamentals.csv` | `cb72a73e7a184374c0342d9d87800a615bd65f17` | 2,649,459 bytes |
+
+The project instructions explicitly reference the first two files. `fundamentals.csv` is an additional related asset, **not automatically a required input**. There is also an earlier archived copy under `piscine/week01/raid01/data/`, whose equivalence to the later subject copies has not yet been checked.
+
+The wine-quality asset already embedded in the reconstructed repository has the **same blob SHA** as `subjects/ai/numpy/data/winequality-red.csv`, therefore it can now be classified as an exact archival match, regardless of how that file was initially retrieved.
 
 ## Validation limitations
 
