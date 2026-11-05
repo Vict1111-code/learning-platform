@@ -22,10 +22,10 @@ jq --version
 
 ## Step 1 — Obtain the dataset
 
-Use the public [akabab Superhero API](https://github.com/akabab/superhero-api), which publishes an [all-superheroes JSON endpoint](https://akabab.github.io/superhero-api/api/all.json). Download a local copy to make testing reproducible:
+Use the public [akabab Superhero API](https://github.com/akabab/superhero-api). For reproducible testing, download the verified **version-pinned** [all-superheroes JSON snapshot](https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json):
 
 ```bash
-curl -fL https://akabab.github.io/superhero-api/api/all.json -o superheroes.json
+curl -fL https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json -o superheroes.json
 ```
 
 Check that the file is valid JSON and inspect its first record:
@@ -35,7 +35,7 @@ jq type superheroes.json
 jq '.[0] | keys' superheroes.json
 ```
 
-If the download is unavailable, a versioned [CDN mirror of the same dataset](https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json) is documented by the project's maintainers. Do not substitute an unrelated superhero dataset with a different ID scheme.
+An unversioned GitHub Pages endpoint is also published at `https://akabab.github.io/superhero-api/api/all.json`, but its accessibility could not be confirmed during the 2026-11-05 URL review; the version-pinned CDN endpoint above was successfully retrieved. Do not substitute an unrelated superhero dataset with a different ID scheme.
 
 ## Step 2 — Study the record structure
 
