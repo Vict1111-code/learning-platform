@@ -77,6 +77,16 @@ All eight original files were compared with their matching `01-edu/public@master
 - Independent audit examples for artists, dates, search suggestions, filters and geocoding require the historical API dataset. Their output correctness cannot currently be certified, and no learner web application was executed.
 - **Progress:** 16/23 Imperative Go projects now have enriched learner guides (Go Reloaded 1 + ASCII Art 6 + ASCII Art Web 4 + Groupie Tracker 5). The seven remaining subjects are `lem-in` and `forum` with five forum extensions.
 
+## Lem-in algorithmic project audit — 2026-11-05
+
+- Retrieved `curriculum/01-Imperative-Go/lem-in/README.md`, `audit/README.md` and `examples/README.md`; directly compared all three to `01-edu/public@master/subjects/lem-in/`. **3/3 full-text matches** before editorial enrichment.
+- Added a Lem-in reconstruction learning guide with explicit graph-building/validation prerequisites, pathfinding and schedule-planning milestones, independent output/complexity checks and references. Did **not** modify original instructions, original audit or example corpus.
+- The sole original relative Markdown link to `../good-practices/README.md` resolves after the shared official reference was restored. The peer audit's `../examples/README.md` link also resolves.
+- Original examples `example00`–`example07` and `badexample00`–`badexample01` are **embedded in `examples/README.md`**, not provided as standalone `.txt` files. The learning guide explicitly explains how learners can copy those inputs.
+- Recorded audit requirements: valid examples 00–05 have maximum turn thresholds of **6, 8, 11, 6, 6, 8**; invalid examples require `ERROR: invalid data format`; large cases of 100 and 1,000 ants have audit runtime expectations of 1.5 and 2.5 minutes respectively.
+- **Limits:** This was a specification/audit/example verification, not an implementation or execution of a Go ant simulation. Scheduling optimality and hardware-specific performance are untested.
+- **Progress:** 17 of 23 current Imperative project READMEs have individualized learning guides. Six Forum-related projects remain.
+
 ## Not yet certified
 
 - [ ] Run a dedicated Imperative Go path validator (the current GitHub Actions workflow validates the Piscines).
@@ -85,9 +95,9 @@ All eight original files were compared with their matching `01-edu/public@master
 - [ ] Validate each external API endpoint; in particular the historical Groupie Tracker Heroku API may be obsolete.
 - [ ] Review the actual audits (beyond byte identity), bonus requirements and core project contracts against learning objectives.
 - [ ] Reconcile the earlier 62-subject catalog with existing GitHub sources/Galaxy; find the real locations of any remaining projects.
-- [ ] Enrich remaining 7 subject READMEs (16/23 currently enriched; next: `lem-in`, then `forum` and five extensions).
+- [ ] Enrich remaining 6 subject READMEs (17/23 currently enriched; next: `forum` and its five extensions).
 - [ ] Update `../AGENT.md` after each completed batch.
 
 ## Immediate next batch
 
-Review `lem-in` and the six Forum project files (`ascii-art-web` and its three extensions) and their audit requirements, validate local template/banner paths, and add task-specific skills, milestones and test guidance without changing the original text.
+Review the six Forum project files (`ascii-art-web` and its three extensions) and their audit requirements, validate local template/banner paths, and add task-specific skills, milestones and test guidance without changing the original text.
