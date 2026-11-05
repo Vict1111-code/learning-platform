@@ -68,6 +68,12 @@ jobs:
       - name: Validate Algorithm source hashes, peer audits and guides
         run: python3 scripts/validate_algorithm.py
 
+      - name: Regression-test AdminSys source, audit and image protection
+        run: python3 -m unittest scripts.test_adminsys_validators -v
+
+      - name: Verify AdminSys sources, guides and pinned assets
+        run: python3 scripts/validate_adminsys.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
