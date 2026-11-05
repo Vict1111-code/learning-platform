@@ -43,15 +43,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that capitalizes the first letter of each word and lowercases the rest. A word is a sequence of alphanumeric characters.
-- **Core concepts:** basic algorithms, pure functions and parameter validation.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, terminal, Go toolchain; only source-permitted packages.
+- **Skills and concepts:** Word boundary detection using alphanumeric characters, first-letter capitalization and lowercasing remaining letters.
+- **Prerequisites:** `toupper`, `tolower`, `isalpha`, character classification and stateful iteration.
+- **Expected learning outcomes:** Capitalize the beginning of each alphanumeric word and lowercase its remaining letters, with punctuation acting as a boundary.
+- **Validation and edge cases:** Test punctuation-delimited words, digits inside a word, consecutive separators and already-mixed case; follow the source definition of a word.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
-- [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
+- [strings.ToUpper reference](https://pkg.go.dev/strings#ToUpper)
+- [strings.ToLower reference](https://pkg.go.dev/strings#ToLower)
