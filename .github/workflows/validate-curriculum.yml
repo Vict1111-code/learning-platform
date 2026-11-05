@@ -56,6 +56,9 @@ jobs:
       - name: Inventory Full Stack external URLs (offline)
         run: python3 scripts/audit_full_stack_links.py
 
+      - name: Regression-test Algorithm source and structure gates
+        run: python3 -m unittest scripts.test_algorithm_validators -v
+
       - name: Validate Algorithm source hashes, peer audits and guides
         run: python3 scripts/validate_algorithm.py
 
