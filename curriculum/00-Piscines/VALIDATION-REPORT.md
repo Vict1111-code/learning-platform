@@ -37,6 +37,8 @@ This pass used the connected GitHub repository on `feat/piscine-progressive-ques
 | Learning Resources present | 118 / 118 | Section presence, **not** an external URL availability check |
 | Simple Markdown relative links in exercise READMEs | None detected | Only `./` and `../` Markdown link syntax scanned; this does not cover every asset reference or HTML |
 
+**Validator hardening:** `scripts/validate_curriculum.py` now checks main-index sequence against individual quest guides and looks for `./` and `../` relative links within exercise READMEs, rather than checking only quest navigation. These new checks still require execution on a full checkout or through CI.
+
 **Corrections made during this verification:**
 
 - Quest 06 had all nine exercise links written without backticks around exercise names, so the existing `EXERCISE` validator regex did not recognize them; the guide links were corrected.
