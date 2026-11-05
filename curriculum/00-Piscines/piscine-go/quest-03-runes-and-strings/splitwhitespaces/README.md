@@ -43,15 +43,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise goal:** Write a function that separates the words of a string and puts them in a string slice . The separators are spaces, tabs and newlines.
-- **Skills and concepts:** algorithms, control flow and input constraints.
-- **Tech stack:** Go, pointers and typed collections, terminal and source-allowed packages.
-- **Prerequisites:** Control flow, slices, structs, pointers and function signatures, depending on the original task.
-- **Expected learning:** Meet the original function contract, reason about mutability and invariants, test empty/singleton and boundary cases, and explain time/space costs.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; honor the original import constraints.
+- **Skills and concepts:** Token boundaries, spaces/tabs/newlines as delimiters, string slices, repeated separator handling.
+- **Prerequisites:** Strings, runes, slices, loops and substring construction.
+- **Expected learning outcomes:** Return the words of an input string as a `[]string`, splitting on the three separator types explicitly named in the statement.
+- **Validation and edge cases:** Check adjacent separators, leading/trailing whitespace, tabs, newlines and an empty string. Other Unicode whitespace is outside the explicit separator list.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
+- [strings.Fields reference — comparison](https://pkg.go.dev/strings#Fields)
 - [Go slices](https://go.dev/tour/moretypes/7)
-- [Effective Go](https://go.dev/doc/effective_go)
