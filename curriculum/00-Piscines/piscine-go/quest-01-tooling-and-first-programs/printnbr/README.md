@@ -52,15 +52,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a function that prints an int passed in parameter. All possible values of type int have to go through. You cannot convert to int64 . 
-- **Concepts:** integer arithmetic, output formatting, digits and numeric validation.
-- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
-- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
-- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
-- **Estimated difficulty:** Beginner–Intermediate (provisional).
+- **Estimated difficulty:** Intermediate (editorial).
+- **Tech stack:** Go, Go compiler, terminal and source-permitted output packages.
+- **Skills and concepts:** Integer-to-decimal output, sign handling, digit extraction and minimum-int overflow avoidance.
+- **Prerequisites:** `printdigits`, loops, integer division/remainder, negative numbers and rune output.
+- **Expected learning outcomes:** Print any Go `int`, including the minimum representable value, without converting to `int64`.
+- **Validation and edge cases:** Test zero, positive, negative, maximum and minimum `int`; ensure no unexpected newline and respect the no-`int64` constraint.
 
 ## Learning Resources
 
-- [Topic documentation](https://go.dev/tour/basics/16)
-- [Go language specification](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
+- [Go numeric types](https://go.dev/ref/spec#Numeric_types)
+- [Go integer overflow](https://go.dev/ref/spec#Integer_overflow)
+- [01edu z01](https://github.com/01-edu/z01)
