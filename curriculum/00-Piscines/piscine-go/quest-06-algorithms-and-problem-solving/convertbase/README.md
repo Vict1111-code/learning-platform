@@ -52,15 +52,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a function that receives three arguments: - nbr : A string representing a numberic value in a [base](https://simple.wikipedia.org/wiki/Base_(mathematics)). - baseFrom : A string representing the base nbr it's using. - baseTo : A 
-- **Concepts:** integer representation and base conversion.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate–Advanced (editorial classification).
+- **Tech stack:** Go toolchain, terminal and the original exercise's permitted packages.
+- **Skills and concepts:** Two-stage radix conversion, composition of base parsing and digit formatting, repeated division.
+- **Prerequisites:** `atoibase`, `printnbrbase`, string construction and integer arithmetic.
+- **Expected learning outcomes:** Convert an unsigned numeric string from one valid base alphabet to another and return its representation.
+- **Validation and edge cases:** Test the provided binary-to-decimal example, zero, single-digit values and different input/output bases. Both bases and inputs are guaranteed valid under the original statement.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [Go strings and runes](https://go.dev/blog/strings)
