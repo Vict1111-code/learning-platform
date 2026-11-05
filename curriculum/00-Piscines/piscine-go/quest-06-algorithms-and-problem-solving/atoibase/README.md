@@ -68,15 +68,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** atoibase Instructions Write a function that takes two arguments: - s : a numeric string in a given [base](https://simple.wikipedia.org/wiki/Base_(mathematics)). - base : a string representing all the different digits that ca
-- **Concepts:** integer representation and base conversion.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial classification).
+- **Tech stack:** Go toolchain, terminal and the original exercise's permitted packages.
+- **Skills and concepts:** Place-value accumulation, digit lookup, custom radix and invalid base detection.
+- **Prerequisites:** `printnbrbase`, `basicatoi2`, string traversal and integer multiplication.
+- **Expected learning outcomes:** Interpret a valid unsigned digit string using the supplied valid digit alphabet, returning 0 for invalid bases.
+- **Validation and edge cases:** Test binary, decimal, hexadecimal and custom bases; negative strings and malformed number strings are outside the stated test scope.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [Go string types](https://go.dev/ref/spec#String_types)
+- [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
