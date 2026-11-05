@@ -55,6 +55,8 @@ The three extensions are siblings: they share the base game, but one does not re
 
 11. [`bomberman-dom`](./bomberman-dom/README.md) — explicitly depends on **your own mini-framework**, draws from Make Your Game's performance requirements, and uses WebSockets for multiplayer chat. Canvas and WebGL are prohibited.
 
+The [source-aware prerequisite matrix](./PREREQUISITES.md) separates explicit source dependencies from optional extension relationships and editorial recommendations.
+
 ## Learning and quality rules
 
 1. Preserve original instructions, linked assets and peer audits. Add clearly separated editorial guides instead of silently rewriting constraints or examples.
