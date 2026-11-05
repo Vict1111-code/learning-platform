@@ -53,15 +53,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise goal:** Write a function CountIf that returns, the number of elements of a string slice, for which the f function returns true .
-- **Skills and concepts:** typed slices, iteration, callbacks, sorting and complexity.
-- **Tech stack:** Go, pointers and typed collections, terminal and source-allowed packages.
-- **Prerequisites:** Control flow, slices, structs, pointers and function signatures, depending on the original task.
-- **Expected learning:** Meet the original function contract, reason about mutability and invariants, test empty/singleton and boundary cases, and explain time/space costs.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; respect original source constraints.
+- **Skills and concepts:** Counting predicate matches, callback invocation, accumulators and linear traversal.
+- **Prerequisites:** `any`, `foreach`, `[]string` and boolean predicates.
+- **Expected learning outcomes:** Return the number of slice elements for which the callback returns true.
+- **Validation and edge cases:** Test zero, one and multiple matches, repeated entries and empty slices.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go slices](https://go.dev/tour/moretypes/7)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [Primary concept documentation](https://go.dev/ref/spec#Function_types)
+- [Related documentation](https://gobyexample.com/for)
