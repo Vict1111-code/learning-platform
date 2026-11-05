@@ -30,15 +30,16 @@ Vectors, maps, iterators, string transforms, arrays, matrices and algorithm anal
 16. [`diamond_creation`](./diamond_creation/README.md) — follow the source instructions, verify edge cases and explain the approach.
 17. [`get_products`](./get_products/README.md) — follow the source instructions, verify edge cases and explain the approach.
 18. [`vector_operations`](./vector_operations/README.md) — follow the source instructions, verify edge cases and explain the approach.
-19. [`lalgebra_vector`](./lalgebra_vector/README.md) — follow the source instructions, verify edge cases and explain the approach.
-20. [`matrix`](./matrix/README.md) — follow the source instructions, verify edge cases and explain the approach.
-21. [`matrix_ops`](./matrix_ops/README.md) — follow the source instructions, verify edge cases and explain the approach.
-22. [`matrix_mult`](./matrix_mult/README.md) — follow the source instructions, verify edge cases and explain the approach.
-23. [`matrix_transposition`](./matrix_transposition/README.md) — follow the source instructions, verify edge cases and explain the approach.
-24. [`searching`](./searching/README.md) — follow the source instructions, verify edge cases and explain the approach.
-25. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
-26. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
-27. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
+19. [`lalgebra_scalar`](./lalgebra_scalar/README.md) — define the numeric `Scalar` supertrait required by the vector and matrix tasks.
+20. [`lalgebra_vector`](./lalgebra_vector/README.md) — follow the source instructions, verify edge cases and explain the approach.
+21. [`matrix`](./matrix/README.md) — follow the source instructions, verify edge cases and explain the approach.
+22. [`matrix_ops`](./matrix_ops/README.md) — follow the source instructions, verify edge cases and explain the approach.
+23. [`matrix_mult`](./matrix_mult/README.md) — follow the source instructions, verify edge cases and explain the approach.
+24. [`matrix_transposition`](./matrix_transposition/README.md) — follow the source instructions, verify edge cases and explain the approach.
+25. [`searching`](./searching/README.md) — follow the source instructions, verify edge cases and explain the approach.
+26. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
+27. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
+28. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
