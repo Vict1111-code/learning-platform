@@ -137,7 +137,7 @@ Read these before changing structure or reporting a completed audit:
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
 
-**Immediate next action:** systematically test learner-facing external links across all 23 Imperative subjects, especially Groupie Tracker API/data availability; then reconcile 11 historical `audit.md` variants and the named Galaxy order. The now-passing source-provenance CI checks must continue on every implementation.
+**Immediate next action:** finish individual live verification of the remaining Imperative Go editorial links using the URL inventory, prioritize any stale domains and the inaccessible original Groupie Tracker API, then investigate the 11 non-identical legacy audit variants and named Galaxy placement. Preserve original source and verify CI each batch.
 
 ### P1 — Extend the same method to the 14 paths/tracks
 
@@ -166,6 +166,16 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Imperative Go editorial URL inventory and critical link corrections
+- **Inventory:** Added `scripts/audit_imperative_links.py` and integrated it in `.github/workflows/validate-curriculum.yml`. It extracts Markdown HTTP(S) links from the reconstructed **editorial** parts of all 23 Imperative project READMEs, deduplicates URLs and lists affected project paths. First successful CI run [41964565829](https://github.com/Vict1111-code/learning-platform/actions/runs/41964565829) reported **60 unique editorial URLs**. This script does not perform live network verification.
+- **Manually verified sample:** Official Go net/http, Go testing, Docker build/labels, GitHub OAuth, MDN web forms, and Nominatim Search/policy URLs were retrievable. The historical `groupietrackers.herokuapp.com/api` remains inaccessible in the web checker, and the previously linked `01-edu/groupietrackers-api` GitHub URL returns 404.
+- **Corrections:** Updated only editorial content in `groupie-tracker/README.md`, removing the unsupported claim that the 404 GitHub repo is an available source, and linked the verified original 01edu subject instead. In `groupie-tracker/geolocalization/README.md`, replaced browser *device geolocation* docs with *forward geocoding* reference and added Nominatim policy constraints. Original task prefixes and canonical audits remain unchanged.
+- **Evidence:** Created `01-Imperative-Go/EXTERNAL-LINK-REVIEW.md`; updated `01-Imperative-Go/VALIDATION.md`. Changes before handoff: `b828e3c` inventory script; `b231c1a` CI; `038d370` Groupie correction; `5dd9759` geocoding correction; `50fe6bf` link report; `e6d721d` validation notes.
+- **Still open:** Remaining editorial URLs require live testing; original historical links are a separate audit; no verified equivalent live Groupie Tracker API/data source. Complete legacy `audit.md` variant review and named Galaxy prerequisites.
+- **Next:** run live checks on the remaining editorial URL list, prioritizing obsolete or unstable domains; record results without changing historical source text. Recheck source integrity and structural CI.
+
+
 
 ### 2026-11-05 — Pinned official Imperative source and audit integrity in CI
 - **Implemented:** `01-Imperative-Go/SOURCE-MANIFEST.json` pins official `01-edu/public@master` Git blob hashes from complete tree `cf255dd85e85da3dfd55aee4873c89b25c14b04c` for **23 project instruction READMEs, 23 canonical audit READMEs and five original assets/references**.
