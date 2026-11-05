@@ -37,15 +37,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** cat Instructions Write a program that behaves like a simplified cat command. - The options do not have to be handled. - If the program is called without arguments it should take the standard input (stdin) and print it back on t
-- **Concepts:** filesystem traversal, reading/writing streams and CLI argument validation.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Advanced (editorial, not official).
+- **Tech stack:** Go, terminal, standard libraries only where the original task allows.
+- **Skills and concepts:** File streaming, stdin/stdout, multiple-file processing, filesystem errors and CLI process behavior.
+- **Prerequisites:** `displayfile` concepts, `os.Args`, file opening, `io.Copy` and error handling.
+- **Expected learning outcomes:** Reproduce the stated simplified `cat` behavior: print named files or echo standard input when no filenames are passed.
+- **Validation and edge cases:** Check stdin mode, valid and missing files, several input files and error reporting. Example outputs have inconsistent text/capitalization; preserve source and verify exact audit separately.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [io.Copy reference](https://pkg.go.dev/io#Copy)
+- [os.Open reference](https://pkg.go.dev/os#Open)
+- [Go by Example — Reading Files](https://gobyexample.com/reading-files)
