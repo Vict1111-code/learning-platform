@@ -9,7 +9,7 @@ A minimal package consists of the following:
 
 ### Instructions:
 
-Create a Flutter package for your [Secure Notes app](../secure-notes/README.md).
+Create a Flutter package for your [Secure Notes app](../../quest-04-app-projects-and-security/secure-notes/README.md).
 You should write your own package which will work with [`sqflite`](https://pub.dev/packages/sqflite) and have CRUD functionality.
 Your package should consist of `Database` class and `Note` class which will allow easy access to SQLite database.
 
