@@ -39,5 +39,9 @@
   },
   "assets": {
     "rt/raytrace.png": "891bdfe56a2586a7156ffd80f415d5de75a22b71"
+  },
+  "legacy_audits": {
+    "0-shell/scripting/audit.md": "dfcc4f26daf90c26d744e073eb60a3ebec77ebc9",
+    "0-shell/job-control/audit.md": "781b3766e9b800e5dc8ea70cf32f2d0d5a5846ac"
   }
 }
