@@ -61,7 +61,7 @@ $
 - **Skills and concepts:** Integer division and remainder; pointer output parameters and side effects.
 - **Prerequisites:** Division `/`, remainder `%`, pointers and function parameters.
 - **Expected learning:** Write quotient and remainder into the two output pointers; consider the divisor-zero constraint when testing.
-- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
+- **Validation:** Test quotient and remainder with positive and negative operands. The source does not define behavior for a zero divisor; do not invent an extra requirement.
 
 ## Learning Resources
 
