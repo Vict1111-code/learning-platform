@@ -125,9 +125,10 @@ Read these before changing structure or reporting a completed audit:
 - [x] Create `02-Architecture-Rust/SOURCE-MANIFEST.json` pinned to official tree `cf255dd85e85da3dfd55aee4873c89b25c14b04c` for **8 source statements, 8 canonical audits, 1 original image**.
 - [x] Add `scripts/validate_architecture_sources.py` to GitHub Actions workflow. **[Run 41965484737](https://github.com/Vict1111-code/learning-platform/actions/runs/41965484737) passed** with source hashes verified.
 - [x] Add `02-Architecture-Rust/VALIDATION.md` and link original catalog to new roadmap.
-- [ ] Enrich remaining **5/8** projects: `localhost`, `filler`, `smart-road`, `rt`, `multiplayer-fps`.
+- [x] Enrich `localhost` and `filler` following exact official source/audit comparison (4/4 files matched before editorial additions).
+- [ ] Enrich remaining **3/8** Architecture projects: `smart-road`, `rt`, `multiplayer-fps` (5/8 now enriched).
 - [ ] Add Architecture structural/link/sections CI, inspect original assets and legacy audit variants, validate external URLs and prerequisites, and reconcile `20` using an authoritative **named** Galaxy list.
-- **Immediate next action:** individually inspect `localhost` and `filler` original source and audit constraints, append task-specific guides, update Rust validation notes, then **update this AGENT file last**. Continue unfinished Imperative Go external link/data checks separately.
+- **Immediate next action:** compare and enrich `smart-road`, `rt`, and `multiplayer-fps` against their official source/audits, verify asset and dependency paths, then implement Architecture-specific structural/link validation. Keep preserving original Filler's historical cross-track link while offering the working editorial link. Update this AGENT file last.
 
 ### ACTIVE — Imperative (Go) path reconstruction started 2026-11-05
 
@@ -180,6 +181,18 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Architecture Rust Localhost and Filler learning guides
+- **Original-source verification:** Compared `02-Architecture-Rust/localhost/README.md`, `filler/README.md` and both canonical `audit/README.md` files with official `01-edu/public@master`: **4/4 exact source/audit matches** before enrichment.
+- **Localhost:** Appended prerequisites, Skills/Tech Stack/Concepts, milestones and an audit-derived validation matrix for one-thread epoll/nonblocking HTTP/1.1, chunked requests, GET/POST/DELETE, sessions, CGI, config, multi-port/host support, file uploads, error responses and stress tests. Original allowed-crates restrictions retained.
+- **Filler:** Appended board/piece parsing, exactly-one-self-overlap placement, zero enemy overlap, boundary checks, output protocol, mandatory unit tests, Docker setup and specified audit bot matchups.
+- **Dependency correction without original rewrite:** The historical Filler `../ascii-art-web/dockerize/README.md` relative link is broken *in Architecture*, because the source project belongs to `01-Imperative-Go`. Appended a working editorial cross-track link to `../../01-Imperative-Go/ascii-art-web/dockerize/README.md`. Original task source/audit preserved.
+- **External checks:** RFC 9112 and Rust TcpListener official documentation opened; original `https://assets.01-edu.org/filler/filler.zip` did not yield a retrievable archive through the web checker, so current engine download/runtime was **not confirmed**.
+- **Progress:** **5/8** Architecture project READMEs enriched; remaining `smart-road`, `rt`, `multiplayer-fps`.
+- **Commits before AGENT handoff:** `b11e7807` localhost, `c41f6f91` filler, `ed1195c0` Architecture VALIDATION update. The first two CI runs passed; verify the next run for this AGENT commit.
+- **Next:** source-specific enrichment for remaining three Rust projects and dedicated path structural/link verification, accounting for preserved historical source links.
+
+
 
 ### 2026-11-05 — Architecture Rust started, first three guides, and source-integrity CI
 - **Inventory:** Six canonical parents (`0-shell`, `localhost`, `filler`, `smart-road`, `rt`, `multiplayer-fps`) and two nested 0-Shell extensions (`scripting`, `job-control`) = **8 verified subjects**. The old 20 planning count and 19-file root category count are **not** 20 verified projects.
