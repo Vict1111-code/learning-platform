@@ -1,47 +1,23 @@
-# UX Piscine — Ordered Quest Roadmap
+# UX Piscine — Learning Roadmap
 
-> **Proposed learning path:** the sequence below is intentional (NOT alphabetical). All exercises and audit questions remain source-authoritative. Quest grouping and difficulty estimates are editorial and subject to full content/audit verification.
+> **Exercises are numbered by recommended learning progression**, not alphabetically. Original instructions, associated assets and audits are preserved; order remains provisional pending full audit.
 
-## Quest 01 — User discovery and requirements
+## [Quest 1 — User discovery and requirements](./quest-01-user-discovery-and-requirements/README.md)
 
-**Entry skills:** Basic computer use and willingness to learn.  
-**Difficulty:** Foundation  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`athlete-keep-hydrated`](./quest-01-user-discovery-and-requirements/athlete-keep-hydrated/README.md)
+2. [`teenage-drama`](./quest-01-user-discovery-and-requirements/teenage-drama/README.md)
+3. [`seamstress`](./quest-01-user-discovery-and-requirements/seamstress/README.md)
 
-1. [`athlete-keep-hydrated`](./athlete-keep-hydrated/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`teenage-drama`](./teenage-drama/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`seamstress`](./seamstress/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 2 — User journeys and information architecture](./quest-02-user-journeys-and-information-architecture/README.md)
 
-## Quest 02 — User journeys and information architecture
+1. [`going-on-holidays`](./quest-02-user-journeys-and-information-architecture/going-on-holidays/README.md)
+2. [`music-on`](./quest-02-user-journeys-and-information-architecture/music-on/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Beginner  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 3 — Experience prototyping and evaluation](./quest-03-experience-prototyping-and-evaluation/README.md)
 
-1. [`going-on-holidays`](./going-on-holidays/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`music-on`](./music-on/README.md) — read its instructions, complete the exercise, and review its audit.
+1. [`sunday-night-movie`](./quest-03-experience-prototyping-and-evaluation/sunday-night-movie/README.md)
+2. [`the-olympics`](./quest-03-experience-prototyping-and-evaluation/the-olympics/README.md)
 
-## Quest 03 — Experience prototyping and evaluation
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`sunday-night-movie`](./sunday-night-movie/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`the-olympics`](./the-olympics/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 04 — Consolidation and additional challenges (placement pending detailed audit)
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate–Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 4 — Consolidation and additional challenges (placement pending detailed audit)](./quest-04-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
 
 
-## Learning resources
-
-- [Nielsen Norman Group](https://www.nngroup.com/articles/)
-- [W3C accessibility](https://www.w3.org/WAI/tutorials/)
-
-## Verification notes
-
-The final group contains exercises not yet individually classified after reading their complete specifications. Do not interpret it as an official advanced tier. Some source folders (particularly UX/UI) contain several subtasks and AI includes an older archived copy.
