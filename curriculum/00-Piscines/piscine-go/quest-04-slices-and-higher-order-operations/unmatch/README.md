@@ -45,15 +45,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task requirements in focus:** Write a function, Unmatch , that returns the element of the slice that does not have a correspondent pair. - If all the number have a correspondent pair, it should return -1 .
-- **Core concepts:** searching, sorting, structure design and complexity.
-- **Tech stack:** Go, structs, pointers and functions, terminal.
-- **Prerequisites:** Struct types, pointers, recursion, loops, data structure invariants.
-- **Expected learning:** Preserve valid links and ordering in a structure, implement the requested traversal or mutation, test empty and one-node cases and explain time/space complexity.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; respect source constraints.
+- **Skills and concepts:** Occurrence parity, matching pairs, counting occurrences and data invariants.
+- **Prerequisites:** Slices, loops, integer comparisons and frequency counts.
+- **Expected learning outcomes:** Find the single value lacking a matching pair, returning -1 if all numbers are paired.
+- **Validation and edge cases:** Test the example, all-paired values and negative values. Multiple unpaired values are not specified by the original statement.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go methods and interfaces](https://go.dev/tour/methods/1)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [Primary documentation](https://go.dev/tour/moretypes/19)
+- [Related documentation](https://gobyexample.com/maps)
