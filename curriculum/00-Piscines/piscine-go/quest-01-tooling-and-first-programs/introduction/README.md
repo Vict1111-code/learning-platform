@@ -59,3 +59,22 @@ This action will run the tests on your submitted `hello.sh` file.
 Videos designed to give **hints** are assigned to each quest. It is strongly suggested to watch them as you go.
 
 There are subtitles available in French and English.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Introduction Instructions 1- get-ready Create in your [Gitea](<https://((DOMAIN))/git>) account the repository named ((ROOT)) . This repository will be the folder where all the exercises must be uploaded. Once created, clone that repository
+- **Concepts:** Go syntax, programming logic, input and output.
+- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
+- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
+- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
+- **Difficulty:** Beginner–Intermediate (estimated).
+
+## Learning Resources
+
+- [Relevant topic guide](https://go.dev/tour/)
+- [A Tour of Go](https://go.dev/tour/)
+- [Go by Example](https://gobyexample.com/)
+
+The original requirements and references remain intact.

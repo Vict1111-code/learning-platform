@@ -39,3 +39,22 @@ $
 ```
 
 **Only `done.tar` should be submitted.**
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** make-it-better Instructions Create the files and directories so that when you use the command ls below, the output will look like this : console $ TZ=utc ls -l --time-style='+%F %R' | sed 1d | awk '{print $1, $6, $7, $8, $9, $10}' dr-------
+- **Concepts:** Go syntax, programming logic, input and output.
+- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
+- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
+- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
+- **Difficulty:** Beginner–Intermediate (estimated).
+
+## Learning Resources
+
+- [Relevant topic guide](https://go.dev/tour/)
+- [A Tour of Go](https://go.dev/tour/)
+- [Go by Example](https://gobyexample.com/)
+
+The original requirements and references remain intact.
