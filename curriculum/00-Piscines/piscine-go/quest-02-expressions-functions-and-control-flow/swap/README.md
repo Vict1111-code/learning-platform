@@ -55,7 +55,7 @@ $
 - **Skills and concepts:** Passing two `*int` arguments, temporary storage and aliasing.
 - **Prerequisites:** Pointer dereference and integer assignment.
 - **Expected learning:** Exchange the contents of the two pointed-to integers, including when equal values are supplied.
-- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
+- **Validation:** Test different values, equal values and passing the same address twice.
 
 ## Learning Resources
 
