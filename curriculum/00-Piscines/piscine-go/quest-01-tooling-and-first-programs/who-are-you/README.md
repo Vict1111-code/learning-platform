@@ -24,15 +24,18 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:**  who-are-you Instructions "You just woke up in a dark alley... You can not remember who you are... The only thought that comes to your mind is a tag that says: subject Id: 70 " Create the file who-are-you.sh which will
-- **Concepts:** functions, conditionals and flow control.
-- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
-- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
-- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
-- **Estimated difficulty:** Beginner–Intermediate (provisional).
+- **Estimated difficulty:** Beginner (editorial, not official).
+- **Tech stack:** Bash, curl, jq.
+- **Skills and concepts:** HTTP data retrieval, JSON arrays and selection, shell pipelines, quoting and output format.
+- **Prerequisites:** Basic Unix shell; prior JSON selection task.
+- **Expected learning outcome:** Use the required `curl` and `jq` tools to retrieve the record for ID 70 and output its name only.
+- **Audit status:** No separate `audit/README.md` was found in the current exercise directory; validate against original instructions and supplied examples.
+
+### Implementation considerations
+
+The dataset address uses the `((DOMAIN))` placeholder from the original platform.
 
 ## Learning Resources
 
-- [Topic documentation](https://go.dev/tour/basics/16)
-- [Go language specification](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
+- [curl Manual](https://curl.se/docs/manual.html)
+- [jq Manual](https://jqlang.github.io/jq/manual/)

@@ -24,17 +24,19 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** "Something terrible happened" clone this repo : [github.com/01-edu/the-final-cl-test](https://github.com/01-edu/the-final-cl-test) Submit your solution in the file my_answer.sh that will print it when executed.
-- **Concepts:** shell commands, files, terminal workflows and Git.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner–Intermediate (estimated).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Git, Bash, head, tail, cat.
+- **Skills and concepts:** Cloning a repository, inspecting and extracting lines, pipelines, command output validation.
+- **Prerequisites:** Git clone; standard input/output redirection and text viewing.
+- **Expected learning outcome:** Submit `my_answer.sh` with the specified output and no extra lines.
+- **Audit status:** No separate `audit/README.md` was found in the current exercise directory; validate against original instructions and supplied examples.
+
+### Implementation considerations
+
+Examine the supplied repository and respect the fixed required output; source content may be updated.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://git-scm.com/book/en/v2)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [GNU head](https://www.gnu.org/software/coreutils/manual/html_node/head-invocation.html)
+- [GNU tail](https://www.gnu.org/software/coreutils/manual/html_node/tail-invocation.html)
+- [Exercise repository](https://github.com/01-edu/the-final-cl-test)
