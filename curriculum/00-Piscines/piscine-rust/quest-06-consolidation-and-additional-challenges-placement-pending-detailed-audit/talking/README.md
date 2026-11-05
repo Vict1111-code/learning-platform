@@ -51,3 +51,20 @@ $
 ### Notions
 
 - [patterns](https://doc.rust-lang.org/book/ch18-00-patterns.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  talking Instructions Build the function talking which will allow you to talk with your computer. Its answers will be created by you following the rules below. - It answers "There is no need to yell, calm down!" if y
+- **Concepts:** Applied Rust programming, error handling, collections, algorithmic reasoning and data modeling as required by the source.
+- **Tech stack:** Rust, Cargo and task-specified standard library or crates.
+- **Prerequisites:** Ownership, borrowing, structs/enums, collections, iteration and testing.
+- **Expected outcomes:** Implement the exact behavior, consider boundary conditions, produce test evidence and explain the ownership and type decisions.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)

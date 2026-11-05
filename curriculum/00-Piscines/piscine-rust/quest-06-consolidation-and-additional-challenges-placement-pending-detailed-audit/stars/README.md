@@ -35,3 +35,20 @@ $ cargo run
 ********************************
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Create a function named stars that takes a u32 as an argument and returns a String of stars (asterisks). The number of stars returned is 2^n (2 to the n th power). 
+- **Concepts:** Applied Rust programming, error handling, collections, algorithmic reasoning and data modeling as required by the source.
+- **Tech stack:** Rust, Cargo and task-specified standard library or crates.
+- **Prerequisites:** Ownership, borrowing, structs/enums, collections, iteration and testing.
+- **Expected outcomes:** Implement the exact behavior, consider boundary conditions, produce test evidence and explain the ownership and type decisions.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)
