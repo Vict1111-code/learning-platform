@@ -63,15 +63,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task requirements in focus:** Write a function that inserts new data in a binary search tree following the special properties of a binary search trees . The nodes must be defined as follows :
-- **Core concepts:** binary-tree invariants, recursion and structural relationships.
-- **Tech stack:** Go, structs, pointers and functions, terminal.
-- **Prerequisites:** Struct types, pointers, recursion, loops, data structure invariants.
-- **Expected learning:** Preserve valid links and ordering in a structure, implement the requested traversal or mutation, test empty and one-node cases and explain time/space complexity.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go compiler and terminal; respect source constraints.
+- **Skills and concepts:** Binary search tree ordering, string comparisons, left/right child pointers and parent pointer maintenance.
+- **Prerequisites:** Structs, recursion or iteration, `listfind` and pointer links.
+- **Expected learning outcomes:** Insert data respecting binary-search-tree ordering, including the supplied `Parent` field.
+- **Validation and edge cases:** Test empty tree, left/right insertions, deeper insertions and duplicates (duplicate placement is not specified).
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go methods and interfaces](https://go.dev/tour/methods/1)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [Go specification — Pointer types](https://go.dev/ref/spec#Pointer_types)
+- [Tree traversal — reference](https://en.wikipedia.org/wiki/Tree_traversal)
