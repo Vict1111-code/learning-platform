@@ -143,6 +143,16 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 
 ## 8. Implementation log (append newest entries below)
 
+### 2026-11-05 — Go Quest 01 original-source preservation and URL check
+- **Verified source:** all **19/19** Quest 01 official public instruction blocks were located in the reconstructed READMEs after restoring the previously omitted original Gitea Introduction appendix. Re-fetched the restored file and confirmed it contains the official instruction text verbatim. For all 19 exercise names the exact public `01-edu/public@master/subjects/<name>/audit/README.md` paths were queried; no audit file was found at those paths. Do not infer absence of official/private grading audits.
+- **Verified URLs:** GitHub CLI/authentication docs; official Go specification/build reference; jq manual redirect; the pinned `akabab/superhero-api@0.3.0/api/all.json` CDN dataset, which was retrievable. The unversioned GitHub Pages dataset endpoint was inaccessible to the checker, not definitively broken. Requests for selected GNU Coreutils/Findutils pages timed out, so leave those in the unverified list.
+- **Changed:** `introduction/README.md` (restored verbatim historical Gitea source); the adapted `to-git-or-not-to-git`, `who-are-you`, `cl-camp4` READMEs (preferred pinned JSON endpoint, canonical jq manual). Expanded `00-Piscines/QUALITY-GATES.md` and `00-Piscines/VALIDATION-REPORT.md`.
+- **Commits before this handoff:** `af8c29c` (Introduction preservation); `73ae87a`, `b3c50d8`, `14a036a` (jq URL corrections); `85fff1b`, `a115361`, `92c9193` (pinned JSON); `fd7e736` (evidence ledger); `4d997dd` (validation report).
+- **Validation:** Source inclusions and the re-fetched Introduction were verified; external URL checks were partial. CI for the latest handoff commit must be inspected separately, and an exhaustive link check has not been performed.
+- **Next:** start the analogous source-text and public-audit-path comparison for **Go Quest 02**, then move through Go Quests 03–07; inventory and verify remaining learner-facing links in batches. Keep modern adaptations distinct from verbatim original text.
+
+
+
 ### 2026-11-05 — Focused three-gate audit and source-preservation review
 - Changed: `curriculum/00-Piscines/RESOURCES.md` now links to the canonical `https://docs.flutter.dev/resources` rather than a redirect; Go Quest 08 guide now documents source-verified dependencies and editorial placement alternatives. Created `curriculum/00-Piscines/QUALITY-GATES.md`; expanded `VALIDATION-REPORT.md`.
 - External links checked: official Go specification, `slices.SortFunc` reference, canonical jq manual and its legacy redirect, Flutter learn/resources and older Flutter samples redirect, and the official `01-edu/z01` repository. **Partial URL sample only**; most external URLs remain unchecked.
