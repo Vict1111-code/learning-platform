@@ -43,15 +43,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task requirements in focus:** Write a function Max that will return the maximum value in a slice of integers. If the slice is empty it will return 0.
-- **Core concepts:** searching, sorting, structure design and complexity.
-- **Tech stack:** Go, structs, pointers and functions, terminal.
-- **Prerequisites:** Struct types, pointers, recursion, loops, data structure invariants.
-- **Expected learning:** Preserve valid links and ordering in a structure, implement the requested traversal or mutation, test empty and one-node cases and explain time/space complexity.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; respect source constraints.
+- **Skills and concepts:** Maximum reduction, negative integers, first-element initialization and empty-input contract.
+- **Prerequisites:** Slice traversal, comparison operators and variables.
+- **Expected learning outcomes:** Return the largest integer in the slice, or 0 for an empty slice.
+- **Validation and edge cases:** Test all-negative values, duplicates, single-element slices and empty input; avoid initializing the maximum to 0 for nonempty slices.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go methods and interfaces](https://go.dev/tour/methods/1)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [Primary documentation](https://gobyexample.com/for)
+- [Related documentation](https://go.dev/tour/moretypes/7)
