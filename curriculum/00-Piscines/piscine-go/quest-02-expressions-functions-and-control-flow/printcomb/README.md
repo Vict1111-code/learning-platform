@@ -48,15 +48,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** Write a function that prints, in ascending order and on a single line: all unique combinations of three different digits so that, the first digit is lower than the second, and the second is lower than the third. These combinations are separ
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, terminal, and source-permitted character output library.
+- **Skills and concepts:** Three nested digit choices, strict ascending inequalities, uniqueness and comma/space formatting.
+- **Prerequisites:** `printdigits`, loops, digit characters and conditional logic.
+- **Expected learning outcomes:** Print every strictly increasing three-digit combination in ascending order with exact separators and no trailing comma.
+- **Validation and edge cases:** Check first `012`, last `789`, uniqueness, ascending order and the absence of invalid repeated-digit patterns.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Go by Example — For loops](https://gobyexample.com/for)
+- [Go specification — Comparison operators](https://go.dev/ref/spec#Comparison_operators)
+- [01edu z01 character output](https://github.com/01-edu/z01)
