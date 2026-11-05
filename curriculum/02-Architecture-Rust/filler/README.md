@@ -176,3 +176,42 @@ You must implement unit tests within your `filler` project to ensure your robot'
 
 - Create a graphic visualizer for this project.
 - Create a player that can beat our `terminator` robot.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: original 01edu instructions and [peer audit](./audit/README.md) above remain unchanged. This is learning guidance, not a reference solution.
+
+### Prerequisites
+
+Rust BufRead/stdout, vectors and 2-D grids, parsing, coordinate geometry, Docker and testing.
+
+### Skills, Tech Stack & Concepts
+
+Game-engine stdin/stdout protocol, grid/piece parsing, own/enemy territory, placement legality, exact-one-cell overlap, boundaries, searching and heuristic placement.
+
+### Suggested implementation milestones
+
+1. Parse the player header, current Anfield and new Piece into tested structures.
+2. Generate candidate coordinates; verify exactly one filled cell overlaps own territory, no overlap with opponents and all occupied cells remain inside the board.
+3. Emit exactly `X Y\n` for the engine protocol; provide a deliberate fallback when no move is legal.
+4. Run the Docker game-engine matchups and improve placement strategy without violating legality.
+
+### Independent test matrix
+
+- [ ] Unit-test input parsing, placement validation, boundary detection and coordinate output, as explicitly mandated.
+- [ ] Test 0, 1 and 2 own-cell overlaps, opponent collision, edge clipping and both player representations.
+- [ ] Run five audit matches each against `wall_e`, `h2_d2`, and `bender`, swapping sides, and verify the audit threshold of at least four wins per five against each.
+- [ ] Visualizer and defeating `terminator` are bonuses; runtime/game engine is supplied separately and has not been tested here.
+
+### Source and dependency caveats
+
+The original Docker-prerequisite link `../ascii-art-web/dockerize/README.md` is invalid **in this Architecture directory**. The existing reconstructed cross-track prerequisite is [Imperative Go — ASCII Art Web Dockerize](../../01-Imperative-Go/ascii-art-web/dockerize/README.md). The original source remains unchanged. The engine archive download could not be validated in the verification browser; do not claim the bundled engine was tested.
+
+### Learning Resources
+
+- [Rust BufRead](https://doc.rust-lang.org/std/io/trait.BufRead.html)
+- [Rust vector](https://doc.rust-lang.org/std/vec/struct.Vec.html)
+- [Rust unit tests](https://doc.rust-lang.org/book/ch11-01-writing-tests.html)
+- [Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
