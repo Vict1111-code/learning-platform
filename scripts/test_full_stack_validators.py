@@ -100,6 +100,18 @@ class FullStackGateTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["editorial_subjects"], ["graphql"])
 
+    def test_campus_placeholder_never_makes_network_request(self):
+        self.assertEqual(
+            resources.verify("https://((DOMAIN))/api/auth/signin", timeout=0.1)["outcome"],
+            "platform_placeholder",
+        )
+
+    def test_normalize_markdown_inline_code_url(self):
+        self.assertEqual(
+            resources.normalize_url("https://example.org/docs/`"),
+            "https://example.org/docs/",
+        )
+
     def test_manifest_substitution_same_count_fails_both_gates(self):
         # A total-count check alone would falsely accept one replaced subject.
         record = self.manifest["subjects"].pop("graphql")
