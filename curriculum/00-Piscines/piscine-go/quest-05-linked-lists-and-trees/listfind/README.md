@@ -72,15 +72,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function ListFind that returns the address of the data interface of the first node in the list l that is determined to be equal to ref by the function CompStr . - For this exercise the function CompStr must be used.
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Intermediate (editorial classification).
+- **Tech stack:** Go, Go compiler and terminal; follow the original exercise restrictions.
+- **Skills and concepts:** Linear search with a comparator callback, pointers to interface fields and no-match handling.
+- **Prerequisites:** `listforeach`, `listat`, interfaces and pointer returns.
+- **Expected learning outcomes:** Return the address of the first matching node's `Data` field using the supplied comparison function.
+- **Validation and edge cases:** Test first/middle/last matches and missing matches. Pointer addresses differ between executions.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go specification — Struct types](https://go.dev/ref/spec#Struct_types)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
