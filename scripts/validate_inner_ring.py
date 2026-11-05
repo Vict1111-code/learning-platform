@@ -76,7 +76,7 @@ def main() -> int:
         file = BASE / fixture
         if not file.is_file() or blob_sha(file.read_bytes()) != manifest.get("fixtures", {}).get(fixture):
             errors.append(f"{fixture}: original Tetris fixture missing or changed")
-    for document in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
+    for document in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "AUDIT-MATRIX.md", "GALAXY-PLACEMENT-REVIEW.md", "VALIDATION.md"):
         file = BASE / document
         if not file.is_file():
             errors.append(f"{document}: missing track documentation")
