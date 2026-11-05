@@ -29,17 +29,15 @@ A little `cut`ing might be useful...
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** "keep looking..." Create a file lookagain.sh , which will look, from the current directory and its sub-folders for: - all the files ending with .sh . That command will only show the name of the files without the .sh . The files will be in d
-- **Concepts:** shell commands, files, terminal workflows and Git.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner (estimated).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Bash, Unix shell, Git/GitHub and task-specific standard commands or jq/curl.
+- **Skills and concepts:** Recursive filename discovery, suffix removal, pipelines and descending-order sorting.
+- **Prerequisites:** `cl-camp3`, filename patterns, `sort` and text-processing pipelines.
+- **Expected learning outcomes:** Create `lookagain.sh` to find `.sh` files, display names without the `.sh` suffix, and sort them descending.
+- **Validation and edge cases:** Test nested paths, multiple matches and no matches; check the intended handling of filenames with spaces against any original audit.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://git-scm.com/book/en/v2)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
+- [GNU sort manual](https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html)
+- [GNU cut manual](https://www.gnu.org/software/coreutils/manual/html_node/cut-invocation.html)
