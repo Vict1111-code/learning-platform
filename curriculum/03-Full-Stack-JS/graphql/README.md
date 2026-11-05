@@ -180,3 +180,48 @@ This project will help you learn about:
 - Authorization
 - Basics of human-computer interface
   - UI/UX
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: the original instructions and [peer audit](./audit/README.md) above are retained without changes. This is learning guidance, not a reference solution.
+
+### Prerequisites
+
+JavaScript asynchronous `fetch`, promises, DOM events, HTML/CSS, authenticated HTTP requests, JSON, basic GraphQL syntax and SVG. The original requires access to a participating 01edu platform; the literal `((DOMAIN))` is a placeholder, **not** a public API endpoint.
+
+### Skills, Tech Stack & Concepts
+
+- **Stack:** Browser JavaScript/HTML/CSS, GraphQL, JWT bearer authentication, HTTP Basic authentication for sign-in, SVG charts and static web hosting.
+- **Skills:** Build and vary normal, nested and argument-based queries; distinguish user-scoped results; handle errors, invalid credentials and expiration; transform profile records into accurate chart data; deploy a usable profile.
+- **Original requirements:** Three chosen data-information sections **plus** a fourth statistics section with **at least two different SVG graphs**. This is four display sections overall; do not interpret three as including graphs.
+
+### Suggested implementation milestones
+
+1. Resolve your own platform hostname through authorized campus guidance; inspect the platform's real schema using GraphiQL. Never ship credentials or JWTs in repository source.
+2. Implement sign-in accepting both `username:password` and `email:password`, useful error states and logout. Obtain JWT via Basic-auth POST and use bearer authorization for GraphQL calls.
+3. Implement queries using **normal selections, nested selections and arguments**; display three accurate profile information sections.
+4. Create two distinct SVG statistics charts from actual returned records; verify labels, axes, scales, empty datasets and accessible explanations.
+5. Host the UI and repeat the [original peer audit](./audit/README.md) including data comparison against GraphiQL, invalid sign-in, correct logout and online access.
+
+### Independent test matrix
+
+- [ ] Username and email login paths work; invalid credentials yield an error; logout prevents unauthorized requests.
+- [ ] GraphQL queries demonstrate normal, nested and argument forms; authorization is scoped to the signed-in user.
+- [ ] Three information sections reflect real GraphQL response values, alongside an **additional fourth SVG graph section** with two different charts.
+- [ ] Compare both chart calculations against source records using GraphiQL; verify empty, sparse and differently scaled samples.
+- [ ] Confirm hosted profile works on a remote browser, not only from localhost.
+
+### Source and dependency caveats
+
+The original `../good-practices/README.md` link is historical and does **not** resolve from this reconstructed track. Consult [the reconstructed Go Good Practices resource](../01-Imperative-Go/good-practices/README.md) or the [official 01edu guidance](https://public.01-edu.org/subjects/good-practices/). The `((DOMAIN))` endpoint cannot be safely validated without a specific authorized platform hostname. Use synthetic fixtures only for local practice; **do not** treat fabricated school records as authentic assessed data.
+
+### Learning Resources
+
+- [GraphQL documentation](https://graphql.org/learn/)
+- [MDN Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
+- [MDN SVG](https://developer.mozilla.org/en-US/docs/Web/SVG)
+- [MDN HTTP authentication](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication)
+- [OWASP JWT guidance](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html)
+- [Original peer audit](./audit/README.md)
