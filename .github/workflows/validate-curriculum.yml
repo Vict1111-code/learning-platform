@@ -5,7 +5,8 @@ on:
   pull_request:
     paths:
       - 'curriculum/**'
-      - 'scripts/validate_curriculum.py'
+      - 'scripts/**'
+      - 'tools/**'
       - '.github/workflows/validate-curriculum.yml'
   workflow_dispatch:
 jobs:
