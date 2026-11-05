@@ -47,3 +47,20 @@ You can see an example of the expected result [here](https://youtu.be/BLxNi1WH6_
 - [scrollY](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollY)
 - [pageYOffset](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageYOffset)
 - Take a look at the [DMS coordinates system](https://en.wikipedia.org/wiki/Decimal_degrees)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Where do we go? Instructions Where will you go on your next holiday? Let's make a page to index your options, so that next time you ask yourself that question, you'll be ready with some ideas. Create a function named e
+- **Concepts:** JavaScript functions, data transformations, algorithms and browser features as specified.
+- **Tech stack:** ECMAScript and source-specified runtime.
+- **Prerequisites:** Functions, collections, objects, strings and preceding exercises.
+- **Learning objectives:** Meet the specification, test edge cases, justify type and algorithm behavior, and review relevant source assessment criteria.
+- **Difficulty:** Intermediate (estimated).
+
+## Learning Resources
+
+- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [ECMAScript language reference](https://tc39.es/ecma262/)
+- [JavaScript.info](https://javascript.info/)
