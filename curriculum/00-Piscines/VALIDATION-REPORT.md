@@ -79,6 +79,14 @@ The latest confirmed passing run at the time of this report is [41954511524](htt
 - Git tree SHA checks independently confirmed that the **nine restored `Branch-AI` assets** listed in `ASSET-PROVENANCE.md` match their source blob SHAs byte-for-byte (9/9; complete, nontruncated recursive tree responses).
 - External URLs, the fidelity of third-party/synthetic datasets and exercise-by-exercise semantic source/audit comparisons remain outstanding.
 
+## Three quality gates — focused verification batch, 2026-11-05
+
+- Created [QUALITY-GATES.md](./QUALITY-GATES.md) as the verified evidence ledger for live URLs, exact source-text checks, audit availability and semantic prerequisites.
+- Confirmed several primary resource URLs directly, including canonical Go specification/slices, jq documentation and Flutter documentation. The old `flutter.github.io/samples/` resource redirects and the library now uses the current official `docs.flutter.dev/resources` link. **This is a sample, not a full external URL inventory.**
+- Compared original instruction text for the four provisional Go Quest 08 exercises to `01-edu/public@master/subjects/<exercise>/README.md`: **4 of 4 exact matches**, after trimming only trailing whitespace. Public `audit/README.md` was not found at these four precise source paths.
+- Updated the Go Quest 08 guide with an explicit, source-grounded dependency/placement assessment. No physical folder moves were made; cross-quest link integrity needs to be preserved during any future migration.
+- **Still pending:** exhaustive URL checks, remaining 400 exercise source/audit comparisons and final prerequisite graph review. Structural CI does not cover these editorial gates.
+
 ## Remaining verification before declaring the Piscines complete
 
 - [ ] Review all individual instructions AND their available audits; confirm task-level prerequisites and quest placement.
