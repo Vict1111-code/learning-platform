@@ -65,3 +65,48 @@ May the Fourth be with you.
 > Another depiction of the `nmap` tool: in _Ocean's 8_, Rihanna uses [Kali Linux](https://www.kali.org) to steal a valuable diamond.
 >
 > Same strategy, different styles
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: the original 01edu instructions above and [canonical peer audit](./audit/README.md) remain unchanged. This guide provides safe learning/testing context, not an official solution or replacement grading criteria.
+
+### Prerequisites
+
+[Connect](../connect/README.md) for IP/network diagnosis, [Remote](../remote/README.md) for SSH/NAT concepts, and proficiency with Linux interfaces and permitted diagnostic tooling.
+
+### Skills, Tech Stack & Concepts
+
+- **Scope:** A **closed two-VM, course-supplied lab only**: `01_scan_laptop` and `01_scan_RRF-CONTROL`. Access the laptop over the already configured localhost SSH forwarding on host port 10122.
+- **Networking:** ARP and MAC discovery, TCP/IP services, service enumeration, interface selection and careful interpretation of network scan output.
+- **Assessment:** Determine the reachable course-lab control host and achieve the prescribed `RRF-CONTROL>` terminal prompt **from the learner's lab laptop VM**.
+- **Ethics:** Discover and inspect **only systems you own or are explicitly authorized to test**. This exercise does not authorize scanning live public infrastructure.
+
+### Suggested implementation milestones
+
+1. Import the two original lab VMs using matching CPU/virtualizer formats. Snapshot both and isolate their network from external hosts.
+2. Verify host-port 10122 forwarding to the laptop's SSH service, inspect the correct dedicated lab adapter (`enp0s8` VirtualBox or `enp0s1` UTM), and document the permitted lab subnet.
+3. Use local Linux interface, ARP and TCP service-inspection concepts to map the authorized VM-to-VM communication path; limit timeouts and scan ranges to the course network.
+4. Identify the specific service or authenticated lab interaction intended by the supplied environment and document reproducible access to the target course VM.
+5. Present `RRF-CONTROL>` from the laptop VM to the [official peer audit](./audit/README.md), without publishing credentials or testing third-party devices.
+
+### Independent test matrix
+
+- [ ] The two supplied VM names are present and running within the lab-only virtual network.
+- [ ] Learner SSH access to the laptop works through the configured host-local forwarding on port 10122.
+- [ ] Correct dedicated lab interface is selected, without scanning any non-lab network.
+- [ ] Learner can explain the distinctions among ARP/MAC discovery, IP connectivity and TCP service inspection.
+- [ ] The prescribed `RRF-CONTROL>` prompt is obtained and shown from the laptop VM; course systems remain intact.
+- [ ] Any scanning demonstrates bounded scope and non-disruptive timing as discussed in the original statement.
+
+### Source and dependency caveats
+
+The subject's VM-target scenario is an explicitly contained teaching lab, not an invitation to scan arbitrary external networks. Its slow-link timings are estimates, not guarantees. The source and audit capitalize the success prompt differently (`RRF-CONTROL>` versus `RRF-control`); the new guide refers to the literal prompt in the statement without modifying either original. Never bridge training VMs into networks you do not control or publish root passwords.
+
+### Learning Resources
+
+- [Linux ARP overview](https://man7.org/linux/man-pages/man8/arp.8.html)
+- [Nmap reference](https://nmap.org/book/man.html)
+- [TCP specification](https://www.rfc-editor.org/rfc/rfc9293)
+- [Original peer audit](./audit/README.md)
