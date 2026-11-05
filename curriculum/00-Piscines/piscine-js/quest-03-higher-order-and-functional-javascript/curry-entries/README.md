@@ -90,3 +90,20 @@ const personnel = {
 - [entries](https://devdocs.io/javascript/global_objects/object/entries)
 - [fromentries](https://devdocs.io/javascript/global_objects/object/fromentries)
 - [stackoverflow what-is-currying?](https://stackoverflow.com/questions/36314/what-is-currying)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  Curry Entries Instructions You're going to create some curry functions, to apply to the object's entries. Create defaultCurry , which curries two objects. It mergers the objects together. If the key exists in both 
+- **Concepts:** conditionals, comparisons, loops, strings and functions.
+- **Tech stack:** JavaScript, source-specified runtime, browser/Node.js tools where applicable.
+- **Prerequisites:** Values, functions, conditions and basic arrays or strings.
+- **Expected outcome:** Implement exact source requirements, avoid implicit type errors, verify normal and boundary cases and explain the solution.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN Loops and iteration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration)
+- [MDN Indexed collections](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections)
+- [JavaScript.info](https://javascript.info/)

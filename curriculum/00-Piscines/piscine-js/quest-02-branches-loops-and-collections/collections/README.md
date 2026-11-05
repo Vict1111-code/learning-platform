@@ -67,3 +67,20 @@ superTypeOf(superTypeOf) // -> 'Function'
 - [Set](https://devdocs.io/javascript/global_objects/set)
 - [Object.fromEntries](https://devdocs.io/javascript/global_objects/object/fromentries)
 - [Object.entries](https://devdocs.io/javascript/global_objects/object/entries)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  Collections Instructions Write a bunch of functions which converts data from one type to another: - arrToSet : from Array to Set . - arrToStr : from Array to string . - setToArr : from Set to Array . - 
+- **Concepts:** arrays, collection iteration and indexing.
+- **Tech stack:** JavaScript, source-specified runtime, browser/Node.js tools where applicable.
+- **Prerequisites:** Values, functions, conditions and basic arrays or strings.
+- **Expected outcome:** Implement exact source requirements, avoid implicit type errors, verify normal and boundary cases and explain the solution.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN Loops and iteration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration)
+- [MDN Indexed collections](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections)
+- [JavaScript.info](https://javascript.info/)
