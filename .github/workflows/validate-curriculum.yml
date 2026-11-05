@@ -74,6 +74,12 @@ jobs:
       - name: Verify AdminSys sources, guides and pinned assets
         run: python3 scripts/validate_adminsys.py
 
+      - name: Regression-test AdminSys external-resource inventory
+        run: python3 -m unittest scripts.test_adminsys_resources -v
+
+      - name: Inventory AdminSys external links and VM archives (offline)
+        run: python3 scripts/audit_adminsys_resources.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
