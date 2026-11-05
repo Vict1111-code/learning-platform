@@ -47,15 +47,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task requirements in focus:** Write a function, BTreeMin , that returns the node with the minimum value in the tree given by root
-- **Core concepts:** binary-tree invariants, recursion and structural relationships.
-- **Tech stack:** Go, structs, pointers and functions, terminal.
-- **Prerequisites:** Struct types, pointers, recursion, loops, data structure invariants.
-- **Expected learning:** Preserve valid links and ordering in a structure, implement the requested traversal or mutation, test empty and one-node cases and explain time/space complexity.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, Go compiler and terminal; follow source-level constraints.
+- **Skills and concepts:** Finding the leftmost BST node, ordered tree invariants and pointer traversal.
+- **Prerequisites:** `btreeinsertdata`, BST ordering and nil pointers.
+- **Expected learning outcomes:** Return the minimum-valued node of the provided BST.
+- **Validation and edge cases:** Test a singleton, deep left chain and nil root (not explicitly specified).
 
 ## Learning Resources
 
+- [Binary search trees](https://en.wikipedia.org/wiki/Binary_search_tree)
+- [Tree traversal](https://en.wikipedia.org/wiki/Tree_traversal)
 - [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go methods and interfaces](https://go.dev/tour/methods/1)
-- [Effective Go](https://go.dev/doc/effective_go)
