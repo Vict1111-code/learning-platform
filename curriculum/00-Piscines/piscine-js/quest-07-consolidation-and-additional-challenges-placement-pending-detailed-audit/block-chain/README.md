@@ -59,3 +59,20 @@ const hashCode = str =>
     [...str].reduce((h, c) => (h = (h << 5) - h + c.charCodeAt(0)) & h, 0) >>> 0
   ).toString(36)
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Block Chain Instructions Create a function named blockChain that creates a block in your very own block chain. It takes 2 arguments: - data : any valid JSON data. - prev : the previous block, if no block are giv
+- **Concepts:** JavaScript text manipulation, validation and data processing.
+- **Tech stack:** JavaScript, RegExp or Promise APIs and runtime facilities where specified.
+- **Prerequisites:** Functions, arrays, strings, callbacks and basic asynchronous or regex concepts when relevant.
+- **Learning outcome:** Implement the exact original behavior, explain matching or timing semantics, consider invalid inputs and demonstrate tests.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [MDN Regular Expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
+- [MDN Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+- [JavaScript.info: async](https://javascript.info/async)

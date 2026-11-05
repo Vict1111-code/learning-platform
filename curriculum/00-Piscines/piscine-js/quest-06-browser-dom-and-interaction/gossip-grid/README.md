@@ -37,3 +37,20 @@ You can see an example of the expected result [here](https://youtu.be/nbR2eHBqTx
 - [input](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Input)
 - [text](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text)
 - [range](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Gossip grid Instructions Create the function grid which displays all the gossips , provided in the data file below, as cards on a grid (in the same order). They will each be represented as a div with the gossi
+- **Concepts:** JavaScript text manipulation, validation and data processing.
+- **Tech stack:** JavaScript, RegExp or Promise APIs and runtime facilities where specified.
+- **Prerequisites:** Functions, arrays, strings, callbacks and basic asynchronous or regex concepts when relevant.
+- **Learning outcome:** Implement the exact original behavior, explain matching or timing semantics, consider invalid inputs and demonstrate tests.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [MDN Regular Expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
+- [MDN Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+- [JavaScript.info: async](https://javascript.info/async)

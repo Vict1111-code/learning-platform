@@ -97,3 +97,20 @@ donors of O+ [BloodType { rh_factor: Positive, antigen: O }, BloodType { rh_fact
 donors of O+ can receive from BloodType { rh_factor: Positive, antigen: O } true
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** blood_types_s Instructions Use the following table to define the methods asked: | Blood Types | Donate Blood to | Receive Blood From | | ----------- | ---------------- | ------------------ | | A+ | A+, AB+
+- **Concepts:** JavaScript text manipulation, validation and data processing.
+- **Tech stack:** JavaScript, RegExp or Promise APIs and runtime facilities where specified.
+- **Prerequisites:** Functions, arrays, strings, callbacks and basic asynchronous or regex concepts when relevant.
+- **Learning outcome:** Implement the exact original behavior, explain matching or timing semantics, consider invalid inputs and demonstrate tests.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [MDN Regular Expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
+- [MDN Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+- [JavaScript.info: async](https://javascript.info/async)

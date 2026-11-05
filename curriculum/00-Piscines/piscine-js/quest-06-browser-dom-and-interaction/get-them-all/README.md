@@ -53,3 +53,20 @@ You only need to create & submit the JS file `get-them-all.js` ; we're providing
 - the data file [get-them-all.data.js](./get-them-all.data.js) used to generate content in the HTML
 
 - feel free to use the CSS file [get-them-all.data.css](./get-them-all.data.css) as it is or you can also modify it.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Get them all Instructions You've been attributed the task to find the main architect of the Tower of Pisa before he achieves his plans, avoiding us nowadays all those lame pictures of people pretending to stop it fro
+- **Concepts:** JavaScript text manipulation, validation and data processing.
+- **Tech stack:** JavaScript, RegExp or Promise APIs and runtime facilities where specified.
+- **Prerequisites:** Functions, arrays, strings, callbacks and basic asynchronous or regex concepts when relevant.
+- **Learning outcome:** Implement the exact original behavior, explain matching or timing semantics, consider invalid inputs and demonstrate tests.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [MDN Regular Expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
+- [MDN Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+- [JavaScript.info: async](https://javascript.info/async)

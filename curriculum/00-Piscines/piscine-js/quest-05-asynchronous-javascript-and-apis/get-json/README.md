@@ -24,3 +24,20 @@ The parsed object contains one of those 2 properties:
 - [Using fetch](https://devdocs.io/dom/fetch_api/using_fetch)
 - [URL search params](https://devdocs.io/dom/urlsearchparams)
 - [JSON](https://devdocs.io/javascript/global_objects/json)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Get Json Instructions In this exercise, we will focus on building complex async flows with promises. Create a function named getJSON with two parameters: - path : a URL called by your function. - params : option
+- **Concepts:** promises, concurrency, asynchronous timing and APIs.
+- **Tech stack:** JavaScript, RegExp or Promise APIs and runtime facilities where specified.
+- **Prerequisites:** Functions, arrays, strings, callbacks and basic asynchronous or regex concepts when relevant.
+- **Learning outcome:** Implement the exact original behavior, explain matching or timing semantics, consider invalid inputs and demonstrate tests.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [MDN Regular Expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
+- [MDN Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+- [JavaScript.info: async](https://javascript.info/async)
