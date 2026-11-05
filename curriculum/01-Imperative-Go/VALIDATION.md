@@ -140,6 +140,14 @@ The offline validator `scripts/validate_imperative_sources.py` computes Git-comp
 
 On 2026-11-05, the official Go `net/http` documentation and Docker's build best-practices page were accessible through the verification browser. The historical `https://groupietrackers.herokuapp.com/api` endpoint was not retrievable. A direct GitHub API lookup for the previously cited `01-edu/groupietrackers-api` repository returned 404 in this verification session, although web-index results still describe its former contents. **Neither historical service has been verified as a working learner dependency.** Do not label either as currently confirmed operational or claim that the source API's data is available to execute its audit tests.
 
+## External-learning-resource audit — 2026-11-05
+
+The editorial URL inventory command `scripts/audit_imperative_links.py` was added to the existing GitHub Actions curriculum workflow. Its first successful run, [41964565829](https://github.com/Vict1111-code/learning-platform/actions/runs/41964565829), identified **60 distinct Markdown HTTP(S) links** across the 23 editorial project learning guides; it prints an inverse URL → project-path list and does **not** request the internet.
+
+Selected official resources (Go, Docker, GitHub OAuth, MDN, Nominatim) were manually opened and verified. The previously recommended GitHub repository `01-edu/groupietrackers-api` returned 404 and was removed as an asserted accessible repository from the Groupie Tracker editorial notes; the original Groupie Tracker source text stays unchanged. The browser Geolocation reference in Groupie Tracker geolocalization was corrected to forward-geocoding documentation and the public Nominatim usage restrictions clarified. The historical Groupie Tracker Heroku API still could not be accessed by the verifier.
+
+See [EXTERNAL-LINK-REVIEW.md](./EXTERNAL-LINK-REVIEW.md) for detailed results and exclusions. **This was a targeted live sample plus a comprehensive editorial Markdown URL inventory, not full verification of all 60 links**.
+
 ## Not yet certified
 
 - [ ] Run a dedicated Imperative Go path validator (the current GitHub Actions workflow validates the Piscines).
