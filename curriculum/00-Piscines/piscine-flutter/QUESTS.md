@@ -1,69 +1,41 @@
-# FLUTTER Piscine — Ordered Quest Roadmap
+# FLUTTER Piscine — Learning Roadmap
 
-> **Proposed learning path:** the sequence below is intentional (NOT alphabetical). All exercises and audit questions remain source-authoritative. Quest grouping and difficulty estimates are editorial and subject to full content/audit verification.
+> **Exercises are numbered by recommended learning progression**, not alphabetically. The original instructions and audits are preserved, and the ordering still needs comprehensive content validation.
 
-## Quest 01 — Dart language essentials
+## [Quest 1 — Dart language essentials](./quest-01-dart-language-essentials/README.md)
 
-**Entry skills:** Basic computer use and willingness to learn.  
-**Difficulty:** Foundation  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`intro`](./quest-01-dart-language-essentials/intro/README.md)
+2. [`variables`](./quest-01-dart-language-essentials/variables/README.md)
+3. [`plain-sum`](./quest-01-dart-language-essentials/plain-sum/README.md)
+4. [`optional-sum`](./quest-01-dart-language-essentials/optional-sum/README.md)
+5. [`named-optional-sum`](./quest-01-dart-language-essentials/named-optional-sum/README.md)
+6. [`named-required-sum`](./quest-01-dart-language-essentials/named-required-sum/README.md)
+7. [`max-num`](./quest-01-dart-language-essentials/max-num/README.md)
+8. [`data-structures`](./quest-01-dart-language-essentials/data-structures/README.md)
+9. [`person`](./quest-01-dart-language-essentials/person/README.md)
+10. [`student`](./quest-01-dart-language-essentials/student/README.md)
+11. [`university`](./quest-01-dart-language-essentials/university/README.md)
+12. [`package`](./quest-01-dart-language-essentials/package/README.md)
 
-1. [`intro`](./intro/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`variables`](./variables/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`plain-sum`](./plain-sum/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`optional-sum`](./optional-sum/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`named-optional-sum`](./named-optional-sum/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`named-required-sum`](./named-required-sum/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`max-num`](./max-num/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`data-structures`](./data-structures/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`person`](./person/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`student`](./student/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`university`](./university/README.md) — read its instructions, complete the exercise, and review its audit.
-12. [`package`](./package/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 2 — Flutter widgets and layout](./quest-02-flutter-widgets-and-layout/README.md)
 
-## Quest 02 — Flutter widgets and layout
+1. [`circle`](./quest-02-flutter-widgets-and-layout/circle/README.md)
+2. [`bizz-card`](./quest-02-flutter-widgets-and-layout/bizz-card/README.md)
+3. [`bouncer`](./quest-02-flutter-widgets-and-layout/bouncer/README.md)
+4. [`favorite-images`](./quest-02-flutter-widgets-and-layout/favorite-images/README.md)
+5. [`movie-list`](./quest-02-flutter-widgets-and-layout/movie-list/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Beginner  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 3 — Data, state and networking](./quest-03-data-state-and-networking/README.md)
 
-1. [`circle`](./circle/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`bizz-card`](./bizz-card/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`bouncer`](./bouncer/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`favorite-images`](./favorite-images/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`movie-list`](./movie-list/README.md) — read its instructions, complete the exercise, and review its audit.
+1. [`bloc-counter`](./quest-03-data-state-and-networking/bloc-counter/README.md)
+2. [`hacker-news`](./quest-03-data-state-and-networking/hacker-news/README.md)
+3. [`map-markers`](./quest-03-data-state-and-networking/map-markers/README.md)
 
-## Quest 03 — Data, state and networking
+## [Quest 4 — App projects and security](./quest-04-app-projects-and-security/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`quizz-app`](./quest-04-app-projects-and-security/quizz-app/README.md)
+2. [`secure-notes`](./quest-04-app-projects-and-security/secure-notes/README.md)
 
-1. [`bloc-counter`](./bloc-counter/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`hacker-news`](./hacker-news/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`map-markers`](./map-markers/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 04 — App projects and security
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate–Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`quizz-app`](./quizz-app/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`secure-notes`](./secure-notes/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 05 — Consolidation and additional challenges (placement pending detailed audit)
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 5 — Consolidation and additional challenges (placement pending detailed audit)](./quest-05-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
 
 
-## Learning resources
-
-- [Dart language](https://dart.dev/language)
-- [Flutter documentation](https://docs.flutter.dev/)
-
-## Verification notes
-
-The final group contains exercises not yet individually classified after reading their complete specifications. Do not interpret it as an official advanced tier. Some source folders (particularly UX/UI) contain several subtasks and AI includes an older archived copy.
