@@ -128,7 +128,10 @@ Read these before changing structure or reporting a completed audit:
 - [x] Enrich `ascii-art-web` plus `stylize`, `export-file`, `dockerize`, after verifying all four source instructions and audits against official 01edu (8/8 exact text matches before enrichment).
 - [x] Enrich `groupie-tracker` with `visualizations`, `search-bar`, `filters` and `geolocalization`; verify all five official original statements and all five public peer audits exact (10/10 matches before enrichment).
 - [x] Verify `lem-in` original source, peer audit and embedded example corpus (3/3 exact official text matches before enrichment), and append its graph, scheduling and audit-derived learning guide.
-- [ ] Enrich remaining **6** Imperative project subjects (17/23 now enriched): `forum` and its five extensions.
+- [x] Enrich `forum` and all five extensions after exact comparison of six original statements and six public audits (**12/12 matches**); verify 12 original relative links.
+- [x] Enrich all **23/23 currently located Imperative Go projects**. This is not the same as certifying the proposed 62-subject catalog.
+- [x] Add `scripts/validate_imperative_go.py` and call it in the curriculum GitHub Actions workflow; the new validator passed on [run 41962473373](https://github.com/Vict1111-code/learning-platform/actions/runs/41962473373) (commit `f44343e`) after normalizing the Go Reloaded guide heading.
+- [ ] Reconcile the historical 62-subject plan, external links, semantics/audits and source asset fidelity; no production solutions have been run.
 - [ ] Reconcile earlier 62-path count against authoritative source/catalog/Galaxy; identify which 39 are actually in another path, missing, renamed, or optional before adding folders.
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
@@ -162,6 +165,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Forum six-subject enrichment and dedicated Imperative CI
+- **Source integrity:** Original Forum project plus `authentication`, `image-upload`, `moderation`, `advanced-features`, `security` READMEs and their six public peer audits were fetched from `01-edu/public@master`. All **12/12 full-text matches** before editing. All **12 original relative Markdown links** resolve. Audits and original task text were left intact.
+- **Editorial additions:** Added source-specific prerequisites, technical concepts, implementation milestones, audit-derived tests and learning resources to the six README files. Explicitly distinguished base Forum session/auth requirements from Google+GitHub OAuth, 20-MB JPEG/PNG/GIF uploads, four-role moderation, activity/notifications and TLS/rate limiting. One-way password hashing is a secure recommendation rather than an edit of the historical word "encryption".
+- **Progress:** **23/23** currently located Imperative-Go project READMEs are enriched. The older **62** planning count is still unreconciled; **do not report the 62 as complete**.
+- **Structural CI:** Created `scripts/validate_imperative_go.py` and wired it into `.github/workflows/validate-curriculum.yml`. First run `41962397897` found the older `go-reloaded` heading; corrected it with `f44343e`. [CI run 41962473373](https://github.com/Vict1111-code/learning-platform/actions/runs/41962473373) succeeded with the new three-stage workflow. The next report commit's CI may still be pending.
+- **Evidence file:** `01-Imperative-Go/VALIDATION.md` records the Forum checks, exact-link results, and CI failure/fix, while documenting unverified runtime, content and external URLs.
+- **Commits prior to this AGENT handoff:** `2a1f512` Forum base, `c9b0d7e` authentication, `4bb423b` image upload, `08d6769` moderation, `d6dc6d2` advanced features, `6ee9622` security, `7d88a63` validator, `8429ff0` workflow, `f44343e` fix, `d18a8c6` report.
+- **Next:** map the authoritative Imperative/Galaxy project catalog to the 23 existing paths and identify the 39-item planning discrepancy without inventing subjects; run comprehensive external URL and source asset checks.
+
+
 
 ### 2026-11-05 — Lem-in source, peer audit and graph-learning guide
 - **Verified:** `01-Imperative-Go/lem-in/README.md`, `audit/README.md`, and `examples/README.md` were all full-string matches with `01-edu/public@master/subjects/lem-in/` before editorial enrichment (**3/3 exact**). Relative good-practices and example links resolve; original audit and examples were not modified.
