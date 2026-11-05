@@ -61,15 +61,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function ListLast that returns the Data interface of the last element of a linked list l .
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Beginner (editorial classification).
+- **Tech stack:** Go, Go compiler and terminal; use only source-permitted packages.
+- **Skills and concepts:** Finding the final node's `Data`, empty-list handling and tail semantics.
+- **Prerequisites:** `listsize`, node traversal and `interface{}`.
+- **Expected learning outcomes:** Return the last node's data or nil for an empty list.
+- **Validation and edge cases:** Test empty and populated lists; mixed data types.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
