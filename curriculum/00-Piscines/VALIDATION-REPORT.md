@@ -87,6 +87,15 @@ The latest confirmed passing run at the time of this report is [41954511524](htt
 - Updated the Go Quest 08 guide with an explicit, source-grounded dependency/placement assessment. No physical folder moves were made; cross-quest link integrity needs to be preserved during any future migration.
 - **Still pending:** exhaustive URL checks, remaining 400 exercise source/audit comparisons and final prerequisite graph review. Structural CI does not cover these editorial gates.
 
+## Go Quest 01 — Source preservation and targeted external links, 2026-11-05
+
+- Compared all **19** Quest 01 instructions to the official `01-edu/public` corresponding subject texts: **19/19 retained**, after restoring the accidentally omitted historical original in the GitHub-adapted `introduction` README. Comparison was content inclusion with trailing whitespace disregarded, not automated solution grading.
+- Queried the corresponding official public `audit/README.md` paths: none of the 19 yielded a public audit at those exact locations; private or differently stored audits may still exist.
+- Confirmed the pinned `akabab/superhero-api@0.3.0` JSON dataset via independent web retrieval and changed the three adapted Quest 01 superhero tasks to prefer that reproducible URL. The old unversioned GitHub Pages endpoint was not retrievable by the checker and must not be called definitively broken.
+- Replaced the older redirecting jq manual URL with its canonical `https://jqlang.org/manual/` in the three current adaptations; historical original source text remains untouched.
+- See [QUALITY-GATES.md](./QUALITY-GATES.md) for checked URLs, indeterminate GNU manual requests and source/audit-path scope.
+- **Remaining:** exhaustive external URL inventory and verification across the other exercises, source/audit comparisons for Go Quests 02–07 and other Piscines, prerequisite graph checks and eventual relocation of the provisional Quest 08 exercises.
+
 ## Remaining verification before declaring the Piscines complete
 
 - [ ] Review all individual instructions AND their available audits; confirm task-level prerequisites and quest placement.
