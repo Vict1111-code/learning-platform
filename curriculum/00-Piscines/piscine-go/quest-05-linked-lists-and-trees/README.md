@@ -1,48 +1,72 @@
-# Quest 5 — Linked lists and trees
+# Quest 05 — Linked Lists and Trees
+
+**Recommended sequence:** prerequisite-based editorial order; not an official 01edu unlock schedule.
 
 ## Prerequisites
 
-Complete preceding foundational exercises and demonstrate their core concepts.
+Complete the preceding Go quests covering structs, pointers, `interface{}`, type assertions, slices, function callbacks, recursion and comparison-based sorting. Learners should be able to follow pointer links and reason about `nil`.
 
 ## Learning objectives
 
-Work progressively through the required programming or software-engineering concepts, explain your decisions, handle boundary conditions and test each exercise independently.
+Build and traverse linked lists; preserve head/tail invariants when mutating nodes; apply higher-order callbacks; maintain ordered lists; construct, traverse, validate and modify binary-search trees. Explain edge cases and test pointer/link integrity after changes.
 
 ## Required exercise order (not alphabetical)
 
-1. [`listpushfront`](./listpushfront/README.md) — complete the original instructions; review any assessment materials provided with the task.
-2. [`listpushback`](./listpushback/README.md) — complete the original instructions; review any assessment materials provided with the task.
-3. [`listsize`](./listsize/README.md) — complete the original instructions; review any assessment materials provided with the task.
-4. [`listlast`](./listlast/README.md) — complete the original instructions; review any assessment materials provided with the task.
-5. [`listat`](./listat/README.md) — complete the original instructions; review any assessment materials provided with the task.
-6. [`listforeach`](./listforeach/README.md) — complete the original instructions; review any assessment materials provided with the task.
-7. [`listforeachif`](./listforeachif/README.md) — complete the original instructions; review any assessment materials provided with the task.
-8. [`listfind`](./listfind/README.md) — complete the original instructions; review any assessment materials provided with the task.
-9. [`listreverse`](./listreverse/README.md) — complete the original instructions; review any assessment materials provided with the task.
-10. [`listremoveif`](./listremoveif/README.md) — complete the original instructions; review any assessment materials provided with the task.
-11. [`listclear`](./listclear/README.md) — complete the original instructions; review any assessment materials provided with the task.
-12. [`listsort`](./listsort/README.md) — complete the original instructions; review any assessment materials provided with the task.
-13. [`listmerge`](./listmerge/README.md) — complete the original instructions; review any assessment materials provided with the task.
-14. [`sortedlistmerge`](./sortedlistmerge/README.md) — complete the original instructions; review any assessment materials provided with the task.
-15. [`sortlistinsert`](./sortlistinsert/README.md) — complete the original instructions; review any assessment materials provided with the task.
-16. [`btreeinsertdata`](./btreeinsertdata/README.md) — complete the original instructions; review any assessment materials provided with the task.
-17. [`btreeapplyinorder`](./btreeapplyinorder/README.md) — complete the original instructions; review any assessment materials provided with the task.
-18. [`btreeapplybylevel`](./btreeapplybylevel/README.md) — complete the original instructions; review any assessment materials provided with the task.
-19. [`btreelevelcount`](./btreelevelcount/README.md) — complete the original instructions; review any assessment materials provided with the task.
-20. [`btreemin`](./btreemin/README.md) — complete the original instructions; review any assessment materials provided with the task.
-21. [`btreemax`](./btreemax/README.md) — complete the original instructions; review any assessment materials provided with the task.
-22. [`btreeisbinary`](./btreeisbinary/README.md) — complete the original instructions; review any assessment materials provided with the task.
-23. [`btreetransplant`](./btreetransplant/README.md) — complete the original instructions; review any assessment materials provided with the task.
-24. [`btreedeletenode`](./btreedeletenode/README.md) — complete the original instructions; review any assessment materials provided with the task.
+### Linked-list fundamentals
+
+1. [`listpushfront`](./listpushfront/README.md) — Head insertion; introduce NodeL/List and empty-list invariants
+2. [`listpushback`](./listpushback/README.md) — Tail insertion; maintain Head and Tail
+3. [`listsize`](./listsize/README.md) — Count nodes by traversal
+4. [`listlast`](./listlast/README.md) — Read final node data, including empty list
+5. [`listat`](./listat/README.md) — Access zero-based node positions safely
+
+### Callbacks and linked-list mutation
+
+6. [`listforeach`](./listforeach/README.md) — Apply callbacks to all nodes
+7. [`listforeachif`](./listforeachif/README.md) — Apply callbacks only when a predicate matches
+8. [`listfind`](./listfind/README.md) — Find the first matching Data field
+9. [`listreverse`](./listreverse/README.md) — Reverse links and update Head/Tail
+10. [`listremoveif`](./listremoveif/README.md) — Delete matching elements and repair links
+11. [`listclear`](./listclear/README.md) — Reset the list to an empty state
+
+### Sorting, merging and insertion
+
+12. [`listsort`](./listsort/README.md) — Introduce NodeI; sort an integer linked list
+13. [`listmerge`](./listmerge/README.md) — Append existing NodeL chains without allocating new nodes
+14. [`sortedlistmerge`](./sortedlistmerge/README.md) — Merge pre-sorted NodeI lists
+15. [`sortlistinsert`](./sortlistinsert/README.md) — Insert into a pre-sorted NodeI list
+
+### Binary-search trees
+
+16. [`btreeinsertdata`](./btreeinsertdata/README.md) — Build BST nodes with Left, Right and Parent links
+17. [`btreeapplyinorder`](./btreeapplyinorder/README.md) — Visit nodes left-root-right
+18. [`btreeapplybylevel`](./btreeapplybylevel/README.md) — Visit nodes breadth-first
+19. [`btreelevelcount`](./btreelevelcount/README.md) — Calculate height in levels
+20. [`btreemin`](./btreemin/README.md) — Find minimum node via left links
+21. [`btreemax`](./btreemax/README.md) — Find maximum node via right links
+22. [`btreeisbinary`](./btreeisbinary/README.md) — Validate the full BST ordering invariant
+23. [`btreetransplant`](./btreetransplant/README.md) — Replace a subtree with consistent Parent/root links
+24. [`btreedeletenode`](./btreedeletenode/README.md) — Delete a BST node while preserving ordering
+
+## Source and prerequisite notes
+
+- `listpushfront` through `listclear` use `NodeL`/`List` with `interface{}` data. `listsort`, `sortedlistmerge` and `sortlistinsert` use the separate integer-only `NodeI`; do not conflate the node types.
+- The original `listforeachif` statement's `IsPositiveNode` example asserts `int` even for additional numeric type cases; review the supplied snippet critically when testing instead of silently modifying the preserved source.
+- `btreetransplant` and `btreedeletenode` sample programs call `BTreeSearchItem`, but there is no corresponding exercise in the listed quest roadmap. Before those tasks, learners need a working search helper or equivalent way to obtain a `*TreeNode`; this is a documented prerequisite gap, **not** an added official assignment.
+- Some tree instructions do not specify duplicate-key or nil-root policies; do not present editorial test ideas as official audit requirements.
 
 ## Completion criteria
 
-- [ ] Implement all exercises and test edge cases.
-- [ ] Understand all requirements and any accompanying assessment criteria.
-- [ ] Explain the concepts and technical decisions without a reference solution.
+- [ ] Complete all original exercise requirements in the recommended order.
+- [ ] For list mutations, test empty/singleton/multiple-node cases, head/tail consistency and preserved traversal.
+- [ ] For BST tasks, test traversal order, parent links and root changes; confirm ordering is preserved following modifications.
+- [ ] Explain the relevant complexity and prerequisite concepts without reference solutions.
+- [ ] Check any supplied audit independently; original task statements remain authoritative.
 
 ## Learning resources
 
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-- [Go specification](https://go.dev/ref/spec)
+- [Go Tour — Structs](https://go.dev/tour/moretypes/2)
+- [Go Tour — Pointers](https://go.dev/tour/moretypes/1)
+- [Go Specification — Function types](https://go.dev/ref/spec#Function_types)
+- [Binary search tree — overview](https://en.wikipedia.org/wiki/Binary_search_tree)
+- [Tree traversal — overview](https://en.wikipedia.org/wiki/Tree_traversal)
