@@ -1,36 +1,48 @@
-# Quest 03 — Higher-order and functional JavaScript
+# Quest 03 — Higher-order functions and objects
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> **Recommended sequence (not alphabetical).** This is an editorial learning progression based on exercise requirements; the original 01edu instructions remain authoritative.
 
-## Prerequisites
+## What you should already know
 
-Demonstrate core outcomes from preceding quests and understand applicable tooling.
+Collections, functions, object properties, closures and parameter passing.
 
-## Learning outcomes
+## Skills and learning goals
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+Callbacks, iteration, composition, object transformations, immutability and recursive copying. Be able to explain the required APIs and apply each concept without relying on a solution.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`for-each`](./for-each/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`mapper`](./mapper/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`using-map`](./using-map/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`using-filter`](./using-filter/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`using-reduce`](./using-reduce/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`filter`](./filter/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-7. [`reduce`](./reduce/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-8. [`flat`](./flat/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-9. [`currify`](./currify/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-10. [`curry-entries`](./curry-entries/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-11. [`flow`](./flow/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`for-each`](./for-each/README.md) — implement the exercise, check constraints and test edge cases.
+2. [`mapper`](./mapper/README.md) — implement the exercise, check constraints and test edge cases.
+3. [`using-map`](./using-map/README.md) — implement the exercise, check constraints and test edge cases.
+4. [`using-filter`](./using-filter/README.md) — implement the exercise, check constraints and test edge cases.
+5. [`using-reduce`](./using-reduce/README.md) — implement the exercise, check constraints and test edge cases.
+6. [`filter`](./filter/README.md) — implement the exercise, check constraints and test edge cases.
+7. [`reduce`](./reduce/README.md) — implement the exercise, check constraints and test edge cases.
+8. [`flat`](./flat/README.md) — implement the exercise, check constraints and test edge cases.
+9. [`has-city`](./has-city/README.md) — implement the exercise, check constraints and test edge cases.
+10. [`sweet-curry`](./sweet-curry/README.md) — implement the exercise, check constraints and test edge cases.
+11. [`currify`](./currify/README.md) — implement the exercise, check constraints and test edge cases.
+12. [`curry-entries`](./curry-entries/README.md) — implement the exercise, check constraints and test edge cases.
+13. [`flow`](./flow/README.md) — implement the exercise, check constraints and test edge cases.
+14. [`flagger`](./flagger/README.md) — implement the exercise, check constraints and test edge cases.
+15. [`invert`](./invert/README.md) — implement the exercise, check constraints and test edge cases.
+16. [`pick-omit`](./pick-omit/README.md) — implement the exercise, check constraints and test edge cases.
+17. [`manipulate-keys`](./manipulate-keys/README.md) — implement the exercise, check constraints and test edge cases.
+18. [`manipulate-values`](./manipulate-values/README.md) — implement the exercise, check constraints and test edge cases.
+19. [`manipulate-entries`](./manipulate-entries/README.md) — implement the exercise, check constraints and test edge cases.
+20. [`fusion`](./fusion/README.md) — implement the exercise, check constraints and test edge cases.
+21. [`deep-copy`](./deep-copy/README.md) — implement the exercise, check constraints and test edge cases.
+22. [`replica`](./replica/README.md) — implement the exercise, check constraints and test edge cases.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete all listed exercises in the order shown.
+- [ ] Explain the key concept and why the implementation meets its input/output contract.
+- [ ] Test boundary cases and review any available original assessment notes.
 
-## Resources
+## Learning resources
 
-- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [JavaScript.info](https://javascript.info/)
+- [ECMAScript language specification](https://tc39.es/ecma262/)

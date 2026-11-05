@@ -1,31 +1,35 @@
-# Quest 04 — Text, regex and validation
+# Quest 04 — Text processing, regex and validation
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> **Recommended sequence (not alphabetical).** This is an editorial learning progression based on exercise requirements; the original 01edu instructions remain authoritative.
 
-## Prerequisites
+## What you should already know
 
-Demonstrate core outcomes from preceding quests and understand applicable tooling.
+Strings, arrays, loops and basic regular expressions.
 
-## Learning outcomes
+## Skills and learning goals
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+Parsing, pattern matching, tokenization and robust validation. Be able to explain the required APIs and apply each concept without relying on a solution.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`letter-space-number`](./letter-space-number/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`long-words`](./long-words/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`vowel-dots`](./vowel-dots/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`its-a-match`](./its-a-match/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`same-amount`](./same-amount/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`valid-ip`](./valid-ip/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`letter-space-number`](./letter-space-number/README.md) — implement the exercise, check constraints and test edge cases.
+2. [`long-words`](./long-words/README.md) — implement the exercise, check constraints and test edge cases.
+3. [`vowel-dots`](./vowel-dots/README.md) — implement the exercise, check constraints and test edge cases.
+4. [`ion-out`](./ion-out/README.md) — implement the exercise, check constraints and test edge cases.
+5. [`pronoun`](./pronoun/README.md) — implement the exercise, check constraints and test edge cases.
+6. [`group-price`](./group-price/README.md) — implement the exercise, check constraints and test edge cases.
+7. [`its-a-match`](./its-a-match/README.md) — implement the exercise, check constraints and test edge cases.
+8. [`same-amount`](./same-amount/README.md) — implement the exercise, check constraints and test edge cases.
+9. [`valid-ip`](./valid-ip/README.md) — implement the exercise, check constraints and test edge cases.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete all listed exercises in the order shown.
+- [ ] Explain the key concept and why the implementation meets its input/output contract.
+- [ ] Test boundary cases and review any available original assessment notes.
 
-## Resources
+## Learning resources
 
-- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [JavaScript.info](https://javascript.info/)
+- [ECMAScript language specification](https://tc39.es/ecma262/)

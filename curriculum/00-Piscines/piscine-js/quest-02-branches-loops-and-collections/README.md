@@ -1,37 +1,45 @@
-# Quest 02 — Branches, loops and collections
+# Quest 02 — Control flow, strings and collections
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> **Recommended sequence (not alphabetical).** This is an editorial learning progression based on exercise requirements; the original 01edu instructions remain authoritative.
 
-## Prerequisites
+## What you should already know
 
-Demonstrate core outcomes from preceding quests and understand applicable tooling.
+Functions, values, comparisons and basic JavaScript types.
 
-## Learning outcomes
+## Skills and learning goals
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+Loops, indexing, slicing, string transforms, arrays and basic algorithmic data. Be able to explain the required APIs and apply each concept without relying on a solution.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`triangle`](./triangle/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`pyramid`](./pyramid/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`repeat`](./repeat/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`chunky`](./chunky/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`slicer`](./slicer/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`index-of`](./index-of/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-7. [`last-first-kiss`](./last-first-kiss/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-8. [`collections`](./collections/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-9. [`all`](./all/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-10. [`quantifiers`](./quantifiers/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-11. [`count-leap-years`](./count-leap-years/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-12. [`dog-years`](./dog-years/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`triangle`](./triangle/README.md) — implement the exercise, check constraints and test edge cases.
+2. [`pyramid`](./pyramid/README.md) — implement the exercise, check constraints and test edge cases.
+3. [`repeat`](./repeat/README.md) — implement the exercise, check constraints and test edge cases.
+4. [`chunky`](./chunky/README.md) — implement the exercise, check constraints and test edge cases.
+5. [`slicer`](./slicer/README.md) — implement the exercise, check constraints and test edge cases.
+6. [`index-of`](./index-of/README.md) — implement the exercise, check constraints and test edge cases.
+7. [`index`](./index/README.md) — implement the exercise, check constraints and test edge cases.
+8. [`keep-cut`](./keep-cut/README.md) — implement the exercise, check constraints and test edge cases.
+9. [`last-first-kiss`](./last-first-kiss/README.md) — implement the exercise, check constraints and test edge cases.
+10. [`method-man`](./method-man/README.md) — implement the exercise, check constraints and test edge cases.
+11. [`unbreakable`](./unbreakable/README.md) — implement the exercise, check constraints and test edge cases.
+12. [`reverser`](./reverser/README.md) — implement the exercise, check constraints and test edge cases.
+13. [`collections`](./collections/README.md) — implement the exercise, check constraints and test edge cases.
+14. [`blood_types_s`](./blood_types_s/README.md) — implement the exercise, check constraints and test edge cases.
+15. [`molecules-cells`](./molecules-cells/README.md) — implement the exercise, check constraints and test edge cases.
+16. [`all`](./all/README.md) — implement the exercise, check constraints and test edge cases.
+17. [`quantifiers`](./quantifiers/README.md) — implement the exercise, check constraints and test edge cases.
+18. [`count-leap-years`](./count-leap-years/README.md) — implement the exercise, check constraints and test edge cases.
+19. [`dog-years`](./dog-years/README.md) — implement the exercise, check constraints and test edge cases.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete all listed exercises in the order shown.
+- [ ] Explain the key concept and why the implementation meets its input/output contract.
+- [ ] Test boundary cases and review any available original assessment notes.
 
-## Resources
+## Learning resources
 
-- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [JavaScript.info](https://javascript.info/)
+- [ECMAScript language specification](https://tc39.es/ecma262/)

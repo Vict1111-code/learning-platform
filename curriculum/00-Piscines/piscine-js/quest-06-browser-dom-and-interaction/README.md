@@ -1,31 +1,38 @@
-# Quest 06 — Browser DOM and interaction
+# Quest 06 — Browser DOM, events and interaction
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> **Recommended sequence (not alphabetical).** This is an editorial learning progression based on exercise requirements; the original 01edu instructions remain authoritative.
 
-## Prerequisites
+## What you should already know
 
-Demonstrate core outcomes from preceding quests and understand applicable tooling.
+HTML/CSS, JavaScript events, callbacks and timers.
 
-## Learning outcomes
+## Skills and learning goals
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+DOM creation, event dispatch, timing, animation and interactive UI. Be able to explain the required APIs and apply each concept without relying on a solution.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`get-them-all`](./get-them-all/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`keycodes-symphony`](./keycodes-symphony/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`pimp-my-style`](./pimp-my-style/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`mouse-trap`](./mouse-trap/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`pick-and-click`](./pick-and-click/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`gossip-grid`](./gossip-grid/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`get-them-all`](./get-them-all/README.md) — implement the exercise, check constraints and test edge cases.
+2. [`keycodes-symphony`](./keycodes-symphony/README.md) — implement the exercise, check constraints and test edge cases.
+3. [`pimp-my-style`](./pimp-my-style/README.md) — implement the exercise, check constraints and test edge cases.
+4. [`mouse-trap`](./mouse-trap/README.md) — implement the exercise, check constraints and test edge cases.
+5. [`pick-and-click`](./pick-and-click/README.md) — implement the exercise, check constraints and test edge cases.
+6. [`gossip-grid`](./gossip-grid/README.md) — implement the exercise, check constraints and test edge cases.
+7. [`fifty-shades-of-cold`](./fifty-shades-of-cold/README.md) — implement the exercise, check constraints and test edge cases.
+8. [`harder-bigger-bolder-stronger`](./harder-bigger-bolder-stronger/README.md) — implement the exercise, check constraints and test edge cases.
+9. [`where-do-we-go`](./where-do-we-go/README.md) — implement the exercise, check constraints and test edge cases.
+10. [`interpolation`](./interpolation/README.md) — implement the exercise, check constraints and test edge cases.
+11. [`physics`](./physics/README.md) — implement the exercise, check constraints and test edge cases.
+12. [`build-brick-and-break`](./build-brick-and-break/README.md) — implement the exercise, check constraints and test edge cases.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete all listed exercises in the order shown.
+- [ ] Explain the key concept and why the implementation meets its input/output contract.
+- [ ] Test boundary cases and review any available original assessment notes.
 
-## Resources
+## Learning resources
 
-- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [JavaScript.info](https://javascript.info/)
+- [ECMAScript language specification](https://tc39.es/ecma262/)
