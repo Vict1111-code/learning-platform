@@ -158,3 +158,45 @@ This project will help you learn about:
 - Algorithm
 - Mathematics
 - Events
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: source instructions and [original peer audit](./audit/README.md) above are preserved unchanged. These notes are not a reference solution.
+
+### Prerequisites
+
+Rust Piscine ownership, structs/enums, event loops, vector coordinates, basic physics and the prior [road_intersection](../../00-Piscines/piscine-rust/QUESTS.md) project (verify the actual Rust Piscine folder placement before treating this link as a precise exercise location). Basic SDL2 or another suitable source-permitted 2-D renderer is useful.
+
+### Skills, Tech Stack & Concepts
+
+Discrete-time simulation, fixed simulation timestep, lane and turning-path geometry, collision detection, speed control, strictly positive following distance, conflicting intersection reservations, event handling, sprites/rotation, throughput and latency instrumentation. SDL2 is suggested by the original subject, not a mandatory implementation framework.
+
+### Suggested implementation milestones
+
+1. Model four incoming directions and distinct right/straight/left lanes with immutable entry routes; define coordinates and turn interpolation.
+2. Model each AV with position, route, arrival/exit timestamps, traveled distance and one of **at least three velocities**. Prevent overlapping spawns and maintain a positive safe following distance.
+3. Implement a deterministic conflict-resolution strategy (for example, nonoverlapping path reservations), collision avoidance and speed adjustments; separate the simulation timestep from visual frame updates.
+4. Render the cross intersection and moving, *turning* sprites; wire the four arrow keys, continuous randomized `R` generation and `Esc` statistics.
+5. Track passed vehicle count, fastest/slowest observed speed, longest/shortest detection-to-exit time and close calls; keep the metric definitions documented.
+
+### Independent test matrix
+
+- [ ] Verify Up=South, Down=North, Right=West, Left=East; randomized routes for each direction and continuously generated cars with `R`.
+- [ ] Exercise simultaneous intersecting trajectories, repeated same-lane input, mixed directions and a full minute of randomized traffic; check **zero collisions**, positive separation and three supported speed states.
+- [ ] Verify vehicles slow to avoid conflicts, turn visually with their route, never change lanes and do not spawn on top of one another.
+- [ ] Check congestion behavior under load and verify `Esc` statistics against known deterministic sequences: four completed cars gives count four; for one completed car, minimum and maximum traversal time agree.
+- [ ] Keep a separate close-call counter: the source calls a safe-distance violation a close call, even though the algorithm should prevent collisions. Document the threshold rather than quietly counting only crashes.
+
+### Source and dependency caveats
+
+The source explicitly references the Rust Piscine `road_intersection` raid, which is the **direct conceptual predecessor**; it does not establish a mandatory dependency on the other Architecture projects. Optional realistic acceleration and custom assets are bonus items. An editor's example reservation algorithm is not an official required approach. Existing external sprite providers may have licensing conditions; verify licenses before redistributing their assets.
+
+### Learning Resources
+
+- [Rust enum and pattern matching](https://doc.rust-lang.org/book/ch06-00-enums.html)
+- [SDL2 Rust API](https://docs.rs/sdl2/latest/sdl2/)
+- [Rust Instant for elapsed time](https://doc.rust-lang.org/std/time/struct.Instant.html)
+- [Game Programming Patterns — Game Loop](https://gameprogrammingpatterns.com/game-loop.html)
+- [Original peer audit](./audit/README.md)
