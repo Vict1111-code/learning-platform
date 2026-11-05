@@ -22,6 +22,10 @@ Each project folder holds `README.md` (instructions/requirements) and `audit/REA
 | [Blockchain & Crypto](13-Blockchain-and-Crypto/INDEX.md) | 4 | 9 |
 | [Cloud DevOps](14-Cloud-DevOps/INDEX.md) | 7 | 46 |
 
+## Count clarification — 2026-11-05
+
+The `Projects` and `Files` columns in the historical table above use **different units**. For Imperative Go, `6 Projects` refers to six parent projects and `61 Files` is a historical file tally; it does **not** establish 61, 62, or any other number of independent exercises. The reconstructed path currently contains **23 verified subject READMEs** (6 parents and 17 extensions). See [Imperative Go catalog reconciliation](./curriculum/01-Imperative-Go/CATALOG-RECONCILIATION.md). The historical table is retained unchanged for audit provenance.
+
 ## Notes
 - `make-your-own` (Architecture outer branch) was not found in the public repo, so it is not included.
 - Labels read from a low-resolution image and matched by best guess: `aget`→`wget`, `netflix`→`netfix`, `get-a-zoom`→`get-a-room`, `kahoot`→`kaquiz`. Check these four.
