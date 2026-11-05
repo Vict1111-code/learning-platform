@@ -215,7 +215,7 @@ JavaScript asynchronous `fetch`, promises, DOM events, HTML/CSS, authenticated H
 
 ### Source and dependency caveats
 
-The original `../good-practices/README.md` link is historical and does **not** resolve from this reconstructed track. Consult [the reconstructed Go Good Practices resource](../01-Imperative-Go/good-practices/README.md) or the [official 01edu guidance](https://public.01-edu.org/subjects/good-practices/). The `((DOMAIN))` endpoint cannot be safely validated without a specific authorized platform hostname. Use synthetic fixtures only for local practice; **do not** treat fabricated school records as authentic assessed data.
+The original `../good-practices/README.md` link is historical and does **not** resolve from this reconstructed track. Consult [the reconstructed Go Good Practices resource](../../01-Imperative-Go/good-practices/README.md) or the [official 01edu guidance](https://public.01-edu.org/subjects/good-practices/). The `((DOMAIN))` endpoint cannot be safely validated without a specific authorized platform hostname. Use synthetic fixtures only for local practice; **do not** treat fabricated school records as authentic assessed data.
 
 ### Learning Resources
 
