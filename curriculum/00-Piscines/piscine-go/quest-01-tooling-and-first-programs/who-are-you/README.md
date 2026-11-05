@@ -5,7 +5,7 @@
 ## Adapted instructions
 
 1. Use `curl` and `jq` to query the open-source [Superhero API](https://github.com/akabab/superhero-api) dataset.
-2. Retrieve the complete JSON array from `https://akabab.github.io/superhero-api/api/all.json`, or download it once and then work locally.
+2. Retrieve the complete JSON array from the verified version-pinned dataset at `https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json`, or download it once and then work locally.
 3. Create `who-are-you.sh` that selects the object with numeric `id` equal to `70` and prints only its `name`.
 4. The verified public record at [ID 70](https://github.com/akabab/superhero-api/blob/master/api/id/70.json) has the name `Batman`.
 
