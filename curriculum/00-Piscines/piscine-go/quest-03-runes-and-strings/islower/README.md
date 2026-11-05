@@ -44,15 +44,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that returns true if the string passed as the parameter contains only lowercase characters, otherwise, returns false .
-- **Core concepts:** basic algorithms, pure functions and parameter validation.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial classification).
+- **Tech stack:** Go, Go toolchain, terminal; only source-permitted packages.
+- **Skills and concepts:** Character-category predicates, lowercase classification and rejecting symbols outside the specified category.
+- **Prerequisites:** `isalpha`, iteration, conditionals and character comparisons.
+- **Expected learning outcomes:** Return true only when the given string contains lowercase characters exclusively, following the supplied examples.
+- **Validation and edge cases:** Test lowercase letters, mixed case, punctuation, digits and multibyte letters. The source does not specify the empty-string case or Unicode classification scope.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
-- [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
+- [u](n)
+- [h](t)
