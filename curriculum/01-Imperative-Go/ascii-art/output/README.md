@@ -57,3 +57,28 @@ This project will help you learn about :
 
 - The Go file system(**fs**) API
 - Data manipulation
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and [audit](./audit/README.md) remain intact, with no replacement of assessment requirements.
+
+### Skills, Tech Stack & Concepts
+
+- **Difficulty:** Intermediate (editorial).
+- **Tech stack:** Go, source-permitted packages, Git and terminal.
+- **Prerequisites:** Base ASCII renderer, file I/O and positional argument handling.
+- **Concepts:** Write rendered ASCII output to a named file using the source-specified `--output=` flag without breaking ordinary CLI behavior.
+
+### Implementation milestones and validation
+
+Generate output independently of destination; validate flag; write bytes and verify file content.
+
+**Independent test cases:** Valid path, unknown flag, missing filename, permissions and multiline/banners. Compare against original examples and audit questions; avoid hardcoded example output.
+
+### Learning Resources
+
+- [Go os.WriteFile](https://pkg.go.dev/os#WriteFile)
+- [Go io package](https://pkg.go.dev/io)
+- [Official good practices](../../good-practices/README.md)
