@@ -178,7 +178,7 @@ The original source refers to account type **`savings`**, while an audit example
 
 ### Learning Resources
 
-- [C language overview](https://en.cppreference.com/w/c/language)
+- [C language overview](https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html)
 - [GNU Make manual](https://www.gnu.org/software/make/manual/)
 - [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
 - [SQLite](https://www.sqlite.org/docs.html)
