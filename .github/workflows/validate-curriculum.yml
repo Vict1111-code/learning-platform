@@ -92,6 +92,12 @@ jobs:
       - name: Inventory Inner Ring external references (offline)
         run: python3 scripts/audit_inner_ring_resources.py
 
+      - name: Regression-test Full Stack Side Branch original source preservation
+        run: python3 -m unittest scripts.test_full_stack_side_validators -v
+
+      - name: Verify Full Stack Side Branch sources, audits and four guides
+        run: python3 scripts/validate_full_stack_side.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
