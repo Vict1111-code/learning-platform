@@ -115,6 +115,22 @@ Read these before changing structure or reporting a completed audit:
 - [ ] Verify the original counts/catalog after adding `lalgebra_scalar`; distinguish 403 original reorganized folders from 404 current exercises.
 - [ ] Review the whole diff and open a pull request for review **without merging** once validation and editorial checks are complete.
 
+### ACTIVE — Imperative (Go) path reconstruction started 2026-11-05
+
+- [x] Inspect actual `curriculum/01-Imperative-Go` directory. It contains **six base projects and 17 nested extensions = 23 source projects**. The earlier planned count of 62 remains an unresolved **39-subject inventory gap**; do not invent or report those subjects as imported.
+- [x] Create [`01-Imperative-Go/QUESTS.md`](./01-Imperative-Go/QUESTS.md), organizing the 23 verified projects into six conceptual quests **without physically moving** their directories or breaking inherited links.
+- [x] Compare six base project original READMEs (`go-reloaded`, `ascii-art`, `ascii-art-web`, `groupie-tracker`, `lem-in`, `forum`) to `01-edu/public@master`: six exact original-text matches before editorial enrichment.
+- [x] Restore official shared `01-Imperative-Go/good-practices/README.md` to satisfy existing source-relative references; treat as resource, not new exercise.
+- [x] Add source-specific prerequisites, skills, milestones, independent test matrix and primary learning resources to `go-reloaded/README.md`, leaving the original instruction/audit unmodified.
+- [x] Update `01-Imperative-Go/INDEX.md` to point to the progressive navigation guide.
+- [ ] Verify all 17 extension source texts, available audit files, local assets and external URL dependencies.
+- [ ] Enrich remaining 22 current subjects with task-specific learning guidance and tests; begin with `ascii-art` and its five extensions.
+- [ ] Reconcile earlier 62-path count against authoritative source/catalog/Galaxy; identify which 39 are actually in another path, missing, renamed, or optional before adding folders.
+- [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
+- [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
+
+**Immediate next action:** audit and enrich `ascii-art` plus `ascii-art/fs` as the next Imperative batch, checking exact original subjects and banner assets first.
+
 ### P1 — Extend the same method to the 14 paths/tracks
 
 Reconstruct each path in the order and counts listed above, respecting the original Galaxy concepts and prerequisites, source/audit preservation, quest learning roadmaps, curated resources and CI checks. Record progress here per path.
@@ -142,6 +158,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Started the 01 Imperative (Go) curriculum path
+- Changed: created `01-Imperative-Go/QUESTS.md`, restored `01-Imperative-Go/good-practices/README.md`, enriched `go-reloaded/README.md`, and linked the roadmap from `01-Imperative-Go/INDEX.md`.
+- Exact inventory: six base projects (`go-reloaded`, `ascii-art`, `ascii-art-web`, `groupie-tracker`, `lem-in`, `forum`) and 17 actual nested project extensions, totaling **23** existing subject folders; 62 is still a **planning count** and requires reconciliation. The reference-only `good-practices` directory is excluded.
+- Verified source: six main project README texts matched the corresponding `01-edu/public@master/subjects/<project>/README.md` before edits. The preserved `go-reloaded` source was enriched by **appending** editorial guidance; its existing `audit/README.md` was inspected but not changed.
+- Placement: navigation-only six-quest order: Go Reloaded → ASCII Art/variants → Lem-in graphs → ASCII Art Web/variants → Groupie Tracker/variants → Forum/variants. This is editorial prerequisite ordering, not a claim of official unlock sequence. Existing folders have **not** moved.
+- Commits before handoff: `bacdb511` official good-practices; `37b676c2` progressive 23-project guide; `d307cc66` Go Reloaded enrichment; `817cf430` project index navigation.
+- Validation: GitHub source files inspected and committed; not yet covered by existing Piscine-only validator. External API/banner/assessment checks and the missing 39-subject reconciliation are outstanding; check current CI for this AGENT commit.
+- Next: verify ASCII Art parent and first extension against authoritative texts/audits, validate banner files, append correct learning sections and extend the path validation rules.
+
+
 
 ### 2026-11-05 — Go Quest 01 original-source preservation and URL check
 - **Verified source:** all **19/19** Quest 01 official public instruction blocks were located in the reconstructed READMEs after restoring the previously omitted original Gitea Introduction appendix. Re-fetched the restored file and confirmed it contains the official instruction text verbatim. For all 19 exercise names the exact public `01-edu/public@master/subjects/<name>/audit/README.md` paths were queried; no audit file was found at those paths. Do not infer absence of official/private grading audits.
