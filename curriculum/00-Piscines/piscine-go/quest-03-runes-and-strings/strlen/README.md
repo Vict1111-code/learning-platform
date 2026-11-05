@@ -42,13 +42,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** - Write a function that counts the runes of a string and that returns that count.
-- **Core concepts:** Go data types, iteration and control flow; string versus rune behavior where applicable.
-- **Tech stack:** Go, terminal, Git.
-- **Prerequisites:** Basic tooling and foundational concepts from earlier quests; consult the original instructions for additional constraints.
-- **Expected learning:** Explain requirements and concepts, complete the specified work independently, and review the audit's edge cases and quality criteria.
+- **Estimated difficulty:** Beginner (editorial classification).
+- **Tech stack:** Go, Go toolchain, terminal; only packages allowed by the original exercise.
+- **Skills and concepts:** Counting Unicode code points (`rune` values) in a Go string rather than raw UTF-8 bytes.
+- **Prerequisites:** Functions, `for ... range`, strings and the distinction between bytes and runes.
+- **Expected learning outcomes:** Count the runes in a string, including strings containing multibyte UTF-8 characters.
+- **Validation and edge cases:** Test empty input, ASCII strings and multibyte Unicode; distinguish the result from `len(s)`.
 
 ## Learning Resources
 
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
+- [Go blog — Strings, bytes, runes and characters](https://go.dev/blog/strings)
+- [Go by Example — Strings and Runes](https://gobyexample.com/strings-and-runes)
+- [Go specification — For statements](https://go.dev/ref/spec#For_statements)
