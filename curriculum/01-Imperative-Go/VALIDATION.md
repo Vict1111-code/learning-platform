@@ -1,0 +1,60 @@
+# Imperative (Go) — Source and Learning Path Validation
+
+**Updated:** 2026-11-05  
+**Branch:** `feat/piscine-progressive-quests`  
+**Status:** Incremental. This report distinguishes historical source integrity, local assets, instructional enrichment and untested behavior.
+
+## Scope
+
+- Current source-tree inventory: six base projects and 17 nested extensions, totaling **23** project subjects.
+- Original planning catalog count: **62**; 39 subjects have not yet been reconciled with this path's source tree. No missing projects have been fabricated.
+- [QUESTS.md](./QUESTS.md) is a six-quest **editorial navigation overlay** on the existing directories, not official 01edu unlock ordering.
+
+## Completed original-source checks
+
+| Group | Official instructions compared | Official audits compared | Status |
+| --- | ---: | ---: | --- |
+| Six base projects before enrichment | 6 / 6 | Not exhaustively checked | Exact text matches with `01-edu/public@master` |
+| ASCII Art base + five extensions | 6 / 6 | 6 / 6 | All source READMEs and corresponding audit READMEs were exact text matches with `01-edu/public@master/subjects/ascii-art[/extension]/` **before** enrichment |
+
+**Comparison method:** Directly fetched original and reconstruction files and compared their full strings. Editorial material was then appended below a clear `Reconstruction learning guide` heading, preserving the historical content. This does not test learner solutions.
+
+## ASCII Art assets restored and verified
+
+The three original banner text files were absent from this reconstruction. They were restored directly from the official `01-edu/public@master/subjects/ascii-art/` source and their Git blob SHAs were subsequently verified against the reconstructed repository tree.
+
+| File | Exact official Git blob SHA | Restored locally |
+| --- | --- | --- |
+| `ascii-art/standard.txt` | `77f3ea44e1ef356a71ad2891e68c365923945245` | Yes, SHA identical |
+| `ascii-art/shadow.txt` | `d7cdb43a5b2b95e5a8802a71b33fb653716993e1` | Yes, SHA identical |
+| `ascii-art/thinkertoy.txt` | `725d71eaf76504f63d6bdf297fb9a70306196a55` | Yes, SHA identical |
+
+All six ASCII Art README paths were fetched after enrichment, and the original audit paths and restored shared `good-practices/README.md` were present.
+
+## Editorial enrichment — Quest 02
+
+The following six projects now have individualized **Skills, Tech Stack & Concepts**, prerequisites, implementation milestones, independent test guidance, and learning resources:
+
+1. `ascii-art`: banner parsing, eight-row ASCII rendering, whitespace and newline correctness.
+2. `ascii-art/fs`: banner selection and CLI argument checks.
+3. `ascii-art/output`: output-file flag, file errors and output fidelity.
+4. `ascii-art/color`: selection, color flags and terminal styling.
+5. `ascii-art/justify`: terminal widths, alignment and padding.
+6. `ascii-art/reverse`: inverse glyph lookup and decoding validation.
+
+The original `audit/README.md` files were not edited.
+
+## Not yet certified
+
+- [ ] Run a dedicated Imperative Go path validator (the current GitHub Actions workflow validates the Piscines).
+- [ ] Verify source-local image/example assets and all links across all six parent projects and 17 extensions.
+- [ ] Test the three banner fixtures through a sample Go renderer; no learner solution or executable is included here.
+- [ ] Validate each external API endpoint; in particular the historical Groupie Tracker Heroku API may be obsolete.
+- [ ] Review the actual audits (beyond byte identity), bonus requirements and core project contracts against learning objectives.
+- [ ] Reconcile the earlier 62-subject catalog with existing GitHub sources/Galaxy; find the real locations of any remaining projects.
+- [ ] Enrich remaining 16 subject READMEs (Go Reloaded and six ASCII Art subjects currently enriched: 7/23).
+- [ ] Update `../AGENT.md` after each completed batch.
+
+## Immediate next batch
+
+Review the four ASCII Art Web project files (`ascii-art-web` and its three extensions) and their audit requirements, validate local template/banner paths, and add task-specific skills, milestones and test guidance without changing the original text.
