@@ -18,17 +18,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** "Now, do your inventory" Create a file countfiles.sh , which will print the number (and only the number) of regular files and folders contained in the current directory and its sub-folders (the current directory must be included in the coun
-- **Concepts:** shell commands, files, terminal workflows and Git.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner (estimated).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Bash, Unix shell, Git/GitHub and task-specific standard commands or jq/curl.
+- **Skills and concepts:** Recursive counting, `find` type predicates, pipelines and exact numeric output.
+- **Prerequisites:** `cl-camp3`, regular files versus directories and shell counting operations.
+- **Expected learning outcomes:** Create `countfiles.sh` to print only the number of regular files and directories in the current tree, counting the current directory.
+- **Validation and edge cases:** Test empty and nested directories, regular files and symbolic links; only regular files and directories are explicitly included.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://git-scm.com/book/en/v2)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
+- [GNU wc manual](https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html)
