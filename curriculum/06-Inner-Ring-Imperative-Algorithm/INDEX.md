@@ -15,3 +15,5 @@ Read [QUESTS.md](./QUESTS.md) for the source-aware five-project progression (My 
 **Verified inventory:** Five original projects and canonical audits, plus eleven original **Tetris fixture READMEs**. All 21 original Git blob IDs are pinned in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json); each main subject has a source-preserving editorial study guide. See [VALIDATION.md](./VALIDATION.md) and [curriculum/AGENT.md](../AGENT.md) for integrity tests, discrepancies and remaining acceptance work.
 
 The historical planning total of **22** is not yet corroborated as 22 distinct graded subjects.
+
+**External acceptance evidence:** All **27/27** current external resources were reachable in the [verified live URL audit](https://github.com/Vict1111-code/learning-platform/actions/runs/41982026770). The original C ATM starter archive was validated without execution; its SHA-256 and file inventory are pinned in [ATM-STARTER-MANIFEST.json](./ATM-STARTER-MANIFEST.json). Original Galaxy unlock placement remains unverified.
