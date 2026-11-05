@@ -111,7 +111,7 @@ Here are the flags that can be used:
 
 #### Docker
 
-For the filler project you must use Docker. You can read about docker basics in the [ascii-art-web-dockerize](../ascii-art-web/dockerize/README.md) subject.
+For the filler project you must use Docker. You can read about docker basics in the [ascii-art-web-dockerize](../../../../01-Imperative-Go/ascii-art-web/dockerize/README.md) subject.
 
 Follow this instructions to get the game running:
 
