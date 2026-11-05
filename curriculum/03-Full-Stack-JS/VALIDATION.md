@@ -222,3 +222,26 @@ The preceding failed [run 41975297922](https://github.com/Vict1111-code/learning
 - **Run started:** [Live external resource audit 41976012274](https://github.com/Vict1111-code/learning-platform/actions/runs/41976012274), launched on `b8e98907`; **in progress at initial inspection**. The related curriculum validation run `41976012150` was also in progress. Subsequent entries must record the actual conclusions.
 - **Remaining judgment:** Classify real HTTP failures as removed content, authorization/rate-limiting/robots restrictions, temporary outages, obsolete-but-redirected content or campus-only references. Do not rewrite original statement/audit links. Repair clearly obsolete **editorial** URLs separately, and verify Galaxy order and the historical planning count 29.
 
+## Live HTTP audit results and editorial link corrections — 2026-11-05
+
+The dedicated network-enabled [live resource audit 41976179112](https://github.com/Vict1111-code/learning-platform/actions/runs/41976179112) completed **successfully** on commit `ee93c2c1`, and [strict curriculum validation 41976179248](https://github.com/Vict1111-code/learning-platform/actions/runs/41976179248) also **passed** on that same commit. The live audit ran from GitHub's hosted network-enabled runner with bounded timeout/concurrency. Its JSON report is available in the **full-stack-url-audit** workflow artifact.
+
+| Latest outcome | URLs |
+| --- | ---: |
+| Unique normalized external URLs | **107** |
+| HTTP reachable | **102** |
+| Platform-specific `((DOMAIN))` placeholders (not probed) | **3** |
+| HTTP 403 / access restricted | **2** |
+| Other HTTP errors or network failures | **0** |
+
+**Diagnosed and repaired:**
+
+1. The earlier [run 41976012274](https://github.com/Vict1111-code/learning-platform/actions/runs/41976012274) counted 108 references and reported 101 reachable, three platform placeholders and four HTTP errors. One 404 was an **outdated editorial OWASP JWT link** in the GraphQL guide: replaced with the current OWASP Authentication Cheat Sheet (commit `0d97294`). The original official GraphQL statement was unchanged.
+2. A second 404 was **not a real URL failure**: the Markdown reference `[Transform](https://developer.mozilla.org/en-US/docs/Web/CSS/transform)/` was parsed with a trailing `)/`. The link auditor now removes this spurious adjacent Markdown suffix while retaining legitimate URL parentheses (commit `83f3e80`). A regression case (commit `ee93c2c`) prevents reintroduction.
+3. Three campus-specific GraphQL endpoints use `https://((DOMAIN))` and cannot be verified without an authorized installation hostname. They are correctly classified as `platform_placeholder` rather than guessed or falsely failed.
+4. The **only two remaining 403s** are historical original instructions linking to Medium posts: `https://medium.com/@BuildMySite1/javascript-templating-what-is-templating-7ff49d97db6b` and `https://medium.com/rungo/anatomy-of-channels-in-go-concurrency-in-go-1ec336086adb`. HTTP 403 does **not prove deletion**; these may be bot/access restrictions. Keep the original source intact and, if necessary, add independent accessible editorial explanations rather than rewriting canonical instructions.
+
+The normalized unique count is now **107**, reduced by correcting editorial/reference extraction; earlier static counts of 109 and 108 are snapshots before those changes, not current reachability results. The live audit is an HTTP reachability check, **not an assurance of content accuracy, legal licensing, or complete Galaxy semantic fidelity**.
+
+**Current acceptance:** All 11 original instruction prefixes, 11 peer audits and the original 59fps.jpeg asset are source-hash protected; 11/11 editorial guides and prerequisites are committed; strict tests and the current live link-check workflow passed. Remaining work is authoritative official Galaxy order/29-node reconciliation, final resource content licensing/semantic review, and any future CI regressions. No learner project solutions or runtime applications are implied.
+
