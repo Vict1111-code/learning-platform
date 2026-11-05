@@ -56,15 +56,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** - Write a function that will be formatted as below. 
-- **Concepts:** pointers, mutation and parameter passing.
-- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
-- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
-- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
-- **Estimated difficulty:** Beginner–Intermediate (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (provisional editorial classification).
+- **Tech stack:** Go, Go compiler, terminal; standard library where allowed by the exercise.
+- **Skills and concepts:** Integer division and remainder; pointer output parameters and side effects.
+- **Prerequisites:** Division `/`, remainder `%`, pointers and function parameters.
+- **Expected learning:** Write quotient and remainder into the two output pointers; consider the divisor-zero constraint when testing.
+- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
 
 ## Learning Resources
 
-- [Topic documentation](https://go.dev/tour/moretypes/1)
-- [Go language specification](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
+- [Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [Pointers](https://go.dev/tour/moretypes/1)

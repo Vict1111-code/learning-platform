@@ -39,15 +39,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** Create a new directory called point . - The code below must be copied into a file called main.go inside the point directory. - The necessary changes must be applied so that the program works. - The function setPoint() must work with int . 
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Beginner–Intermediate (provisional editorial classification).
+- **Tech stack:** Go, Go compiler, terminal; standard library where allowed by the exercise.
+- **Skills and concepts:** Struct declarations, pointer-to-struct parameters, field updates, imports and compiling a `main` package.
+- **Prerequisites:** Go variables, functions, integers, struct fields and taking an address.
+- **Expected learning:** Complete the provided `setPoint` program so it compiles and prints x = 42, y = 21.
+- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Structs](https://go.dev/tour/moretypes/2)
+- [Pointers to structs](https://go.dev/tour/moretypes/4)

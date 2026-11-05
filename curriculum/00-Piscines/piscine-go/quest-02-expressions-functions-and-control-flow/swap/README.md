@@ -50,15 +50,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** - Write a function that takes two pointers to an int ( int ) and swaps their contents. 
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Beginner–Intermediate (provisional editorial classification).
+- **Tech stack:** Go, Go compiler, terminal; standard library where allowed by the exercise.
+- **Skills and concepts:** Passing two `*int` arguments, temporary storage and aliasing.
+- **Prerequisites:** Pointer dereference and integer assignment.
+- **Expected learning:** Exchange the contents of the two pointed-to integers, including when equal values are supplied.
+- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Pointers](https://go.dev/tour/moretypes/1)
+- [Assignments](https://go.dev/ref/spec#Assignments)

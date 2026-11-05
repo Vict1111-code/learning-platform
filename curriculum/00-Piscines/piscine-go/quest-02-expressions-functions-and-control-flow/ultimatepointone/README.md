@@ -49,15 +49,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** - Write a function that takes a pointer to a pointer to a pointer to an int as argument and gives to this int the value of 1. 
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Intermediate (provisional editorial classification).
+- **Tech stack:** Go, Go compiler, terminal; standard library where allowed by the exercise.
+- **Skills and concepts:** Nested pointer levels (`***int`), dereferencing and mutating underlying values.
+- **Prerequisites:** Understanding `*int` and the `PointOne` exercise.
+- **Expected learning:** Navigate three pointer levels and update the original integer without changing the function signature.
+- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Pointer types](https://go.dev/ref/spec#Pointer_types)
+- [Pointers](https://go.dev/tour/moretypes/1)

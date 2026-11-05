@@ -53,15 +53,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** Create the following function. 
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Intermediate (provisional editorial classification).
+- **Tech stack:** Go, Go compiler, terminal; standard library where allowed by the exercise.
+- **Skills and concepts:** In-place quotient/remainder updates, pointer aliasing, preserving original operands.
+- **Prerequisites:** Complete `DivMod` first and understand pointer mutation.
+- **Expected learning:** Store quotient in `*a` and remainder in `*b`, preserving both original values for the calculation.
+- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Assignments](https://go.dev/ref/spec#Assignments)
+- [Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
