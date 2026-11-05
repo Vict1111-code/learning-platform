@@ -18,17 +18,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** "Be accurate" Create a file "\?$ 'ChouMi' $?\" that will contain 01 and nothing else .
-- **Concepts:** shell commands, files, terminal workflows and Git.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner (estimated).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Bash, Unix shell, Git/GitHub and task-specific standard commands or jq/curl.
+- **Skills and concepts:** Shell metacharacters, literal quoting, escaping, filename creation and exact file bytes.
+- **Prerequisites:** `cl-camp2`, shell quoting, redirection and special characters in filenames.
+- **Expected learning outcomes:** Create the file whose name is specified literally in the original instructions and whose entire contents are exactly `01` with nothing else.
+- **Validation and edge cases:** Inspect filename safely using shell quoting and verify the file contains only the two bytes `0` and `1` without a trailing newline.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://git-scm.com/book/en/v2)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [Bash quoting](https://www.gnu.org/software/bash/manual/html_node/Quoting.html)
+- [Bash redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)
