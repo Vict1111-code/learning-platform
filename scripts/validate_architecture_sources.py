@@ -35,6 +35,13 @@ def main() -> int:
             errors.append(f"{rel}: original statement prefix mismatch")
         if blob_sha(audit.read_bytes()) != expected["audit"]:
             errors.append(f"{rel}: canonical audit mismatch")
+    legacy_audits = manifest.get("legacy_audits", {})
+    for rel, expected in legacy_audits.items():
+        path = BASE / rel
+        if not path.is_file():
+            errors.append(f"{rel}: official legacy audit missing")
+        elif blob_sha(path.read_bytes()) != expected:
+            errors.append(f"{rel}: official legacy audit mismatch")
     for rel, expected in assets.items():
         path = BASE / rel
         if not path.is_file():
@@ -42,7 +49,8 @@ def main() -> int:
         elif blob_sha(path.read_bytes()) != expected:
             errors.append(f"{rel}: original asset mismatch")
     print(f"Architecture source verification: {len(subjects)} subject statements, "
-          f"{len(subjects)} audits, {len(assets)} assets; {len(errors)} errors.")
+          f"{len(subjects)} canonical audits, {len(legacy_audits)} legacy audits, "
+          f"{len(assets)} assets; {len(errors)} errors.")
     for err in errors:
         print("ERROR:", err)
     return 1 if errors else 0
