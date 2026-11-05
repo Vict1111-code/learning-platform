@@ -104,3 +104,20 @@ $
 
 - [Error types](https://doc.rust-lang.org/rust-by-example/error/multiple_error_types/define_error_type.html)
 - [chrono](https://docs.rs/chrono/latest/chrono/index.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original task focus:**  error types Instructions For this exercise, you will have to implement an error type for a form validator. We will validate the password and the first name. The first name must not be empty and the password must have at leas
+- **Concepts:** Option and Result, pattern matching and safe error handling.
+- **Tech stack:** Rust, Cargo and Rust standard library subject to task constraints.
+- **Prerequisites:** Values, variables, borrowing basics, ownership and type checking.
+- **Learning outcome:** Explain the compiler's ownership and borrow rules, implement the exact function API, handle errors without unnecessary panics and test edge cases.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+- [Rust Book: Error Handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)

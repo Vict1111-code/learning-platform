@@ -68,3 +68,20 @@ $
 
 - [Error Handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
 - [Unwrap keywords](https://doc.rust-lang.org/std/?search=unwrap)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original task focus:**  unwrap_or_expect Instructions Create a function named fetch_data with two arguments: - server : A Result<String, String> , with either a server URL or an error message inside, respectively. - security_level : An enum in
+- **Concepts:** Option and Result, pattern matching and safe error handling.
+- **Tech stack:** Rust, Cargo and Rust standard library subject to task constraints.
+- **Prerequisites:** Values, variables, borrowing basics, ownership and type checking.
+- **Learning outcome:** Explain the compiler's ownership and borrow rules, implement the exact function API, handle errors without unnecessary panics and test edge cases.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+- [Rust Book: Error Handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)

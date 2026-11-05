@@ -60,3 +60,20 @@ $
 
 - [scope](https://doc.rust-lang.org/rust-by-example/scope/move.html)
 - [Primitive Type f64](https://doc.rust-lang.org/std/primitive.f64.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original task focus:**  copy Instructions Create the following functions . The objective is to know how ownership works with different types. - nbr_function returns a tuple: - with the original value. - the exponential function of the value.
+- **Concepts:** move semantics, ownership and borrowing, references, lifetime safety.
+- **Tech stack:** Rust, Cargo and Rust standard library subject to task constraints.
+- **Prerequisites:** Values, variables, borrowing basics, ownership and type checking.
+- **Learning outcome:** Explain the compiler's ownership and borrow rules, implement the exact function API, handle errors without unnecessary panics and test edge cases.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+- [Rust Book: Error Handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)

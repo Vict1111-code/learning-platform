@@ -87,3 +87,20 @@ $
 
 - [Reference Counted Smart Pointer](https://doc.rust-lang.org/book/ch15-04-rc.html)
 - [Struct std::rc::Rc](https://doc.rust-lang.org/std/rc/struct.Rc.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original task focus:**  how many references Instructions Create a structure Node which will contain a vector of Rc s with the following methods : - new : which creates a new Node with the given initial state. - add_element : which adds an eleme
+- **Concepts:** move semantics, ownership and borrowing, references, lifetime safety.
+- **Tech stack:** Rust, Cargo and Rust standard library subject to task constraints.
+- **Prerequisites:** Values, variables, borrowing basics, ownership and type checking.
+- **Learning outcome:** Explain the compiler's ownership and borrow rules, implement the exact function API, handle errors without unnecessary panics and test edge cases.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+- [Rust Book: Error Handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
