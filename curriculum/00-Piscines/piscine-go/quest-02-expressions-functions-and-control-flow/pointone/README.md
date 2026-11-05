@@ -52,7 +52,7 @@ $
 - **Skills and concepts:** Pointers to `int`, address-of and dereference operators, in-place mutation.
 - **Prerequisites:** Go function signatures, basic integers and variables.
 - **Expected learning:** Implement `PointOne(*int)` to update the caller's integer to 1.
-- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
+- **Validation:** Test that the caller's original integer changes to 1, not merely a local copy.
 
 ## Learning Resources
 
