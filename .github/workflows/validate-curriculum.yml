@@ -19,6 +19,9 @@ jobs:
       - name: Check quest ordering and navigation
         run: python3 scripts/validate_curriculum.py
 
+      - name: Validate Imperative Go project structure
+        run: python3 scripts/validate_imperative_go.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
