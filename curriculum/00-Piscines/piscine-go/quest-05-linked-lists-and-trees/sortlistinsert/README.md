@@ -83,15 +83,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Create a function named SortListInsert , which accepts a pointer to the head of a _sorted_ linked list and an integer. The function should insert a new element into the list, with its Data set to the value of the integer. The element s
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Intermediate–Advanced (editorial, not official).
+- **Tech stack:** Go, Go compiler and terminal; respect source constraints.
+- **Skills and concepts:** Ordered insertion into `NodeI`, handling insertion at head, middle and tail.
+- **Prerequisites:** `listsort`, node allocation and pointer relinking.
+- **Expected learning outcomes:** Insert the integer into a pre-sorted list and return its possibly updated head.
+- **Validation and edge cases:** Test nil list, insert below all, equal to existing, between nodes and above all.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [Go specification — Pointer types](https://go.dev/ref/spec#Pointer_types)
+- [Tree traversal — reference](https://en.wikipedia.org/wiki/Tree_traversal)
