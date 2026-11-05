@@ -53,6 +53,9 @@ jobs:
       - name: Validate Full Stack JavaScript project structure and local links
         run: python3 scripts/validate_full_stack_structure.py
 
+      - name: Inventory Full Stack external URLs (offline)
+        run: python3 scripts/audit_full_stack_links.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
