@@ -68,7 +68,7 @@ This project will help you learn about :
 
 ---
 
-## Learning guide — Quest 01: Go Reloaded
+## Reconstruction learning guide — Quest 01: Go Reloaded
 
 > **Editorial supplement:** All original 01edu instructions above are preserved verbatim. The audit in [`audit/README.md`](./audit/README.md) remains authoritative for the peer-review process; the suggestions below are additional learning and validation guidance rather than a reference solution.
 
