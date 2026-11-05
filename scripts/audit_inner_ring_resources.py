@@ -34,7 +34,7 @@ def normalize(raw: str) -> str:
         url = url[:-2]
     while url.endswith(")") and url.count(")") > url.count("("):
         url = url[:-1]
-    return url.rstrip("]`")
+    return url.rstrip("]`?")
 
 
 def inventory() -> list[dict]:
@@ -78,7 +78,7 @@ def probe(url: str, timeout: float) -> dict:
                         "content_type": response.headers.get("Content-Type"),
                         "content_length": response.headers.get("Content-Length")}
         except HTTPError as error:
-            if method == "HEAD" and error.code in (403, 405, 501):
+            if method == "HEAD" and error.code in (403, 405, 416, 501):
                 continue
             return {"outcome": "http_error", "status": error.code,
                     "method": method, "final_url": error.url}
