@@ -141,3 +141,22 @@ Dimensionality reduction helps simplify complex datasets, but it is essential to
   [NumPy Documentation](https://numpy.org/doc/stable/)
 - **Scientific Computing**:
   [SciPy Documentation](https://docs.scipy.org/doc/scipy/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** The primary goal of this project is to **develop** an in-depth understanding of **spectral learning techniques** by applying **PCA** and **SVD** on high-dimensional datasets from scratch. You will **explore eigenvalue decomposition** and **
+- **Tech stack:** Python, NumPy, linear algebra, data visualization.
+- **Skills and concepts:** eigendecomposition; PCA; SVD; dimensionality reduction from first principles.
+- **Prerequisites:** matrix multiplication, eigenvectors and numerical computation.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Intermediate–Advanced (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://numpy.org/doc/stable/reference/routines.linalg.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

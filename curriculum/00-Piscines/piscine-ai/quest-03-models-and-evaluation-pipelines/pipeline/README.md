@@ -373,3 +373,22 @@ The pipeline you will implement has to contain 3 steps:
 #### Pipeline
 
 - [Pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Today we will focus on the data preprocessing and discover the Pipeline object from scikit learn.
+- **Tech stack:** Python, pandas, scikit-learn Pipeline.
+- **Skills and concepts:** categorical encoding; feature scaling; transformers; train/test pipeline isolation.
+- **Prerequisites:** pandas DataFrames and ML model fitting.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Intermediate (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://scikit-learn.org/stable/modules/compose.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

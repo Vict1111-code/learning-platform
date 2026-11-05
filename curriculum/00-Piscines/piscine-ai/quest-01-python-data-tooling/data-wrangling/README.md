@@ -310,3 +310,22 @@ The first 3 rows of the DataFrame should like this:
 - [Pandas tutorial](https://www.learndatasci.com/tutorials/python-pandas-tutorial-complete-introduction-for-beginners/)
 
 - [Pandas iteration](https://www.geeksforgeeks.org/pandas/different-ways-to-iterate-over-rows-in-pandas-dataframe/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Data wrangling is one of the crucial tasks in data science and analysis.
+- **Tech stack:** Pandas, Python, tabular datasets.
+- **Skills and concepts:** sorting and merging tables; missing-value handling; data consistency checks; descriptive summaries.
+- **Prerequisites:** Python data structures, reading tabular data.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Beginner–Intermediate (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://pandas.pydata.org/docs/user_guide/merging.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

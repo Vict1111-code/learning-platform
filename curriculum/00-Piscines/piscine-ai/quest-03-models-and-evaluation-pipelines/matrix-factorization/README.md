@@ -153,3 +153,22 @@ Remember, a great recommender system needs to understand both the users and the 
 - [Pandas Documentation](https://pandas.pydata.org/docs/) - Guide for data manipulation with Pandas.
 - [Matplotlib Documentation](https://matplotlib.org/stable/contents.html) - Guide for creating visualizations.
 - [Streamlit Documentation](https://docs.streamlit.io/) - Guide for creating interactive dashboards.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** The goal of this project is to understand and apply advanced matrix factorization techniques in building recommender systems. By comparing two different models (SVD and PMF), you'll gain insights into their performance and how they generate
+- **Tech stack:** Python, NumPy, recommender-system modeling, Streamlit.
+- **Skills and concepts:** matrix decomposition; latent factors; SVD and probabilistic modeling; recommendations.
+- **Prerequisites:** linear algebra, NumPy and supervised evaluation concepts.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Intermediate–Advanced (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

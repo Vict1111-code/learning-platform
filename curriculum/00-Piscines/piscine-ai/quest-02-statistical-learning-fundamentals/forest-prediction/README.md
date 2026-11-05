@@ -189,3 +189,22 @@ Remember, the goal is not just to achieve high accuracy, but to create a robust,
 ### Resources
 
 - [Assets](https://assets.01-edu.org/ai-branch/piscine-ai/raid02/raid02-20221024T133335Z-001.zip)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** The goal of this project is to use cartographic variables to classify forest categories. You will have to analyze the data, create features and to train a machine learning model on the cartographic data to make it as accurate as possible.
+- **Tech stack:** Python, scikit-learn, cartographic datasets.
+- **Skills and concepts:** multiclass classification; feature engineering; holdout evaluation; model serialization.
+- **Prerequisites:** classification metrics, train/validation splitting and feature preprocessing.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Intermediate–Advanced (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://scikit-learn.org/stable/modules/ensemble.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

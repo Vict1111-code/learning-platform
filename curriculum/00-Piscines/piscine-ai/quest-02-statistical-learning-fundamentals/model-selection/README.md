@@ -268,3 +268,22 @@ The interpretation is that from max_depth=10, the train score keeps increasing b
 - **Note Plot Scalability of the model**: This plot shows the relationship between the time to train the model and the number of rows in the data. In that case the relationship is linear.
 
 - **Note Performance of the model**: This plot shows wether it worths increasing the training time by adding data to increase the score. It would worth to add data to increase the score if the curve hasn't reach a plateau yet. In that case, increasing the training time by 10 units increases the score by less than 0.001.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** This exercise set focuses on advanced model selection techniques in machine learning. You'll work with cross-validation, grid search, and performance evaluation tools.
+- **Tech stack:** Python, scikit-learn, model selection utilities.
+- **Skills and concepts:** cross-validation; grid search; hyperparameter tuning; data leakage prevention.
+- **Prerequisites:** train/test evaluation, estimators and metrics.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Intermediate (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://scikit-learn.org/stable/modules/cross_validation.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

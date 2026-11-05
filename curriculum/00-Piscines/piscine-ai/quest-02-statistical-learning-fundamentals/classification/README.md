@@ -358,3 +358,22 @@ def predict_one_vs_all(X, clf0, clf1, clf2 ):
 - [More on logistic regression](https://www.stat.cmu.edu/~cshalizi/uADA/12/lectures/ch12.pdf)
 
 - [Logistic regression 1](https://www.kaggle.com/code/rahulrajpandey31/logistic-regression-from-scratch-iris-data-set)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Today's goal is to understand practical classification with Scikit Learn.
+- **Tech stack:** Python, scikit-learn, NumPy.
+- **Skills and concepts:** supervised classification; logistic regression; class evaluation; confusion matrices.
+- **Prerequisites:** data preparation, probability, linear models and train/test splits.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Intermediate (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://scikit-learn.org/stable/supervised_learning.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

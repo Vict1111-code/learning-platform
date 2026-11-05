@@ -275,3 +275,22 @@ The plot has to contain:
 - [Resource 3](https://github.com/rougier/matplotlib-tutorial)
 - [Resource 4](https://jakevdp.github.io/PythonDataScienceHandbook/05.13-kernel-density-estimation.html)
 - [Resource 5](https://plotly.com/python/box-plots/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** While working on a dataset it is important to check the distribution of the data. Obviously, for most of humans it is difficult to visualize the data in more than 3 dimensions "Viz" is important to understand the data and to show results. W
+- **Tech stack:** Python, Matplotlib, pandas, Plotly.
+- **Skills and concepts:** distribution plots; chart selection; exploratory analysis; clear chart labeling.
+- **Prerequisites:** pandas, descriptive statistics and data preparation.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Beginner–Intermediate (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://matplotlib.org/stable/tutorials/index.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

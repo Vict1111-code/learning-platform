@@ -178,3 +178,22 @@ For this exercise, use [this dataset](./data/iris.csv).
 - [Pandas resource 3](https://www.learndatasci.com/tutorials/python-pandas-tutorial-complete-introduction-for-beginners/)
 
 - [Pandas resource 4](https://jakevdp.github.io/PythonDataScienceHandbook/03.04-missing-values.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** This set of exercises focuses on using Pandas, a powerful library for data manipulation and analysis in Python. You'll learn to create and manipulate DataFrames, work with real-world datasets, handle missing values, and perform various data
+- **Tech stack:** Python, pandas, tabular datasets.
+- **Skills and concepts:** Series and DataFrame manipulation; importing data; cleaning; grouping and aggregation.
+- **Prerequisites:** Python, NumPy arrays and basic tabular data.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Beginner–Intermediate (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://pandas.pydata.org/docs/user_guide/10min.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

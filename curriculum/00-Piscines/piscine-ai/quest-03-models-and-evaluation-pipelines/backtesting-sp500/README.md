@@ -237,3 +237,22 @@ Remember, the goal is not just to create a strategy that looks good on paper, bu
 - **Quantitative Strategies**
   - [Momentum Investing (Investopedia)](https://www.investopedia.com/terms/m/momentum_investing.asp) – theory behind using past returns as a signal.
   - [Risk and Return Basics (CFA Institute)](https://www.investopedia.com/terms/r/riskadjustedreturn.asp) – risk-adjusted performance understanding.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** The goal of this project is to perform a Backtest on the SP500 constituents, which represents the 500 largest companies by market capitalization in the United States.
+- **Tech stack:** Python, pandas, NumPy, Matplotlib.
+- **Skills and concepts:** time-series joins; no-lookahead backtesting; benchmark comparisons; financial data cleaning.
+- **Prerequisites:** pandas time-series handling and basic statistics.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Intermediate–Advanced (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://pandas.pydata.org/docs/user_guide/timeseries.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.

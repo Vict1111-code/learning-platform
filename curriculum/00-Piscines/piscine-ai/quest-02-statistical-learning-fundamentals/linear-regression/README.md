@@ -332,3 +332,22 @@ In a nutshell, Gradient descent is an optimization algorithm used to minimize so
 - [Resource 1](https://machinelearningmastery.com/train-test-split-for-evaluating-machine-learning-algorithms/)
 
 - [Resource 2](https://developers.google.com/machine-learning/crash-course/training-and-test-sets/video-lecture?hl=en)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** The goal of this day is to understand practical Linear regression and supervised learning with Scikit Learn. The word "regression" was introduced by Sir Francis Galton (a cousin of C. Darwin) when he studied the size of individuals within a
+- **Tech stack:** Python, NumPy, scikit-learn.
+- **Skills and concepts:** linear models; regression losses; train/test evaluation; prediction interpretation.
+- **Prerequisites:** basic algebra, NumPy and tabular datasets.
+- **Learning outcome:** Independently explain the methodology, satisfy the existing deliverables, select meaningful test cases, interpret results and identify limitations or sources of error.
+- **Estimated difficulty:** Intermediate (curriculum recommendation, not an official grade).
+
+## Curated Learning Resources
+
+- [Relevant primary documentation](https://scikit-learn.org/stable/modules/linear_model.html)
+- [Python Data Science Handbook (free online)](https://jakevdp.github.io/PythonDataScienceHandbook/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+The original exercise's own reference links and audit requirements remain authoritative for the task.
