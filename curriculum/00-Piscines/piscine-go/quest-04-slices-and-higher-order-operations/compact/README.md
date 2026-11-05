@@ -71,15 +71,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise goal:** Write a function Compact that takes a pointer to a slice of string s as the argument. This function must: - Return the number of elements with [non-zero value](https://tour.golang.org/basics/12). - Compact, i.e., delete the elements wi
-- **Skills and concepts:** typed slices, iteration, callbacks, sorting and complexity.
-- **Tech stack:** Go, pointers and typed collections, terminal and source-allowed packages.
-- **Prerequisites:** Control flow, slices, structs, pointers and function signatures, depending on the original task.
-- **Expected learning:** Meet the original function contract, reason about mutability and invariants, test empty/singleton and boundary cases, and explain time/space costs.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate–Advanced (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; respect original source constraints.
+- **Skills and concepts:** In-place filtering, zero-value strings, pointer-to-slice mutation and length adjustment.
+- **Prerequisites:** `pointone`, pointers, slice indexing, empty strings and loops.
+- **Expected learning outcomes:** Remove empty-string elements from the referenced slice and return the retained count.
+- **Validation and edge cases:** Test all-empty, no-empty, alternating and repeated empty elements; verify the caller sees the changed slice.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go slices](https://go.dev/tour/moretypes/7)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [Primary concept documentation](https://go.dev/tour/moretypes/7)
+- [Related documentation](https://go.dev/tour/basics/12)
+- [Additional reference](https://go.dev/tour/moretypes/1)
