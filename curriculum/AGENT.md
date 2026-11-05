@@ -84,6 +84,7 @@ Read these before changing structure or reporting a completed audit:
 - `curriculum/AGENT.md` — this continuously maintained handoff.
 - `curriculum/00-Piscines/VALIDATION-REPORT.md` — detailed evidence, historical checks, limitations and remaining verification.
 - `curriculum/00-Piscines/ASSET-PROVENANCE.md` — recovered original blobs, third-party datasets and synthetic samples.
+- `curriculum/00-Piscines/QUALITY-GATES.md` — evidence ledger for external URLs, exact source/audit comparisons and prerequisite placement; update alongside the relevant gate.
 - `curriculum/00-Piscines/QUEST-REDESIGN.md` — original redesign remit.
 - `curriculum/00-Piscines/RESOURCES.md` — curated study resources (not an exhaustive live-link audit).
 - `curriculum/00-Piscines/piscine-go/QUESTS.md` and each other `piscine-*/QUESTS.md` — learner-facing main indexes.
@@ -141,6 +142,18 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Focused three-gate audit and source-preservation review
+- Changed: `curriculum/00-Piscines/RESOURCES.md` now links to the canonical `https://docs.flutter.dev/resources` rather than a redirect; Go Quest 08 guide now documents source-verified dependencies and editorial placement alternatives. Created `curriculum/00-Piscines/QUALITY-GATES.md`; expanded `VALIDATION-REPORT.md`.
+- External links checked: official Go specification, `slices.SortFunc` reference, canonical jq manual and its legacy redirect, Flutter learn/resources and older Flutter samples redirect, and the official `01-edu/z01` repository. **Partial URL sample only**; most external URLs remain unchecked.
+- Semantic source comparison: `printwordstables`, `sortwordarr`, `advancedsortwordarr`, `abort` — **4/4 historical instruction blocks exactly match** the corresponding `01-edu/public@master` subjects after trimming trailing whitespace. No public `audit/README.md` exists at those four precise official locations; private grading criteria may exist.
+- Placement: source-confirmed dependency sequence is `splitwhitespaces` → `printwordstables`, `sortintegertable` → `sortwordarr` → `advancedsortwordarr`, with `compare` also required by the advanced sort usage. Median exercise `abort` depends on comparison/ordering but not necessarily slices. These are **proposed placements only**; Quest 08 directories remain unchanged.
+- Commits before this AGENT update: `0ac1119` (Flutter resource), `19000c1` (Quest 08 source/dependency findings), `38a82bc` (QUALITY-GATES), `90f1bd0` (validation report).
+- Validation: Files updated in the working feature branch; latest **post-batch GitHub Actions result must be checked**. Structural CI passing cannot certify the three editorial gates.
+- Remaining: verify all current learning-resource URLs, compare the other 400 historical exercise texts and available audit materials, complete prerequisite graph and link-safe relocation plan.
+- **Next:** audit external URLs for the Go Piscine (including obsolete redirects and historical links), record per-URL evidence in `QUALITY-GATES.md`, then compare Go Quest 01 source/audit texts.
+
+
 
 ### 2026-11-05 — Initial agent handoff established
 - Changed: created `curriculum/AGENT.md` as the durable project brief and mandatory per-batch handoff/update protocol.
