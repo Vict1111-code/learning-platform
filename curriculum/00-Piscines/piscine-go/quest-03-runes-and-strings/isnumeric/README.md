@@ -52,5 +52,5 @@ $
 
 ## Learning Resources
 
-- [G](o)
-- [h](t)
+- [unicode.IsDigit reference](https://pkg.go.dev/unicode#IsDigit)
+- [Go rune literals](https://go.dev/ref/spec#Rune_literals)
