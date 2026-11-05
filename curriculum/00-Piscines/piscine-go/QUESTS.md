@@ -139,7 +139,7 @@ This is the recommended learning order, **not alphabetical**; grouping and diffi
 
 ## [Quest 8 — Consolidation and additional challenges (placement pending detailed audit)](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
 
-1. [`abort`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/abort/README.md)
-2. [`advancedsortwordarr`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/advancedsortwordarr/README.md)
-3. [`printwordstables`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/printwordstables/README.md)
-4. [`sortwordarr`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/sortwordarr/README.md)
+1. [`printwordstables`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/printwordstables/README.md)
+2. [`sortwordarr`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/sortwordarr/README.md)
+3. [`advancedsortwordarr`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/advancedsortwordarr/README.md)
+4. [`abort`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/abort/README.md)
