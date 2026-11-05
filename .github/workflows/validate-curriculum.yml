@@ -59,6 +59,12 @@ jobs:
       - name: Regression-test Algorithm source and structure gates
         run: python3 -m unittest scripts.test_algorithm_validators -v
 
+      - name: Regression-test Algorithm resource and tester archive audits
+        run: python3 -m unittest scripts.test_algorithm_resources -v
+
+      - name: Inventory Algorithm external resources (offline)
+        run: python3 scripts/audit_algorithm_resources.py
+
       - name: Validate Algorithm source hashes, peer audits and guides
         run: python3 scripts/validate_algorithm.py
 
