@@ -41,15 +41,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function, ActiveBits , that returns the number of active bits (bits with the value 1) in the binary representation of an integer number.
-- **Concepts:** algorithm design and correctness.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Intermediate (editorial classification).
+- **Tech stack:** Go toolchain, terminal and the original exercise's permitted packages.
+- **Skills and concepts:** Binary representations, bitwise AND, right shifts and population count.
+- **Prerequisites:** `printnbrbase`, nonnegative integer representations, loops and bitwise operators.
+- **Expected learning outcomes:** Count bits set to 1 in an integer's binary representation.
+- **Validation and edge cases:** Test zero, powers of two and all-ones patterns; the original statement does not define how to interpret negative integers.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [Go bitwise operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [math/bits.OnesCount reference](https://pkg.go.dev/math/bits#OnesCount)
