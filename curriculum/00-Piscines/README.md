@@ -13,6 +13,10 @@ The eight Piscines now live in **named quest directories**. Exercise sequence is
 | UI | [Open roadmap](./piscine-ui/QUESTS.md) |
 | UX | [Open roadmap](./piscine-ux/QUESTS.md) |
 
+## Curated learning resources
+
+Browse the [Piscine Resource Library](./RESOURCES.md) for documentation, free books, videos, example code and GitHub repositories across all eight tracks. The resource sections inside individual exercise READMEs should remain specific to that exercise.
+
 ## How to use a quest
 
 1. Open the Piscine's `QUESTS.md` and select the next quest.
