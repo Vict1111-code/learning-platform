@@ -27,17 +27,16 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** "someone familiar" Create a file myfamily.sh , which will show a subject's family (key: relatives). - The quotes have to be removed. - The subject will be decided depending on his ID which will be contained in the environment variable HERO_
-- **Concepts:** shell commands, files, terminal workflows and Git.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner (estimated).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Bash, Unix shell, Git/GitHub and task-specific standard commands or jq/curl.
+- **Skills and concepts:** Read an environment variable, filter JSON by numeric ID, navigate nested fields and print a raw relatives string.
+- **Prerequisites:** `to-git-or-not-to-git`, `who-are-you`, Bash environment variables, `jq` and HTTP retrieval.
+- **Expected learning outcomes:** Use the public Superhero API JSON in place of the course-domain placeholder. Verified ID 1 is A-Bomb and `connections.relatives` matches the original sample text; set `HERO_ID` in the shell and extract the nested relatives property without JSON quotes.
+- **Validation and edge cases:** Test HERO_ID=1 against the supplied output; check the variable is passed to the querying process and that the script does not hardcode the example record.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://git-scm.com/book/en/v2)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [Superhero JSON dataset](https://akabab.github.io/superhero-api/api/all.json)
+- [Verified record 1](https://github.com/akabab/superhero-api/blob/master/api/id/1.json)
+- [jq manual](https://jqlang.github.io/jq/manual/)
+- [Bash environment](https://www.gnu.org/software/bash/manual/html_node/Environment.html)
