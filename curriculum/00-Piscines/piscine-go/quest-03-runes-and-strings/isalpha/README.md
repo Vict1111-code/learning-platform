@@ -57,5 +57,5 @@ $
 
 ## Learning Resources
 
-- [G](o)
-- [h](t)
+- [unicode.IsLetter reference](https://pkg.go.dev/unicode#IsLetter)
+- [Go rune literals](https://go.dev/ref/spec#Rune_literals)
