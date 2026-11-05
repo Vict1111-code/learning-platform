@@ -349,3 +349,18 @@ The expected output is:
 - [What Is It and Why Does It Matter?](https://www.nvidia.com/en-us/glossary/numpy/)
 - [NumPy Documentation](https://numpy.org/doc/)
 - [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** NumPy Overview The goal of this day is to understand practical usage of NumPy . NumPy is a commonly used Python data analysis package. By using NumPy , you can speed up your workflow, and interface with other packages in the Python ecosystem, like sc
+- **Core concepts:** N-dimensional arrays, numerical computing, indexing and vectorization.
+- **Tech stack:** Python, NumPy, Jupyter where appropriate.
+- **Prerequisites:** Basic tooling and foundational concepts from earlier quests; consult the original instructions for additional constraints.
+- **Expected learning:** Explain requirements and concepts, complete the specified work independently, and review the audit's edge cases and quality criteria.
+
+## Learning Resources
+
+- [NumPy guide](https://numpy.org/doc/stable/user/)
+- [Python tutorial](https://docs.python.org/3/tutorial/)

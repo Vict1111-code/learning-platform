@@ -361,3 +361,18 @@ Don't forget to:
 **Quote:**
 
 “No product is an island. A product is more than the product. It is a cohesive, integrated set of experiences” Don Norman
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Based on the insights from the exercises analytics and user interviews , comment the scope of possible problem statements. - On a PDF document, write down one problem statement that summarizes the main problem that Pierre has when he runs. - Upload t
+- **Core concepts:** User needs, structured problem discovery, requirements and actionable research.
+- **Tech stack:** user research, design documentation and prototyping tools.
+- **Prerequisites:** Basic tooling and foundational concepts from earlier quests; consult the original instructions for additional constraints.
+- **Expected learning:** Explain requirements and concepts, complete the specified work independently, and review the audit's edge cases and quality criteria.
+
+## Learning Resources
+
+- [Nielsen Norman Group](https://www.nngroup.com/articles/)
+- [W3C WAI](https://www.w3.org/WAI/tutorials/)

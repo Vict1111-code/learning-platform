@@ -186,3 +186,18 @@ Don't forget to:
 - [Create a design system - Figma course](https://www.youtube.com/watch?v=RYDiDpW2VkM)
 - [Building a design system library - Lyft](https://medium.com/tap-to-dismiss/building-a-design-system-library-532ef2492811)
 - [Examples of UI Buttons library](https://www.pinterest.co.kr/pin/663014376380850291/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Among these 4 websites, make snapshots of these elements: - 1 template. - 1 organism. - 1 molecule. - 1 atom. Websites: - Alibaba. - Booking.com. - Easyjet App. - Interrail.
+- **Core concepts:** Atomic design, component hierarchies, reusable design systems and Figma.
+- **Tech stack:** Figma and UI design libraries.
+- **Prerequisites:** Basic tooling and foundational concepts from earlier quests; consult the original instructions for additional constraints.
+- **Expected learning:** Explain requirements and concepts, complete the specified work independently, and review the audit's edge cases and quality criteria.
+
+## Learning Resources
+
+- [Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/)
+- [Material Design](https://m3.material.io/)

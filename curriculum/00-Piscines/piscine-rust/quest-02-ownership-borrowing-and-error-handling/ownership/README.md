@@ -45,3 +45,18 @@ $
 ### Notions
 
 - [ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Create a function named first subword , that moves a string (takes ownership of it) and returns the first sub-word in it. You can mutate the original string. It should work for camelCase , PascalCase , and snake case .
+- **Core concepts:** Ownership, moves, borrowing and safe string manipulation.
+- **Tech stack:** Rust, Cargo, terminal.
+- **Prerequisites:** Basic tooling and foundational concepts from earlier quests; consult the original instructions for additional constraints.
+- **Expected learning:** Explain requirements and concepts, complete the specified work independently, and review the audit's edge cases and quality criteria.
+
+## Learning Resources
+
+- [Rust Book: Ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
