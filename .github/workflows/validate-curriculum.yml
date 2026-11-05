@@ -44,6 +44,9 @@ jobs:
       - name: Inventory Architecture external reference links (offline)
         run: python3 scripts/audit_architecture_links.py
 
+      - name: Regression-test Full Stack source and structure validators
+        run: python3 -m unittest scripts.test_full_stack_validators -v
+
       - name: Verify original Full Stack JavaScript project statements, audits and assets
         run: python3 scripts/validate_full_stack_sources.py
 
