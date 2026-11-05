@@ -1,0 +1,38 @@
+name: Audit AdminSys VM and learning-resource URLs
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - 'curriculum/05-AdminSys/**'
+      - 'scripts/audit_adminsys_resources.py'
+      - 'scripts/test_adminsys_resources.py'
+      - '.github/workflows/audit-adminsys-resources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-resources:
+    name: Metadata-only URL and VM archive checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate read-only resource checker
+        run: python3 -m unittest scripts.test_adminsys_resources -v
+      - name: Check course VM archive URLs and learning resources without downloading images
+        run: |
+          python3 scripts/audit_adminsys_resources.py --check --timeout 7 --workers 10 --output adminsys-resource-audit.json
+      - name: Upload auditable results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adminsys-resource-audit
+          path: adminsys-resource-audit.json
+          retention-days: 30
+          if-no-files-found: warn
