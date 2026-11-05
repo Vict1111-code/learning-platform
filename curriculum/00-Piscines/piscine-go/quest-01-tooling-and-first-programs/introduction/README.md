@@ -64,17 +64,18 @@ There are subtitles available in French and English.
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Introduction Instructions 1- get-ready Create in your [Gitea](<https://((DOMAIN))/git>) account the repository named ((ROOT)) . This repository will be the folder where all the exercises must be uploaded. Once created, clone that repository
-- **Concepts:** Go syntax, programming logic, input and output.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner–Intermediate (estimated).
+- **Estimated difficulty:** Foundation (editorial; not official).
+- **Tech stack:** Bash, Unix shell, Git, Gitea, code editor.
+- **Skills and concepts:** Repository creation and cloning, writing and executing Bash scripts, staging/committing/pushing changes.
+- **Prerequisites:** Basic shell navigation and text editing.
+- **Expected outcome:** Create and push `hello.sh` to the assigned Gitea repo; verify its username-dependent output.
+- **Audit coverage:** No separate audit README was found for this exercise; use the original instruction's output contract and acceptance criteria.
+
+### Notes
+
+The source suggests `credential.helper store`, which may keep credentials unencrypted; a credential manager is safer outside a controlled exercise environment.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://go.dev/tour/)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [Pro Git](https://git-scm.com/book/en/v2)
+- [Bash Manual](https://www.gnu.org/software/bash/manual/bash.html)
