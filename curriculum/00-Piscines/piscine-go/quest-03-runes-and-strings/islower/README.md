@@ -53,5 +53,5 @@ $
 
 ## Learning Resources
 
-- [u](n)
-- [h](t)
+- [unicode.IsLower reference](https://pkg.go.dev/unicode#IsLower)
+- [Go rune literals](https://go.dev/ref/spec#Rune_literals)
