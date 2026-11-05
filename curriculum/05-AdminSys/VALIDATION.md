@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-05  
 **Branch:** `feat/piscine-progressive-quests`  
-**Status:** Six original source/audit pairs and four local illustrations verified by Git SHA; six editorial guides completed. Final CI and external VM archive checks pending.
+**Status:** Six original statement/audit pairs and four local illustrations source-verified; six editorial guides completed. Source+guide/image CI checks implemented; external VM archive checks and official Galaxy reconciliation pending.
 
 ## Verified project inventory
 
@@ -28,7 +28,7 @@ The current local images have these pinned blob SHAs in [SOURCE-MANIFEST.json](.
 - `scan/scan1.png`: `baff87f65cf83bc6fa1742482e508c729e9fbf53`
 - `scan/scan2.png`: `6195dfd0946832a61be080d0d59a8b6172696f11`
 
-These are **local repository blob references**, not download checks of the externally hosted VM appliances. Their upstream file SHA matches and local runtime checks remain to be independently verified.
+These are **local repository blob references**, not download checks of the externally hosted VM appliances. The four source image SHA entries were **also checked against official upstream 01edu directory listings**; binary reads through a UTF-8-oriented GitHub file accessor are unsupported. The committed source-integrity script checks actual local bytes, and its GitHub Actions result must be recorded separately.
 
 ## Semantic and safety findings
 
@@ -51,3 +51,11 @@ Recommended [QUESTS.md](./QUESTS.md) sequence: Linux → Login → Add VM → Co
 4. Inspect current Galaxy catalog nodes and explain the historic count `17` versus the six local subjects. Preserve original instructions and audits regardless of historical link errors.
 
 Curriculum documentation reconstruction does not imply the Linux guests, networks, SSH connections or scanning labs have actually been provisioned.
+
+## Automated original and asset integrity gates — 2026-11-05
+
+- Added [`scripts/validate_adminsys.py`](../../scripts/validate_adminsys.py) to check the **exact six-subject name roster**, original README prefixes, unchanged original peer audit Git hashes, exactly one learning guide with six required sections, valid editorial/nav local links, and **four pinned original binary image hashes**. Historical relative links, if any, are reported separately as original-source warnings, not silently rewritten.
+- Added `scripts/test_adminsys_validators.py` with ten synthetic negative/positive regression scenarios: pristine fixture; mutated original statement; mutated peer audit; missing guide; missing guide section; broken editorial link; historical-link treatment; modified source image; substituted subject name; permissible editorial-only addition.
+- Integrated both gates into `.github/workflows/validate-curriculum.yml` (commit `27befec`). The [first relevant GitHub Actions run](https://github.com/Vict1111-code/learning-platform/actions/runs/41979217621) recorded **success** for both AdminSys steps in its job summary at initial inspection; the overall workflow outcome should be verified separately.
+- **Upstream image provenance:** Read upstream `01-edu/public/subjects/linux`, `login` and `scan` directory metadata; Git blob SHAs of all four images match the local pinned SHA entries. Source/audit original Git hashes matched upstream **12/12**, and the post-enrichment original prefix comparisons matched **6/6**.
+- **Remaining:** Fetch source VM archive metadata (11 architecture-specific image URLs may be large), verify current external documentation links and correct filenames, inspect official Galaxy named nodes before claiming the historic **17** planning count. Never extract/run untrusted VMs inside the source-integrity CI gate. No student VM setup or network scanning has been performed.
