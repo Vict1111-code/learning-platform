@@ -42,3 +42,20 @@ Outstanding: automate the source/structure checks, run GitHub Actions, perform l
 - Binary tester ZIPs are not text documents; text-based browser opening is not a full asset download or integrity check. The stats tester endpoint responded with an unsupported `application/zip` content type in a text-fetch attempt, consistent with binary delivery but not proof of zip validity or safety. Guess It tester status is still unverified. Do not claim either binary archive has been downloaded or executed.
 - Current scope remains **4/4 source-backed exercises enriched and verified**, while official Galaxy confirmation of the historical nine-planning count, hands-on tester execution and full external resource audit remain open.
 
+## External resources and official tester ZIP verification — 2026-11-05
+
+**Completed live verification:** [GitHub Actions live Algorithm audit 41978090211](https://github.com/Vict1111-code/learning-platform/actions/runs/41978090211) downloaded and inspected both official tester archives with an 8-second per-request timeout, 40 MiB maximum compressed archive size, bounded decompression checks, and no extraction or executable launch. The run completed **successfully**.
+
+| Tester | HTTPS/ZIP result | Downloaded size | Entries | SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| [Official statistics tester](https://assets.01-edu.org/stats-projects/stat-bin-dockerized.zip) | HTTP reachable; ZIP CRC check passed; no unsafe ZIP paths/symlinks | 2,265,728 bytes | 7 | `2b0c6191422a42b958afeb39188c0fd14c2242d3cde170d42798566d17768c90` |
+| [Official Guess It tester](https://assets.01-edu.org/guess-it/guess-it-dockerized.zip) | HTTP reachable; ZIP CRC check passed; no unsafe ZIP paths/symlinks | 9,704,358 bytes | 75 | `fb4225bea8f1923e83149bd17f6fcd4eb6063081949d00f196d3389671aa85d0` |
+
+The stats archive includes `stat-bin/README.md`, `stat-bin/run.sh`, and `stat-bin/bin/math-skills` and `stat-bin/bin/linear-stats`; the Guess It archive includes `guess-it-dockerized/README.md`, `docker-compose.yml`, and multiple data-set directories, including those numbered 2–5. A static archive listing does **not** verify expected results, fairness/scoring, or execution semantics. Fingerprints and provenance are preserved in [TESTER-MANIFEST.json](./TESTER-MANIFEST.json).
+
+The resource crawler inspected **12 distinct external links** collected from all four source READMEs, their original audits and editorial guides; **12/12 were HTTP reachable** in the original live run. The auditor's report is retained as a 30-day GitHub Actions artifact, and URL status may change over time. This does not guarantee licensing rights or reliability of remote binary programs.
+
+**Automation:** Added `scripts/audit_algorithm_resources.py` (safe offline URL inventory; optional bounded HTTP and ZIP-inspection mode), six regression tests in `scripts/test_algorithm_resources.py`, an offline inventory/test gate in the curriculum CI workflow, and dedicated `.github/workflows/audit-algorithm-resources.yml` with an artifact on relevant changes and manual dispatch. The first source-integrity workflow runs temporarily failed on a **test-only nonexistent `audit.ROOT` attribute**; corrected in `scripts/test_algorithm_resources.py` (commit `c70b4fe`). Subsequent [curriculum run 41978158089](https://github.com/Vict1111-code/learning-platform/actions/runs/41978158089) **passed**, including Algorithm source integrity, original audits, six resource tests, nine original-validator tests and offline inventory. [Live audit 41978158178](https://github.com/Vict1111-code/learning-platform/actions/runs/41978158178) also completed successfully.
+
+**What remains:** Formal review of the *contents* of original tester README files and dataset/scoring instructions, safe authorized execution of original binaries only when justified, and authoritative Galaxy placement reconciliation for the historic nine-planning count. No additional local subject directories are implied by the ZIP's data-set folders, and student project solutions have not been run.
+
