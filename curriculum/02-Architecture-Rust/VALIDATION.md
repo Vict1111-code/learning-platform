@@ -81,3 +81,25 @@ New script and CI wiring were committed. A passing **post-commit** GitHub Action
 3. Locate `road_intersection` in the source-backed Piscine/Galaxy catalog and decide whether it needs a local alias/reference or a verified placement.
 4. Resolve the historic Job Control audit variance, compare prerequisites to the authoritative Galaxy graph, and reconcile the unsubstantiated planning count of 20.
 5. Record any corrections and next actions in `curriculum/AGENT.md`.
+
+
+## Follow-up: source-resource inventory and prerequisite evidence — 2026-11-05
+
+### Source links: deterministic inventory plus optional live checker
+
+- Added `scripts/audit_architecture_links.py`: walks all eight Architecture READMEs, separates historical source URLs from editorial resources, deduplicates URLs, outputs an offline inventory, and supports `--check --output <file.json>` for bounded HTTP HEAD/GET checking with response status, final redirect, method and error classification. It does not modify URLs or require credentials. The offline inventory command is wired into curriculum CI; **live third-party network checks intentionally remain opt-in**, since failures may be transient.
+- Initial direct extraction from the eight READMEs identified **approximately 55 unique web references**; URL counts should be taken from the new script's executed output rather than treating this preflight extraction as a final certified count.
+- Public web checks confirmed the official `road_intersection` 01edu subject page, `Ray Tracing in One Weekend`, the historical TechTarget UDP article, and the Time Fantasy free-graphics page resolved during this batch. The Time Fantasy page warns that some graphics are restricted to noncommercial use and that individual asset posts govern licensing; learners must verify licenses individually.
+- The 01edu `filler.zip` asset and `mobilegamegraphics.com/.../freestuff/` page could not be retrieved using the verification browser. **This is not proof they are gone**; their HTTP status, availability, and asset equivalence remain unverified. Preserve the official URLs in original text. Additional sources (video examples, SDL2 versions, historical links) remain to be checked by the opt-in command or other HTTP client.
+
+### Prerequisite and audit evidence
+
+- The official `road_intersection` subject remains publicly accessible at `https://public.01-edu.org/subjects/road_intersection/`. Its requirements include traffic lights and fixed vehicle velocity, while **Smart Road specifically replaces the signal-control model and requires multiple speeds**. Treat this as source-confirmed conceptual progression, **not** equivalent acceptance criteria.
+- The current reconstructed Rust Piscine `QUESTS.md` does not identify `road_intersection` by that name. Its physical Galaxy/quest placement is still unresolved, so the original external link is more accurate than inventing a local exercise location.
+- `0-shell/job-control/audit.md` differs from the canonical `0-shell/job-control/audit/README.md`: the legacy example uses `ls -lRr / 2>1 >/dev/null &` while the canonical example starts with `tar -czf home.tar.gz . &`. The `scripting/audit.md` and `scripting/audit/README.md` compare exactly. Both variants stay intact, and the official manifest pins canonical audit SHA.
+- The latest post-handoff commit `08aa70eb` did not return any GitHub combined statuses or workflow-run records through available GitHub connector queries. **No post-change CI success is claimed**. Current implementation changes need their own CI confirmation.
+
+### Still open
+
+Execute the optional live URL audit in a network-capable checkout, inspect GitHub Actions directly, investigate canonical/legacy Job Control audit semantics, resolve `road_intersection` catalog placement, and reconcile the historical target count **20** with a named authoritative Galaxy listing. README guides are educational deliverables, not runnable Rust project solutions.
+
