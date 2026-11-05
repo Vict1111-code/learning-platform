@@ -50,3 +50,20 @@ $
 ### Notions
 
 - [strconv/Atoi](https://golang.org/pkg/strconv/#Atoi)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:**  basicatoi Instructions - Write a function that simulates the behaviour of the Atoi function in Go. Atoi transforms a number defined as a string into a number defined as an int . - Atoi returns 0 if the string
+- **Concepts:** integer arithmetic, output formatting, digits and numeric validation.
+- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
+- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
+- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Topic documentation](https://go.dev/tour/basics/16)
+- [Go language specification](https://go.dev/ref/spec)
+- [Go by Example](https://gobyexample.com/)

@@ -43,3 +43,20 @@ I have an even number of arguments
 $ go run . "not even"
 I have an odd number of arguments
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:** Create a new directory called boolean . - The code below must be copied into a file called main.go inside of the boolean directory. - The necessary changes must be applied for the program to work. 
+- **Concepts:** functions, conditionals and flow control.
+- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
+- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
+- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Topic documentation](https://go.dev/tour/basics/16)
+- [Go language specification](https://go.dev/ref/spec)
+- [Go by Example](https://gobyexample.com/)

@@ -51,3 +51,20 @@ $
 ### Notions
 
 - [Pointers](https://golang.org/ref/spec#Pointer_types)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:** - Write a function that will be formatted as below. 
+- **Concepts:** pointers, mutation and parameter passing.
+- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
+- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
+- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Topic documentation](https://go.dev/tour/moretypes/1)
+- [Go language specification](https://go.dev/ref/spec)
+- [Go by Example](https://gobyexample.com/)
