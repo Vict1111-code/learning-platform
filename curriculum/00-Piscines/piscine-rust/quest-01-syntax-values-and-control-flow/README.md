@@ -1,37 +1,45 @@
-# Quest 01 — Syntax, values and control flow
+# Quest 01 — Rust syntax, values and control flow
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> Recommended **non-alphabetical** learning sequence. The original 01edu task requirements remain unchanged.
 
-## Prerequisites
+## Prerequisite knowledge
 
-General computer literacy and access to the necessary development or design environment.
+Basic programming knowledge and a working Rust/Cargo environment.
 
-## Learning outcomes
+## What you will learn
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+Rust expressions, basic types, string handling, loops, numeric functions and simple recursion.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`adding`](./adding/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`adding_twice`](./adding_twice/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`expected_variable`](./expected_variable/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`bigger`](./bigger/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`strings`](./strings/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`string_literals`](./string_literals/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-7. [`arrays`](./arrays/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-8. [`looping`](./looping/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-9. [`tuples_refs`](./tuples_refs/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-10. [`division_and_remainder`](./division_and_remainder/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-11. [`fibonacci2`](./fibonacci2/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-12. [`find_factorial`](./find_factorial/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`adding`](./adding/README.md) — follow the source instructions, verify edge cases and explain the approach.
+2. [`adding_twice`](./adding_twice/README.md) — follow the source instructions, verify edge cases and explain the approach.
+3. [`expected_variable`](./expected_variable/README.md) — follow the source instructions, verify edge cases and explain the approach.
+4. [`bigger`](./bigger/README.md) — follow the source instructions, verify edge cases and explain the approach.
+5. [`speed_transformation`](./speed_transformation/README.md) — follow the source instructions, verify edge cases and explain the approach.
+6. [`temperature_conv`](./temperature_conv/README.md) — follow the source instructions, verify edge cases and explain the approach.
+7. [`division_and_remainder`](./division_and_remainder/README.md) — follow the source instructions, verify edge cases and explain the approach.
+8. [`stars`](./stars/README.md) — follow the source instructions, verify edge cases and explain the approach.
+9. [`ordinal`](./ordinal/README.md) — follow the source instructions, verify edge cases and explain the approach.
+10. [`strings`](./strings/README.md) — follow the source instructions, verify edge cases and explain the approach.
+11. [`string_literals`](./string_literals/README.md) — follow the source instructions, verify edge cases and explain the approach.
+12. [`doubtful`](./doubtful/README.md) — follow the source instructions, verify edge cases and explain the approach.
+13. [`talking`](./talking/README.md) — follow the source instructions, verify edge cases and explain the approach.
+14. [`arrays`](./arrays/README.md) — follow the source instructions, verify edge cases and explain the approach.
+15. [`tuples_refs`](./tuples_refs/README.md) — follow the source instructions, verify edge cases and explain the approach.
+16. [`looping`](./looping/README.md) — follow the source instructions, verify edge cases and explain the approach.
+17. [`logic_number`](./logic_number/README.md) — follow the source instructions, verify edge cases and explain the approach.
+18. [`fibonacci2`](./fibonacci2/README.md) — follow the source instructions, verify edge cases and explain the approach.
+19. [`find_factorial`](./find_factorial/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete and independently test each exercise.
+- [ ] Be able to explain the ownership/type implications and the required interface.
+- [ ] Verify any supplied assessment instructions and failure cases.
 
 ## Resources
 
-- [Rust Book](https://doc.rust-lang.org/book/)
+- [The Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)

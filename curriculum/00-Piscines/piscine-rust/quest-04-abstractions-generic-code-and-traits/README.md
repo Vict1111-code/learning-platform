@@ -1,31 +1,36 @@
-# Quest 04 — Abstractions, generic code and traits
+# Quest 04 — Traits, generics and reusable abstractions
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> Recommended **non-alphabetical** learning sequence. The original 01edu task requirements remain unchanged.
 
-## Prerequisites
+## Prerequisite knowledge
 
-Demonstrate core outcomes from preceding quests and understand applicable tooling.
+Rust structs, enums, collections, ownership and function signatures.
 
-## Learning outcomes
+## What you will learn
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+Traits, generic constraints, closures, method design, object modeling and reusable code.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`closures`](./closures/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`traits`](./traits/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`easy_traits`](./easy_traits/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`generics`](./generics/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`generics_list`](./generics_list/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`macro_calculator`](./macro_calculator/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`closures`](./closures/README.md) — follow the source instructions, verify edge cases and explain the approach.
+2. [`traits`](./traits/README.md) — follow the source instructions, verify edge cases and explain the approach.
+3. [`easy_traits`](./easy_traits/README.md) — follow the source instructions, verify edge cases and explain the approach.
+4. [`generics`](./generics/README.md) — follow the source instructions, verify edge cases and explain the approach.
+5. [`generics_list`](./generics_list/README.md) — follow the source instructions, verify edge cases and explain the approach.
+6. [`roman_numbers`](./roman_numbers/README.md) — follow the source instructions, verify edge cases and explain the approach.
+7. [`changes`](./changes/README.md) — follow the source instructions, verify edge cases and explain the approach.
+8. [`circle`](./circle/README.md) — follow the source instructions, verify edge cases and explain the approach.
+9. [`rgb_match`](./rgb_match/README.md) — follow the source instructions, verify edge cases and explain the approach.
+10. [`macro_calculator`](./macro_calculator/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete and independently test each exercise.
+- [ ] Be able to explain the ownership/type implications and the required interface.
+- [ ] Verify any supplied assessment instructions and failure cases.
 
 ## Resources
 
-- [Rust Book](https://doc.rust-lang.org/book/)
+- [The Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)

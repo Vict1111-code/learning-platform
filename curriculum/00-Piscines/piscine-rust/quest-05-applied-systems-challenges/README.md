@@ -1,33 +1,44 @@
-# Quest 05 — Applied systems challenges
+# Quest 05 — Advanced applied systems challenges
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> Recommended **non-alphabetical** learning sequence. The original 01edu task requirements remain unchanged.
 
-## Prerequisites
+## Prerequisite knowledge
 
-Demonstrate core outcomes from preceding quests and understand applicable tooling.
+Prior Rust quests, error handling, ownership, traits and data structures.
 
-## Learning outcomes
+## What you will learn
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+Heap allocation, APIs, error design, domain modeling, application architecture and complex state.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`box_it`](./box_it/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`box_recursion`](./box_recursion/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`ref_cell`](./ref_cell/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`tic_tac_toe`](./tic_tac_toe/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`card_deck`](./card_deck/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`cipher`](./cipher/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-7. [`scytale_cipher`](./scytale_cipher/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-8. [`commits_stats`](./commits_stats/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`box_it`](./box_it/README.md) — follow the source instructions, verify edge cases and explain the approach.
+2. [`box_recursion`](./box_recursion/README.md) — follow the source instructions, verify edge cases and explain the approach.
+3. [`ref_cell`](./ref_cell/README.md) — follow the source instructions, verify edge cases and explain the approach.
+4. [`banner`](./banner/README.md) — follow the source instructions, verify edge cases and explain the approach.
+5. [`blood_types`](./blood_types/README.md) — follow the source instructions, verify edge cases and explain the approach.
+6. [`border_cross`](./border_cross/README.md) — follow the source instructions, verify edge cases and explain the approach.
+7. [`events`](./events/README.md) — follow the source instructions, verify edge cases and explain the approach.
+8. [`mobs`](./mobs/README.md) — follow the source instructions, verify edge cases and explain the approach.
+9. [`sales`](./sales/README.md) — follow the source instructions, verify edge cases and explain the approach.
+10. [`shopping_mall`](./shopping_mall/README.md) — follow the source instructions, verify edge cases and explain the approach.
+11. [`does_it_fit`](./does_it_fit/README.md) — follow the source instructions, verify edge cases and explain the approach.
+12. [`middle_day`](./middle_day/README.md) — follow the source instructions, verify edge cases and explain the approach.
+13. [`boxing_todo`](./boxing_todo/README.md) — follow the source instructions, verify edge cases and explain the approach.
+14. [`tic_tac_toe`](./tic_tac_toe/README.md) — follow the source instructions, verify edge cases and explain the approach.
+15. [`card_deck`](./card_deck/README.md) — follow the source instructions, verify edge cases and explain the approach.
+16. [`cipher`](./cipher/README.md) — follow the source instructions, verify edge cases and explain the approach.
+17. [`scytale_cipher`](./scytale_cipher/README.md) — follow the source instructions, verify edge cases and explain the approach.
+18. [`commits_stats`](./commits_stats/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete and independently test each exercise.
+- [ ] Be able to explain the ownership/type implications and the required interface.
+- [ ] Verify any supplied assessment instructions and failure cases.
 
 ## Resources
 
-- [Rust Book](https://doc.rust-lang.org/book/)
+- [The Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)

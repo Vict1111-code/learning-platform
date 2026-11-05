@@ -1,35 +1,53 @@
 # Quest 03 — Collections, iteration and algorithms
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> Recommended **non-alphabetical** learning sequence. The original 01edu task requirements remain unchanged.
 
-## Prerequisites
+## Prerequisite knowledge
 
-Demonstrate core outcomes from preceding quests and understand applicable tooling.
+Ownership and borrowing, loops, structs and collection basics.
 
-## Learning outcomes
+## What you will learn
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+Vectors, maps, iterators, string transforms, arrays, matrices and algorithm analysis.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`collect`](./collect/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`iterators`](./iterators/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`vector_operations`](./vector_operations/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`matrix`](./matrix/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`matrix_ops`](./matrix_ops/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`matrix_mult`](./matrix_mult/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-7. [`matrix_transposition`](./matrix_transposition/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-8. [`searching`](./searching/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-9. [`hashing`](./hashing/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-10. [`edit_distance`](./edit_distance/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`collect`](./collect/README.md) — follow the source instructions, verify edge cases and explain the approach.
+2. [`groceries`](./groceries/README.md) — follow the source instructions, verify edge cases and explain the approach.
+3. [`highest`](./highest/README.md) — follow the source instructions, verify edge cases and explain the approach.
+4. [`iterators`](./iterators/README.md) — follow the source instructions, verify edge cases and explain the approach.
+5. [`name_initials`](./name_initials/README.md) — follow the source instructions, verify edge cases and explain the approach.
+6. [`reverse_string`](./reverse_string/README.md) — follow the source instructions, verify edge cases and explain the approach.
+7. [`capitalizing`](./capitalizing/README.md) — follow the source instructions, verify edge cases and explain the approach.
+8. [`pangram`](./pangram/README.md) — follow the source instructions, verify edge cases and explain the approach.
+9. [`pig_latin`](./pig_latin/README.md) — follow the source instructions, verify edge cases and explain the approach.
+10. [`rot`](./rot/README.md) — follow the source instructions, verify edge cases and explain the approach.
+11. [`to_url`](./to_url/README.md) — follow the source instructions, verify edge cases and explain the approach.
+12. [`spelling`](./spelling/README.md) — follow the source instructions, verify edge cases and explain the approach.
+13. [`scores`](./scores/README.md) — follow the source instructions, verify edge cases and explain the approach.
+14. [`string_permutation`](./string_permutation/README.md) — follow the source instructions, verify edge cases and explain the approach.
+15. [`arrange_it`](./arrange_it/README.md) — follow the source instructions, verify edge cases and explain the approach.
+16. [`diamond_creation`](./diamond_creation/README.md) — follow the source instructions, verify edge cases and explain the approach.
+17. [`get_products`](./get_products/README.md) — follow the source instructions, verify edge cases and explain the approach.
+18. [`vector_operations`](./vector_operations/README.md) — follow the source instructions, verify edge cases and explain the approach.
+19. [`lalgebra_vector`](./lalgebra_vector/README.md) — follow the source instructions, verify edge cases and explain the approach.
+20. [`matrix`](./matrix/README.md) — follow the source instructions, verify edge cases and explain the approach.
+21. [`matrix_ops`](./matrix_ops/README.md) — follow the source instructions, verify edge cases and explain the approach.
+22. [`matrix_mult`](./matrix_mult/README.md) — follow the source instructions, verify edge cases and explain the approach.
+23. [`matrix_transposition`](./matrix_transposition/README.md) — follow the source instructions, verify edge cases and explain the approach.
+24. [`searching`](./searching/README.md) — follow the source instructions, verify edge cases and explain the approach.
+25. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
+26. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
+27. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete and independently test each exercise.
+- [ ] Be able to explain the ownership/type implications and the required interface.
+- [ ] Verify any supplied assessment instructions and failure cases.
 
 ## Resources
 
-- [Rust Book](https://doc.rust-lang.org/book/)
+- [The Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)

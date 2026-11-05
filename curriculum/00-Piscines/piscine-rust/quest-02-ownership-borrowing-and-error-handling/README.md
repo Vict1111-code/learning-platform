@@ -1,36 +1,40 @@
 # Quest 02 — Ownership, borrowing and error handling
 
-> **Recommended sequence, not alphabetical.** These are educational placements based on preliminary review and must be audited against the source requirements. All original exercise statements and audits remain intact.
+> Recommended **non-alphabetical** learning sequence. The original 01edu task requirements remain unchanged.
 
-## Prerequisites
+## Prerequisite knowledge
 
-Demonstrate core outcomes from preceding quests and understand applicable tooling.
+Rust values, functions, string basics and data types.
 
-## Learning outcomes
+## What you will learn
 
-Understand and apply the concepts underlying this quest; follow the source requirements accurately; explain design decisions and verify correctness.
+Move semantics, borrowing, references, lifetimes, Option, Result and error propagation.
 
-## Required exercise sequence
+## Exercise sequence
 
-1. [`copy`](./copy/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-2. [`ownership`](./ownership/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-3. [`borrow`](./borrow/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-4. [`borrow_me_the_reference`](./borrow_me_the_reference/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-5. [`borrow_box`](./borrow_box/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-6. [`how_many_references`](./how_many_references/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-7. [`lifetimes`](./lifetimes/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-8. [`handling`](./handling/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-9. [`unwrap_or_expect`](./unwrap_or_expect/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-10. [`question_mark`](./question_mark/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
-11. [`error_types`](./error_types/README.md) — study the original task requirements, complete the work, and check the audit where supplied.
+1. [`copy`](./copy/README.md) — follow the source instructions, verify edge cases and explain the approach.
+2. [`ownership`](./ownership/README.md) — follow the source instructions, verify edge cases and explain the approach.
+3. [`borrow`](./borrow/README.md) — follow the source instructions, verify edge cases and explain the approach.
+4. [`borrow_me_the_reference`](./borrow_me_the_reference/README.md) — follow the source instructions, verify edge cases and explain the approach.
+5. [`borrow_box`](./borrow_box/README.md) — follow the source instructions, verify edge cases and explain the approach.
+6. [`how_many_references`](./how_many_references/README.md) — follow the source instructions, verify edge cases and explain the approach.
+7. [`lifetimes`](./lifetimes/README.md) — follow the source instructions, verify edge cases and explain the approach.
+8. [`delete_prefix`](./delete_prefix/README.md) — follow the source instructions, verify edge cases and explain the approach.
+9. [`handling`](./handling/README.md) — follow the source instructions, verify edge cases and explain the approach.
+10. [`unwrap_or_expect`](./unwrap_or_expect/README.md) — follow the source instructions, verify edge cases and explain the approach.
+11. [`question_mark`](./question_mark/README.md) — follow the source instructions, verify edge cases and explain the approach.
+12. [`error_types`](./error_types/README.md) — follow the source instructions, verify edge cases and explain the approach.
+13. [`panic`](./panic/README.md) — follow the source instructions, verify edge cases and explain the approach.
+14. [`profanity_filter`](./profanity_filter/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
-- [ ] Complete every listed exercise and deliverable.
-- [ ] Review the full original audit criteria and edge cases.
-- [ ] Explain the principal concepts and engineering/design decisions.
-- [ ] Revise solutions or artifacts based on testing and feedback.
+- [ ] Complete and independently test each exercise.
+- [ ] Be able to explain the ownership/type implications and the required interface.
+- [ ] Verify any supplied assessment instructions and failure cases.
 
 ## Resources
 
-- [Rust Book](https://doc.rust-lang.org/book/)
+- [The Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)
