@@ -124,7 +124,8 @@ Read these before changing structure or reporting a completed audit:
 - [x] Add source-specific prerequisites, skills, milestones, independent test matrix and primary learning resources to `go-reloaded/README.md`, leaving the original instruction/audit unmodified.
 - [x] Update `01-Imperative-Go/INDEX.md` to point to the progressive navigation guide.
 - [ ] Verify all 17 extension source texts, available audit files, local assets and external URL dependencies.
-- [ ] Enrich remaining 22 current subjects with task-specific learning guidance and tests; begin with `ascii-art` and its five extensions.
+- [x] Enrich `ascii-art` and all five extensions; compare six official instructions and six public audit README texts exactly before editing; restore three original banner files with verified Git blob SHAs.
+- [ ] Enrich the remaining **16** subject READMEs (7 of 23 now enriched); next: `ascii-art-web` plus three extensions.
 - [ ] Reconcile earlier 62-path count against authoritative source/catalog/Galaxy; identify which 39 are actually in another path, missing, renamed, or optional before adding folders.
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
@@ -158,6 +159,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — ASCII Art and five extensions verified and enriched
+- **Source verification:** Compared all six ASCII Art source READMEs and all six corresponding audit READMEs against `01-edu/public@master/subjects/ascii-art[/extension]/`. **12/12 exact full-text matches** before enrichment; original audits were not modified.
+- **Restored original assets:** `ascii-art/standard.txt` (SHA `77f3ea44e1ef356a71ad2891e68c365923945245`), `shadow.txt` (SHA `d7cdb43a5b2b95e5a8802a71b33fb653716993e1`) and `thinkertoy.txt` (SHA `725d71eaf76504f63d6bdf297fb9a70306196a55`). All three were absent initially; restored directly from official 01edu and rechecked Git tree blob SHAs (3/3 exact).
+- **Enrichment:** Appended source-specific prerequisites, Skills/Tech Stack/Concepts, implementation milestones, independent test cases and resources to `ascii-art`, `fs`, `output`, `color`, `justify`, `reverse`. Historical instructions and audits retained. 7 of the existing 23 Imperative project subjects now contain reconstructed learning guidance.
+- **Evidence:** Added `curriculum/01-Imperative-Go/VALIDATION.md`, separating source/audit checks, blob verification and incomplete runtime/semantic tests.
+- **Commits before AGENT update:** `1bd3f1f`, `ab1dc49`, `b88cc53` (banner restores); `9c49877`, `6471805`, `f67be94`, `492b3a0`, `9a07796`, `d008a1f` (README enrichment); `74dc43d` (validation report).
+- **Validation limitation:** File and source integrity established; no renderer executable was run, external URLs are not exhaustively verified, and dedicated Imperative CI is still missing. Check GitHub Actions run for this AGENT commit independently.
+- **Next:** inspect `ascii-art-web` and its three optional extensions, audits and HTTP/template/asset dependencies; enrich those four READMEs and extend Imperative-specific validation.
+
+
 
 ### 2026-11-05 — Started the 01 Imperative (Go) curriculum path
 - Changed: created `01-Imperative-Go/QUESTS.md`, restored `01-Imperative-Go/good-practices/README.md`, enriched `go-reloaded/README.md`, and linked the roadmap from `01-Imperative-Go/INDEX.md`.
