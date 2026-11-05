@@ -58,3 +58,20 @@ $
 ### Notions
 
 - [higher order function](https://doc.rust-lang.org/rust-by-example/fn/hof.html#higher-order-functions)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:** You'll need to reuse your add_curry function. Copy and paste it directly into your lib.rs file. Now create a function named twice using closures. This function will take a function f(x) as parameter, and return a function f(f(x)) . So,
+- **Concepts:** Rust primitive types, expressions, loops, arrays, tuples and function signatures as required by the task.
+- **Tech stack:** Rust compiler, Cargo, terminal and source-permitted crates.
+- **Prerequisites:** Programming fundamentals, Rust syntax and earlier quest exercises.
+- **Expected learning:** Write type-correct Rust code, respect ownership rules, test boundary cases and explain control flow.
+- **Difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Cargo Book](https://doc.rust-lang.org/cargo/)

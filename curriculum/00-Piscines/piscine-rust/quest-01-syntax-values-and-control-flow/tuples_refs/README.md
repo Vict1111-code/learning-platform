@@ -55,3 +55,20 @@ $
 - [Adding Useful Functionality with Derived Traits](https://doc.rust-lang.org/stable/book/ch05-02-example-structs.html?#adding-useful-functionality-with-derived-traits)
 
 - [Chapter 7](https://doc.rust-lang.org/stable/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:** - Define a tuple struct to represent a Student . Each is identified by an id of type u32 , their first name and last name. - Then define three functions to return the id, first name and last name. 
+- **Concepts:** Rust primitive types, expressions, loops, arrays, tuples and function signatures as required by the task.
+- **Tech stack:** Rust compiler, Cargo, terminal and source-permitted crates.
+- **Prerequisites:** Programming fundamentals, Rust syntax and earlier quest exercises.
+- **Expected learning:** Write type-correct Rust code, respect ownership rules, test boundary cases and explain control flow.
+- **Difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Cargo Book](https://doc.rust-lang.org/cargo/)

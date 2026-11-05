@@ -28,3 +28,20 @@ The letter e
 Number of trials: 2
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:**  looping Instructions Write a program that prints a riddle, receives input from the user and checks that the answer is correct. The program must allow an indefinite number of trials and only quit after the correct answer is giv
+- **Concepts:** Rust primitive types, expressions, loops, arrays, tuples and function signatures as required by the task.
+- **Tech stack:** Rust compiler, Cargo, terminal and source-permitted crates.
+- **Prerequisites:** Programming fundamentals, Rust syntax and earlier quest exercises.
+- **Expected learning:** Write type-correct Rust code, respect ownership rules, test boundary cases and explain control flow.
+- **Difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Cargo Book](https://doc.rust-lang.org/cargo/)

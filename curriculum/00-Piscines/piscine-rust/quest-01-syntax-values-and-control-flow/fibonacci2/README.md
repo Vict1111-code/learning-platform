@@ -59,3 +59,20 @@ $
 
 - [Primitives](https://doc.rust-lang.org/stable/rust-by-example/primitives.html)
 - [Functions](https://doc.rust-lang.org/stable/rust-by-example/fn.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:** Complete the body of the function fibonacci . This function receives a number n and returns the n th number in the fibonacci series. The Fibonacci Series starts like this: 0, 1, 1, 2, 3, 5, 8, 13 etc... 
+- **Concepts:** Rust primitive types, expressions, loops, arrays, tuples and function signatures as required by the task.
+- **Tech stack:** Rust compiler, Cargo, terminal and source-permitted crates.
+- **Prerequisites:** Programming fundamentals, Rust syntax and earlier quest exercises.
+- **Expected learning:** Write type-correct Rust code, respect ownership rules, test boundary cases and explain control flow.
+- **Difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Cargo Book](https://doc.rust-lang.org/cargo/)

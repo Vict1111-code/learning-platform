@@ -42,3 +42,20 @@ The factorial of 10 = 3628800
 The factorial of 19 = 121645100408832000
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:** Create a function named factorial which returns the factorial of a given number. As a reminder, the factorial of a number is the product of all the integers from 1 to that number. Example: the factorial of 6 (written 6!) is 1 \ 2 \ 3 \
+- **Concepts:** Rust primitive types, expressions, loops, arrays, tuples and function signatures as required by the task.
+- **Tech stack:** Rust compiler, Cargo, terminal and source-permitted crates.
+- **Prerequisites:** Programming fundamentals, Rust syntax and earlier quest exercises.
+- **Expected learning:** Write type-correct Rust code, respect ownership rules, test boundary cases and explain control flow.
+- **Difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Cargo Book](https://doc.rust-lang.org/cargo/)

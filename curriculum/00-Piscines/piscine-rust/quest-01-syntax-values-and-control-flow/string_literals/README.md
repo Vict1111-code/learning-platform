@@ -63,3 +63,20 @@ $
 
 - [stack and heap](https://doc.rust-lang.org/1.22.0/book/first-edition/the-stack-and-the-heap.html)
 - [Literals](https://doc.rust-lang.org/rust-by-example/primitives/literals.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task objective:** Create the following functions: - is_empty : that returns true if the string is empty. - is_ascii : that returns true if all characters are within the ASCII range. - contains : that returns true if the string contains the given pattern
+- **Concepts:** Rust primitive types, expressions, loops, arrays, tuples and function signatures as required by the task.
+- **Tech stack:** Rust compiler, Cargo, terminal and source-permitted crates.
+- **Prerequisites:** Programming fundamentals, Rust syntax and earlier quest exercises.
+- **Expected learning:** Write type-correct Rust code, respect ownership rules, test boundary cases and explain control flow.
+- **Difficulty:** Beginner–Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Cargo Book](https://doc.rust-lang.org/cargo/)
