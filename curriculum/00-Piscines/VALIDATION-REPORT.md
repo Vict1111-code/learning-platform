@@ -10,15 +10,15 @@
 | --- | ---: | ---: | ---: |
 | Go | 118 | 118 | 0 |
 | JavaScript | 98 | 98 | 1 |
-| Rust | 88 | 88 | 0 |
+| Rust | 88 | 89 | 0 |
 | AI | 21 | 21 | 21 |
 | Flutter | 22 | 22 | 10 |
 | Blockchain | 44 | 44 | 5 |
 | UI | 5 | 5 | 16 |
 | UX | 7 | 7 | 7 |
-| **Total** | **403** | **403** | **60** |
+| **Total** | **403** | **404** | **60** |
 
-Checks compared each original exercise directory with its location in a quest folder. **No missing source files** were found among 602 original exercise-associated blobs; all 60 original audit files present in those folders had identical blob SHAs. An absence of audit files in the source is **not** evidence that an official audit does not exist elsewhere.
+The original baseline comprised 403 source exercise folders. The reconstructed curriculum now contains **404** because the upstream 01edu `lalgebra_scalar` exercise was recovered and inserted before the dependent Rust vector/matrix tasks. Checks compared each original baseline exercise directory with its location in a quest folder. **No missing source files** were found among 602 original exercise-associated blobs; all 60 original audit files present in those folders had identical blob SHAs. An absence of audit files in the source is **not** evidence that an official audit does not exist elsewhere.
 
 All **449** internal Markdown links in eight Piscine `QUESTS.md` indexes resolved to files in the branch in the spot check.
 
@@ -49,9 +49,15 @@ This pass used the connected GitHub repository on `feat/piscine-progressive-ques
 
 ## Repository-wide quest index cross-check — 2026-11-05
 
-Connected GitHub file reads verified that all **43** quest guides across the eight Piscines have the same exercise name sequence as their parent `QUESTS.md` indexes. The indexed counts are Go 118, JavaScript 98, Rust 88, AI 21, Flutter 22, Blockchain 44, UI 5 and UX 7, totaling **403 listed exercises**. This is a **navigation/index consistency check**, not an independent source-blob or full local filesystem verification.
+Connected GitHub file reads verified that all **43** quest guides across the eight Piscines have the same exercise name sequence as their parent `QUESTS.md` indexes. The indexed counts are Go 118, JavaScript 98, Rust 88, AI 21, Flutter 22, Blockchain 44, UI 5 and UX 7, totaling **403 listed exercises at the time of that cross-check**; the restored `lalgebra_scalar` exercise brings the current index to **404**. This is a **navigation/index consistency check**, not an independent source-blob or full local filesystem verification.
 
-The GitHub Actions curriculum workflow now runs `tools/validate_piscines.py --strict` under `set -o pipefail`; broken local Markdown links, missing exercise READMEs and validator warnings can therefore fail CI instead of being printed without a failing exit code. The revised workflow's **actual result is not yet confirmed**: connected status endpoints currently did not provide an associated successful run.
+The GitHub Actions curriculum workflow now runs `tools/validate_piscines.py --strict` under `set -o pipefail`; broken local Markdown links, missing exercise READMEs and validator warnings can therefore fail CI instead of being printed without a failing exit code. **Later CI verification:** [GitHub Actions run 41954511524](https://github.com/Vict1111-code/learning-platform/actions/runs/41954511524) finished successfully on commit `c2ee8c7`: 43 quests, **404 exercises**, **404 enriched READMEs**, **0 structural errors**, **0 broken local links** and **0 missing-section warnings**. This confirms the actual two-stage workflow ran, not merely that the script was reviewed.
+
+## Link repair, source recovery and new CI results — 2026-11-05
+
+Initial execution of the strengthened workflow identified 11 broken relative links. After fixing relocated links, restoring missing dependencies and retrieving the AI datasets, the first stage passed. The stricter full-Markdown scan then found an additional set of missing assets and five Go READMEs with malformed link targets. Those were repaired or restored; see [ASSET-PROVENANCE.md](./ASSET-PROVENANCE.md) for the full provenance trail and the distinction between original assets, a public data mirror and the synthetic Flutter movie fixture.
+
+The latest confirmed passing run at the time of this report is [41954511524](https://github.com/Vict1111-code/learning-platform/actions/runs/41954511524), with 404 folders and no structural or local-link errors. The full exercise specifications, external links and placement decisions have **not** yet received final independent semantic audit.
 
 ## Content-quality findings
 
@@ -64,8 +70,8 @@ The GitHub Actions curriculum workflow now runs `tools/validate_piscines.py --st
 
 - [ ] Review all individual instructions AND their available audits; confirm task-level prerequisites and quest placement.
 - [ ] Replace any remaining generic or incorrect learning objectives with exercise-specific ones.
-- [ ] Verify all original relative assets and local Markdown links following folder relocation.
-- [ ] Run the local validator: `python3 scripts/validate_curriculum.py`.
+- [x] Resolve structural local Markdown link failures and missing asset targets detected by the strict CI scan; note the synthetic Flutter fixture and third-party sources in ASSET-PROVENANCE.md. Original historical asset equivalence remains pending.
+- [x] Execute both curriculum validators on GitHub Actions (passing run 41954511524; full local clone still not tested here).
 - [ ] Verify external links across the exercise READMEs; check redirects and removed resources.
 - [ ] Cross-check expected exercise counts against the authoritative subject catalog.
 - [ ] Review the final Git diff and complete a pull request without merging to `master` until checks pass.
