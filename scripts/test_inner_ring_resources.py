@@ -54,6 +54,37 @@ class InnerRingResourceTests(unittest.TestCase):
         self.assertEqual(audit.normalize("https://example.org/docs`"),
                          "https://example.org/docs")
 
+    def test_bare_query_marker_removed(self):
+        self.assertEqual(audit.normalize("https://github.com/jroimartin/gocui?"),
+                         "https://github.com/jroimartin/gocui")
+
+    def test_http_416_retries_with_get(self):
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+
+        class Response:
+            status = 206
+            url = "https://example.org/test"
+            headers = {"Content-Type": "text/html"}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return None
+            def read(self, *args):
+                raise AssertionError("URL check must not download a body")
+
+        requests = []
+        def fake_urlopen(request, timeout):
+            requests.append(request.get_method())
+            if request.get_method() == "HEAD":
+                raise HTTPError(request.full_url, 416, "range invalid", {}, None)
+            return Response()
+
+        with patch.object(audit, "urlopen", side_effect=fake_urlopen):
+            result = audit.probe("https://example.org/test", timeout=0.1)
+        self.assertEqual(result["status"], 206)
+        self.assertEqual(requests, ["HEAD", "GET"])
+
     def test_inspect_zip_without_extraction(self):
         target = BytesIO()
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
