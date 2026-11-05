@@ -14,7 +14,7 @@ from scripts import audit_inner_ring_resources as audit
 CONFIGURED_BASE = audit.BASE
 
 
-class Inner RingResourceTests(unittest.TestCase):
+class InnerRingResourceTests(unittest.TestCase):
     def setUp(self):
         self.tmp = TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -26,7 +26,7 @@ class Inner RingResourceTests(unittest.TestCase):
             folder = self.root / subject / "audit"
             folder.mkdir(parents=True)
             (folder.parent / "README.md").write_text(
-                "# Official\n\n[Tester](https://assets.01-edu.org/guess-it/guess-it-dockerized.zip)"
+                "# Official\n\n[Tester](https://assets.01-edu.org/atm-system/atm-system.zip)"
                 + audit.BOUNDARY
                 + "\n\n[Docs](https://example.org/inner_ring-guide)\n"
             )
