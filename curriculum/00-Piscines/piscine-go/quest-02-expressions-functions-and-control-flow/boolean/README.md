@@ -48,15 +48,15 @@ I have an odd number of arguments
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Create a new directory called boolean . - The code below must be copied into a file called main.go inside of the boolean directory. - The necessary changes must be applied for the program to work. 
-- **Concepts:** functions, conditionals and flow control.
-- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
-- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
-- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
-- **Estimated difficulty:** Beginner–Intermediate (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; use only imports and packages permitted by the original statement.
+- **Skills and concepts:** Custom type declarations and constants, boolean-style return values, integer parity, command-line argument counting, package imports and conditional branching.
+- **Prerequisites:** Go functions, integer operators, constants, `if` statements, `os.Args` and basic program structure.
+- **Expected learning outcomes:** Restore the incomplete source without changing its intended behavior; distinguish counting command-line arguments from counting words inside one argument, and reproduce the two specified messages.
+- **Validation and edge cases:** Run both supplied invocations and test zero and multiple command-line arguments.
 
 ## Learning Resources
 
-- [Topic documentation](https://go.dev/tour/basics/16)
-- [Go language specification](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
+- [Command-line arguments (Go by Example)](https://gobyexample.com/command-line-arguments)
+- [Go specification — Type definitions](https://go.dev/ref/spec#Type_definitions)
+- [Go specification — Constants](https://go.dev/ref/spec#Constants)
