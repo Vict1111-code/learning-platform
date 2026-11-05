@@ -4,7 +4,7 @@
 
 ## Adapted instructions
 
-1. Use the open-source [Superhero API JSON dataset](https://akabab.github.io/superhero-api/api/all.json) instead of the original course-domain placeholder.
+1. Use the version-pinned open-source [Superhero API JSON dataset](https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json) instead of the original course-domain placeholder.
 2. Create `myfamily.sh`. Read the numeric superhero ID from the `HERO_ID` environment variable.
 3. Select the corresponding entry from the JSON array and print `connections.relatives` as plain text with no enclosing JSON quotation marks.
 4. The public [ID 1 record](https://github.com/akabab/superhero-api/blob/master/api/id/1.json) is A-Bomb and contains the same family information as the source example.
