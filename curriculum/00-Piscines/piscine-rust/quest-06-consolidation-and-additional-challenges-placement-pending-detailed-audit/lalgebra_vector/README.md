@@ -47,3 +47,20 @@ Some(3)
 Some(Vector([5, 1, -6]))
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** A vector in linear algebra is defined as "anything that can be added, and that can be multiplied by a scalar". Define the associated function dot , that calculates the dot product between two vectors. If the vectors are 
+- **Skills and concepts:** algorithms, typed collections and correctness.
+- **Tech stack:** Rust, Cargo, standard collection APIs and source-permitted crates.
+- **Prerequisites:** Rust borrowing, structs, enums, loops, collections and functions.
+- **Expected learning:** Fulfill the given function contract, reason about ownership, test edge cases and explain complexity when appropriate.
+- **Difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)

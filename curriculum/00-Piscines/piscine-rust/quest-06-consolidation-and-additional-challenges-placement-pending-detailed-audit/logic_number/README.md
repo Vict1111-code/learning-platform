@@ -58,3 +58,20 @@ $
 ### Notions
 
 - [patterns](https://doc.rust-lang.org/book/ch18-00-patterns.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  logic_number Instructions In this exercise, the logic for a sequence of numbers will be tested. You will have to create a function which will return true if the number is the sum of its own digits, where 
+- **Skills and concepts:** Rust application design, errors and program behavior.
+- **Tech stack:** Rust, Cargo, standard collection APIs and source-permitted crates.
+- **Prerequisites:** Rust borrowing, structs, enums, loops, collections and functions.
+- **Expected learning:** Fulfill the given function contract, reason about ownership, test edge cases and explain complexity when appropriate.
+- **Difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)

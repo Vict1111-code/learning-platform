@@ -112,3 +112,20 @@ $
 ### Notions
 
 - [colored crate](https://docs.rs/colored/3.0.0/colored/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  events Instructions You have to design a notification system for a platform. Depending on the type of event, your event handler will control the size, color and position of the notification. Create a meth
+- **Skills and concepts:** Rust application design, errors and program behavior.
+- **Tech stack:** Rust, Cargo, standard collection APIs and source-permitted crates.
+- **Prerequisites:** Rust borrowing, structs, enums, loops, collections and functions.
+- **Expected learning:** Fulfill the given function contract, reason about ownership, test edge cases and explain complexity when appropriate.
+- **Difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)

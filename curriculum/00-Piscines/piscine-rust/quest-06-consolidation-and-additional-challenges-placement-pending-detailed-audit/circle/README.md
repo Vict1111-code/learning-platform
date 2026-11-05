@@ -89,3 +89,20 @@ $
 
 - [Using Structs](https://doc.rust-lang.org/book/ch05-00-structs.html)
 - [f64 constants](https://doc.rust-lang.org/std/f64/consts/index.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  circle Instructions Create the structures Circle and Point . You'll need to create the necessary methods for the code to compile correctly. Methods: - Point : - distance() -> returns the dist
+- **Skills and concepts:** Rust application design, errors and program behavior.
+- **Tech stack:** Rust, Cargo, standard collection APIs and source-permitted crates.
+- **Prerequisites:** Rust borrowing, structs, enums, loops, collections and functions.
+- **Expected learning:** Fulfill the given function contract, reason about ownership, test edge cases and explain complexity when appropriate.
+- **Difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard library](https://doc.rust-lang.org/std/)
