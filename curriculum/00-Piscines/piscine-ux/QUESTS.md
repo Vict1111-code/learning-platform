@@ -6,7 +6,6 @@
 
 1. [`athlete-keep-hydrated`](./quest-01-user-discovery-and-requirements/athlete-keep-hydrated/README.md)
 2. [`teenage-drama`](./quest-01-user-discovery-and-requirements/teenage-drama/README.md)
-3. [`seamstress`](./quest-01-user-discovery-and-requirements/seamstress/README.md)
 
 ## [Quest 2 — User journeys and information architecture](./quest-02-user-journeys-and-information-architecture/README.md)
 
@@ -19,5 +18,7 @@
 2. [`the-olympics`](./quest-03-experience-prototyping-and-evaluation/the-olympics/README.md)
 
 ## [Quest 4 — Consolidation and additional challenges (placement pending detailed audit)](./quest-04-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
+
+1. [`seamstress`](./quest-04-consolidation-and-additional-challenges-placement-pending-detailed-audit/seamstress/README.md)
 
 

@@ -14,7 +14,6 @@ Develop the research, interface design, analysis, testing and communication abil
 
 1. [`athlete-keep-hydrated`](./athlete-keep-hydrated/README.md) — follow all source instructions and required deliverables.
 2. [`teenage-drama`](./teenage-drama/README.md) — follow all source instructions and required deliverables.
-3. [`seamstress`](./seamstress/README.md) — follow all source instructions and required deliverables.
 
 ## Completion criteria
 

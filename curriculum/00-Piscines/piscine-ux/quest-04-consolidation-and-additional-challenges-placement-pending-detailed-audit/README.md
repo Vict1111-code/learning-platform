@@ -14,6 +14,8 @@ Develop the research, interface design, analysis, testing and communication abil
 
 
 
+
+1. [`seamstress`](./seamstress/README.md) — complete the full UX process across the specified four-day plan.
 ## Completion criteria
 
 - [ ] Produce every required artifact or design deliverable.
