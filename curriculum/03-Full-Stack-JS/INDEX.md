@@ -11,7 +11,7 @@
 
 ## Progressive Full Stack learning path
 
-Start with [QUESTS.md](./QUESTS.md) for six source-informed quests covering **11 current project specifications** (six parent projects plus five nested extensions). This is a recommendation, not a certified Galaxy unlock order. The earlier count of **29** is an unverified planning figure.
+Start with [QUESTS.md](./QUESTS.md) for six source-informed quests; consult the [prerequisite evidence matrix](./PREREQUISITES.md) to distinguish explicit dependencies, optional extensions and recommended preparation covering **11 current project specifications** (six parent projects plus five nested extensions). This is a recommendation, not a certified Galaxy unlock order. The earlier count of **29** is an unverified planning figure.
 
 Read [VALIDATION.md](./VALIDATION.md) for source/audit fidelity, editorial enhancement status, historical link caveats and quality gates. Original statement and audit Git blob hashes are pinned in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json).
 
