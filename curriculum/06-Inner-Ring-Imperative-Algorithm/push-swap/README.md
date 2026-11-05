@@ -164,3 +164,50 @@ This project will help you learn about :
 
 ### Help
 https://en.wikipedia.org/wiki/Sorting_algorithm
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching and audit supplement only. The original 01edu instructions above and [canonical peer audit](./audit/README.md) remain unchanged. This guide is not a reference implementation or substitute assessment.
+
+### Prerequisites
+
+Imperative programming, integer parsing, arrays or linked lists, stack operations, algorithm complexity, sorting, standard input and standard error. Understand how to build two command-line programs with shared stack logic.
+
+### Skills, Tech Stack & Concepts
+
+- **Deliverables:** Two executables, `push-swap` (emits newline-delimited stack operations) and `checker` (reads operations from stdin and prints `OK` or `KO`).
+- **Operations:** Exactly `pa`, `pb`, `sa`, `sb`, `ss`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`. Top of stack `a` is the first input integer. The sort order is ascending with the smallest on top.
+- **Optimization:** Minimize emitted instructions, especially short inputs; consider cost models and ranks/coordinate compression while preserving actual integer values.
+- **Original audit's Go rule:** Only standard packages, `Error\n` on **stderr** for invalid integers/duplicates; **no output** if no arguments or already sorted.
+
+### Suggested implementation milestones
+
+1. Build a shared argument parser with duplicate detection and explicit error output; test no-argument and already-sorted cases.
+2. Implement all eleven stack instructions as pure, independently tested state transitions; define behavior for empty/singleton stacks.
+3. Build `checker`: parse stdin operation lines, reject unknown commands, execute against initial `a`, and require `a` sorted **and `b` empty** to return `OK`.
+4. Implement `push-swap` for very small lists first, then scale with a provably sorting strategy and bounded instruction counts.
+5. Fuzz-check `./push-swap "$ARG" | ./checker "$ARG"` on permutations, negatives and random sets. Compare 5-element command counts against the original audit.
+6. Run the [official audit](./audit/README.md), recording whether the 100-element performance rubric (under 700 instructions) is achieved; distinguish bonus metrics from core validity.
+
+### Independent test matrix
+
+- [ ] No arguments or already sorted input generates **zero instructions**.
+- [ ] Nonintegers and duplicate values print exactly `Error\n` to stderr.
+- [ ] Test all stack operations with empty, one-element and multi-element inputs; combined double actions apply to both stacks.
+- [ ] `checker` returns `KO` for the original invalid sequence and `OK` for its valid sequence; student-generated instructions yield `OK`.
+- [ ] Original audit: `2 1 3 6 5 8` sorts with **fewer than nine** instructions; random 5-element cases use **fewer than twelve**.
+- [ ] The 100-element under-700-operations comparison is marked a **general/bonus** audit objective rather than an unqualified universal pass requirement.
+- [ ] Output consists solely of valid instructions, one per line.
+
+### Source and dependency caveats
+
+The subject calls its approach “non-comparative sorting,” but the actual assignment is to sort through a constrained instruction language; many valid strategies evaluate values while selecting moves. Do not interpret the label as a strict prohibition on comparisons. The auditor lists Go standard-package restrictions; retain the official wording and check the source before choosing dependencies. The `checker` must assess full final stack state, not merely monotonic order of `a`.
+
+### Learning Resources
+
+- [Stack data structure](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
+- [Sorting algorithms](https://en.wikipedia.org/wiki/Sorting_algorithm)
+- [Go standard packages](https://pkg.go.dev/std)
+- [Original peer audit](./audit/README.md)
