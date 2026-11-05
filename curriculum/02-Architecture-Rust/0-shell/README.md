@@ -102,3 +102,38 @@ This project will be reviewed and graded based on the following:
 - [Unix Shell - Wikipedia](https://en.wikipedia.org/wiki/Unix_shell)
 - [BusyBox](https://busybox.net/)
 - [Rust std::fs and std::process Docs](https://doc.rust-lang.org/std/)
+
+---
+
+## Reconstruction learning guide
+
+> **Editorial supplement, not the original 01edu grading contract.** The historical source instructions above and the [original peer audit](./audit/README.md) are retained without changes.
+
+### Prerequisites
+
+Rust Piscine ownership/borrowing, Result/error handling, std::io, std::fs, paths and permissions; Unix files/process fundamentals.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated difficulty:** Intermediate Rust systems foundation (editorial).
+- **Tech stack:** Rust/Cargo, Unix command-line, source-permitted OS facilities.
+- **Core concepts:** Read–evaluate–print loops, command tokenization, built-in command dispatch, working directory, directory entries/metadata, filesystem operations, EOF and error reporting, disallowing delegation to external executables.
+
+### Suggested implementation milestones
+
+Build a prompt/EOF loop; parse minimal supported arguments; dispatch echo/cd/ls/pwd/cat/cp/rm/mv/mkdir/exit; implement filesystem operations directly; handle unsupported syntax and command errors without crashing.
+
+### Independent validation and audit considerations
+
+Prompt and Ctrl+D exit; each required command including `ls -l/-a/-F` and `rm -r`; unknown-command exact message; spaces in names where source syntax allows; missing files, permission errors, cwd changes; confirm the implementation never runs system binaries as a shortcut.
+
+**Mandatory source boundary:** The base 0-Shell explicitly forbids invoking external programs for command implementations and does not require pipes, redirects or globbing. Its sample listing is illustrative of filesystem metadata. Do not use a wrapper around `ls`, `cp`, or `rm` as the solution.
+
+### Learning Resources
+
+- [Rust std::fs](https://doc.rust-lang.org/std/fs/)
+- [Rust std::env](https://doc.rust-lang.org/std/env/)
+- [Rust std::io](https://doc.rust-lang.org/std/io/)
+- [Rust std::path](https://doc.rust-lang.org/std/path/)
+- [Rust error handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
+- [Original peer audit](./audit/README.md)
