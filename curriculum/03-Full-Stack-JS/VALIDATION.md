@@ -82,3 +82,27 @@ Three additional original statement/audit pairs were checked directly against of
 ### Next implementation
 
 Enrich `real-time-forum` and its `typing-in-progress` extension from their official audits. Audit the historic cross-track Go Forum dependency and named WebSocket/SQLite resources. Then proceed to `social-network`, Electron, `mini-framework` and `bomberman-dom`. Run Full Stack source and structural validators in Actions and update `curriculum/AGENT.md` with each batch.
+
+## Real-Time Forum and Typing in Progress — 2026-11-05
+
+Two further Full Stack subject guides have been enriched and verified against upstream official 01edu statement text, bringing progress to **7/11 complete; four guides remaining**.
+
+| Subject | Original README Git SHA | Canonical audit SHA | Confirmed editorial scope |
+| --- | --- | --- | --- |
+| [Real-Time Forum](./real-time-forum/README.md) | `33b7aa448c1fe506b45d3b6175ababd4b93d6bdc` | `27828cc698d6f35e363803989e9eaa9cc5b14448` | Go/SQLite/WebSockets and vanilla JS SPA, allowed packages, full registration fields, nickname/email login, category posts/comments, live authenticated private messaging, sidebar sort/presence and ten-message upward-scrolling pagination |
+| [Typing in Progress](./real-time-forum/typing-in-progress/README.md) | `ae15e3dbb6895893e7f4cd5ce4660f9dadac2798` | `9c2565eee06e9164d3dbcc7319bac289f05d342c` | Two-user real-time typing events, animation, sender name, idle/stop handling, conversation routing, disconnect cleanup and two-browser audit behavior |
+
+**Source preservation verified:** Both newly enriched README prefixes compare byte-for-byte as strings with the current `01-edu/public@master` copies; each new guide is separated exactly once and has all six required sections. No original peer-audit text was edited.
+
+**Source-aware prerequisite placement:** The Real-Time Forum's original `../forum/README.md#Communication` link is broken in the reconstructed Full Stack directory. The [actual preceding Go Forum project](../01-Imperative-Go/forum/README.md) exists, and the new Real-Time Forum editorial guide links to that working cross-track path with its audit. Keep the broken historical source link intact and treat it as a warning.
+
+**Detailed audit boundaries:**
+
+- Real-Time Forum is not a React/Vue/Angular project. The official source requires one HTML file with vanilla JS routing, a Go backend, SQLite, allowed Go dependencies, and WebSockets.
+- The original seven registration fields, both login identifiers, post/category/comment features, user-list sorting and private messages with name/date all remain required. Chat opens with the last ten messages, loads further groups of ten on upward scroll and avoids spamming requests.
+- Typing in Progress is a separate extension: the animated username indicator must travel over WebSocket between two distinct signed-in users, disappear on stopping and work in either direction; a short timeout is permitted. Typing events should be private and ephemeral in the editorial design guidance, without inventing a persisted-message requirement.
+- The Real-Time Forum source jokes about live video and screen sharing but retracts them; the subject does not actually require either. Peer-audit user profiles and image messages are bonuses.
+- Historical original-audit links to Good Practices and an allowed-packages relative path may not resolve after relocation. Their original text is preserved.
+
+**Status limitations:** This is specification/peer-audit enrichment, not a running forum implementation, working Go server, live WebSocket test or a confirmed passing GitHub Actions run. Remaining four enriched guides: `social-network`, `social-network/cross-platform-appimage`, `mini-framework`, `bomberman-dom`. Continue source integrity checks, local link review and final strict validator gating.
+
