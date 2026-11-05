@@ -86,6 +86,12 @@ jobs:
       - name: Verify Inner Ring official sources, audits, fixtures and guides
         run: python3 scripts/validate_inner_ring.py
 
+      - name: Regression-test Inner Ring resource and ATM ZIP inspector
+        run: python3 -m unittest scripts.test_inner_ring_resources -v
+
+      - name: Inventory Inner Ring external references (offline)
+        run: python3 scripts/audit_inner_ring_resources.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
