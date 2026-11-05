@@ -34,6 +34,9 @@ jobs:
       - name: Validate Architecture Rust structure and local links
         run: python3 scripts/validate_architecture_structure.py
 
+      - name: Regression-test Architecture validation tools
+        run: python3 -m unittest scripts.test_architecture_validators -v
+
       - name: Inventory Architecture external reference links (offline)
         run: python3 scripts/audit_architecture_links.py
 
