@@ -75,3 +75,22 @@ Congrats for your first Bitcoin transaction!
 - Bitcoin core node [bitcoin.org](https://bitcoin.org/)
 - [Bitcoin for developers introduction](https://wbnns.github.io/bitcoin-dev-docs/examples/intro.html)
 - A Linux image with developer tools [cryptotux.org](https://cryptotux.org/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** send-transaction The purpose of this exercise is to create a simple Bitcoin transaction locally using the command line. As we use new tools this exercise is guided. Instructions - Install a
+- **Concepts:** transaction serialization and submission, input validation, integrity and safe testing.
+- **Tech stack:** Ethereum/EVM tools, Solidity or source-specified scripting language and node client as required by the original instructions.
+- **Prerequisites:** Blockchain accounts, hash functions and transactions; for token exercises, basic Solidity and contract deployment.
+- **Expected understanding:** Explain the data or contract interface, validate success and failure cases, verify results on a safe local/test network and satisfy the supplied audit criteria.
+- **Estimated difficulty:** Intermediate (subject to specification review).
+
+## Curated Learning Resources
+
+- [Ethereum transactions](https://ethereum.org/en/developers/docs/transactions/)
+- [Ethereum JSON-RPC](https://ethereum.org/en/developers/docs/apis/json-rpc/)
+- [Solidity documentation](https://docs.soliditylang.org/)
+
+Original exercise resources remain above.
