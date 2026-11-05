@@ -42,15 +42,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Original task focus:** Write a function that receives a string slice and prints each element of the slice in a seperate line. 
-- **Concepts:** Go integration tasks, command-line behavior, debugging and previously introduced algorithms as required.
-- **Tech stack:** Go, standard Go toolchain and terminal.
-- **Prerequisites:** Go foundations, functions, strings, arrays, input/output and algorithmic reasoning.
-- **Learning outcomes:** Match required behavior, explain error conditions and constraints, and test source examples and edge cases independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Beginner (editorial classification, not official).
+- **Tech stack:** Go and the Go toolchain, terminal, and only original-source-permitted packages.
+- **Skills and concepts:** Iterating over a `[]string`, printing text, preserving element order and emitting exactly one newline per element.
+- **Prerequisites:** `printstr`, `splitwhitespaces`, slice iteration and `for ... range`.
+- **Expected learning outcomes:** Print each string slice element on a separate line in its original order.
+- **Validation and edge cases:** Test empty, singleton and multi-element slices; preserve blank elements rather than treating them as an instruction to skip entries.
 
 ## Learning Resources
 
-- [Go documentation](https://go.dev/doc/)
-- [Go by Example](https://gobyexample.com/)
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
+- [Go Tour — Range](https://go.dev/tour/moretypes/16)
+- [Go specification — For statements](https://go.dev/ref/spec#For_statements)
