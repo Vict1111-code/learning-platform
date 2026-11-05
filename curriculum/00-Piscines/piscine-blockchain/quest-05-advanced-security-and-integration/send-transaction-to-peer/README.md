@@ -45,3 +45,21 @@ Congrats for your first real peer to peer Bitcoin transaction!
 - [faucet 1](https://kuttler.eu/en/bitcoin/btc/faucet/)
 - [faucet 2](https://bitcoinfaucet.uo1.net/)
 - [faucet 3](https://testnet-faucet.com/btc-testnet/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Focus and concepts:** peer-to-peer propagation, transactions and network reliability, correctness, safe state changes and boundary testing.
+- **Tech stack:** Blockchain client, smart contract or shell tooling specified in the original exercise.
+- **Prerequisites:** Accounts, transactions, cryptographic verification and smart contract fundamentals where applicable.
+- **Learning outcomes:** Explain the given domain rules, create the required behavior, validate success and failure paths, and justify any security assumptions under the original audit criteria.
+- **Estimated difficulty:** Intermediate–Advanced, provisional pending complete audit review.
+
+## Curated Learning Resources
+
+- [Ethereum development documentation](https://ethereum.org/en/developers/docs/)
+- [Solidity language reference](https://docs.soliditylang.org/en/latest/)
+- [OWASP Smart Contract Security](https://scs.owasp.org/)
+
+Original task requirements and resource links above are preserved.

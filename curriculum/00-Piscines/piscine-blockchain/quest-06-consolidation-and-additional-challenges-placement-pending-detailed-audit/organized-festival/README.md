@@ -17,3 +17,21 @@ The constructor function might save the address of the deployer of the contract 
 
 - [solidity docs: control structures](https://docs.soliditylang.org/en/v0.8.4/control-structures.html)
 - [solidity docs: Transaction properties](https://docs.soliditylang.org/en/v0.8.4/units-and-global-variables.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Focus and concepts:** multi-contract or event workflow organization, correctness, safe state changes and boundary testing.
+- **Tech stack:** Blockchain client, smart contract or shell tooling specified in the original exercise.
+- **Prerequisites:** Accounts, transactions, cryptographic verification and smart contract fundamentals where applicable.
+- **Learning outcomes:** Explain the given domain rules, create the required behavior, validate success and failure paths, and justify any security assumptions under the original audit criteria.
+- **Estimated difficulty:** Intermediate–Advanced, provisional pending complete audit review.
+
+## Curated Learning Resources
+
+- [Ethereum development documentation](https://ethereum.org/en/developers/docs/)
+- [Solidity language reference](https://docs.soliditylang.org/en/latest/)
+- [OWASP Smart Contract Security](https://scs.owasp.org/)
+
+Original task requirements and resource links above are preserved.
