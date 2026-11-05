@@ -50,7 +50,7 @@ Curated starting points for the eight reconstructed 01edu Piscines.
 - [Flutter UI widget catalog](https://docs.flutter.dev/ui/widgets) — widget behavior and composition.
 - [Flutter Samples — GitHub](https://github.com/flutter/samples) — maintained example applications.
 - [Flutter Codelabs — GitHub](https://github.com/flutter/codelabs) — code for hands-on workshops.
-- [Flutter Learning Resources](https://flutter.github.io/samples/) — workshops, videos and tutorials.
+- [Flutter Learning Resources](https://docs.flutter.dev/resources) — workshops, videos and tutorials.
 
 ## Blockchain and Crypto
 
