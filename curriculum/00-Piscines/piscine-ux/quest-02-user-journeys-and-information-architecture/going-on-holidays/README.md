@@ -244,3 +244,22 @@ Give another dimension to your user flow and turn it into a paper prototype (6 t
 **Quote:**
 
 Any design is like a joke …if you have to explain it, it’s bad.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Plan user journeys across a multi-step experience.
+- **Tools and tech stack:** Journey maps, information architecture and prototyping.
+- **Concepts to understand:** User flows, information architecture, friction points and service scenarios.
+- **Prerequisites:** Introductory visual communication and user-centered thinking; follow the specific requirements and deliverables above.
+- **Expected learning outcomes:** Complete the required research or design artifacts, explain why each decision serves the users, and evaluate work against the original audit criteria.
+- **Difficulty (estimated):** Beginner–Intermediate.
+
+## Curated Learning Resources
+
+- [Topic-specific guide](https://www.nngroup.com/articles/journey-mapping-101/)
+- [Nielsen Norman Group UX articles](https://www.nngroup.com/articles/)
+- [W3C WAI resources](https://www.w3.org/WAI/)
+
+Original assignment links and the audit remain preserved above.

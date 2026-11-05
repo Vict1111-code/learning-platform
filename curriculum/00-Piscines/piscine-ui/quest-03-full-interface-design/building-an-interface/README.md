@@ -183,3 +183,22 @@ Don't forget to:
 **Quote:**
 
 - "Interaction design focuses on the design of behavior of a person’s interaction with a digital interface. It is also concerned with satisfying the needs and desires of the people who will interact with a product or service.’ Alan Cooper, About Face: The Essentials of Interaction Design
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Applying research and UI rules to coherent multi-screen design deliverables.
+- **Tools and tech stack:** Figma, design system, prototypes.
+- **Concepts to understand:** Layout composition, consistency, responsive patterns, interactive states and feedback.
+- **Prerequisites:** Introductory visual communication and user-centered thinking; follow the specific requirements and deliverables above.
+- **Expected learning outcomes:** Complete the required research or design artifacts, explain why each decision serves the users, and evaluate work against the original audit criteria.
+- **Difficulty (estimated):** Intermediate–Advanced.
+
+## Curated Learning Resources
+
+- [Topic-specific guide](https://help.figma.com/)
+- [Nielsen Norman Group UX articles](https://www.nngroup.com/articles/)
+- [W3C WAI resources](https://www.w3.org/WAI/)
+
+Original assignment links and the audit remain preserved above.

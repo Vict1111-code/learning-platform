@@ -293,3 +293,22 @@ Then, define 3 KPIs (Key performance Indicators) that will help you measure the 
 **Quote:**
 
 "Every problem is an opportunity for design. By framing your challenge as a How Might We question, you’ll set yourself up for an innovative solution" IDEO
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Translate user context into research-backed experience requirements.
+- **Tools and tech stack:** Research artifacts and wireframing/prototyping tools.
+- **Concepts to understand:** Audience segmentation, user stories, ethical interviewing and user journeys.
+- **Prerequisites:** Introductory visual communication and user-centered thinking; follow the specific requirements and deliverables above.
+- **Expected learning outcomes:** Complete the required research or design artifacts, explain why each decision serves the users, and evaluate work against the original audit criteria.
+- **Difficulty (estimated):** Beginner–Intermediate.
+
+## Curated Learning Resources
+
+- [Topic-specific guide](https://www.nngroup.com/articles/user-interviews/)
+- [Nielsen Norman Group UX articles](https://www.nngroup.com/articles/)
+- [W3C WAI resources](https://www.w3.org/WAI/)
+
+Original assignment links and the audit remain preserved above.

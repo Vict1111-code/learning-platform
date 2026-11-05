@@ -296,3 +296,22 @@ Don't forget to:
 **Tips:**
 
 - Pay attention to the global aspect of the deliverables. They must be clear, simple and easy to read. You can get inspiration [canva](https://www.canva.com/) but don’t overload your design with too much details!
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Understand service workflows and stakeholder needs.
+- **Tools and tech stack:** Interviews, task analysis, personas, wireframing.
+- **Concepts to understand:** User goals, process mapping, friction identification and requirements.
+- **Prerequisites:** Introductory visual communication and user-centered thinking; follow the specific requirements and deliverables above.
+- **Expected learning outcomes:** Complete the required research or design artifacts, explain why each decision serves the users, and evaluate work against the original audit criteria.
+- **Difficulty (estimated):** Beginner–Intermediate.
+
+## Curated Learning Resources
+
+- [Topic-specific guide](https://www.nngroup.com/articles/task-analysis/)
+- [Nielsen Norman Group UX articles](https://www.nngroup.com/articles/)
+- [W3C WAI resources](https://www.w3.org/WAI/)
+
+Original assignment links and the audit remain preserved above.

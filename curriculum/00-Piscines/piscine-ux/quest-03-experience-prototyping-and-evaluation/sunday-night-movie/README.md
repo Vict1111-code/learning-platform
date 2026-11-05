@@ -167,3 +167,22 @@ Don't forget to:
 
 - This report will be handed on to the CEO. Pay attention to the details and make sure the document is clean and easy to use!
 - Pay attention to the global aspect of the deliverables. They must be clear, simple and easy to read. You can get inspiration [canva](https://www.canva.com/) but don’t overload your design with too much details!
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Develop, test and revise a user experience.
+- **Tools and tech stack:** User scenarios, sketches, prototypes and usability feedback.
+- **Concepts to understand:** Task flows, iterative prototyping and evidence-based decisions.
+- **Prerequisites:** Introductory visual communication and user-centered thinking; follow the specific requirements and deliverables above.
+- **Expected learning outcomes:** Complete the required research or design artifacts, explain why each decision serves the users, and evaluate work against the original audit criteria.
+- **Difficulty (estimated):** Beginner–Intermediate.
+
+## Curated Learning Resources
+
+- [Topic-specific guide](https://www.nngroup.com/articles/usability-testing-101/)
+- [Nielsen Norman Group UX articles](https://www.nngroup.com/articles/)
+- [W3C WAI resources](https://www.w3.org/WAI/)
+
+Original assignment links and the audit remain preserved above.

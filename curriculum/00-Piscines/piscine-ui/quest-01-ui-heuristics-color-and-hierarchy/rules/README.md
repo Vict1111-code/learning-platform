@@ -315,3 +315,22 @@ Don't forget to:
   - alignment.
   - consistent product pages (with identical frameworks).
   - etc.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** UI fundamentals; layout principles; design constraints; visual communication.
+- **Tools and tech stack:** Figma, interface design references and evaluation checklists.
+- **Concepts to understand:** Visual hierarchy, typography, alignment and design constraints.
+- **Prerequisites:** Introductory visual communication and user-centered thinking; follow the specific requirements and deliverables above.
+- **Expected learning outcomes:** Complete the required research or design artifacts, explain why each decision serves the users, and evaluate work against the original audit criteria.
+- **Difficulty (estimated):** Beginner–Intermediate.
+
+## Curated Learning Resources
+
+- [Topic-specific guide](https://m3.material.io/)
+- [Nielsen Norman Group UX articles](https://www.nngroup.com/articles/)
+- [W3C WAI resources](https://www.w3.org/WAI/)
+
+Original assignment links and the audit remain preserved above.
