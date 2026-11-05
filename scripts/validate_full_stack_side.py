@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-BASE = Path(__file__).resolve().parents[1] / "curriculum" / "04-Full Stack Side Branch"
+BASE = Path(__file__).resolve().parents[1] / "curriculum" / "08-Full-Stack-Side-Branch"
 SUBJECTS = {"mister-quiz", "netfix", "shop", "stock-exchange-sim"}
 BOUNDARY = b"\n---\n\n## Reconstruction learning guide"
 HEADINGS = ("Prerequisites", "Skills, Tech Stack & Concepts",
