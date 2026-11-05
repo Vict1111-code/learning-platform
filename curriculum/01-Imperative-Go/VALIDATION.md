@@ -44,6 +44,30 @@ The following six projects now have individualized **Skills, Tech Stack & Concep
 
 The original `audit/README.md` files were not edited.
 
+## ASCII Art Web and extensions — 2026-11-05
+
+| Subject | Official README | Official public peer audit | Learning guide |
+| --- | --- | --- | --- |
+| `ascii-art-web` | Exact text match before enrichment | Exact text match | Added |
+| `ascii-art-web/stylize` | Exact text match before enrichment | Exact text match | Added |
+| `ascii-art-web/export-file` | Exact text match before enrichment | Exact text match | Added |
+| `ascii-art-web/dockerize` | Exact text match before enrichment | Exact text match | Added |
+
+All eight original files were compared with their matching `01-edu/public@master/subjects/ascii-art-web[/extension]/` texts using direct full-string equality before changing any subject README. The four original peer audits were not edited.
+
+**Local source links:** In the original four README texts, the eleven relative Markdown references to their parent projects, three restored banners and shared `good-practices` resource all resolve to existing paths in the current repository Git tree. No source-relative link was altered. A directory named `templates/` is not present because the reconstructed material is the assignment specification, **not a submitted Go web application**; the requirement to create project HTML templates is part of the student's implementation task.
+
+**Behavioral contracts confirmed against audits:**
+
+- Base app: GET `/`, POST `/ascii-art`, HTML templates, original banner selection, exact renderer output, correct status codes and permitted Go packages.
+- Stylize: CSS, contrast/readability, responsive layout, consistent UI and user feedback.
+- Export: downloadable output and required `Content-Type`, `Content-Length` and `Content-Disposition` headers; downloaded data must match displayed output.
+- Dockerize: Dockerfile, image and running container, labels/metadata, runtime filesystem including templates/assets, and host-to-container port access.
+
+**Limitations:** This batch validated instructional source integrity, audit integrity and Markdown path existence only. No web server, Docker image, frontend or HTTP integration test was executed. External URL availability has not been exhaustively verified.
+
+**Enrichment progress:** `go-reloaded` (1) + `ascii-art` and extensions (6) + `ascii-art-web` and extensions (4) = **11 of 23** current Imperative project READMEs enriched.
+
 ## Not yet certified
 
 - [ ] Run a dedicated Imperative Go path validator (the current GitHub Actions workflow validates the Piscines).
@@ -52,9 +76,9 @@ The original `audit/README.md` files were not edited.
 - [ ] Validate each external API endpoint; in particular the historical Groupie Tracker Heroku API may be obsolete.
 - [ ] Review the actual audits (beyond byte identity), bonus requirements and core project contracts against learning objectives.
 - [ ] Reconcile the earlier 62-subject catalog with existing GitHub sources/Galaxy; find the real locations of any remaining projects.
-- [ ] Enrich remaining 16 subject READMEs (Go Reloaded and six ASCII Art subjects currently enriched: 7/23).
+- [ ] Enrich remaining 12 subject READMEs (Go Reloaded, six ASCII Art and four ASCII Art Web subjects currently enriched: 11/23).
 - [ ] Update `../AGENT.md` after each completed batch.
 
 ## Immediate next batch
 
-Review the four ASCII Art Web project files (`ascii-art-web` and its three extensions) and their audit requirements, validate local template/banner paths, and add task-specific skills, milestones and test guidance without changing the original text.
+Review the five Groupie Tracker project files (`ascii-art-web` and its three extensions) and their audit requirements, validate local template/banner paths, and add task-specific skills, milestones and test guidance without changing the original text.
