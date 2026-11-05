@@ -1,187 +1,145 @@
-# GO Piscine — Ordered Quest Roadmap
+# Go Piscine — Progressively Ordered Quests
 
-> **Proposed learning path:** the sequence below is intentional (NOT alphabetical). All exercises and audit questions remain source-authoritative. Quest grouping and difficulty estimates are editorial and subject to full content/audit verification.
+This is the recommended learning order, **not alphabetical**; grouping and difficulty are editorial until full exercise/audit verification. Original exercise instructions and audits remain intact.
 
-## Quest 01 — Tooling and first programs
+## [Quest 1 — Tooling and first programs](./quest-01-tooling-and-first-programs/README.md)
 
-**Entry skills:** Basic computer use and willingness to learn.  
-**Difficulty:** Foundation  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`introduction`](./quest-01-tooling-and-first-programs/introduction/README.md)
+2. [`to-git-or-not-to-git`](./quest-01-tooling-and-first-programs/to-git-or-not-to-git/README.md)
+3. [`who-are-you`](./quest-01-tooling-and-first-programs/who-are-you/README.md)
+4. [`now-get-to-work`](./quest-01-tooling-and-first-programs/now-get-to-work/README.md)
+5. [`make-it-better`](./quest-01-tooling-and-first-programs/make-it-better/README.md)
+6. [`pilot`](./quest-01-tooling-and-first-programs/pilot/README.md)
+7. [`cl-camp1`](./quest-01-tooling-and-first-programs/cl-camp1/README.md)
+8. [`cl-camp2`](./quest-01-tooling-and-first-programs/cl-camp2/README.md)
+9. [`cl-camp3`](./quest-01-tooling-and-first-programs/cl-camp3/README.md)
+10. [`cl-camp4`](./quest-01-tooling-and-first-programs/cl-camp4/README.md)
+11. [`cl-camp5`](./quest-01-tooling-and-first-programs/cl-camp5/README.md)
+12. [`cl-camp6`](./quest-01-tooling-and-first-programs/cl-camp6/README.md)
+13. [`cl-camp7`](./quest-01-tooling-and-first-programs/cl-camp7/README.md)
+14. [`cl-camp8`](./quest-01-tooling-and-first-programs/cl-camp8/README.md)
+15. [`printalphabet`](./quest-01-tooling-and-first-programs/printalphabet/README.md)
+16. [`printreversealphabet`](./quest-01-tooling-and-first-programs/printreversealphabet/README.md)
+17. [`printdigits`](./quest-01-tooling-and-first-programs/printdigits/README.md)
+18. [`printstr`](./quest-01-tooling-and-first-programs/printstr/README.md)
+19. [`printnbr`](./quest-01-tooling-and-first-programs/printnbr/README.md)
+20. [`printprogramname`](./quest-01-tooling-and-first-programs/printprogramname/README.md)
 
-1. [`introduction`](./introduction/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`to-git-or-not-to-git`](./to-git-or-not-to-git/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`who-are-you`](./who-are-you/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`now-get-to-work`](./now-get-to-work/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`make-it-better`](./make-it-better/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`pilot`](./pilot/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`cl-camp1`](./cl-camp1/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`cl-camp2`](./cl-camp2/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`cl-camp3`](./cl-camp3/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`cl-camp4`](./cl-camp4/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`cl-camp5`](./cl-camp5/README.md) — read its instructions, complete the exercise, and review its audit.
-12. [`cl-camp6`](./cl-camp6/README.md) — read its instructions, complete the exercise, and review its audit.
-13. [`cl-camp7`](./cl-camp7/README.md) — read its instructions, complete the exercise, and review its audit.
-14. [`cl-camp8`](./cl-camp8/README.md) — read its instructions, complete the exercise, and review its audit.
-15. [`printalphabet`](./printalphabet/README.md) — read its instructions, complete the exercise, and review its audit.
-16. [`printreversealphabet`](./printreversealphabet/README.md) — read its instructions, complete the exercise, and review its audit.
-17. [`printdigits`](./printdigits/README.md) — read its instructions, complete the exercise, and review its audit.
-18. [`printstr`](./printstr/README.md) — read its instructions, complete the exercise, and review its audit.
-19. [`printnbr`](./printnbr/README.md) — read its instructions, complete the exercise, and review its audit.
-20. [`printprogramname`](./printprogramname/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 2 — Expressions, functions and control flow](./quest-02-expressions-functions-and-control-flow/README.md)
 
-## Quest 02 — Expressions, functions and control flow
+1. [`isnegative`](./quest-02-expressions-functions-and-control-flow/isnegative/README.md)
+2. [`printcomb`](./quest-02-expressions-functions-and-control-flow/printcomb/README.md)
+3. [`printcomb2`](./quest-02-expressions-functions-and-control-flow/printcomb2/README.md)
+4. [`printcombn`](./quest-02-expressions-functions-and-control-flow/printcombn/README.md)
+5. [`point`](./quest-02-expressions-functions-and-control-flow/point/README.md)
+6. [`pointone`](./quest-02-expressions-functions-and-control-flow/pointone/README.md)
+7. [`ultimatepointone`](./quest-02-expressions-functions-and-control-flow/ultimatepointone/README.md)
+8. [`swap`](./quest-02-expressions-functions-and-control-flow/swap/README.md)
+9. [`divmod`](./quest-02-expressions-functions-and-control-flow/divmod/README.md)
+10. [`ultimatedivmod`](./quest-02-expressions-functions-and-control-flow/ultimatedivmod/README.md)
+11. [`boolean`](./quest-02-expressions-functions-and-control-flow/boolean/README.md)
+12. [`basicatoi`](./quest-02-expressions-functions-and-control-flow/basicatoi/README.md)
+13. [`basicatoi2`](./quest-02-expressions-functions-and-control-flow/basicatoi2/README.md)
+14. [`atoi`](./quest-02-expressions-functions-and-control-flow/atoi/README.md)
+15. [`iterativefactorial`](./quest-02-expressions-functions-and-control-flow/iterativefactorial/README.md)
+16. [`recursivefactorial`](./quest-02-expressions-functions-and-control-flow/recursivefactorial/README.md)
+17. [`iterativepower`](./quest-02-expressions-functions-and-control-flow/iterativepower/README.md)
+18. [`recursivepower`](./quest-02-expressions-functions-and-control-flow/recursivepower/README.md)
+19. [`sqrt`](./quest-02-expressions-functions-and-control-flow/sqrt/README.md)
+20. [`isprime`](./quest-02-expressions-functions-and-control-flow/isprime/README.md)
+21. [`findnextprime`](./quest-02-expressions-functions-and-control-flow/findnextprime/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Beginner  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 3 — Runes and strings](./quest-03-runes-and-strings/README.md)
 
-1. [`isnegative`](./isnegative/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`printcomb`](./printcomb/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`printcomb2`](./printcomb2/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`printcombn`](./printcombn/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`point`](./point/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`pointone`](./pointone/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`ultimatepointone`](./ultimatepointone/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`swap`](./swap/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`divmod`](./divmod/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`ultimatedivmod`](./ultimatedivmod/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`boolean`](./boolean/README.md) — read its instructions, complete the exercise, and review its audit.
-12. [`basicatoi`](./basicatoi/README.md) — read its instructions, complete the exercise, and review its audit.
-13. [`basicatoi2`](./basicatoi2/README.md) — read its instructions, complete the exercise, and review its audit.
-14. [`atoi`](./atoi/README.md) — read its instructions, complete the exercise, and review its audit.
-15. [`iterativefactorial`](./iterativefactorial/README.md) — read its instructions, complete the exercise, and review its audit.
-16. [`recursivefactorial`](./recursivefactorial/README.md) — read its instructions, complete the exercise, and review its audit.
-17. [`iterativepower`](./iterativepower/README.md) — read its instructions, complete the exercise, and review its audit.
-18. [`recursivepower`](./recursivepower/README.md) — read its instructions, complete the exercise, and review its audit.
-19. [`sqrt`](./sqrt/README.md) — read its instructions, complete the exercise, and review its audit.
-20. [`isprime`](./isprime/README.md) — read its instructions, complete the exercise, and review its audit.
-21. [`findnextprime`](./findnextprime/README.md) — read its instructions, complete the exercise, and review its audit.
+1. [`strlen`](./quest-03-runes-and-strings/strlen/README.md)
+2. [`firstrune`](./quest-03-runes-and-strings/firstrune/README.md)
+3. [`lastrune`](./quest-03-runes-and-strings/lastrune/README.md)
+4. [`nrune`](./quest-03-runes-and-strings/nrune/README.md)
+5. [`strrev`](./quest-03-runes-and-strings/strrev/README.md)
+6. [`compare`](./quest-03-runes-and-strings/compare/README.md)
+7. [`concat`](./quest-03-runes-and-strings/concat/README.md)
+8. [`isalpha`](./quest-03-runes-and-strings/isalpha/README.md)
+9. [`isnumeric`](./quest-03-runes-and-strings/isnumeric/README.md)
+10. [`islower`](./quest-03-runes-and-strings/islower/README.md)
+11. [`isupper`](./quest-03-runes-and-strings/isupper/README.md)
+12. [`isprintable`](./quest-03-runes-and-strings/isprintable/README.md)
+13. [`toupper`](./quest-03-runes-and-strings/toupper/README.md)
+14. [`tolower`](./quest-03-runes-and-strings/tolower/README.md)
+15. [`capitalize`](./quest-03-runes-and-strings/capitalize/README.md)
+16. [`index`](./quest-03-runes-and-strings/index/README.md)
+17. [`rot14`](./quest-03-runes-and-strings/rot14/README.md)
+18. [`splitwhitespaces`](./quest-03-runes-and-strings/splitwhitespaces/README.md)
+19. [`split`](./quest-03-runes-and-strings/split/README.md)
+20. [`basicjoin`](./quest-03-runes-and-strings/basicjoin/README.md)
+21. [`join`](./quest-03-runes-and-strings/join/README.md)
 
-## Quest 03 — Runes and strings
+## [Quest 4 — Slices and higher-order operations](./quest-04-slices-and-higher-order-operations/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`makerange`](./quest-04-slices-and-higher-order-operations/makerange/README.md)
+2. [`appendrange`](./quest-04-slices-and-higher-order-operations/appendrange/README.md)
+3. [`sortintegertable`](./quest-04-slices-and-higher-order-operations/sortintegertable/README.md)
+4. [`foreach`](./quest-04-slices-and-higher-order-operations/foreach/README.md)
+5. [`map`](./quest-04-slices-and-higher-order-operations/map/README.md)
+6. [`any`](./quest-04-slices-and-higher-order-operations/any/README.md)
+7. [`countif`](./quest-04-slices-and-higher-order-operations/countif/README.md)
+8. [`issorted`](./quest-04-slices-and-higher-order-operations/issorted/README.md)
+9. [`max`](./quest-04-slices-and-higher-order-operations/max/README.md)
+10. [`compact`](./quest-04-slices-and-higher-order-operations/compact/README.md)
+11. [`unmatch`](./quest-04-slices-and-higher-order-operations/unmatch/README.md)
 
-1. [`strlen`](./strlen/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`firstrune`](./firstrune/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`lastrune`](./lastrune/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`nrune`](./nrune/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`strrev`](./strrev/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`compare`](./compare/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`concat`](./concat/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`isalpha`](./isalpha/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`isnumeric`](./isnumeric/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`islower`](./islower/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`isupper`](./isupper/README.md) — read its instructions, complete the exercise, and review its audit.
-12. [`isprintable`](./isprintable/README.md) — read its instructions, complete the exercise, and review its audit.
-13. [`toupper`](./toupper/README.md) — read its instructions, complete the exercise, and review its audit.
-14. [`tolower`](./tolower/README.md) — read its instructions, complete the exercise, and review its audit.
-15. [`capitalize`](./capitalize/README.md) — read its instructions, complete the exercise, and review its audit.
-16. [`index`](./index/README.md) — read its instructions, complete the exercise, and review its audit.
-17. [`rot14`](./rot14/README.md) — read its instructions, complete the exercise, and review its audit.
-18. [`splitwhitespaces`](./splitwhitespaces/README.md) — read its instructions, complete the exercise, and review its audit.
-19. [`split`](./split/README.md) — read its instructions, complete the exercise, and review its audit.
-20. [`basicjoin`](./basicjoin/README.md) — read its instructions, complete the exercise, and review its audit.
-21. [`join`](./join/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 5 — Linked lists and trees](./quest-05-linked-lists-and-trees/README.md)
 
-## Quest 04 — Slices and higher-order operations
+1. [`listpushfront`](./quest-05-linked-lists-and-trees/listpushfront/README.md)
+2. [`listpushback`](./quest-05-linked-lists-and-trees/listpushback/README.md)
+3. [`listsize`](./quest-05-linked-lists-and-trees/listsize/README.md)
+4. [`listlast`](./quest-05-linked-lists-and-trees/listlast/README.md)
+5. [`listat`](./quest-05-linked-lists-and-trees/listat/README.md)
+6. [`listforeach`](./quest-05-linked-lists-and-trees/listforeach/README.md)
+7. [`listforeachif`](./quest-05-linked-lists-and-trees/listforeachif/README.md)
+8. [`listfind`](./quest-05-linked-lists-and-trees/listfind/README.md)
+9. [`listreverse`](./quest-05-linked-lists-and-trees/listreverse/README.md)
+10. [`listremoveif`](./quest-05-linked-lists-and-trees/listremoveif/README.md)
+11. [`listclear`](./quest-05-linked-lists-and-trees/listclear/README.md)
+12. [`listsort`](./quest-05-linked-lists-and-trees/listsort/README.md)
+13. [`listmerge`](./quest-05-linked-lists-and-trees/listmerge/README.md)
+14. [`sortedlistmerge`](./quest-05-linked-lists-and-trees/sortedlistmerge/README.md)
+15. [`sortlistinsert`](./quest-05-linked-lists-and-trees/sortlistinsert/README.md)
+16. [`btreeinsertdata`](./quest-05-linked-lists-and-trees/btreeinsertdata/README.md)
+17. [`btreeapplyinorder`](./quest-05-linked-lists-and-trees/btreeapplyinorder/README.md)
+18. [`btreeapplybylevel`](./quest-05-linked-lists-and-trees/btreeapplybylevel/README.md)
+19. [`btreelevelcount`](./quest-05-linked-lists-and-trees/btreelevelcount/README.md)
+20. [`btreemin`](./quest-05-linked-lists-and-trees/btreemin/README.md)
+21. [`btreemax`](./quest-05-linked-lists-and-trees/btreemax/README.md)
+22. [`btreeisbinary`](./quest-05-linked-lists-and-trees/btreeisbinary/README.md)
+23. [`btreetransplant`](./quest-05-linked-lists-and-trees/btreetransplant/README.md)
+24. [`btreedeletenode`](./quest-05-linked-lists-and-trees/btreedeletenode/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate–Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 6 — Algorithms and problem solving](./quest-06-algorithms-and-problem-solving/README.md)
 
-1. [`makerange`](./makerange/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`appendrange`](./appendrange/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`sortintegertable`](./sortintegertable/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`foreach`](./foreach/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`map`](./map/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`any`](./any/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`countif`](./countif/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`issorted`](./issorted/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`max`](./max/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`compact`](./compact/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`unmatch`](./unmatch/README.md) — read its instructions, complete the exercise, and review its audit.
+1. [`printnbrbase`](./quest-06-algorithms-and-problem-solving/printnbrbase/README.md)
+2. [`atoibase`](./quest-06-algorithms-and-problem-solving/atoibase/README.md)
+3. [`convertbase`](./quest-06-algorithms-and-problem-solving/convertbase/README.md)
+4. [`collatzcountdown`](./quest-06-algorithms-and-problem-solving/collatzcountdown/README.md)
+5. [`activebits`](./quest-06-algorithms-and-problem-solving/activebits/README.md)
+6. [`eightqueens`](./quest-06-algorithms-and-problem-solving/eightqueens/README.md)
+7. [`enigma`](./quest-06-algorithms-and-problem-solving/enigma/README.md)
+8. [`comcheck`](./quest-06-algorithms-and-problem-solving/comcheck/README.md)
+9. [`doop`](./quest-06-algorithms-and-problem-solving/doop/README.md)
 
-## Quest 05 — Linked lists and trees
+## [Quest 7 — Files, CLI and integration](./quest-07-files-cli-and-integration/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`printparams`](./quest-07-files-cli-and-integration/printparams/README.md)
+2. [`revparams`](./quest-07-files-cli-and-integration/revparams/README.md)
+3. [`sortparams`](./quest-07-files-cli-and-integration/sortparams/README.md)
+4. [`concatparams`](./quest-07-files-cli-and-integration/concatparams/README.md)
+5. [`cat`](./quest-07-files-cli-and-integration/cat/README.md)
+6. [`displayfile`](./quest-07-files-cli-and-integration/displayfile/README.md)
+7. [`ztail`](./quest-07-files-cli-and-integration/ztail/README.md)
+8. [`fixthemain`](./quest-07-files-cli-and-integration/fixthemain/README.md)
 
-1. [`listpushfront`](./listpushfront/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`listpushback`](./listpushback/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`listsize`](./listsize/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`listlast`](./listlast/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`listat`](./listat/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`listforeach`](./listforeach/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`listforeachif`](./listforeachif/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`listfind`](./listfind/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`listreverse`](./listreverse/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`listremoveif`](./listremoveif/README.md) — read its instructions, complete the exercise, and review its audit.
-11. [`listclear`](./listclear/README.md) — read its instructions, complete the exercise, and review its audit.
-12. [`listsort`](./listsort/README.md) — read its instructions, complete the exercise, and review its audit.
-13. [`listmerge`](./listmerge/README.md) — read its instructions, complete the exercise, and review its audit.
-14. [`sortedlistmerge`](./sortedlistmerge/README.md) — read its instructions, complete the exercise, and review its audit.
-15. [`sortlistinsert`](./sortlistinsert/README.md) — read its instructions, complete the exercise, and review its audit.
-16. [`btreeinsertdata`](./btreeinsertdata/README.md) — read its instructions, complete the exercise, and review its audit.
-17. [`btreeapplyinorder`](./btreeapplyinorder/README.md) — read its instructions, complete the exercise, and review its audit.
-18. [`btreeapplybylevel`](./btreeapplybylevel/README.md) — read its instructions, complete the exercise, and review its audit.
-19. [`btreelevelcount`](./btreelevelcount/README.md) — read its instructions, complete the exercise, and review its audit.
-20. [`btreemin`](./btreemin/README.md) — read its instructions, complete the exercise, and review its audit.
-21. [`btreemax`](./btreemax/README.md) — read its instructions, complete the exercise, and review its audit.
-22. [`btreeisbinary`](./btreeisbinary/README.md) — read its instructions, complete the exercise, and review its audit.
-23. [`btreetransplant`](./btreetransplant/README.md) — read its instructions, complete the exercise, and review its audit.
-24. [`btreedeletenode`](./btreedeletenode/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 8 — Consolidation and additional challenges (placement pending detailed audit)](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
 
-## Quest 06 — Algorithms and problem solving
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`printnbrbase`](./printnbrbase/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`atoibase`](./atoibase/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`convertbase`](./convertbase/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`collatzcountdown`](./collatzcountdown/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`activebits`](./activebits/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`eightqueens`](./eightqueens/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`enigma`](./enigma/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`comcheck`](./comcheck/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`doop`](./doop/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 07 — Files, CLI and integration
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`printparams`](./printparams/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`revparams`](./revparams/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`sortparams`](./sortparams/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`concatparams`](./concatparams/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`cat`](./cat/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`displayfile`](./displayfile/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`ztail`](./ztail/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`fixthemain`](./fixthemain/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 08 — Consolidation and additional challenges (placement pending detailed audit)
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`abort`](./abort/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`advancedsortwordarr`](./advancedsortwordarr/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`printwordstables`](./printwordstables/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`sortwordarr`](./sortwordarr/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Learning resources
-
-- [Go Tour](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-- [Effective Go](https://go.dev/doc/effective_go)
-
-## Verification notes
-
-The final group contains exercises not yet individually classified after reading their complete specifications. Do not interpret it as an official advanced tier. Some source folders (particularly UX/UI) contain several subtasks and AI includes an older archived copy.
+1. [`abort`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/abort/README.md)
+2. [`advancedsortwordarr`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/advancedsortwordarr/README.md)
+3. [`printwordstables`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/printwordstables/README.md)
+4. [`sortwordarr`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/sortwordarr/README.md)
