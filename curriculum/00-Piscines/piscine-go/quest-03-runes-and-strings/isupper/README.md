@@ -44,15 +44,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that returns true if the string passed as parameter contains only uppercase characters, otherwise, returns false .
-- **Core concepts:** basic algorithms, pure functions and parameter validation.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Beginner (editorial, not official).
+- **Tech stack:** Go, terminal, Go toolchain; only source-permitted packages.
+- **Skills and concepts:** Uppercase-character classification, loop predicates and early termination.
+- **Prerequisites:** `islower`, `isalpha`, string iteration and boolean expressions.
+- **Expected learning outcomes:** Return true only when all characters are uppercase, rejecting punctuation as shown by the sample.
+- **Validation and edge cases:** Check all-uppercase input, mixed case, digits, punctuation and empty strings; Unicode scope and empty-string behavior are not explicit in the statement.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
-- [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
+- [Go unicode.IsUpper](https://pkg.go.dev/unicode#IsUpper)
+- [Go rune literals](https://go.dev/ref/spec#Rune_literals)
