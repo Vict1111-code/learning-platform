@@ -131,3 +131,36 @@ Neither the actual Go services, SQLite migrations, two Docker images, Electron p
 
 Next enrich [Mini Framework](./mini-framework/README.md) and [Bomberman DOM](./bomberman-dom/README.md), then tighten guide coverage to strict **11/11**, validate all new local links, inventory remaining original assets and external resources, and reconcile Galaxy placement independently.
 
+## Final two subject guides and strict coverage gate — 2026-11-05
+
+**Coverage:** 11 of 11 source-confirmed Full Stack subject READMEs now have an original-preserving, individually written `## Reconstruction learning guide` containing six required headings. Previously reported 2/11, 5/11, 7/11 and 9/11 counts are historical batch checkpoints, not the current state.
+
+| Subject | Upstream original README SHA | Canonical audit SHA | Guide commit |
+| --- | --- | --- | --- |
+| [Mini Framework](./mini-framework/README.md) | `e32819932501cdb93dd178f230e575a98d819104` | `4d5c5c288bcc927c5b237235b89a4fd6fea42aca` | `4b31f6a` |
+| [Bomberman DOM](./bomberman-dom/README.md) | `28b6f037d9cb7d51e3a7db67e5e36cb7548bedcb` | `f823573ee5f7fe2a234c2fd6aaab951a2fc1af95` | `bc5f5e1` |
+
+The original statement prefix of both new guides was compared directly against `01-edu/public@master`; **both exact text matches**. Both have exactly one editorial boundary and all six required heading names. Source statement/audit bytes remain unmodified.
+
+### Preserved source-specific requirements
+
+- **Mini Framework:** Build the DOM abstraction, router, state and event handling *from scratch* without a competing high-level framework; produce explanatory Markdown docs and a TodoMVC example matching visible controls **and underlying classes/IDs**. Source audit tests adding, toggling, deleting, double-click editing, active/completed filtering, clear completed, remaining counter and route URL changes. Virtual DOM, data binding and templating are possible design alternatives—not three simultaneous requirements.
+- **Bomberman DOM:** **Explicitly depends on the learner-built Mini Framework**, with Make Your Game's 60-FPS/DOM performance principles and a real-time WebSocket lobby/chat. No Canvas/WebGL or another framework. Must handle two-to-four players, nicknames, waiting room, ten-second countdown, three lives, fixed map, walls/destructible blocks, explosions and **three mandatory power-ups** (Bombs, Flames, Speed).
+- **Count/timer discrepancy:** Bomberman instructions say “more than 2 players” waiting for 20 seconds, while the canonical **audit explicitly starts the ten-second countdown with two players after 20 seconds**. The guide documents this difference and favors testing the explicit two-player audit case; it does **not** rewrite the historical source. Four players start the ten-second countdown immediately on the fourth arrival.
+- **Bonus boundary:** Co-op AI, extra power-ups, ghost mechanics and team mode are bonus only. Existing historical `../good-practices/README.md` link is not valid in the reconstructed location; editorial guidance directs learners to the official page without modifying the original.
+
+### Quality-gate enforcement
+
+- `scripts/validate_full_stack_structure.py` now **fails** if any of the 11 subject folders lacks exactly one separately marked guide. The six required sections, missing new editorial local links, nav files and pinned assets remain hard failures, while historical source/audit link failures are warnings.
+- `scripts/test_full_stack_validators.py` adds **11 isolated synthetic regression tests**: clean roster, absent guide, duplicate guide, missing section, broken editorial link, preserved historical-link warning, original statement alteration, allowed editorial change, canonical audit alteration, missing source asset and fenced-code link examples.
+- `.github/workflows/validate-curriculum.yml` runs the new regression suite before its Full Stack source/structure gates. **Writing tests and wiring them to CI is not a passing test result.** An authenticated GitHub Actions run and full live URL audit are still outstanding.
+
+### Remaining acceptance checks before certifying Full Stack
+
+1. Inspect the current feature-branch Actions run, execute source-hash/structure/regression scripts in a full checkout and resolve any actual failures.
+2. Perform an exhaustive local-link and external URL audit, verify original source asset inventory beyond `make-your-game/resources/59fps.jpeg` and mark obsolete official links explicitly without editing historic originals.
+3. Complete exercise-by-exercise semantic/peer-audit comparison beyond documented guide presence and reconcile the historical **29** planning count with a source-backed named Galaxy list. The verified current Full Stack directory contains **11** statements, not 29.
+4. Review any ordering constraints in the authoritative Galaxy before claiming the six editorial quests represent official unlock order.
+
+No Go/JS learner projects, Docker containers, Electron packages or game runtime tests have been implemented or certified by the curriculum-documentation work.
+
