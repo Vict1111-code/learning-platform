@@ -43,7 +43,7 @@ The [QUESTS.md](./QUESTS.md) roadmap contains six editorial quests: GraphQL data
 - [GraphQL](./graphql/README.md): prerequisites; GraphQL query variants; username/email authentication; four UI sections including two SVG charts; hosting; data validation against GraphiQL; placeholder and historical-link caveats.
 - [Make Your Game](./make-your-game/README.md): key-held movement; DOM and `requestAnimationFrame`; frame profiling; scoring, lives, pause/reset; exact source-versus-audit frame-rate nuance; valid asset and historical good-practices caveats.
 
-**Coverage:** **2/11** individual source-confirmed subjects enriched, **9** still pending.
+**Coverage as of the first batch:** **2/11** individual source-confirmed subjects enriched; superseded by the Make Your Game extensions batch below.
 
 ## Automated quality gates
 
@@ -60,3 +60,25 @@ The [QUESTS.md](./QUESTS.md) roadmap contains six editorial quests: GraphQL data
 5. Extend validators with regression tests and stricter all-guide coverage after all eleven subjects are enriched; update `curriculum/AGENT.md` after every batch.
 
 No learner project solutions or runtime deployments are being claimed as part of these documentation changes.
+
+## Make Your Game extensions — 2026-11-05
+
+Three additional original statement/audit pairs were checked directly against official `01-edu/public@master` and enriched with source-specific prerequisites, skills, milestones, independent checks and resources. **3/3 original README prefixes exactly match** the official texts after enrichment; original peer audits were not edited. This brings track enrichment to **5/11**, with **six subject guides remaining**.
+
+| Project | Official statement blob SHA | Official audit blob SHA | Verified guidance |
+| --- | --- | --- | --- |
+| [Different Maps](./make-your-game/different-maps/README.md) | `34dca583e963e3e40d4bb6dbbfc5f8a806639881` | `33ba3682a9f8558b2c6c40c3dc57187f67eec70d` | Custom engine, >=3 unique maps, grouped tileset, DOM-only implementation, map/grid consistency, browser FPS |
+| [History](./make-your-game/history/README.md) | `3e363f39f894fbbef82af9c131cf6a78d067cb82` | `638da37d512ba6530522348a6e7509fbc69d126d` | Story intro before gameplay, development at score waypoint, conclusion on victory/defeat, reset and DOM performance |
+| [Score Handling](./make-your-game/score-handling/README.md) | `3b4d407d8ca7110194aab6fc297c1509ed6495b2` | `84c4936a0e115d82049672cfb7aec64463ad39a5` | Standard-library-only Go JSON HTTP API, GET/POST, five-entry ranking/pages, score/time, position percentile, API tests |
+
+### Exact source-versus-audit and example caveats
+
+- **Different Maps historical sample:** the example declares `columns: 5` and `rows: 5` but includes **30 tile entries**, not 25. The sample's arrow function references `this.tiles` though arrow `this` does not provide a reliable receiver for that object. The source was preserved; the guide explains dimension and lookup validation.
+- **History:** required progression is a narrative introduction, a score-triggered development event and a conclusion on either win or loss. Different conclusions for victory versus defeat are *bonus*, not required. Story overlays should not compromise the base project's DOM-only and performance requirements.
+- **Score Handling:** the **subject explicitly restricts Go packages to the standard library**, whereas the original peer audit permits “standard packages and Gorilla.” The guide recommends following the *stricter subject constraint* unless authorized assessors clarify. The backend must be in Go regardless of track label. The example JSON's `....` is illustrative and invalid as executable JSON; the rank-percentile display is an example, not a defined formula.
+- **Source links:** each extension's `../README.md` parent link is valid in the reconstructed directory. Audit documents retain their original historical `../../../good-practices/README.md` links, which may not resolve after relocation and should remain unchanged; local-check warnings must distinguish source links from new editorial links.
+- **Independent comparison:** original text prefixes and all six required reconstructed-guide headings were verified on the feature branch for all three projects. This is **not** proof of a full CI pass, runtime game performance, API operation or exhaustive external HTTP link availability.
+
+### Next implementation
+
+Enrich `real-time-forum` and its `typing-in-progress` extension from their official audits. Audit the historic cross-track Go Forum dependency and named WebSocket/SQLite resources. Then proceed to `social-network`, Electron, `mini-framework` and `bomberman-dom`. Run Full Stack source and structural validators in Actions and update `curriculum/AGENT.md` with each batch.
