@@ -28,6 +28,9 @@ jobs:
       - name: Inventory Imperative Go learner-facing external resource URLs
         run: python3 scripts/audit_imperative_links.py
 
+      - name: Verify original Architecture Rust source and audits
+        run: python3 scripts/validate_architecture_sources.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
