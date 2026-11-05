@@ -11,6 +11,8 @@ import zipfile
 
 from scripts import audit_algorithm_resources as audit
 
+CONFIGURED_BASE = audit.BASE
+
 
 class AlgorithmResourceTests(unittest.TestCase):
     def setUp(self):
@@ -34,7 +36,7 @@ class AlgorithmResourceTests(unittest.TestCase):
 
     def test_live_configuration_points_at_algorithm(self):
         self.assertEqual(
-            audit.ROOT / "curriculum" / "04-Algorithm",
+            CONFIGURED_BASE,
             Path(audit.__file__).resolve().parents[1] / "curriculum" / "04-Algorithm"
         )
 
