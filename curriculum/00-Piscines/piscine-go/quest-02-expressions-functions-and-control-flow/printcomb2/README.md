@@ -44,15 +44,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** Write a function that prints in ascending order and on a single line: all possible combinations of two different two-digit numbers. These combinations are separated by a comma and a space. 
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, terminal, and source-permitted character output library.
+- **Skills and concepts:** Two-digit formatting with leading zeros, pairwise comparisons, nested iteration and strict ordered pairing.
+- **Prerequisites:** `printcomb`, integer comparisons, loops, characters and string/output formatting.
+- **Expected learning outcomes:** Print all ordered pairs of distinct two-digit numbers where the first is smaller, beginning `00 01` and ending `98 99`.
+- **Validation and edge cases:** Verify zero padding, no duplicated/reversed pairs, the first/last pair and exact comma-space separators.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Go by Example — For loops](https://gobyexample.com/for)
+- [Go specification — Comparison operators](https://go.dev/ref/spec#Comparison_operators)
+- [01edu z01 character output](https://github.com/01-edu/z01)
