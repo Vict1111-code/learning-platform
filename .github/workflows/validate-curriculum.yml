@@ -18,3 +18,7 @@ jobs:
           python-version: '3.12'
       - name: Check quest ordering and navigation
         run: python3 scripts/validate_curriculum.py
+
+      - name: Report Piscine README coverage and local-link findings
+        run: |
+          python3 tools/validate_piscines.py | python3 -c 'import json,sys; d=json.load(sys.stdin); print("quests:",d["total_quests"], "exercises:",d["total_exercises"], "enriched:",d["total_enriched"]); print("broken local links:",len(d["broken_local_links"])); print("warnings:",len(d["warnings"])); [print("LINK:",v) for v in d["broken_local_links"][:20]]; [print("WARN:",v) for v in d["warnings"][:20]]'
