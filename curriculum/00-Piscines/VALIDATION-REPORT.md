@@ -22,6 +22,29 @@ Checks compared each original exercise directory with its location in a quest fo
 
 All **449** internal Markdown links in eight Piscine `QUESTS.md` indexes resolved to files in the branch in the spot check.
 
+## Go Piscine verification pass — 2026-11-05
+
+This pass used the connected GitHub repository on `feat/piscine-progressive-quests` (remote file fetches), **not** a local checkout or execution of the Python validator.
+
+| Remote check | Result | Scope / limitation |
+| --- | --- | --- |
+| Quest guides retrievable | 8 / 8 | All eight Go quest `README.md` files |
+| Exercise names in guides | 118 | 118 distinct exercise names in the eight guides |
+| Main `QUESTS.md` sequence matches quest guides | 8 / 8 | After fixing Quest 06 links and synchronizing the index |
+| Individual exercise READMEs retrieved | 118 / 118 | All 118 paths from the Go quest indexes |
+| Original `### Instructions` section present | 118 / 118 | Presence verified, **not** byte-for-byte comparison with the original source |
+| Skills, Tech Stack & Concepts present | 118 / 118 | Section presence, **not** a certification of semantic correctness |
+| Learning Resources present | 118 / 118 | Section presence, **not** an external URL availability check |
+| Simple Markdown relative links in exercise READMEs | None detected | Only `./` and `../` Markdown link syntax scanned; this does not cover every asset reference or HTML |
+
+**Corrections made during this verification:**
+
+- Quest 06 had all nine exercise links written without backticks around exercise names, so the existing `EXERCISE` validator regex did not recognize them; the guide links were corrected.
+- Quest 06 index order was aligned with its prerequisite-based guide: `enigma`, `comcheck`, `doop`, then `eightqueens` as the recursive capstone.
+- Generic Unicode/rune objectives mistakenly appeared in `printcomb`, `printcomb2` and `printcombn`; these have been replaced with the actual digit-combination, ordering and formatting objectives.
+
+**Outstanding:** no execution of `python3 scripts/validate_curriculum.py` has been confirmed on the complete feature-branch checkout; file and audit blob integrity against the original tree has not been rechecked after the latest documentation edits. End-to-end external-link validation, source assets and final semantic prerequisites are also pending. The previous 403-folder/602-blob/60-audit counts remain earlier structural baseline checks, not new checks performed during this pass.
+
 ## Content-quality findings
 
 - Initial generic Go learning annotations incorrectly described Bash, Git, JSON and filesystem exercises as Go syntax or algorithm problems. Source-specific corrections were committed for `introduction`, `to-git-or-not-to-git`, `who-are-you`, `now-get-to-work`, `make-it-better` and `pilot`.
