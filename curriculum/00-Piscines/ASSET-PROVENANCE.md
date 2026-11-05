@@ -31,6 +31,12 @@ The following blobs were restored byte-for-byte from the indicated locations in 
 - `piscine-flutter/quest-02-flutter-widgets-and-layout/movie-list/movies.json` — an explicitly **synthetic demonstration fixture** with four records, supplied because no verified official movie dataset could be located. Demo ratings and descriptions are illustrative, not authoritative. The exercise README states this limitation.
 - `piscine-js/quest-08-applied-algorithms-and-capstones/filler/audit/README.md` — its missing relative good-practices reference now points to the [verified official 01edu document](https://github.com/01-edu/public/blob/master/subjects/good-practices/README.md).
 
+## Git blob SHA re-verification — 2026-11-05
+
+Compared the complete Git tree on `Vict1111-code/Branch-AI@master` (tree `97c1d1b7030d2e7057d938d4e6ecc8e40fd764fa`) with `Vict1111-code/learning-platform@feat/piscine-progressive-quests` (commit `1d15d34148f4351be7c3665d83a2cb29bebedebb`). Both recursive tree responses were complete (`truncated: false`). **All nine** source-to-reconstructed pairs in the original-assets table above had matching Git blob SHA values (9/9).
+
+This validates byte-for-byte identity for those nine specifically enumerated assets. It does not attest to other files or guarantee that public replacements and synthetic demonstration fixtures match original course data.
+
 ## Validation limitations
 
 Passing structural/link CI confirms that documented local targets exist; it **does not** establish that third-party samples are interchangeable with the original assessments, that all external links are live, or that every historical exercise and audit is semantically correct. Source reconciliation and placement checks remain separate tasks.
