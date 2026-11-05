@@ -70,15 +70,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task requirements in focus:** Write a function ListClear that deletes all nodes from a linked list l . - Tip: assign the list's pointer to nil .
-- **Core concepts:** linked-list traversal, node mutation, ownership and pointer safety.
-- **Tech stack:** Go, structs, pointers and functions, terminal.
-- **Prerequisites:** Struct types, pointers, recursion, loops, data structure invariants.
-- **Expected learning:** Preserve valid links and ordering in a structure, implement the requested traversal or mutation, test empty and one-node cases and explain time/space complexity.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial classification).
+- **Tech stack:** Go, Go compiler and terminal; follow the original exercise restrictions.
+- **Skills and concepts:** Clearing linked-list references, head/tail invariants and garbage collection reachability.
+- **Prerequisites:** `listpushback`, `nil` pointers and the `List` structure.
+- **Expected learning outcomes:** Leave the list empty and safe for subsequent insertions.
+- **Validation and edge cases:** Test clearing empty and populated lists, then inserting again.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go methods and interfaces](https://go.dev/tour/methods/1)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go specification — Struct types](https://go.dev/ref/spec#Struct_types)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
