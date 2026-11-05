@@ -12,15 +12,15 @@ Represent and convert numbers between bases; reason about iterative sequences, b
 
 ## Recommended exercise sequence
 
-1. [printnbrbase](./printnbrbase/README.md) — Validate bases and print signed numbers
-2. [atoibase](./atoibase/README.md) — Parse unsigned values in a custom base
-3. [convertbase](./convertbase/README.md) — Combine radix parsing and conversion
-4. [collatzcountdown](./collatzcountdown/README.md) — Iterate a mathematical sequence and count steps
-5. [activebits](./activebits/README.md) — Inspect bits and count set positions
-6. [enigma](./enigma/README.md) — Reinforce nested pointer operations
-7. [comcheck](./comcheck/README.md) — Match exact command-line arguments
-8. [doop](./doop/README.md) — Handle CLI arithmetic, invalid input and overflow
-9. [eightqueens](./eightqueens/README.md) — Solve a recursive backtracking capstone
+1. [`printnbrbase`](./printnbrbase/README.md) — Validate bases and print signed numbers
+2. [`atoibase`](./atoibase/README.md) — Parse unsigned values in a custom base
+3. [`convertbase`](./convertbase/README.md) — Combine radix parsing and conversion
+4. [`collatzcountdown`](./collatzcountdown/README.md) — Iterate a mathematical sequence and count steps
+5. [`activebits`](./activebits/README.md) — Inspect bits and count set positions
+6. [`enigma`](./enigma/README.md) — Reinforce nested pointer operations
+7. [`comcheck`](./comcheck/README.md) — Match exact command-line arguments
+8. [`doop`](./doop/README.md) — Handle CLI arithmetic, invalid input and overflow
+9. [`eightqueens`](./eightqueens/README.md) — Solve a recursive backtracking capstone
 
 ## Placement and specification notes
 
