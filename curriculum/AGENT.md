@@ -117,7 +117,7 @@ Read these before changing structure or reporting a completed audit:
 
 ### ACTIVE — Imperative (Go) path reconstruction started 2026-11-05
 
-- [x] Inspect actual `curriculum/01-Imperative-Go` directory. It contains **six base projects and 17 nested extensions = 23 source projects**. The earlier planned count of 62 remains an unresolved **39-subject inventory gap**; do not invent or report those subjects as imported.
+- [x] Inspect actual `curriculum/01-Imperative-Go` directory. It contains **six base projects and 17 nested extensions = 23 source projects**. The earlier 62-subject planning figure does **not** establish 39 named missing subjects; the historical root README reports 61 **files**, not 61 subjects. See `01-Imperative-Go/CATALOG-RECONCILIATION.md`.
 - [x] Create [`01-Imperative-Go/QUESTS.md`](./01-Imperative-Go/QUESTS.md), organizing the 23 verified projects into six conceptual quests **without physically moving** their directories or breaking inherited links.
 - [x] Compare six base project original READMEs (`go-reloaded`, `ascii-art`, `ascii-art-web`, `groupie-tracker`, `lem-in`, `forum`) to `01-edu/public@master`: six exact original-text matches before editorial enrichment.
 - [x] Restore official shared `01-Imperative-Go/good-practices/README.md` to satisfy existing source-relative references; treat as resource, not new exercise.
@@ -131,8 +131,9 @@ Read these before changing structure or reporting a completed audit:
 - [x] Enrich `forum` and all five extensions after exact comparison of six original statements and six public audits (**12/12 matches**); verify 12 original relative links.
 - [x] Enrich all **23/23 currently located Imperative Go projects**. This is not the same as certifying the proposed 62-subject catalog.
 - [x] Add `scripts/validate_imperative_go.py` and call it in the curriculum GitHub Actions workflow; the new validator passed on [run 41962473373](https://github.com/Vict1111-code/learning-platform/actions/runs/41962473373) (commit `f44343e`) after normalizing the Go Reloaded guide heading.
-- [ ] Reconcile the historical 62-subject plan, external links, semantics/audits and source asset fidelity; no production solutions have been run.
-- [ ] Reconcile earlier 62-path count against authoritative source/catalog/Galaxy; identify which 39 are actually in another path, missing, renamed, or optional before adding folders.
+- [x] Reconcile the 6 parent/17 extension/23 subject breakdown against legacy file counts and record the ambiguous 62 planning figure. See `01-Imperative-Go/CATALOG-RECONCILIATION.md`.
+- [ ] Verify remaining external links, assessment semantics, original assets and the authoritative **named** Galaxy placement; no production learner solutions have been executed.
+- [ ] Obtain an authoritative **named** Galaxy map/export if the proposed 62-subject number must be verified. Do not assume 39 missing subjects from the unsupported arithmetic.
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
 
@@ -165,6 +166,21 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Imperative Go catalog and legacy file count reconciliation
+- **Verified:** The source repository root README labels Imperative Go **6 Projects | 61 Files**, not 61 projects/exercises. The current reconstructed tree contains exactly **23 subjects** (six main projects + 17 extensions); 23 canonical project READMEs and 23 canonical `audit/README.md` files. Both Git trees (`learning-platform` and `01edu_public`) were fetched, and the present Imperative directory was enumerated.
+- **File-count breakdown:** The current path has **68 tracked files** (23 subject READMEs, 23 canonical audits, 11 legacy `audit.md`, two example README corpora, two example PNGs, three restored ASCII banner TXT files, one shared good-practices reference and three top-level editorial/index MDs). Removing six reconstruction additions yields **62 preexisting/legacy-category files including INDEX.md**, close to the old root table's reported 61 files. This **does not prove** the user's earlier `62` planning count was a file count; no authoritative named 62-subject list has been found.
+- **Audit variants:** Compared all 11 legacy `audit.md` files against corresponding canonical `audit/README.md` files. **0/11 exact matches**, even after trimming or whitespace normalization. The `forum/image-upload` legacy version contains a specific linked image test whereas the canonical source uses a generic >20-MB image. Preserve both; do not automatically delete duplicates or overwrite verified official audit text.
+- **Changes:** Created `01-Imperative-Go/CATALOG-RECONCILIATION.md`; clarified counts in `INDEX.md`, `QUESTS.md`, `VALIDATION.md` and root `README.md` without rewriting the historical table. Updated this AGENT handoff.
+- **Prior commits:** `aa1ea3c` catalog evidence, `a25f94a` index, `c41fee0` quest guide, `2dbd764` audit comparison, `fe6e6b4` validation notes, `3834cb6` root clarification. CI for latest AGENT commit remains to be checked.
+- **Current interpretation:** **23/23 imported subject guides enriched**, not a verified 23/62 completion rate. The supposed 39-gap is **unsubstantiated** until 39 actual subject names are provided by an authoritative Galaxy catalog.
+- **Next:** automate original-source text preservation and asset provenance tests for the 23 paths; systematically verify current learner-facing URLs, with focus on Groupie Tracker API; finish audit variant provenance and final placement validation.
+
+
+
+**Count supersession note (2026-11-05):** Older log entries below mentioning “39 missing subjects” were hypotheses based on subtracting 23 from a planning figure of 62. The catalog reconciliation above **does not support any list of 39 missing named subjects**. The historical root project table instead labels its count of 61 as **files**, not subjects. Preserve earlier log entries as history, but use the reconciled interpretation in current actions.
+
+
 
 ### 2026-11-05 — Forum six-subject enrichment and dedicated Imperative CI
 - **Source integrity:** Original Forum project plus `authentication`, `image-upload`, `moderation`, `advanced-features`, `security` READMEs and their six public peer audits were fetched from `01-edu/public@master`. All **12/12 full-text matches** before editing. All **12 original relative Markdown links** resolve. Audits and original task text were left intact.
