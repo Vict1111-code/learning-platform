@@ -49,15 +49,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that behaves like the Index function.
-- **Core concepts:** basic algorithms, pure functions and parameter validation.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, terminal, Go toolchain; only source-permitted packages.
+- **Skills and concepts:** Substring searching, byte offsets, substring matching and not-found sentinel `-1`.
+- **Prerequisites:** `compare`, string indexing, loops and equality tests.
+- **Expected learning outcomes:** Match the behavior of `strings.Index`, returning the byte index of the first occurrence of the searched substring or -1.
+- **Validation and edge cases:** Test first, middle and missing matches, empty needle and UTF-8 text; byte offsets, not rune positions, match the referenced API.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
+- [strings.Index reference](https://pkg.go.dev/strings#Index)
 - [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
