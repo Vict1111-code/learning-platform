@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "curriculum" / "00-Piscines"
 TRACKS = ("go", "js", "rust", "ai", "flutter", "blockchain", "ui", "ux")
-LINK = re.compile(r"\]\((\./[^)#?]+)(?:#[^)]*)?\)")
+LINK = re.compile(r"\]\((\.\.?/[^)#?]+)(?:#[^)]*)?\)")
 EXERCISE = re.compile(r"^\d+\. \[`([^`]+)`\]\((\./[^)]+/README\.md)\)", re.M)
 
 
@@ -44,11 +44,18 @@ def main():
                 for heading in ("Skills, Tech Stack & Concepts", "Learning Resources"):
                     if heading not in body:
                         warnings.append(f"{md}: missing {heading}")
+                for href in LINK.findall(body):
+                    if not (md.parent / href).resolve().exists():
+                        issues.append(f"{md}: broken exercise-local link {href}")
             for md in (guide,):
                 for href in LINK.findall(md.read_text()):
                     if not (md.parent / href).resolve().exists():
                         issues.append(f"{md}: broken navigation link {href}")
-        for href in LINK.findall(index.read_text()):
+        index_body = index.read_text()
+        indexed_names = [name for name, _ in EXERCISE.findall(index_body)]
+        if indexed_names != all_names:
+            issues.append(f"{track}: QUESTS.md order/coverage differs from quest guides")
+        for href in LINK.findall(index_body):
             if not (index.parent / href).resolve().exists():
                 issues.append(f"{index}: broken link {href}")
         for name, n in Counter(all_names).items():
