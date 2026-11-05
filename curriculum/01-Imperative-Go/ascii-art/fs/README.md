@@ -61,3 +61,28 @@ This project will help you learn about :
 
 - The Go file system(**fs**) API
 - Data manipulation
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and [audit](./audit/README.md) remain intact, with no replacement of assessment requirements.
+
+### Skills, Tech Stack & Concepts
+
+- **Difficulty:** Beginner–Intermediate (editorial).
+- **Tech stack:** Go, source-permitted packages, Git and terminal.
+- **Prerequisites:** Base ASCII renderer, banner format and command-line parsing.
+- **Concepts:** Select from `standard`, `shadow` and `thinkertoy` banners, validate positional arguments and reuse the base renderer.
+
+### Implementation milestones and validation
+
+Separate banner loading and text rendering; select templates; validate unknown names and usage contract.
+
+**Independent test cases:** Three templates, empty input, newlines, invalid/missing banner and excess arguments. Compare against original examples and audit questions; avoid hardcoded example output.
+
+### Learning Resources
+
+- [Go os.Args](https://pkg.go.dev/os#Args)
+- [Go fs package](https://pkg.go.dev/io/fs)
+- [Official good practices](../../good-practices/README.md)
