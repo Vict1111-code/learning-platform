@@ -70,7 +70,7 @@ def main() -> int:
         validate_links(readme, original, errors, warnings, historic=True)
         validate_links(readme, editorial, errors, warnings)
         validate_links(audit, audit.read_text(encoding="utf-8"), errors, warnings, historic=True)
-    for name in ("INDEX.md", "QUESTS.md", "VALIDATION.md"):
+    for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
         path = BASE / name
         if not path.is_file():
             errors.append(f"missing navigation/report {name}")
