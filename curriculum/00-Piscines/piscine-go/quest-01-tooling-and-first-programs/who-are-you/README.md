@@ -1,3 +1,31 @@
+# Who Are You? — Public JSON Investigation
+
+> **GitHub-independent adaptation:** The original exercise references a private course URL. Use the public source specified here. Original 01edu instructions are preserved below for comparison.
+
+## Adapted instructions
+
+1. Use `curl` and `jq` to query the open-source [Superhero API](https://github.com/akabab/superhero-api) dataset.
+2. Retrieve the complete JSON array from `https://akabab.github.io/superhero-api/api/all.json`, or download it once and then work locally.
+3. Create `who-are-you.sh` that selects the object with numeric `id` equal to `70` and prints only its `name`.
+4. The verified public record at [ID 70](https://github.com/akabab/superhero-api/blob/master/api/id/70.json) has the name `Batman`.
+
+## Expected output
+
+```console
+$ bash who-are-you.sh | cat -e
+"Batman"$
+```
+
+**Important:** The original example displays a quoted JSON string (`"name"`). Keep quotes when printing the selected value, unlike the earlier `to-git-or-not-to-git` adaptation that requests raw text. Learners should understand the difference between jq JSON output and raw output.
+
+## Validation
+
+Check the script using `bash -n who-are-you.sh`. Verify the original output format, stage the script, commit, and push to your GitHub repository. This is independent learning guidance, not an official 01edu grader.
+
+---
+
+## Historical source — Original 01edu instructions (unaltered)
+
 ## who-are-you
 
 ### Instructions
