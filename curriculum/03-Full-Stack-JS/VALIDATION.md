@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-05  
 **Working branch:** `feat/piscine-progressive-quests`  
-**Status:** First implementation batch; source preservation and structure checks committed, comprehensive semantic and runtime checks pending.
+**Status:** All 11 original-preserving subject guides completed; strict source/structure/roster gates committed. Final authenticated CI and live link verification remain pending.
 
 ## Verified inventory
 
@@ -48,18 +48,17 @@ The [QUESTS.md](./QUESTS.md) roadmap contains six editorial quests: GraphQL data
 ## Automated quality gates
 
 - `scripts/validate_full_stack_sources.py` checks 11 original statement prefixes, 11 official audit hashes and pinned source asset hashes using Git blob SHA calculations.
-- `scripts/validate_full_stack_structure.py` checks all listed subjects, audit presence, individual guide section coverage when a guide exists, navigation, required asset existence and local links. It reports broken historical-source links as warnings without mutating them; it reports missing enrichment for nine remaining projects as warnings during this incremental phase.
+- `scripts/validate_full_stack_structure.py` checks all listed subjects, audit presence, individual guide section coverage when a guide exists, navigation, required asset existence and local links. It reports broken historical-source links as warnings without mutating them, while missing/duplicate guides and broken editorial links fail the strict 11/11 gate.
 - No end-to-end CI result has yet been confirmed for this batch. Script creation is not a claim of test execution.
 
-## Remaining work
+## Current outstanding acceptance work
 
-1. Execute and inspect source/structure gates in GitHub Actions. Fix actual new editorial broken links and document preserved historic ones.
-2. Enrich all three Make Your Game extensions (especially Go scoreboard backend) individually from their source/audit requirements.
-3. Enrich Real-Time Forum and Typing in Progress, then Social Network and Electron extension, followed by Mini Framework and Bomberman DOM.
-4. Verify every original source asset, relative resource pointer, external URL, special grading rule and prerequisite placement. Confirm or reject the historical count of 29 against named Galaxy nodes.
-5. Extend validators with regression tests and stricter all-guide coverage after all eleven subjects are enriched; update `curriculum/AGENT.md` after every batch.
+1. Verify the actual latest feature-branch GitHub Actions result; earlier status lookups were empty and are **not evidence of success**.
+2. Run full-repository source/structure and regression checks and resolve any real failures.
+3. Complete live HTTP checks for externally linked resources, licensing/asset inventories, historical-link warnings and final prerequisite/peer-audit semantics.
+4. Reconcile the unverified planning count **29** and source-informed quest order with authoritative named Galaxy nodes before claiming a final official curriculum sequence.
 
-No learner project solutions or runtime deployments are being claimed as part of these documentation changes.
+The ongoing dated implementation entries below preserve earlier batch history. No learner solutions or runtime deployments are claimed.
 
 ## Make Your Game extensions — 2026-11-05
 
@@ -164,3 +163,12 @@ The original statement prefix of both new guides was compared directly against `
 
 No Go/JS learner projects, Docker containers, Electron packages or game runtime tests have been implemented or certified by the curriculum-documentation work.
 
+
+## Source-roster hardening and resource inventory — 2026-11-05
+
+- **Direct repository evidence:** All eleven current subject READMEs contain exactly one editorial guide boundary. Key cross-track editorial targets exist in the feature branch: `01-Imperative-Go/INDEX.md`, `01-Imperative-Go/forum/audit/README.md`, and `01-Imperative-Go/good-practices/README.md`. The original `make-your-game/resources/59fps.jpeg` is present with the pinned official blob SHA `345606144d96b3aad18de0c5b6c99b4c526eaf1d`.
+- **Historical link distinction:** `../forum/README.md` and `../good-practices/README.md` are examples of outdated relative links within original upstream instructions. They are **preserved verbatim**; new editorial references navigate to the verified cross-track locations. Other historical audit links remain warnings until exhaustive local-link reporting is complete.
+- **Manifest roster security:** `scripts/validate_full_stack_sources.py` and `scripts/validate_full_stack_structure.py` now require the **exact eleven confirmed subject names**, not just a count or whatever a mutable manifest declares. `scripts/test_full_stack_validators.py` now tests that replacing one named project with a fabricated subject while keeping the count constant fails both gates.
+- **External resource inventory:** Added `scripts/audit_full_stack_links.py`, adapted from the Architecture offline inventory. The curriculum GitHub Actions workflow now executes its deterministic offline URL inventory. Optional `python3 scripts/audit_full_stack_links.py --check --output full-stack-links.json` checks live HTTP status and redirects when run from a network-enabled checkout. **No comprehensive live URL reachability result is claimed.**
+- **Commits:** `693eef1` refresh QUESTS checklist, `fdbfb12` exact source roster, `6723dbd` exact structure roster, `43238db` regression scenario, `bdcbda4` URL checker and `c24f0fe` CI integration.
+- **Next:** Check actual CI run, finalize real-tree source/structure results and external URL availability, then audit Galaxy placement and the old 29-subject planning figure. See `curriculum/AGENT.md` for a resumable handoff.
