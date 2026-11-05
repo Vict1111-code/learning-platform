@@ -45,7 +45,7 @@ class ArchitectureGateTests(unittest.TestCase):
                                         for heading in structure.REQUIRED) +
                 "\n\n[Audit](./audit/README.md)\n")
         (self.base / "rt" / "raytrace.png").write_bytes(b"synthetic-fixture")
-        for name in ("INDEX.md", "QUESTS.md", "VALIDATION.md"):
+        for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
             (self.base / name).write_text("# " + name + "\n\n"
                                           "[First](./0-shell/README.md)\n")
         (self.base / "SOURCE-MANIFEST.json").write_text(json.dumps(self.manifest))
