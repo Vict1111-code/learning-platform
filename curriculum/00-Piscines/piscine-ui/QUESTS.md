@@ -1,45 +1,21 @@
-# UI Piscine — Ordered Quest Roadmap
+# UI Piscine — Learning Roadmap
 
-> **Proposed learning path:** the sequence below is intentional (NOT alphabetical). All exercises and audit questions remain source-authoritative. Quest grouping and difficulty estimates are editorial and subject to full content/audit verification.
+> **Exercises are numbered by recommended learning progression**, not alphabetically. Original instructions, associated assets and audits are preserved; order remains provisional pending full audit.
 
-## Quest 01 — UI heuristics, color and hierarchy
+## [Quest 1 — UI heuristics, color and hierarchy](./quest-01-ui-heuristics-color-and-hierarchy/README.md)
 
-**Entry skills:** Basic computer use and willingness to learn.  
-**Difficulty:** Foundation  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`rules`](./quest-01-ui-heuristics-color-and-hierarchy/rules/README.md)
+2. [`heuristics`](./quest-01-ui-heuristics-color-and-hierarchy/heuristics/README.md)
+3. [`colors-and-moodboard`](./quest-01-ui-heuristics-color-and-hierarchy/colors-and-moodboard/README.md)
 
-1. [`rules`](./rules/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`heuristics`](./heuristics/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`colors-and-moodboard`](./colors-and-moodboard/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 2 — Component architecture and design systems](./quest-02-component-architecture-and-design-systems/README.md)
 
-## Quest 02 — Component architecture and design systems
+1. [`atomic-design`](./quest-02-component-architecture-and-design-systems/atomic-design/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Beginner  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 3 — Full interface design](./quest-03-full-interface-design/README.md)
 
-1. [`atomic-design`](./atomic-design/README.md) — read its instructions, complete the exercise, and review its audit.
+1. [`building-an-interface`](./quest-03-full-interface-design/building-an-interface/README.md)
 
-## Quest 03 — Full interface design
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`building-an-interface`](./building-an-interface/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 04 — Consolidation and additional challenges (placement pending detailed audit)
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate–Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 4 — Consolidation and additional challenges (placement pending detailed audit)](./quest-04-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
 
 
-## Learning resources
-
-- [Atomic Design](https://atomicdesign.bradfrost.com/)
-- [Material Design](https://m3.material.io/)
-
-## Verification notes
-
-The final group contains exercises not yet individually classified after reading their complete specifications. Do not interpret it as an official advanced tier. Some source folders (particularly UX/UI) contain several subtasks and AI includes an older archived copy.
