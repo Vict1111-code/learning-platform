@@ -69,15 +69,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a function that prints an int in a string base passed as parameters. If the base is not valid, the function prints NV (Not Valid): Validity rules for a base : - A base must contain at least 2 characters. - Each character of a bas
-- **Concepts:** integer representation and base conversion.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial classification).
+- **Tech stack:** Go toolchain, terminal and the original exercise's permitted packages.
+- **Skills and concepts:** Positional number systems, base-symbol validation, integer division and remainder, negative values and rune output.
+- **Prerequisites:** `printnbr`, `atoi`, integer arithmetic, string iteration and functions.
+- **Expected learning outcomes:** Print a signed integer using the supplied digit alphabet; print `NV` for invalid bases.
+- **Validation and edge cases:** Test base lengths below 2, duplicate characters, plus/minus symbols, zero, negative values and minimum representable int.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [01edu z01 library](https://github.com/01-edu/z01)
