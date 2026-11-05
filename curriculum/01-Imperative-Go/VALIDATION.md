@@ -122,6 +122,24 @@ See [CATALOG-RECONCILIATION.md](./CATALOG-RECONCILIATION.md) for exact inventory
 - **Legacy audit variants:** All 11 `audit.md` files differ from their corresponding canonical `audit/README.md` in Git SHA and direct content comparisons. One materially different image-upload example was identified. They are preserved for separate provenance reconciliation, not silently removed.
 - **Remaining:** Full external URL testing; automated original-text/audit preservation checks; assessment semantics and data asset provenance; confirmation of Galaxy placement from an authoritative named mapping.
 
+## Automated original-source and asset preservation gate — 2026-11-05
+
+A pinned [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json) now records the Git blob hashes from the complete official `01-edu/public@master` tree `cf255dd85e85da3dfd55aee4873c89b25c14b04c`. It inventories:
+
+- **23 original project README statements**; the validator hashes the complete historical prefix before the separately labeled editorial learning guide.
+- **23 canonical peer-audit README files**; each must match its official Git blob byte-for-byte.
+- **5 original assets/reference files**: the three ASCII banner TXT files, Lem-in example corpus, and good-practices reference. For good practices, the validator checks the unchanged official prefix separately from the existing editorial provenance appendix.
+
+The offline validator `scripts/validate_imperative_sources.py` computes Git-compatible blob SHA-1 values over actual bytes and compares them with the pinned manifest; it does not need network access and does not allow the original task or audit contracts to drift silently. The curriculum GitHub workflow runs it immediately after the existing 23-project structural check.
+
+- First workflow attempt [41964059141](https://github.com/Vict1111-code/learning-platform/actions/runs/41964059141) found **one** mismatch: checking the entire good-practices file also hashed its disclosed editorial appendix. The other **23 source prefixes, 23 audits and 4 other assets matched**.
+- Validator fix `07903299b10e9fbcab5589a11a6b327828bb71ae` restricts that specific check to the original reference prefix; [run 41964161328](https://github.com/Vict1111-code/learning-platform/actions/runs/41964161328) **completed successfully**.
+- This makes source preservation continuously enforceable in CI. It does **not** certify the feasibility of learner solutions, semantics of each editorial explanation, historical external URLs, or correctness of the original private Galaxy order.
+
+### Focused external URL checks (not exhaustive)
+
+On 2026-11-05, the official Go `net/http` documentation and Docker's build best-practices page were accessible through the verification browser. The historical `https://groupietrackers.herokuapp.com/api` endpoint was not retrievable. A direct GitHub API lookup for the previously cited `01-edu/groupietrackers-api` repository returned 404 in this verification session, although web-index results still describe its former contents. **Neither historical service has been verified as a working learner dependency.** Do not label either as currently confirmed operational or claim that the source API's data is available to execute its audit tests.
+
 ## Not yet certified
 
 - [ ] Run a dedicated Imperative Go path validator (the current GitHub Actions workflow validates the Piscines).
