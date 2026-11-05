@@ -51,15 +51,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Original task focus:** Write a function AdvancedSortWordArr that sorts a slice of string , based on the function f passed in parameter. 
-- **Concepts:** Go integration tasks, command-line behavior, debugging and previously introduced algorithms as required.
-- **Tech stack:** Go, standard Go toolchain and terminal.
-- **Prerequisites:** Go foundations, functions, strings, arrays, input/output and algorithmic reasoning.
-- **Learning outcomes:** Match required behavior, explain error conditions and constraints, and test source examples and edge cases independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate–Advanced (editorial classification, not official).
+- **Tech stack:** Go and the Go toolchain, terminal, and only original-source-permitted packages.
+- **Skills and concepts:** Comparator callbacks, higher-order sorting, in-place mutations, custom ordering and comparator consistency.
+- **Prerequisites:** `sortwordarr`, `issorted`, `compare`, function types and slice traversal.
+- **Expected learning outcomes:** Sort a slice according to the provided `func(a, b string) int` comparison function, preserving the result in the original slice.
+- **Validation and edge cases:** Check the source's mixed-case example, an empty slice, duplicates and a second custom comparator; respect the supplied comparator instead of hardcoding ASCII order.
 
 ## Learning Resources
 
-- [Go documentation](https://go.dev/doc/)
-- [Go by Example](https://gobyexample.com/)
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
+- [slices.SortFunc — reference behavior](https://pkg.go.dev/slices#SortFunc)
