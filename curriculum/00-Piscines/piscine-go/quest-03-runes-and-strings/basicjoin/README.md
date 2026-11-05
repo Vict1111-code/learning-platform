@@ -46,15 +46,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** Write a function that returns a concatenated string from the 'strings' passed as arguments. 
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; honor the original import constraints.
+- **Skills and concepts:** Concatenating slice elements, iteration, string accumulation and ordered assembly.
+- **Prerequisites:** `concat`, slice iteration, `[]string` and function return values.
+- **Expected learning outcomes:** Join all input elements in order with no added separator.
+- **Validation and edge cases:** Test an empty slice, singleton slice, empty elements and the supplied four-part example.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Go spec — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [Go slices](https://go.dev/tour/moretypes/7)
