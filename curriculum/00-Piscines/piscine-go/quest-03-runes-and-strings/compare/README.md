@@ -49,15 +49,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that behaves like the Compare function.
-- **Core concepts:** basic algorithms, pure functions and parameter validation.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial classification).
+- **Tech stack:** Go, Go toolchain, terminal; only source-permitted packages.
+- **Skills and concepts:** Lexicographical string comparison, ordered byte sequences, equality and the three-way negative/zero/positive contract.
+- **Prerequisites:** String comparisons, iteration, ASCII/UTF-8 fundamentals and integer return values.
+- **Expected learning outcomes:** Return zero for equal strings, a negative integer when the first sorts before the second, and a positive integer when it sorts after, matching `strings.Compare` behavior.
+- **Validation and edge cases:** Test equal strings, proper prefixes, empty strings, different case and strings differing in the first or last position.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
-- [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
+- [s](t)
+- [h](t)
