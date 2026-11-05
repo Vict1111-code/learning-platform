@@ -51,3 +51,37 @@ This project will help you learn about :
   - password
   - session/cookies
   - Universal Unique Identifier (UUID)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and the [unaltered peer audit](./audit/README.md) remain authoritative. This guide records prerequisites, engineering implications and independent verification, not a reference implementation.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated level:** Advanced application hardening (editorial).
+- **Tech stack:** Go and source-allowed packages, SQLite, HTML/CSS, HTTP, Git and tools explicitly required by this source extension.
+- **Prerequisites:** Working Forum sessions, authentication, database storage, HTTP server configuration and HTTPS fundamentals.
+- **Core concepts:** TLS and certificates, HTTP read/write/idle timeouts, rate limiting, password hashing, unique session identifiers, secure cookie attributes, configuration and secret handling.
+
+### Suggested implementation milestones
+
+Configure a TLS-capable deployment and certificate paths without hard-coded secrets; use secure password hashing and verification; set deliberate timeouts and request limits; restrict abusive traffic; validate session cookies and storage controls.
+
+### Independent tests and audit cases
+
+HTTPS access; TLS configuration; read/write/idle timeouts; rate limits; password hashes rather than plaintext stored in SQLite; unique session identifiers; certificate configuration externalized; expired/logout sessions rejected; only source-permitted packages.
+
+### Requirement and security interpretation
+
+The source audit calls for password 'encryption', but one-way salted password hashing is the proper credential-storage design. Distinguish this secure implementation recommendation from the original wording. The requirements for HTTPS, rate limiting and session IDs belong to this extension and do not retroactively change the text of the base project.
+
+### Learning Resources
+
+- [Go TLS Config](https://pkg.go.dev/crypto/tls#Config)
+- [Go HTTP Server](https://pkg.go.dev/net/http#Server)
+- [Go bcrypt](https://pkg.go.dev/golang.org/x/crypto/bcrypt)
+- [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [OWASP TLS](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html)
+- [Original good-practices requirements](../../good-practices/README.md)
