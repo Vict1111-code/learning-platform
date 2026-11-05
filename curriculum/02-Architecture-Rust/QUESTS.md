@@ -52,6 +52,8 @@ Complete the Rust Piscine foundations before attempting this track: ownership, b
 
 8. [`multiplayer-fps`](./multiplayer-fps/README.md) — real-time client/server game, UDP messaging, synchronization, player sessions and rendering. Depends conceptually on previous networking and simulation work, not necessarily on their exact code.
 
+For the evidence level of each prerequisite, use the [source-aware prerequisite matrix](./PREREQUISITES.md). The six-quest order is recommended and not a source-proven Galaxy unlock sequence.
+
 ## Learning and assessment protocol
 
 1. Read the unmodified official subject README and `audit/README.md` first. Preserve crate restrictions, examples, flags, input/output formats, testing conditions and bonus boundaries.
