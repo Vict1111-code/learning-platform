@@ -29,7 +29,7 @@ ATM is last here because it combines C, file persistence, state transitions and 
 
 ## Source-aware order and acceptance
 
-The five original projects have no source-explicit linear prerequisite chain among themselves; this order is an editorial learning sequence. See [PREREQUISITES.md](./PREREQUISITES.md) to distinguish technical skills from official prerequisites.
+The five original projects have no source-explicit linear prerequisite chain among themselves; this order is an editorial learning sequence. See [PREREQUISITES.md](./PREREQUISITES.md) to distinguish technical skills from official prerequisites; [AUDIT-MATRIX.md](./AUDIT-MATRIX.md) maps every source project to its original peer-audit checks, and [GALAXY-PLACEMENT-REVIEW.md](./GALAXY-PLACEMENT-REVIEW.md) records the unresolved official unlock order.
 
 - [x] Verify five official source/audit pairs and eleven original Tetris fixtures.
 - [x] Enrich five parents with the same six guide sections as prior curriculum tracks while retaining original source text.
