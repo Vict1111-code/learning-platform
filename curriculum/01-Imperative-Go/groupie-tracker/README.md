@@ -44,3 +44,36 @@ This project will help you learn about:
 - HTML.
 - Event creation and visualization.
 - [Client-server](https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Client-Server_overview).
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: the original 01edu task above and its [peer audit](./audit/README.md) remain unchanged. This guide does not replace the official specification or assume a working external API.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated difficulty:** Intermediate (editorial).
+- **Tech stack:** Go, source-permitted Go libraries, HTML/CSS and browser facilities as required; optional third-party map/geocoding service only where the original subject allows it.
+- **Prerequisites:** Go Piscine, HTTP and HTML templates from ASCII Art Web, maps, structs, slices, JSON decoding, and error handling.
+- **Core concepts:** Fetching all four supplied API resources (`artists`, `locations`, `dates`, `relation`), mapping their relationships by IDs, rendering usable pages, client-to-server events and resilient networking.
+
+### Implementation milestones
+
+Inspect resource schemas and nested relation URLs; define domain types; fetch and validate each resource; join by artist ID; render safe templates and add a client action that invokes a Go handler.
+
+### Independent tests and audit considerations
+
+Use the original audit's named artists, album dates, members and concert locations as dataset-dependent checks. Separately test malformed JSON, unknown IDs, API timeouts, bad status responses and HTML rendering. Compare the original `audit/README.md` requirements without copying its example output as a hard-coded answer.
+
+### Learning Resources
+
+- [Go net/http](https://pkg.go.dev/net/http)
+- [Go encoding/json](https://pkg.go.dev/encoding/json)
+- [Go html/template](https://pkg.go.dev/html/template)
+- [Go httptest](https://pkg.go.dev/net/http/httptest)
+- [Original 01edu good practices](../good-practices/README.md)
+
+### Historical API availability warning
+
+The official subject links to `https://groupietrackers.herokuapp.com/api`. An attempt to retrieve that endpoint and `/api/artists` on 2026-11-05 did **not** succeed in the verification environment. This is **not proof of permanent shutdown**; do not replace the authoritative API contract with a guessed mirror. The [original 01edu API source repository](https://github.com/01-edu/groupietrackers-api) documents the four endpoint families and is a reference for local reproduction, but no substitute server was deployed or tested in this reconstruction. API-dependent audit examples require the expected historic dataset; report fixture or data mismatches rather than silently altering the original tests.
