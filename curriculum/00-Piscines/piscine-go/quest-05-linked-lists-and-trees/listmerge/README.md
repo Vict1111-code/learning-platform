@@ -87,15 +87,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function ListMerge that places elements of a list l2 at the end of another list l1 . - New elements should not be created!
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go compiler and terminal; respect source constraints.
+- **Skills and concepts:** Concatenating two `List` chains by relinking existing nodes, maintaining head/tail invariants, avoiding allocation.
+- **Prerequisites:** `listpushback`, `listlast`, `nil` lists and pointer fields.
+- **Expected learning outcomes:** Append nodes from `l2` to `l1` without creating new nodes.
+- **Validation and edge cases:** Test empty first/second list and both nonempty; source does not define `l2` state after merge.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [Go specification — Pointer types](https://go.dev/ref/spec#Pointer_types)
+- [Tree traversal — reference](https://en.wikipedia.org/wiki/Tree_traversal)
