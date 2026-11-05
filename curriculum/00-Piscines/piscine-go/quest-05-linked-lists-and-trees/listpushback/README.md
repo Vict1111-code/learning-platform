@@ -63,15 +63,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function ListPushBack that inserts a new element NodeL at the end of the list l while using the structure List .
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Beginner–Intermediate (editorial classification).
+- **Tech stack:** Go, Go compiler and terminal; use only source-permitted packages.
+- **Skills and concepts:** Tail insertion, node links, head/tail tracking and constant-time tail access.
+- **Prerequisites:** `listpushfront`, structs, pointers and `nil`.
+- **Expected learning outcomes:** Append nodes preserving their insertion order and correct head/tail values.
+- **Validation and edge cases:** Test empty, singleton and multiple-element lists.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
