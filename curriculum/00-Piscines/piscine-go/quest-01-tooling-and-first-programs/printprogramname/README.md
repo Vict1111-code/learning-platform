@@ -23,15 +23,15 @@ student/piscine/printprogramname$
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a program that prints the name of the program. Example of output : 
-- **Concepts:** integer arithmetic, output formatting, digits and numeric validation.
-- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
-- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
-- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
-- **Estimated difficulty:** Beginner–Intermediate (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial).
+- **Tech stack:** Go, Go compiler, terminal and source-permitted output packages.
+- **Skills and concepts:** Executable names, argument vector index zero, program builds and path-base extraction.
+- **Prerequisites:** `printparams` concepts, Go `os.Args`, shell commands and the `go build` workflow.
+- **Expected learning outcomes:** Print the actual executable name, respecting the different binaries created by `go build main.go`, `go build` and `go build -o Nessy`.
+- **Validation and edge cases:** Test binaries with different names and paths; avoid hardcoding `main` or a particular project directory.
 
 ## Learning Resources
 
-- [Topic documentation](https://go.dev/tour/basics/16)
-- [Go language specification](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
+- [os.Args reference](https://pkg.go.dev/os#Args)
+- [filepath.Base reference](https://pkg.go.dev/path/filepath#Base)
+- [Go command — build](https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies)
