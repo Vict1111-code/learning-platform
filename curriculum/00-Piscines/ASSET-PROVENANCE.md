@@ -47,7 +47,7 @@ The original `Vict1111-code/Branch-AI@master` recursive Git tree exposes the fol
 | `stock_prices.csv` | `2407d17174f323e24d435836a22039748261a2bc` | 26,721,857 bytes |
 | `fundamentals.csv` | `cb72a73e7a184374c0342d9d87800a615bd65f17` | 2,649,459 bytes |
 
-The project instructions explicitly reference the first two files. `fundamentals.csv` is an additional related asset, **not automatically a required input**. There is also an earlier archived copy under `piscine/week01/raid01/data/`, whose equivalence to the later subject copies has not yet been checked.
+The project instructions explicitly reference the first two files. `fundamentals.csv` is an additional related asset, **not automatically a required input**. The earlier archived copies under `piscine/week01/raid01/data/` were also compared: both `sp500.csv` and `stock_prices.csv` have **identical blob SHAs** to the corresponding later `subjects/ai/backtesting-on-the-sp500/data/` versions.
 
 The wine-quality asset already embedded in the reconstructed repository has the **same blob SHA** as `subjects/ai/numpy/data/winequality-red.csv`, therefore it can now be classified as an exact archival match, regardless of how that file was initially retrieved.
 
