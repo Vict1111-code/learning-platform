@@ -81,7 +81,7 @@ class ArchitectureGateTests(unittest.TestCase):
         (self.base / "rt" / "raytrace.png").unlink()
         result, log = self.run_gate()
         self.assertEqual(result, 1)
-        self.assertIn("original asset", log)
+        self.assertIn("missing official asset", log)
 
     def test_missing_guide_section_is_error(self):
         file = self.base / "smart-road" / "README.md"
