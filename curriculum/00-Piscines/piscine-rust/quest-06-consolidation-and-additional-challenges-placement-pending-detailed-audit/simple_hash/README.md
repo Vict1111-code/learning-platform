@@ -46,3 +46,20 @@ $
 ### Notions
 
 - [HashMap](https://doc.rust-lang.org/rust-by-example/std/hash.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source focus:** Create a function named word_frequency_counter which will receive a vector of strings (each string being a single word) and return an HashMap with the word as the key and the number of repetitions as the value. Also create a 
+- **Core skills and concepts:** text encoding, hashing, algorithmic transforms and input validation.
+- **Tech stack:** Rust, Cargo, standard library and source-allowed crates.
+- **Prerequisites:** Rust syntax, ownership, borrowing, structs, functions and collection processing.
+- **Expected outcomes:** Decompose the problem into clear functions, implement exactly the stated API, test edge cases and discuss correctness and complexity.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard collections](https://doc.rust-lang.org/std/collections/)

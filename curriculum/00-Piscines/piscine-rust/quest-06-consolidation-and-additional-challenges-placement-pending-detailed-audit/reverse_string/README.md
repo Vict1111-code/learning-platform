@@ -43,3 +43,20 @@ $
 - [Primitive Type str](https://doc.rust-lang.org/std/primitive.str.html)
 - [Primtive Type char](https://doc.rust-lang.org/std/primitive.char.html)
 - [Module std::string](https://doc.rust-lang.org/std/string/index.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source focus:** Create a function named rev_str that takes a &str as a parameter, and returns a String with its letters reversed. 
+- **Core skills and concepts:** Rust structs, iteration, modularity and applied problem solving.
+- **Tech stack:** Rust, Cargo, standard library and source-allowed crates.
+- **Prerequisites:** Rust syntax, ownership, borrowing, structs, functions and collection processing.
+- **Expected outcomes:** Decompose the problem into clear functions, implement exactly the stated API, test edge cases and discuss correctness and complexity.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard collections](https://doc.rust-lang.org/std/collections/)

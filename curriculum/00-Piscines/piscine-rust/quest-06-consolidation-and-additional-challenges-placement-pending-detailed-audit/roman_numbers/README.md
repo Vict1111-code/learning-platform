@@ -60,3 +60,20 @@ RomanNumber([X, L, V])
 RomanNumber([Nulla])
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source focus:** Implement the From<u32> trait to create a roman number from a number. The roman number should be in subtractive notation (the common way to write roman number I, II, III, IV, V, VI, VII, VIII, IX, X ...). Start by defining th
+- **Core skills and concepts:** Rust structs, iteration, modularity and applied problem solving.
+- **Tech stack:** Rust, Cargo, standard library and source-allowed crates.
+- **Prerequisites:** Rust syntax, ownership, borrowing, structs, functions and collection processing.
+- **Expected outcomes:** Decompose the problem into clear functions, implement exactly the stated API, test edge cases and discuss correctness and complexity.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard collections](https://doc.rust-lang.org/std/collections/)

@@ -638,3 +638,20 @@ Mall {
 }
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source focus:**  shopping_mall Instructions Using the mall module provided, create the following functions to help run a shopping mall: - biggest_store : receives a Mall and returns the Store with the most square_meters 
+- **Core skills and concepts:** data modeling, game/application state and algorithms.
+- **Tech stack:** Rust, Cargo, standard library and source-allowed crates.
+- **Prerequisites:** Rust syntax, ownership, borrowing, structs, functions and collection processing.
+- **Expected outcomes:** Decompose the problem into clear functions, implement exactly the stated API, test edge cases and discuss correctness and complexity.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard collections](https://doc.rust-lang.org/std/collections/)

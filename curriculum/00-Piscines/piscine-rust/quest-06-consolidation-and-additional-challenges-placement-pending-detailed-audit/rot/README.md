@@ -77,3 +77,20 @@ $
 ### Notions
 
 - [patterns](https://doc.rust-lang.org/book/ch18-00-patterns.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source focus:**  rotate Instructions In this exercise, if you do not know about it already, you will learn about the rotational cipher "ROT13". A ROT13 applied the Latin alphabet: - Plain: abcdefghijklmnopqrstuvwxyz 
+- **Core skills and concepts:** text encoding, hashing, algorithmic transforms and input validation.
+- **Tech stack:** Rust, Cargo, standard library and source-allowed crates.
+- **Prerequisites:** Rust syntax, ownership, borrowing, structs, functions and collection processing.
+- **Expected outcomes:** Decompose the problem into clear functions, implement exactly the stated API, test edge cases and discuss correctness and complexity.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard collections](https://doc.rust-lang.org/std/collections/)

@@ -44,3 +44,20 @@ $
 ### Notions
 
 - [Result Definition](https://doc.rust-lang.org/stable/book/ch09-02-recoverable-errors-with-result.html?highlight=result#recoverable-errors-with-result)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source focus:**  profanity-filter Instructions Generally it is more desirable to catch the failure of some parts of a program instead of panicking. For this exercise you will have to create a message blocker. You will need to creat
+- **Core skills and concepts:** Rust structs, iteration, modularity and applied problem solving.
+- **Tech stack:** Rust, Cargo, standard library and source-allowed crates.
+- **Prerequisites:** Rust syntax, ownership, borrowing, structs, functions and collection processing.
+- **Expected outcomes:** Decompose the problem into clear functions, implement exactly the stated API, test edge cases and discuss correctness and complexity.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book](https://doc.rust-lang.org/book/)
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
+- [Rust standard collections](https://doc.rust-lang.org/std/collections/)
