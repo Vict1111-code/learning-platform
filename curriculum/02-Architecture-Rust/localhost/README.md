@@ -81,3 +81,42 @@ In the file you should be able to specify the following:
 ### Bonus
 - Handle at least one more `CGI`.
 - Rewrite the project in another programming language (can be `C++` or `C`).
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: original 01edu instructions and [peer audit](./audit/README.md) above remain unchanged. This is learning guidance, not a reference solution.
+
+### Prerequisites
+
+Rust ownership, error handling, Linux file descriptors and sockets, HTTP/1.1 message format, finite-state machines.
+
+### Skills, Tech Stack & Concepts
+
+One-thread event-driven HTTP server; nonblocking sockets, epoll/equivalent, virtual hosts and configuration, GET/POST/DELETE, partial I/O, chunked requests, cookies, uploads, CGI and timeouts.
+
+### Suggested implementation milestones
+
+1. Parse configuration: ports, virtual hosts, methods, redirects, directory roots, custom errors and body limits.
+2. Build a one-thread, nonblocking event loop and state machines for socket reads, parsing and writes; handle partial I/O and cleanup.
+3. Implement HTTP/1.1 requests and responses, chunked and unchunked bodies, static files, uploads, cookies and one source-required CGI.
+4. Test malformed input, resource limits, port conflicts, multiple websites and server reliability.
+
+### Independent test matrix
+
+- [ ] Confirm single-thread/process design except the permitted CGI fork, no `tokio`/`nix` or other prohibited server implementations.
+- [ ] Test GET/POST/DELETE, valid redirects, virtual hosts, cookies, uploads, error pages 400/403/404/405/413/500, chunking, CGI, and timeouts.
+- [ ] Verify one readiness/epoll dispatch per client/server operation and fully nonblocking reads/writes as required by the subject and audit.
+- [ ] Only run the source audit's `siege` stress test against a server you own, aiming for 99.5% availability; monitor leaks and hanging connections.
+
+### Source and dependency caveats
+
+The original expressly forbids Rust server frameworks such as `tokio` and `nix`. `libc` is permitted for necessary syscalls; audit requirements are not satisfied by wrapping a prebuilt server.
+
+### Learning Resources
+
+- [RFC 9112 HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
+- [Rust TCP listener](https://doc.rust-lang.org/std/net/struct.TcpListener.html)
+- [Linux epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)
+- [Rust file descriptors](https://doc.rust-lang.org/std/os/fd/)
