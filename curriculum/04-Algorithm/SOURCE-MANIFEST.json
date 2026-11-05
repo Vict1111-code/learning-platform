@@ -1,0 +1,24 @@
+{
+  "source_repository": "01-edu/public",
+  "source_ref": "master",
+  "verified_date": "2026-11-05",
+  "subjects": {
+    "math-skills": {
+      "readme": "94a4ab1308c662ef580ed60b4dbb0d8ed296bf34",
+      "audit": "a1341ba56fd6481c52a82dd5bc99cd7ff8ad69d3"
+    },
+    "linear-stats": {
+      "readme": "31082a678d95849f7c32527ca3f91e56e65ecb7c",
+      "audit": "3d9e6c2210a7ed1a01baf4917159180754b621c4"
+    },
+    "guess-it-1": {
+      "readme": "c56a7964a9ca679f65df082ddf901f7d4b747c1d",
+      "audit": "ac69272e81614058d99195b7773d2269e3856661"
+    },
+    "guess-it-2": {
+      "readme": "a58b2d2d31c57ed6b973524ad1831968a7779384",
+      "audit": "8d274c1e185ccffb89277a3b7a88b66784ba790c"
+    }
+  },
+  "assets": {}
+}
