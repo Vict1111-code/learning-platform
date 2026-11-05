@@ -31,7 +31,7 @@ class InnerRingResourceTests(unittest.TestCase):
                 + "\n\n[Docs](https://example.org/inner_ring-guide)\n"
             )
             (folder / "README.md").write_text(
-                "[Audit](https://assets.01-edu.org/stats-projects/stat-bin-dockerized.zip)"
+                "[Audit](https://assets.01-edu.org/atm-system/atm-system.zip)"
             )
 
     def test_live_configuration_points_at_inner_ring(self):
