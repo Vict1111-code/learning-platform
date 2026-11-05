@@ -36,7 +36,16 @@ def main() -> int:
     manifest = json.loads((BASE / "SOURCE-MANIFEST.json").read_text(encoding="utf-8"))
     errors: list[str] = []
     warnings: list[str] = []
-    for rel in manifest["subjects"]:
+    expected_subjects = {
+        "make-your-game", "make-your-game/different-maps",
+        "make-your-game/history", "make-your-game/score-handling",
+        "real-time-forum", "real-time-forum/typing-in-progress",
+        "graphql", "social-network", "social-network/cross-platform-appimage",
+        "mini-framework", "bomberman-dom",
+    }
+    if set(manifest["subjects"]) != expected_subjects:
+        errors.append("SOURCE-MANIFEST subject roster does not match verified Full Stack inventory")
+    for rel in sorted(expected_subjects):
         file = BASE / rel / "README.md"
         audit = BASE / rel / "audit" / "README.md"
         if not file.is_file() or not audit.is_file():
@@ -62,7 +71,7 @@ def main() -> int:
     for asset in manifest.get("assets", {}):
         if not (BASE / asset).is_file():
             errors.append(f"{asset}: missing source asset")
-    print(f"Full Stack structure: {len(manifest['subjects'])} subjects; "
+    print(f"Full Stack structure: {len(expected_subjects)} subjects; "
           f"{len(errors)} errors; {len(warnings)} warnings.")
     for issue in errors:
         print("ERROR:", issue)
