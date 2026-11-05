@@ -62,9 +62,9 @@ Complete the Rust Piscine foundations before attempting this track: ownership, b
 
 ## Quality gates still needed
 
-- Verify all original README/audit pairs and record exact source blob hashes.
-- Enrich all eight subject READMEs with individualized skills, milestones and resources.
-- Restore/check required shared dependencies and source assets.
-- Create and run a dedicated Architecture path structural/source provenance validator.
-- Reconcile the earlier **20** planning count against a named Galaxy source rather than inferring twelve missing exercises.
+- [x] Verify all eight original README/audit pairs and record exact source blob hashes.
+- [x] Enrich all eight subject READMEs with individualized skills, milestones and resources.
+- [ ] Continue checking shared dependencies; the original ray-tracing image is source-verified, but the Rust Piscine road-intersection placement remains unresolved.
+- [x] Add Architecture structural and source-provenance validators to CI; inspect the latest run before claiming success.
+- [ ] Reconcile the earlier **20** planning count against a named Galaxy source rather than inferring twelve missing exercises.
 - Update [`../AGENT.md`](../AGENT.md) after **every** implementation batch.
