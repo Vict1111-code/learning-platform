@@ -23,8 +23,15 @@ def main() -> int:
     manifest = json.loads((BASE / "SOURCE-MANIFEST.json").read_text(encoding="utf-8"))
     errors: list[str] = []
     subjects = manifest["subjects"]
-    if len(subjects) != 11:
-        errors.append(f"Expected 11 source-confirmed subjects, got {len(subjects)}")
+    expected_subjects = {
+        "make-your-game", "make-your-game/different-maps",
+        "make-your-game/history", "make-your-game/score-handling",
+        "real-time-forum", "real-time-forum/typing-in-progress",
+        "graphql", "social-network", "social-network/cross-platform-appimage",
+        "mini-framework", "bomberman-dom",
+    }
+    if set(subjects) != expected_subjects:
+        errors.append("Manifest subject roster differs from eleven verified Full Stack subjects")
     for rel, expected in subjects.items():
         readme = BASE / rel / "README.md"
         audit = BASE / rel / "audit" / "README.md"
