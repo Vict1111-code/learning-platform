@@ -44,15 +44,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Original task focus:** Write a function SortWordArr that sorts by ascii (in ascending order) a string slice. 
-- **Concepts:** Go integration tasks, command-line behavior, debugging and previously introduced algorithms as required.
-- **Tech stack:** Go, standard Go toolchain and terminal.
-- **Prerequisites:** Go foundations, functions, strings, arrays, input/output and algorithmic reasoning.
-- **Learning outcomes:** Match required behavior, explain error conditions and constraints, and test source examples and edge cases independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial classification, not official).
+- **Tech stack:** Go and the Go toolchain, terminal, and only original-source-permitted packages.
+- **Skills and concepts:** In-place sorting of strings, ASCII ordering, lexicographic comparisons, nested loops and swaps.
+- **Prerequisites:** `compare`, `sortintegertable`, string comparisons and slice indexing.
+- **Expected learning outcomes:** Sort the supplied string slice into ascending ASCII order, mutating the caller-visible slice.
+- **Validation and edge cases:** Test uppercase/lowercase letters, digits, duplicate strings, already sorted arrays, empty and singleton slices.
 
 ## Learning Resources
 
-- [Go documentation](https://go.dev/doc/)
-- [Go by Example](https://gobyexample.com/)
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
+- [Go specification — Comparison operators](https://go.dev/ref/spec#Comparison_operators)
+- [Go slices.Sort — reference behavior](https://pkg.go.dev/slices#Sort)
