@@ -14,17 +14,15 @@ Write a command line in a `skip.sh` file that prints the result of a `ls -l` ski
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** "pick your equipment" Write a command line in a skip.sh file that prints the result of a ls -l skipping 1 line out of 2, starting with the first one.
-- **Concepts:** shell commands, files, terminal workflows and Git.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner (estimated).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Bash, Unix shell, Git/GitHub and task-specific standard commands or jq/curl.
+- **Skills and concepts:** Pipelines, line filtering with `awk` or `sed`, and numbered output streams.
+- **Prerequisites:** Basic `ls -l` output, shell pipes and text filters.
+- **Expected learning outcomes:** Create `skip.sh` that emits every second line from `ls -l`, skipping the first line as required by the statement.
+- **Validation and edge cases:** Inspect the effect of the `total` header in `ls -l`; use the exact unmodified command stream specified by the exercise.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://git-scm.com/book/en/v2)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [GNU sed manual](https://www.gnu.org/software/sed/manual/)
+- [GNU awk manual](https://www.gnu.org/software/gawk/manual/)
+- [GNU ls manual](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
