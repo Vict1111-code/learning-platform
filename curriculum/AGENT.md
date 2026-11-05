@@ -137,7 +137,7 @@ Read these before changing structure or reporting a completed audit:
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
 
-**Immediate next action:** audit and enrich `ascii-art` plus `ascii-art/fs` as the next Imperative batch, checking exact original subjects and banner assets first.
+**Immediate next action:** add automated original-source/audit preservation checks for all 23 Imperative projects, validate external resource links and data dependencies (especially Groupie Tracker), and resolve historical `audit.md` variants. The catalog's 62-subject planning figure remains unverified without a named Galaxy listing.
 
 ### P1 — Extend the same method to the 14 paths/tracks
 
