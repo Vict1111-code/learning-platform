@@ -29,9 +29,9 @@ By the end of this project, you will be able to:
 
 The input files are:
 
-- [`sp500.csv`](./data/sp500.csv) contains the SP500 data. The SP500 is a stock market index that measures the stock performance of 500 large companies listed on stock exchanges in the United States.
+- [`sp500.csv` — public copy](https://github.com/elhaouchomar/backtesting-sp500/blob/main/data/sp500.csv) contains the SP500 data. The SP500 is a stock market index that measures the stock performance of 500 large companies listed on stock exchanges in the United States.
 
-- [`stock_prices.csv`](./data/stock_prices.csv): contains the close prices for
+- [`stock_prices.csv` — public copy](https://github.com/elhaouchomar/backtesting-sp500/blob/main/data/stock_prices.csv): contains the close prices for
   all the companies that had been in the SP500. It contains a lot of missing
   data.
 
@@ -256,3 +256,7 @@ Remember, the goal is not just to create a strategy that looks good on paper, bu
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
 
 The original exercise's own reference links and audit requirements remain authoritative for the task.
+
+### Dataset availability and reproducibility
+
+**Reconstructed curriculum note:** The original exercise's `data/sp500.csv` and `data/stock_prices.csv` are not present in this GitHub curriculum repository. Public copies are available in [elhaouchomar/backtesting-sp500](https://github.com/elhaouchomar/backtesting-sp500/tree/main/data). Download both files into a local `data/` directory before following the exercise. These are **third-party copies**, and their exact identity with the original 01edu course assets has not been verified. The `stock_prices.csv` file is large (approximately 26.7 MB), so it has deliberately not been embedded in this curriculum repository. This note is for asset provenance, not a modification to the required task behavior.
