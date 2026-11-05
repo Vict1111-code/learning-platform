@@ -49,15 +49,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a function that returns true if the int passed as parameter is a prime number. Otherwise it returns false . The function must be optimized in order to avoid time-outs with the tester. (We consider that only positive numbers 
-- **Concepts:** iteration, recursion, base cases and algorithm efficiency.
-- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
-- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
-- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
-- **Estimated difficulty:** Beginner–Intermediate (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; use only imports and packages permitted by the original statement.
+- **Skills and concepts:** Primality, divisibility, trial division to the square-root bound, time complexity and avoiding unnecessary divisors.
+- **Prerequisites:** Integer remainder, loops, comparisons and the perfect-square concept from `sqrt`.
+- **Expected learning outcomes:** Return `true` precisely for prime positive integers, including efficient performance for larger inputs.
+- **Validation and edge cases:** Check negative values, 0, 1, 2, small composites, perfect squares and larger primes; analyze the trial-division cost.
 
 ## Learning Resources
 
-- [Topic documentation](https://go.dev/tour/flowcontrol/12)
-- [Go language specification](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
+- [Go specification — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [Go by Example — For](https://gobyexample.com/for)
+- [Trial division — background](https://en.wikipedia.org/wiki/Trial_division)
