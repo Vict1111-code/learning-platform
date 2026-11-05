@@ -64,3 +64,20 @@ Some(Matrix([[1, 0], [0, 0]]))
 2
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Implement the methods: - number_of_cols : which returns the number of columns in the matrix. - number_of_rows : which returns the number of rows in the matrix. - row : which returns the n th row in the matrix. - col : which returns the
+- **Concepts:** Rust collections, iterators, numerical structures and ownership-safe transformation.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)

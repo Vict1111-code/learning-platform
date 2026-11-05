@@ -126,3 +126,20 @@ $
 ### Notions
 
 - [Traits](https://doc.rust-lang.org/book/ch10-02-traits.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  traits Instructions Imagine you are designing a new video game, and your next feature is to create food that the players can eat to gain strength. There are two types of food for now: - Fruit : increases the strength b
+- **Concepts:** Rust generics, value semantics, standard collections and algorithms.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)

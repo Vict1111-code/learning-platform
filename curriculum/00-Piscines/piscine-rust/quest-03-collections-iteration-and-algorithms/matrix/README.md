@@ -61,3 +61,20 @@ $
 
 - [Traits](https://doc.rust-lang.org/book/ch19-03-advanced-traits.html)
 - [Constant generics](https://rust-lang.github.io/rfcs/2000-const-generics.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  matrix Instructions Define a data structure to represent a matrix of any size known at compile-time . We will consider a matrix as a rectangular arrangement of scalars. It can be represented as a 2 dimensional array. 
+- **Concepts:** Rust collections, iterators, numerical structures and ownership-safe transformation.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)

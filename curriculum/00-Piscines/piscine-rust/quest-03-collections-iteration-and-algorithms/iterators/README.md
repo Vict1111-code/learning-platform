@@ -80,3 +80,20 @@ $ cargo run
 9
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  iterators Instructions The Collatz Conjecture or 3x+1 problem can be summarized as follows: Take any positive integer n . - If n is even, you will divide n by 2 to get n / 2 . - If n is odd, you will multiply n
+- **Concepts:** Rust collections, iterators, numerical structures and ownership-safe transformation.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)

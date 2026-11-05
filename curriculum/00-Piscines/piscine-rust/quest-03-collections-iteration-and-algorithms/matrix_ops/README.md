@@ -78,3 +78,20 @@ Wrapper(Matrix([[-2, 2], [1, 4]]))
 Wrapper(Matrix([[4, 4], [10, 8]]))
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  matrix_ops Instructions In this exercise, you will implement some matrix operations: Add , Sub and Mul . You will be reusing your Matrix and Scalar structures defined in the [matrix](../matrix/README.md) and [lal
+- **Concepts:** Rust collections, iterators, numerical structures and ownership-safe transformation.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)

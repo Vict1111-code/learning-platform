@@ -67,3 +67,20 @@ After append: hello there!
 After removing punctuation: hello there
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Your task is to implement the trait AppendStrExt for the type String . The trait AppendStrExt has the following functions: - append_str : that appends str_to_append to self and returns it. - append_number : that appends nb_to_append to
+- **Concepts:** Rust generics, value semantics, standard collections and algorithms.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)

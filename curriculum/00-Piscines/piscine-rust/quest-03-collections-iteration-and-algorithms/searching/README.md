@@ -40,3 +40,20 @@ $
 ### Notions
 
 - [patterns](https://doc.rust-lang.org/book/ch18-00-patterns.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Complete the function search . It should return the index of the last element which matches key in the array. 
+- **Concepts:** algorithmic reasoning, search, strings and complexity.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)

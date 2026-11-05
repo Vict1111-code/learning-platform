@@ -95,3 +95,20 @@ $
 ### Notions
 
 - [json-0.12.4](https://docs.rs/json/0.12.4/json/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:**  macro_calculator Instructions Create a function named calculate_macros which receives a vector of Food structures and returns a json::JsonValue . The Food structure has the following fields: rust Food { 
+- **Concepts:** Rust generics, value semantics, standard collections and algorithms.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)

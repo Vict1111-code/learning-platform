@@ -59,3 +59,20 @@ $
 
 - [smart pointers](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html)
 - [using box](https://doc.rust-lang.org/book/ch15-01-box.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Create the following functions : - parse_into_boxed : which accepts a string of numbers separated by spaces. If a number has a k as a suffix it should be multiplied by 1000. The function parses these numbers and boxes them into a vecto
+- **Concepts:** Rust generics, value semantics, standard collections and algorithms.
+- **Tech stack:** Rust, Cargo and standard collections / approved crates.
+- **Prerequisites:** Ownership, borrowing, loops, arrays, vectors and functions.
+- **Expected learning:** Demonstrate type-safe data manipulation, understand ownership across iteration, test normal and pathological cases and justify algorithmic complexity.
+- **Difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
+- [Rust standard library](https://doc.rust-lang.org/std/)
