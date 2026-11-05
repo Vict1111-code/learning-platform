@@ -55,3 +55,48 @@ This project will help you learn about:
   - [Median](https://en.wikipedia.org/wiki/Median)
   - [Variance](https://en.wikipedia.org/wiki/Variance)
   - [Standard Deviation](https://en.wikipedia.org/wiki/Standard_deviation)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning supplement. The official source instructions and [original peer audit](./audit/README.md) remain unchanged; the following is not an implementation or alternative grading contract.
+
+### Prerequisites
+
+File input and command-line arguments in a language of your choice, numeric parsing, sorting, elementary arithmetic, functions and handling invalid input. This project is the foundational statistics prerequisite named by [Guess It 1](../guess-it-1/README.md).
+
+### Skills, Tech Stack & Concepts
+
+- **Language:** Source permits any programming language; Go is an example rather than a requirement.
+- **Statistics:** Arithmetic mean, median (including even-length inputs), **population** variance and population standard deviation, sorting, numerical precision and rounded integer output.
+- **I/O contract:** Read a path argument, parse one numeric value per line, print exactly four labeled values: `Average`, `Median`, `Variance`, and `Standard Deviation`.
+
+### Suggested implementation milestones
+
+1. Accept a file path from the command line, read one value per line and handle missing files and malformed input without accidental debug output.
+2. Implement mean, median, variance and standard deviation as independently testable functions. Choose the **population denominator** as indicated by the source's “statistical population” description.
+3. Round final outputs to integers, keeping enough floating-point precision during intermediate calculations. Check expected rounding conventions against the official tester for half-way cases.
+4. Render all four output lines in the original label order and formatting; compare with the official `math-skills` reference executable on multiple generated datasets.
+5. Complete the [original audit](./audit/README.md), which compares four total executions (initial plus three repeats).
+
+### Independent test matrix
+
+- [ ] One-element, odd-count, even-count, identical-value, negative and fractional datasets produce valid statistical results.
+- [ ] Median is correctly computed after sorting; variance uses all values and the selected population convention.
+- [ ] All four output values are **rounded integers**, not fixed-decimal strings; labels and their order match the subject.
+- [ ] Compare to the provided `./bin/math-skills` or `./run.sh math-skills` tester across at least four datasets.
+- [ ] Test empty/malformed files, large magnitudes and precision as defensive engineering cases, while keeping the official display contract.
+
+### Source and dependency caveats
+
+The source says the data represent a **statistical population** and prints rounded integers, but does not specify every rounding tie convention. Do not assume Python `round()`, Go `math.Round()` or integer truncation necessarily matches the official tester at a half-way boundary. The official archive at `assets.01-edu.org/stats-projects/stat-bin-dockerized.zip` is shared with Linear Stats; availability and its contents must be checked separately.
+
+### Learning Resources
+
+- [Statistics: population](https://en.wikipedia.org/wiki/Statistical_population)
+- [Mean](https://en.wikipedia.org/wiki/Arithmetic_mean)
+- [Median](https://en.wikipedia.org/wiki/Median)
+- [Variance](https://en.wikipedia.org/wiki/Variance)
+- [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation)
+- [Original peer audit](./audit/README.md)
