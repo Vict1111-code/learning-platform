@@ -56,6 +56,9 @@ jobs:
       - name: Inventory Full Stack external URLs (offline)
         run: python3 scripts/audit_full_stack_links.py
 
+      - name: Validate Algorithm source hashes, peer audits and guides
+        run: python3 scripts/validate_algorithm.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
