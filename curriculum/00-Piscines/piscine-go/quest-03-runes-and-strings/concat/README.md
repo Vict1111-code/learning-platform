@@ -42,15 +42,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that returns the concatenation of two string passed in arguments.
-- **Core concepts:** tokenization, substrings, string construction and Unicode-safe operations.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Beginner (editorial classification).
+- **Tech stack:** Go, Go toolchain, terminal; only source-permitted packages.
+- **Skills and concepts:** String concatenation, immutable string values, result construction and function return types.
+- **Prerequisites:** String literals, functions, return values and the `+` operator.
+- **Expected learning outcomes:** Produce a single string composed of the first argument followed immediately by the second; no tokenization is required.
+- **Validation and edge cases:** Check both nonempty strings, either argument empty and multibyte text.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
-- [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
+- [G](o)
+- [h](t)
