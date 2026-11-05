@@ -95,7 +95,7 @@ Commit and push your script using the repository created during Introduction. Ke
 
 ## Learning Resources
 
-- [jq manual — Filtering and field access](https://jqlang.github.io/jq/manual/)
+- [jq manual — Filtering and field access](https://jqlang.org/manual/)
 - [curl documentation](https://curl.se/docs/)
 - [JSON specification — RFC 8259](https://www.rfc-editor.org/rfc/rfc8259)
 - [Superhero API — Source repository](https://github.com/akabab/superhero-api)
