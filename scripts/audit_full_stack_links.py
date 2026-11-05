@@ -39,7 +39,7 @@ def normalize_url(raw: str) -> str:
     while url.endswith(")") and url.count(")") > url.count("("):
         url = url[:-1]
     # A Markdown link wrapper can include a following `]`.
-    return url.rstrip("]")
+    return url.rstrip("]`")
 
 
 def inventory() -> list[dict]:
@@ -60,6 +60,11 @@ def inventory() -> list[dict]:
 
 
 def verify(url: str, timeout: float) -> dict:
+    # Original GraphQL subject uses a learner-specific platform placeholder.
+    # It cannot be queried without a legitimate campus hostname.
+    if "((DOMAIN))" in url:
+        return {"status": None, "final_url": None, "method": None,
+                "outcome": "platform_placeholder"}
     for method in ("HEAD", "GET"):
         request = Request(url, method=method, headers={
             "User-Agent": "01edu-curriculum-resource-audit/1.0",
