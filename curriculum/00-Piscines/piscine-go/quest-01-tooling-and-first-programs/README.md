@@ -12,13 +12,13 @@ Start with a GitHub-hosted repository and Bash basics, then progress through she
 
 1. [`introduction`](./introduction/README.md) — set up Git and GitHub, clone your repository, create and test `hello.sh`, then commit and push your first file.
 2. [`to-git-or-not-to-git`](./to-git-or-not-to-git/README.md) — download a public superhero JSON dataset and use Bash with `jq` to retrieve the name, power and gender of record 170; the historical 01edu course-domain prompt is retained.
-3. [`who-are-you`](./who-are-you/README.md) — complete the original instructions; review any assessment materials provided with the task.
-4. [`now-get-to-work`](./now-get-to-work/README.md) — complete the original instructions; review any assessment materials provided with the task.
+3. [`who-are-you`](./who-are-you/README.md) — query superhero ID 70 (Batman) from public JSON; preserve the original quoted-output format.
+4. [`now-get-to-work`](./now-get-to-work/README.md) — clone and inspect the verified public `01-edu/the-final-cl-test` GitHub repository; use shell text tools.
 5. [`make-it-better`](./make-it-better/README.md) — complete the original instructions; review any assessment materials provided with the task.
 6. [`cl-camp1`](./cl-camp1/README.md) — complete the original instructions; review any assessment materials provided with the task.
 7. [`cl-camp2`](./cl-camp2/README.md) — complete the original instructions; review any assessment materials provided with the task.
 8. [`cl-camp3`](./cl-camp3/README.md) — complete the original instructions; review any assessment materials provided with the task.
-9. [`cl-camp4`](./cl-camp4/README.md) — complete the original instructions; review any assessment materials provided with the task.
+9. [`cl-camp4`](./cl-camp4/README.md) — use `HERO_ID` to retrieve nested relatives data from the public superhero dataset.
 10. [`cl-camp5`](./cl-camp5/README.md) — complete the original instructions; review any assessment materials provided with the task.
 11. [`cl-camp6`](./cl-camp6/README.md) — complete the original instructions; review any assessment materials provided with the task.
 12. [`cl-camp7`](./cl-camp7/README.md) — complete the original instructions; review any assessment materials provided with the task.
@@ -41,3 +41,12 @@ Start with a GitHub-hosted repository and Bash basics, then progress through she
 - [A Tour of Go](https://go.dev/tour/)
 - [Go by Example](https://gobyexample.com/)
 - [Go specification](https://go.dev/ref/spec)
+
+## GitHub migration and portability status
+
+- `introduction`, `to-git-or-not-to-git`, `who-are-you` and `cl-camp4` have independent GitHub/public-data instructions while retaining the historical course-specific text.
+- `now-get-to-work` references the publicly accessible `01-edu/the-final-cl-test` repository. Its complete data and solution pathway still need a source-asset review.
+- `make-it-better` requires Unix filesystem modes, modification times and `tar`; use a compatible Unix/GNU environment and preserve the original archive submission requirements.
+- `cl-camp1`–`cl-camp8` are shell exercises, **not Go programming exercises**. Follow their original shell commands and output contracts.
+- GitHub repository submission is not a replacement for an official 01edu grading workflow; do not claim a GitHub push triggers the historical course assessment.
+
