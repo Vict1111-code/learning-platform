@@ -21,7 +21,7 @@ The complete nontruncated recursive Git tree of `Vict1111-code/learning-platform
 | Base project `README.md` | 6 | Yes |
 | Nested extension `README.md` | 17 | Yes |
 | Peer audit `audit/README.md` | 23 | No |
-| Additional historical `audit.md` files | 11 | No (duplicated/parallel audit representations; individual content identity not rechecked here) |
+| Additional historical `audit.md` files | 11 | No (legacy audit variants; **not** byte-identical to their canonical audit READMEs) |
 | Example `examples/README.md` | 2 | No |
 | Example images `.png` | 2 | No |
 | Restored ASCII banners `.txt` | 3 | No |
@@ -42,6 +42,14 @@ The complete nontruncated recursive Git tree of `Vict1111-code/learning-platform
 | `lem-in` | 1 | None |
 | `forum` | 6 | `advanced-features`, `authentication`, `image-upload`, `moderation`, `security` |
 | **Total** | **23** | **17** |
+
+## Additional audit-file duplication check — 2026-11-05
+
+All 11 legacy `audit.md` files were paired with their corresponding `audit/README.md` files. **None** of the 11 pairs had matching Git blob SHAs. Direct UTF-8 content comparisons likewise found **0 of 11** exact matches, even after trimming leading/trailing whitespace or collapsing whitespace sequences.
+
+Ten variants have minor length differences in this sample; **`forum/image-upload/audit.md` differs materially** from the canonical audit. For the over-20-MB upload check, the legacy file links a specific external JPEG image, while the official `audit/README.md` asks the auditor to select an image over 20 MB. Their relative `good-practices` references also differ. No files have been deleted, merged or automatically deemed duplicates.
+
+**Decision:** Keep the canonical `audit/README.md` files as the verified official source in this reconstruction and preserve `audit.md` as historical alternatives pending provenance review. Never blindly deduplicate based on filenames.
 
 ## Source comparison and boundaries of the conclusion
 
