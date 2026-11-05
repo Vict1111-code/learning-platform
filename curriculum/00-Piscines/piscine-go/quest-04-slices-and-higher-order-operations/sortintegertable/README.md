@@ -43,15 +43,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task requirements in focus:** - Write a function that reorders a slice of int in ascending order.
-- **Core concepts:** searching, sorting, structure design and complexity.
-- **Tech stack:** Go, structs, pointers and functions, terminal.
-- **Prerequisites:** Struct types, pointers, recursion, loops, data structure invariants.
-- **Expected learning:** Preserve valid links and ordering in a structure, implement the requested traversal or mutation, test empty and one-node cases and explain time/space complexity.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; respect original source constraints.
+- **Skills and concepts:** In-place ascending sort, comparisons, element swaps and nested iteration.
+- **Prerequisites:** Slice indexing, loops, `swap` and integer comparisons.
+- **Expected learning outcomes:** Reorder the caller's existing slice in ascending order without returning a replacement slice.
+- **Validation and edge cases:** Test empty/singleton slices, duplicates, negatives, ascending and descending inputs.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go methods and interfaces](https://go.dev/tour/methods/1)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [Primary concept documentation](https://go.dev/tour/moretypes/7)
+- [Related documentation](https://pkg.go.dev/slices#Sort)
