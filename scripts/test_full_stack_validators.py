@@ -84,6 +84,17 @@ class FullStackGateTests(unittest.TestCase):
                 status, output = self.run_gate(module)
                 self.assertEqual(status, 0, output)
 
+    def test_manifest_substitution_same_count_fails_both_gates(self):
+        # A total-count check alone would falsely accept one replaced subject.
+        record = self.manifest["subjects"].pop("graphql")
+        self.manifest["subjects"]["invented-subject"] = record
+        self.save_manifest()
+        for module in (sources, structure):
+            with self.subTest(module=module.__name__):
+                status, output = self.run_gate(module)
+                self.assertEqual(status, 1, output)
+                self.assertIn("subject roster", output)
+
     def test_missing_editorial_guide_is_error(self):
         file = self.root / "graphql" / "README.md"
         file.write_bytes(self.original)
