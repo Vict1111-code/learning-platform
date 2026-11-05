@@ -121,10 +121,10 @@ This is the recommended learning order, **not alphabetical**; grouping and diffi
 3. [`convertbase`](./quest-06-algorithms-and-problem-solving/convertbase/README.md)
 4. [`collatzcountdown`](./quest-06-algorithms-and-problem-solving/collatzcountdown/README.md)
 5. [`activebits`](./quest-06-algorithms-and-problem-solving/activebits/README.md)
-6. [`eightqueens`](./quest-06-algorithms-and-problem-solving/eightqueens/README.md)
-7. [`enigma`](./quest-06-algorithms-and-problem-solving/enigma/README.md)
-8. [`comcheck`](./quest-06-algorithms-and-problem-solving/comcheck/README.md)
-9. [`doop`](./quest-06-algorithms-and-problem-solving/doop/README.md)
+6. [`enigma`](./quest-06-algorithms-and-problem-solving/enigma/README.md)
+7. [`comcheck`](./quest-06-algorithms-and-problem-solving/comcheck/README.md)
+8. [`doop`](./quest-06-algorithms-and-problem-solving/doop/README.md)
+9. [`eightqueens`](./quest-06-algorithms-and-problem-solving/eightqueens/README.md)
 
 ## [Quest 7 — Files, CLI and integration](./quest-07-files-cli-and-integration/README.md)
 
