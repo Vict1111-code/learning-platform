@@ -110,9 +110,9 @@ def inspect_zip(data: bytes) -> dict:
         return {"zip_valid": False, "error": str(error)[:160]}
 
 
-def inspect_tester(url: str, timeout: float, limit: int) -> dict:
+def inspect_starter(url: str, timeout: float, limit: int) -> dict:
     try:
-        req = Request(url, headers={"User-Agent": "01edu-algorithm-curriculum-audit/1.0"})
+        req = Request(url, headers={"User-Agent": "01edu-inner-ring-curriculum-audit/1.0"})
         with urlopen(req, timeout=timeout) as response:
             size = response.headers.get("Content-Length")
             if size and int(size) > limit:
@@ -148,7 +148,7 @@ def main() -> int:
     testers = {}
     if args.inspect_starter:
         with ThreadPoolExecutor(max_workers=2) as pool:
-            tasks = {pool.submit(inspect_tester, url, args.timeout,
+            tasks = {pool.submit(inspect_starter, url, args.timeout,
                                  args.max_zip_mb * 1024 * 1024): url for url in TESTERS}
             for future in as_completed(tasks):
                 testers[tasks[future]] = future.result()
