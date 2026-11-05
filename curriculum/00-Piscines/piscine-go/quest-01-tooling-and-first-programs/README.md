@@ -11,7 +11,7 @@ Start with a GitHub-hosted repository and Bash basics, then progress through she
 ## Required exercise order (not alphabetical)
 
 1. [`introduction`](./introduction/README.md) — set up Git and GitHub, clone your repository, create and test `hello.sh`, then commit and push your first file.
-2. [`to-git-or-not-to-git`](./to-git-or-not-to-git/README.md) — complete the original instructions; review any assessment materials provided with the task.
+2. [`to-git-or-not-to-git`](./to-git-or-not-to-git/README.md) — download a public superhero JSON dataset and use Bash with `jq` to retrieve the name, power and gender of record 170; the historical 01edu course-domain prompt is retained.
 3. [`who-are-you`](./who-are-you/README.md) — complete the original instructions; review any assessment materials provided with the task.
 4. [`now-get-to-work`](./now-get-to-work/README.md) — complete the original instructions; review any assessment materials provided with the task.
 5. [`make-it-better`](./make-it-better/README.md) — complete the original instructions; review any assessment materials provided with the task.
