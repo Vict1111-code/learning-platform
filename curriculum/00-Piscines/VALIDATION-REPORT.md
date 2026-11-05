@@ -66,6 +66,12 @@ The latest confirmed passing run at the time of this report is [41954511524](htt
 - `pilot` was moved from the introductory tooling quest into the struct/pointer quest immediately after `point`, because its source specification requires understanding struct field declarations.
 - Some UI/UX exercise READMEs contain multiple subtasks; AI also includes an archived source tree. Folder counts are not necessarily task counts.
 
+## Latest passing CI and asset integrity — 2026-11-05
+
+- [GitHub Actions run 41954727158](https://github.com/Vict1111-code/learning-platform/actions/runs/41954727158) completed with conclusion **success** on commit `1d15d34148f4351be7c3665d83a2cb29bebedebb`. Both workflow job stages, curriculum ordering/navigation and strict local-link/README coverage, concluded successfully.
+- Git tree SHA checks independently confirmed that the **nine restored `Branch-AI` assets** listed in `ASSET-PROVENANCE.md` match their source blob SHAs byte-for-byte (9/9; complete, nontruncated recursive tree responses).
+- External URLs, the fidelity of third-party/synthetic datasets and exercise-by-exercise semantic source/audit comparisons remain outstanding.
+
 ## Remaining verification before declaring the Piscines complete
 
 - [ ] Review all individual instructions AND their available audits; confirm task-level prerequisites and quest placement.
