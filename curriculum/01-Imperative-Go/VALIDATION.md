@@ -111,6 +111,17 @@ The **12 relative Markdown references in the six original project statements all
 - First execution ([run 41962397897](https://github.com/Vict1111-code/learning-platform/actions/runs/41962397897)) **failed with one real editorial naming inconsistency**: `go-reloaded` used `## Learning guide — Quest 01` instead of the standardized `## Reconstruction learning guide`. The heading was normalized in commit `f44343e`, without changing the original task.
 - Final CI passing status **must be checked for the new commit** before certifying structural validation.
 
+## Project count reconciliation — 2026-11-05
+
+See [CATALOG-RECONCILIATION.md](./CATALOG-RECONCILIATION.md) for exact inventory and source of the earlier count discrepancy.
+
+- **Verified distinct subjects:** Six parent projects + 17 extensions = **23**, each with a canonical peer audit and editorial learner guide.
+- **Historical root repository table:** `6 Projects | 61 Files`; the column's unit is *files*, not exercises.
+- **Current directory tree:** 68 files, including three newly restored original ASCII banners and three newly authored/reference files (good-practices, QUESTS.md and VALIDATION.md). Removing those six reconstruction additions yields **62 legacy-category files including INDEX.md**. This near-match to the old 61-file label is not an independently confirmed derivation of the user's 62-subject planning number.
+- **Count status:** `62 subjects` remains an unresolved *planning count*, with no authoritative named 62-subject list. **Do not report 39 missing exercises as established fact.**
+- **Legacy audit variants:** All 11 `audit.md` files differ from their corresponding canonical `audit/README.md` in Git SHA and direct content comparisons. One materially different image-upload example was identified. They are preserved for separate provenance reconciliation, not silently removed.
+- **Remaining:** Full external URL testing; automated original-text/audit preservation checks; assessment semantics and data asset provenance; confirmation of Galaxy placement from an authoritative named mapping.
+
 ## Not yet certified
 
 - [ ] Run a dedicated Imperative Go path validator (the current GitHub Actions workflow validates the Piscines).
@@ -118,7 +129,7 @@ The **12 relative Markdown references in the six original project statements all
 - [ ] Test the three banner fixtures through a sample Go renderer; no learner solution or executable is included here.
 - [ ] Validate each external API endpoint; in particular the historical Groupie Tracker Heroku API may be obsolete.
 - [ ] Review the actual audits (beyond byte identity), bonus requirements and core project contracts against learning objectives.
-- [ ] Reconcile the earlier 62-subject catalog with existing GitHub sources/Galaxy; find the real locations of any remaining projects.
+- [ ] Confirm whether the unverified 62-subject planning figure has a named authoritative Galaxy list; distinguish it from the old 61-*file* root table. Current evidence proves 23 subject folders only.
 - [x] Enrich all 23 currently located Imperative Go subject READMEs. Verify original statements/audits and maintain original tasks.
 - [ ] Update `../AGENT.md` after each completed batch.
 
