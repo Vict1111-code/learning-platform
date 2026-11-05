@@ -43,3 +43,29 @@ This project will help you learn about :
 - Color converters
 - Data manipulation
 - Terminal display
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and [audit](./audit/README.md) remain intact, with no replacement of assessment requirements.
+
+### Skills, Tech Stack & Concepts
+
+- **Difficulty:** Intermediate (editorial).
+- **Tech stack:** Go, source-permitted packages, Git and terminal.
+- **Prerequisites:** Base renderer, `ascii-art-fs` if using banners, terminal escape sequences and strings.
+- **Concepts:** CLI color flags, substring matching in rendered text, ANSI/other source-permitted color representations and reset codes.
+
+### Implementation milestones and validation
+
+Preserve base output before styling; validate the precise `--color=<color>` syntax; apply color to exact intended substring or whole text.
+
+**Independent test cases:** One-character and multi-character selections, missing substring, repeated fragments, invalid flags and ANSI reset behavior. Compare against original examples and audit questions; avoid hardcoded example output.
+
+### Learning Resources
+
+- [Go strings](https://pkg.go.dev/strings)
+- [Go os.Args](https://pkg.go.dev/os#Args)
+- [ANSI escape codes overview](https://en.wikipedia.org/wiki/ANSI_escape_code)
+- [Official good practices](../../good-practices/README.md)
