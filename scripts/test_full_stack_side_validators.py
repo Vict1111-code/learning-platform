@@ -44,7 +44,7 @@ class FullStackSideValidatorTests(unittest.TestCase):
             }
         (self.root / "SOURCE-MANIFEST.json").write_text(json.dumps(manifest))
         for doc in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
-            (self.root / doc).write_text("[Math](./math-skills/README.md)\n")
+            (self.root / doc).write_text("[Mister Quiz](./mister-quiz/README.md)\n")
 
     def result(self):
         output = StringIO()
