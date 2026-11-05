@@ -74,3 +74,47 @@ This project will help you learn about:
 
 - Statistical and Probabilities Calculation
 - Scripting
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning supplement. The official source instructions and [original peer audit](./audit/README.md) remain unchanged; the following is not an implementation or alternative grading contract.
+
+### Prerequisites
+
+Complete [Math Skills](../math-skills/README.md) or reproduce its statistical calculations: mean, median, variance and standard deviation. Understand stdin streaming, numerical range bounds, sequential data and competitive scoring.
+
+### Skills, Tech Stack & Concepts
+
+- **Permitted languages:** Go, JavaScript, Rust or Python (unlike the unrestricted language choice in the statistics subjects).
+- **Streaming contract:** For **every newly read numeric line on stdin**, print a **lower and upper bound separated by a space** for the **next** value. Do not print explanations or debug text on stdout.
+- **Statistical forecasting:** Sequential observations, outliers, range width, uncertainty, distribution changes and trade-offs between prediction coverage and interval tightness.
+- **Tester packaging:** Supply a `student/` directory containing the program and an **executable `script.sh`** callable from the tester root.
+
+### Suggested implementation milestones
+
+1. Set up a streaming CLI entry point and tester-compatible `student/script.sh` invoking the chosen permitted language without assuming a different working directory.
+2. Maintain statistics from observed values and define a prediction interval for the *next* incoming value; ensure each output has two valid numeric bounds in ascending order.
+3. Test behavior with early samples, constant series, abrupt changes, spikes, negative values and long sequences without unnecessary repeated work.
+4. Use the official `guess-it-dockerized.zip` tester on **Data 1, Data 2, Data 3**, comparing scores against the provided baseline programs.
+5. Follow the [official peer audit](./audit/README.md), running each named dataset/opponent combination **three times** and recording at least **two wins out of three** where required.
+
+### Independent test matrix
+
+- [ ] Exactly one prediction range appears after each input measurement, formatted `lower upper` with a space and no commentary.
+- [ ] Intervals are logically ordered, program stays alive for additional lines and handles end-of-input correctly.
+- [ ] `student/script.sh` is executable, starts from the tester's **root**, and references the correct files in `student/`.
+- [ ] Against **big-range**, **average**, and **median** baselines: test Data 1, 2 and 3, three repeats **per pairing**; target at least two wins per three runs.
+- [ ] **nic** is a *bonus-only* opponent in the original audit, not a mandatory pass condition.
+
+### Source and dependency caveats
+
+The original example ranges are explicitly **illustrative, not correct predictions** and must not be hard-coded as expected outputs. The exercise is **scored for interval tightness when a true next value is included**, rather than requiring a single uniquely correct algorithm. Language availability is limited to Go/JS/Rust/Python here even though Math Skills permits any language. The external tester ZIP is referenced by the original but its binary availability must be validated independently.
+
+### Learning Resources
+
+- [Mean and variance](https://en.wikipedia.org/wiki/Variance)
+- [Prediction interval](https://en.wikipedia.org/wiki/Prediction_interval)
+- [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation)
+- [Original peer audit](./audit/README.md)
