@@ -46,15 +46,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that returns the concatenation of all the string s of a slice of string s separated by the separator passed as the argument sep .
-- **Core concepts:** tokenization, substrings, string construction and Unicode-safe operations.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; honor the original import constraints.
+- **Skills and concepts:** Delimiters inserted between elements, slice traversal, boundaries, and building a result without unwanted leading or trailing separators.
+- **Prerequisites:** `basicjoin`, `concat`, iteration, string slices and conditional logic.
+- **Expected learning outcomes:** Concatenate all strings with the supplied separator *between* adjacent elements, matching the stated contract.
+- **Validation and edge cases:** Test empty/singleton slices, empty separator, empty elements and multiple elements. Preserve original spaces inside the elements.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
-- [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
+- [strings.Join reference](https://pkg.go.dev/strings#Join)
+- [Go slices](https://go.dev/tour/moretypes/7)
