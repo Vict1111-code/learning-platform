@@ -40,3 +40,20 @@ timeTravel({
 
 // Output: Fri May 29 2020 21:22:22 GMT+0100 (Western European Summer Time)
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Dr Strange Instructions You will create two functions: addWeek and timeTravel . You have been given a mission to create a new sense of time. Normally a week has 7 days right? Well, that is about to change. Weeks will inst
+- **Skills and concepts:** JavaScript objects, functions, control flow and data processing.
+- **Tech stack:** JavaScript, source-specified browser/Node.js runtime, HTML/DOM when required.
+- **Prerequisites:** JS functions, arrays, strings, objects and control flow; events for UI-oriented exercises.
+- **Expected outcome:** Meet source requirements, demonstrate correct value/event handling, check edge cases and explain decisions.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
+- [JavaScript.info browser document and events](https://javascript.info/document)

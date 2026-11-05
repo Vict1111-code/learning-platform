@@ -176,3 +176,20 @@ You must implement unit tests within your `filler` project to ensure your robot'
 
 - Create a graphic visualizer for this project.
 - Create a player that can beat our `terminator` robot.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Filler The Game: What is filler? Filler is an algorithmic game which consists in filling a grid of a known size in advance with pieces of a random size and shape, provided by the game_engine . In this game, two robots fight 
+- **Skills and concepts:** JavaScript objects, functions, control flow and data processing.
+- **Tech stack:** JavaScript, source-specified browser/Node.js runtime, HTML/DOM when required.
+- **Prerequisites:** JS functions, arrays, strings, objects and control flow; events for UI-oriented exercises.
+- **Expected outcome:** Meet source requirements, demonstrate correct value/event handling, check edge cases and explain decisions.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
+- [JavaScript.info browser document and events](https://javascript.info/document)

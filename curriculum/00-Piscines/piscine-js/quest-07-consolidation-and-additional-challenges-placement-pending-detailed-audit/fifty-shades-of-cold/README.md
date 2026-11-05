@@ -44,3 +44,20 @@ You can see an example of the expected result [here](https://youtu.be/a-3JDEvW-Q
 - [style tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/style)
 - [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className)
 - [classList](https://developer.mozilla.org/en-US/docs/Web/API/Element/classList): `contains()`, `replace()`
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Fifty shades of cold Instructions You've been asked to freshen up a webpage, by displaying shades of cold colors. Check the colors array provided in the data file below. Write the generateClasses function. It creates a 
+- **Skills and concepts:** JavaScript objects, functions, control flow and data processing.
+- **Tech stack:** JavaScript, source-specified browser/Node.js runtime, HTML/DOM when required.
+- **Prerequisites:** JS functions, arrays, strings, objects and control flow; events for UI-oriented exercises.
+- **Expected outcome:** Meet source requirements, demonstrate correct value/event handling, check edge cases and explain decisions.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
+- [JavaScript.info browser document and events](https://javascript.info/document)

@@ -38,3 +38,20 @@ fusion( { a: { b: [3, 2], c: { d: 8 } } },{ a: { b: [0, 3, 1], c: { d: 3 } } });
 ```js
 fusion({ a: "hello", b: [] }, { a: 4 }); // -> { a: 4, b: [] }
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Fusion Instructions The objective of this exercise is to merge objects into a new object depending on the values type. Create a function named fusion that: - For array types, you will concatenate them. js fusion({ arr:
+- **Skills and concepts:** arrays, numeric logic, iteration and algorithmic complexity.
+- **Tech stack:** JavaScript, source-specified browser/Node.js runtime, HTML/DOM when required.
+- **Prerequisites:** JS functions, arrays, strings, objects and control flow; events for UI-oriented exercises.
+- **Expected outcome:** Meet source requirements, demonstrate correct value/event handling, check edge cases and explain decisions.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
+- [JavaScript.info browser document and events](https://javascript.info/document)

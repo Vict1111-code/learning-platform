@@ -41,3 +41,20 @@ You can see an example of the expected result [here](https://youtu.be/OjSP_7u9CZ
 - [hasAttribute](https://developer.mozilla.org/en-US/docs/Web/API/Element/hasAttribute)
 - [dataset](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOrForeignElement/dataset) / [data-*](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*)
 - [remove](https://developer.mozilla.org/en-US/docs/Web/API/ChildNode/remove)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Build brick and break Instructions Today, your mission is to build a 3-column brick tower, maintain it and finally break it. - Create a function build which will create and display the amount of bricks passed as argument: 
+- **Skills and concepts:** DOM, browser event handling, UI state and interaction.
+- **Tech stack:** JavaScript, source-specified browser/Node.js runtime, HTML/DOM when required.
+- **Prerequisites:** JS functions, arrays, strings, objects and control flow; events for UI-oriented exercises.
+- **Expected outcome:** Meet source requirements, demonstrate correct value/event handling, check edge cases and explain decisions.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+- [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
+- [JavaScript.info browser document and events](https://javascript.info/document)
