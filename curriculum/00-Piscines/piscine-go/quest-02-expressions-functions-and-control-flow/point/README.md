@@ -44,7 +44,7 @@ $
 - **Skills and concepts:** Struct declarations, pointer-to-struct parameters, field updates, imports and compiling a `main` package.
 - **Prerequisites:** Go variables, functions, integers, struct fields and taking an address.
 - **Expected learning:** Complete the provided `setPoint` program so it compiles and prints x = 42, y = 21.
-- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
+- **Validation:** Preserve the provided program's behavior and verify that the completed program compiles and prints the specified coordinates.
 
 ## Learning Resources
 
