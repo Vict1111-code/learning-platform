@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-05  
 **Branch:** `feat/piscine-progressive-quests`  
-**Status:** Six original statement/audit pairs and four local illustrations source-verified; six editorial guides completed. Source+guide/image CI checks implemented; external VM archive checks and official Galaxy reconciliation pending.
+**Status:** Six original statement/audit pairs, four illustrations and six study guides source-verified; strict CI passed; all 40 external links (including 14 VM archive links) HTTP reachable. VM binary integrity and Galaxy node reconciliation remain pending.
 
 ## Verified project inventory
 
@@ -59,3 +59,22 @@ Curriculum documentation reconstruction does not imply the Linux guests, network
 - Integrated both gates into `.github/workflows/validate-curriculum.yml` (commit `27befec`). The [first relevant GitHub Actions run](https://github.com/Vict1111-code/learning-platform/actions/runs/41979217621) recorded **success** for both AdminSys steps in its job summary at initial inspection; the overall workflow outcome should be verified separately.
 - **Upstream image provenance:** Read upstream `01-edu/public/subjects/linux`, `login` and `scan` directory metadata; Git blob SHAs of all four images match the local pinned SHA entries. Source/audit original Git hashes matched upstream **12/12**, and the post-enrichment original prefix comparisons matched **6/6**.
 - **Remaining:** Fetch source VM archive metadata (14 architecture-specific VM archive links may be large), verify current external documentation links and correct filenames, inspect official Galaxy named nodes before claiming the historic **17** planning count. Never extract/run untrusted VMs inside the source-integrity CI gate. No student VM setup or network scanning has been performed.
+
+
+## External resource metadata verification — 2026-11-05
+
+**Live verification completed:** [AdminSys resource audit 41980022835](https://github.com/Vict1111-code/learning-platform/actions/runs/41980022835) at commit `9be3dd8f0dbd05fbe8598c1dffe79574ec9d2e71` completed **successfully**. The runner's JSON summary lists **40 unique external references, 40 HTTP reachable**, including **14 architecture-specific course VM archive URLs**. This covers original instructions, canonical audits and new learning guides. No HTTP failures were observed in that run.
+
+**Safety boundary:** The tool checks only URL and response metadata, using HEAD followed (for servers rejecting HEAD) by a **Range: bytes=0-0** request that deliberately does not read response bodies. It **did not download, verify checksums of, extract, launch, connect to or execute** any virtual-machine archives. An HTTP-reachable archive path is not proof that its potentially very large disk image is complete, authentic, supported on a particular host, or safe to run. Current status is therefore **link/metadata checked**, not **VM image integrity certified**.
+
+The source's UTM Add VM link displays `01_add-vm.utm.zip` while the actual URL ends `01_add_vm.utm.zip`. The URL was among the reachable resources but the different display/remote filenames remain a historical source caveat; preserve the official text. Original credentials remain for disposable labs only.
+
+**Reproducible gates:**
+
+- `scripts/audit_adminsys_resources.py` inventories URLs from six source READMEs, canonical audits and editorial sections, classifies VM archive links, and optionally performs bounded HTTP checks without body downloads.
+- `scripts/test_adminsys_resources.py` adds **six** synthetic regression tests for the correct track path, URL provenance/deduplication, normalization, VM archive classification, an expected HTTP error and read-only Range GET fallback.
+- `.github/workflows/validate-curriculum.yml` runs the tests and deterministic offline inventory. [Curriculum validation 41980022863](https://github.com/Vict1111-code/learning-platform/actions/runs/41980022863) completed **successfully**, including source/audit/image hashes, all six guides, ten source-validator tests and six resource-auditor tests.
+- `.github/workflows/audit-adminsys-resources.yml` runs actual network checks on relevant feature-branch updates or manual dispatch. It retains `adminsys-resource-audit.json` for 30 days as [artifact 13393462635](https://github.com/Vict1111-code/learning-platform/actions/runs/41980022835/artifacts/13393462635). Network errors are informational, so the curriculum provenance gate does not depend on remote service uptime.
+
+**Remaining acceptance:** Confirm the actual download packages' compatibility/checksums in a controlled environment **only where justified**, inspect official Galaxy node names/placement against the historical plan of **17** and the six verified source subjects, and complete any outstanding exercise-by-exercise semantic/audit cross-checks. Avoid treating URL success as learner lab completion.
+
