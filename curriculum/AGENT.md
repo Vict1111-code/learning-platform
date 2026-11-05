@@ -115,6 +115,20 @@ Read these before changing structure or reporting a completed audit:
 - [ ] Verify the original counts/catalog after adding `lalgebra_scalar`; distinguish 403 original reorganized folders from 404 current exercises.
 - [ ] Review the whole diff and open a pull request for review **without merging** once validation and editorial checks are complete.
 
+### ACTIVE — Architecture (Rust) path reconstruction started 2026-11-05
+
+- [x] Inspect the actual `curriculum/02-Architecture-Rust` tree: **six parent projects + two `0-shell` extensions = eight canonical project subjects**. The older figure **20** is a planning count without a confirmed named list; historical category table says **6 projects | 19 files**, not 19 subjects.
+- [x] Individually compare all eight source instruction READMEs and eight original canonical audit READMEs to `01-edu/public@master/subjects/<path>/`: **16/16 exact matches** before edits. The original `rt/raytrace.png` Git blob also matches.
+- [x] Create [`02-Architecture-Rust/QUESTS.md`](./02-Architecture-Rust/QUESTS.md) with six editorial quests spanning 0-Shell, low-level HTTP, Filler, Smart Road, ray tracing and multiplayer FPS. This does **not** represent verified official Galaxy unlock order. Leave all physical folders intact.
+- [x] Enrich **3/8** project READMEs: `0-shell`, `0-shell/scripting` and `0-shell/job-control`. Each now has prerequisites, Skills/Tech Stack/Concepts, implementation milestones, audit-derived test checks and curated documentation.
+- [x] Document important difference between base `0-shell` no-external-binaries/no-redirection requirements and advanced job-control/scripting examples; do not silently revise their original contract.
+- [x] Create `02-Architecture-Rust/SOURCE-MANIFEST.json` pinned to official tree `cf255dd85e85da3dfd55aee4873c89b25c14b04c` for **8 source statements, 8 canonical audits, 1 original image**.
+- [x] Add `scripts/validate_architecture_sources.py` to GitHub Actions workflow. **[Run 41965484737](https://github.com/Vict1111-code/learning-platform/actions/runs/41965484737) passed** with source hashes verified.
+- [x] Add `02-Architecture-Rust/VALIDATION.md` and link original catalog to new roadmap.
+- [ ] Enrich remaining **5/8** projects: `localhost`, `filler`, `smart-road`, `rt`, `multiplayer-fps`.
+- [ ] Add Architecture structural/link/sections CI, inspect original assets and legacy audit variants, validate external URLs and prerequisites, and reconcile `20` using an authoritative **named** Galaxy list.
+- **Immediate next action:** individually inspect `localhost` and `filler` original source and audit constraints, append task-specific guides, update Rust validation notes, then **update this AGENT file last**. Continue unfinished Imperative Go external link/data checks separately.
+
 ### ACTIVE — Imperative (Go) path reconstruction started 2026-11-05
 
 - [x] Inspect actual `curriculum/01-Imperative-Go` directory. It contains **six base projects and 17 nested extensions = 23 source projects**. The earlier 62-subject planning figure does **not** establish 39 named missing subjects; the historical root README reports 61 **files**, not 61 subjects. See `01-Imperative-Go/CATALOG-RECONCILIATION.md`.
@@ -166,6 +180,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Architecture Rust started, first three guides, and source-integrity CI
+- **Inventory:** Six canonical parents (`0-shell`, `localhost`, `filler`, `smart-road`, `rt`, `multiplayer-fps`) and two nested 0-Shell extensions (`scripting`, `job-control`) = **8 verified subjects**. The old 20 planning count and 19-file root category count are **not** 20 verified projects.
+- **Source verification:** All eight project instruction files and eight peer audit READMEs directly matched the official `01-edu/public@master` source (**16/16 exact**) before modifications; raytrace image matched official blob SHA `891bdfe56a2586a7156ffd80f415d5de75a22b71`.
+- **Implemented:** `02-Architecture-Rust/QUESTS.md` six-quest navigation, task-specific guides for 0-Shell, scripting, job control, `SOURCE-MANIFEST.json`, `scripts/validate_architecture_sources.py`, GitHub Actions provenance step, updated `INDEX.md`, and `VALIDATION.md`.
+- **Nuance:** Base shell forbids spawning binaries or requiring pipes/redirections, while job-control extension examples demonstrate more advanced shell execution. Editorial guides preserve and call out this distinction without changing source grading text.
+- **Git commits before this handoff:** `52e7042` QUESTS, `fe50d1b` shell, `dda3819` scripting, `73d117d` job control, `7d9dc1e` source manifest, `c383af9` validator, `a98a2bb` CI, `f10411f` index, `3e4c68a` validation report. [CI run 41965484737](https://github.com/Vict1111-code/learning-platform/actions/runs/41965484737) **success**.
+- **Remaining:** enrich five Rust subjects, establish architecture-specific link/section CI, verify external URLs and audits' semantic contracts, and check named Galaxy map. No Rust student solutions have been compiled or executed.
+- **Next:** `localhost` and `filler` source-specific enrichment, then remaining three advanced subjects, with this handoff updated after every batch.
+
+
 
 ### 2026-11-05 — Imperative Go editorial URL inventory and critical link corrections
 - **Inventory:** Added `scripts/audit_imperative_links.py` and integrated it in `.github/workflows/validate-curriculum.yml`. It extracts Markdown HTTP(S) links from the reconstructed **editorial** parts of all 23 Imperative project READMEs, deduplicates URLs and lists affected project paths. First successful CI run [41964565829](https://github.com/Vict1111-code/learning-platform/actions/runs/41964565829) reported **60 unique editorial URLs**. This script does not perform live network verification.
