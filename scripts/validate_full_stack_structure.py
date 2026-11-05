@@ -62,7 +62,7 @@ def main() -> int:
             check_links(file, parts[1], errors)
         check_links(file, parts[0], warnings)
         check_links(audit, audit.read_text(encoding="utf-8"), warnings)
-    for name in ("INDEX.md", "QUESTS.md", "VALIDATION.md"):
+    for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
         file = BASE / name
         if not file.is_file():
             errors.append(f"{name}: missing track navigation or validation")
