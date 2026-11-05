@@ -117,3 +117,20 @@ donors of O+ [O+, O-]
 donors of O+ can receive from A- false
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original task focus:**  blood_types Instructions In this exercise you will create a data model of blood types and an API to deal with them. First, we'll implement the data representation of the blood types. Take a look at the BloodType 
+- **Concepts:** Rust structs, enums, iterators, algorithm design and lifetimes.
+- **Tech stack:** Rust, Cargo, compiler and relevant standard traits.
+- **Prerequisites:** Rust ownership, types, structs/enums and functions; traits and generic syntax as appropriate.
+- **Expected outcomes:** Implement a type-safe API, explain generic constraints and borrowing decisions, handle invalid states and test the original requirements.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book: Generics and Traits](https://doc.rust-lang.org/book/ch10-00-generics.html)
+- [Rust Book: Closures](https://doc.rust-lang.org/book/ch13-01-closures.html)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)

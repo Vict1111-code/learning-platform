@@ -86,3 +86,20 @@ $
 
 - [Crate rand](https://docs.rs/rand/latest/rand/)
 - [Enums](https://doc.rust-lang.org/book/ch06-00-enums.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original task focus:**  card_deck Instructions A standard deck of cards has 52 cards: 4 suits with 13 cards per suit. Represent the cards from a deck: - Create an enum to represent the Suit . - Implement the associated function ran
+- **Concepts:** Rust structs, enums, iterators, algorithm design and lifetimes.
+- **Tech stack:** Rust, Cargo, compiler and relevant standard traits.
+- **Prerequisites:** Rust ownership, types, structs/enums and functions; traits and generic syntax as appropriate.
+- **Expected outcomes:** Implement a type-safe API, explain generic constraints and borrowing decisions, handle invalid states and test the original requirements.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book: Generics and Traits](https://doc.rust-lang.org/book/ch10-00-generics.html)
+- [Rust Book: Closures](https://doc.rust-lang.org/book/ch13-01-closures.html)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)

@@ -81,3 +81,20 @@ $
 
 - [std::cell::RefCell](https://doc.rust-lang.org/std/cell/struct.RefCell.html)
 - [Struct std::rc::Rc](https://doc.rust-lang.org/std/rc/struct.Rc.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original task focus:**  ref_cell Instructions Create a Tracker structure with the following fields: - messages : a public vector of all the sent messages. - value : the count of how many times the value was referenced. It should no
+- **Concepts:** Rust structs, enums, iterators, algorithm design and lifetimes.
+- **Tech stack:** Rust, Cargo, compiler and relevant standard traits.
+- **Prerequisites:** Rust ownership, types, structs/enums and functions; traits and generic syntax as appropriate.
+- **Expected outcomes:** Implement a type-safe API, explain generic constraints and borrowing decisions, handle invalid states and test the original requirements.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Learning Resources
+
+- [Rust Book: Generics and Traits](https://doc.rust-lang.org/book/ch10-00-generics.html)
+- [Rust Book: Closures](https://doc.rust-lang.org/book/ch13-01-closures.html)
+- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
