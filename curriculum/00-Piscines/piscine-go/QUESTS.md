@@ -132,8 +132,8 @@ This is the recommended learning order, **not alphabetical**; grouping and diffi
 2. [`revparams`](./quest-07-files-cli-and-integration/revparams/README.md)
 3. [`sortparams`](./quest-07-files-cli-and-integration/sortparams/README.md)
 4. [`concatparams`](./quest-07-files-cli-and-integration/concatparams/README.md)
-5. [`cat`](./quest-07-files-cli-and-integration/cat/README.md)
-6. [`displayfile`](./quest-07-files-cli-and-integration/displayfile/README.md)
+5. [`displayfile`](./quest-07-files-cli-and-integration/displayfile/README.md)
+6. [`cat`](./quest-07-files-cli-and-integration/cat/README.md)
 7. [`ztail`](./quest-07-files-cli-and-integration/ztail/README.md)
 8. [`fixthemain`](./quest-07-files-cli-and-integration/fixthemain/README.md)
 
