@@ -55,15 +55,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:**  basicatoi Instructions - Write a function that simulates the behaviour of the Atoi function in Go. Atoi transforms a number defined as a string into a number defined as an int . - Atoi returns 0 if the string
-- **Concepts:** integer arithmetic, output formatting, digits and numeric validation.
-- **Tech stack:** Go, terminal, relevant Go standard packages or source-specified libraries.
-- **Prerequisites:** Basic Go declarations, loops and functions; previous quest exercises where applicable.
-- **Learning outcome:** Implement the requested function/program, test normal and edge cases, explain type and control-flow decisions, and analyze complexity for algorithms.
-- **Estimated difficulty:** Beginner–Intermediate (provisional).
+- **Estimated difficulty:** Beginner (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; use only imports and packages permitted by the original statement.
+- **Skills and concepts:** ASCII decimal digits, character-to-integer conversion, positional place value, accumulator updates and leading zeros.
+- **Prerequisites:** String iteration, digit characters, integer arithmetic and function returns.
+- **Expected learning outcomes:** Convert a string containing only digits to an integer without requiring signed-number handling or an error result.
+- **Validation and edge cases:** Use the provided cases for ordinary digits, leading zeros and zero; invalid strings are outside this exercise's stated test scope.
 
 ## Learning Resources
 
-- [Topic documentation](https://go.dev/tour/basics/16)
-- [Go language specification](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
+- [strconv.Atoi API reference](https://pkg.go.dev/strconv#Atoi)
+- [Go by Example — Strings and Runes](https://gobyexample.com/strings-and-runes)
+- [Go specification — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
