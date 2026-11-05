@@ -19,6 +19,8 @@ from scripts import validate_full_stack_sources as sources
 from scripts import validate_full_stack_structure as structure
 from scripts import audit_full_stack_links as resources
 
+ACTUAL_RESOURCE_ROOT = resources.BASE
+
 
 class FullStackGateTests(unittest.TestCase):
     def setUp(self):
@@ -86,6 +88,7 @@ class FullStackGateTests(unittest.TestCase):
                 self.assertEqual(status, 0, output)
 
     def test_url_auditor_reads_full_stack_subjects(self):
+        self.assertEqual(ACTUAL_RESOURCE_ROOT, resources.ROOT / "curriculum" / "03-Full-Stack-JS")
         # BASE is patched to the same synthetic root as both validators.
         self.assertEqual(resources.BASE, self.root)
         file = self.root / "graphql" / "README.md"
