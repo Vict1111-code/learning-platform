@@ -2,15 +2,15 @@
 
 ## Prerequisites
 
-Basic computer use, an editor and a terminal.
+Basic computer use, a terminal, a text editor, Git and a GitHub account. The introduction guides learners through setup and secure authentication.
 
 ## Learning objectives
 
-Work progressively through the required programming or software-engineering concepts, explain your decisions, handle boundary conditions and test each exercise independently.
+Start with a GitHub-hosted repository and Bash basics, then progress through shell/JSON tasks and introductory Go programs. The `introduction` README is a GitHub adaptation; it retains the original Gitea instructions in a historical appendix for source traceability.
 
 ## Required exercise order (not alphabetical)
 
-1. [`introduction`](./introduction/README.md) — complete the original instructions; review any assessment materials provided with the task.
+1. [`introduction`](./introduction/README.md) — set up Git and GitHub, clone your repository, create and test `hello.sh`, then commit and push your first file.
 2. [`to-git-or-not-to-git`](./to-git-or-not-to-git/README.md) — complete the original instructions; review any assessment materials provided with the task.
 3. [`who-are-you`](./who-are-you/README.md) — complete the original instructions; review any assessment materials provided with the task.
 4. [`now-get-to-work`](./now-get-to-work/README.md) — complete the original instructions; review any assessment materials provided with the task.
