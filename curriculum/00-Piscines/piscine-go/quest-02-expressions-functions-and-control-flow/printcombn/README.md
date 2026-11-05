@@ -56,15 +56,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** - Write a function that prints all possible combinations of n different digits in ascending order. - n will be defined as : 0 < n < 10 Below are the references for the printing format expected. - (for n = 1) '0, 1, 2, 3, ..., 8, 9' - (for n
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Intermediate–Advanced (editorial, not official).
+- **Tech stack:** Go, terminal, and source-permitted character output library.
+- **Skills and concepts:** Combinatorial generation, parameterized digit count, ordered search and output efficiency.
+- **Prerequisites:** `printcomb`, `printcomb2`, recursion or nested loops, digit printing and input bounds.
+- **Expected learning outcomes:** Print all unique strictly ascending digit combinations of length n for the stated `0 < n < 10` domain.
+- **Validation and edge cases:** Check n=1,3,9; verify ascending order, no repeated digits, exact delimiter formatting and efficient completion.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Go by Example — For loops](https://gobyexample.com/for)
+- [Go specification — Comparison operators](https://go.dev/ref/spec#Comparison_operators)
+- [01edu z01 character output](https://github.com/01-edu/z01)
