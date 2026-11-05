@@ -57,15 +57,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise goal:** Write a function Any that returns true , for a string slice : - if, when that string slice is passed through an f function, at least one element returns true .
-- **Skills and concepts:** algorithms, control flow and input constraints.
-- **Tech stack:** Go, pointers and typed collections, terminal and source-allowed packages.
-- **Prerequisites:** Control flow, slices, structs, pointers and function signatures, depending on the original task.
-- **Expected learning:** Meet the original function contract, reason about mutability and invariants, test empty/singleton and boundary cases, and explain time/space costs.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; respect original source constraints.
+- **Skills and concepts:** Existential predicates, short-circuit reasoning and higher-order function calls.
+- **Prerequisites:** `map`, `isnumeric`, boolean logic and `[]string`.
+- **Expected learning outcomes:** Return true when at least one string satisfies the supplied predicate and false otherwise.
+- **Validation and edge cases:** Test no matches, an early match, a late match and empty slices.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go slices](https://go.dev/tour/moretypes/7)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [Primary concept documentation](https://go.dev/ref/spec#Function_types)
+- [Related documentation](https://go.dev/tour/flowcontrol/5)
