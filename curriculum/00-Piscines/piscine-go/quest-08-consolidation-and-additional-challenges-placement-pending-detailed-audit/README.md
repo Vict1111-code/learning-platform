@@ -10,15 +10,15 @@ Work progressively through the required programming or software-engineering conc
 
 ## Required exercise order (not alphabetical)
 
-1. [`abort`](./abort/README.md) — complete the original instructions and review [`audit`](./abort/audit/README.md) where available.
-2. [`advancedsortwordarr`](./advancedsortwordarr/README.md) — complete the original instructions and review [`audit`](./advancedsortwordarr/audit/README.md) where available.
-3. [`printwordstables`](./printwordstables/README.md) — complete the original instructions and review [`audit`](./printwordstables/audit/README.md) where available.
-4. [`sortwordarr`](./sortwordarr/README.md) — complete the original instructions and review [`audit`](./sortwordarr/audit/README.md) where available.
+1. [`abort`](./abort/README.md) — complete the original instructions; review any assessment materials provided with the task.
+2. [`advancedsortwordarr`](./advancedsortwordarr/README.md) — complete the original instructions; review any assessment materials provided with the task.
+3. [`printwordstables`](./printwordstables/README.md) — complete the original instructions; review any assessment materials provided with the task.
+4. [`sortwordarr`](./sortwordarr/README.md) — complete the original instructions; review any assessment materials provided with the task.
 
 ## Completion criteria
 
 - [ ] Implement all exercises and test edge cases.
-- [ ] Understand and answer the original audit questions.
+- [ ] Understand all requirements and any accompanying assessment criteria.
 - [ ] Explain the concepts and technical decisions without a reference solution.
 
 ## Learning resources
