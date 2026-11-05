@@ -48,15 +48,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a program that is called doop . The program has to be used with three arguments: - A value - An operator, one of : + , - , / , , % - Another value In case of an invalid operator, value, number of arguments or an overflow, the pro
-- **Concepts:** algorithmic problem solving, branching, recurrence and complexity.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Advanced (editorial classification).
+- **Tech stack:** Go toolchain, terminal and source-permitted packages.
+- **Skills and concepts:** CLI argument validation, signed integer parsing, arithmetic operator dispatch, overflow checks and zero-divisor handling.
+- **Prerequisites:** `atoi`, `printparams`, integer operators, `os.Args` and formatted output.
+- **Expected learning outcomes:** Accept exactly two operands and one supported operator; suppress output for invalid inputs/overflow and emit the specified divide-by-zero or modulo-by-zero message.
+- **Validation and edge cases:** Test wrong arity, malformed integer, invalid operator, all five operators, zero divisor and int-range boundaries. Its CLI integration aligns conceptually with Quest 07.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [Go numeric types](https://go.dev/ref/spec#Numeric_types)
+- [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [strconv.ParseInt reference](https://pkg.go.dev/strconv#ParseInt)
