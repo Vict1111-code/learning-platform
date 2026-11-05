@@ -172,3 +172,19 @@ No Go/JS learner projects, Docker containers, Electron packages or game runtime 
 - **External resource inventory:** Added `scripts/audit_full_stack_links.py`, adapted from the Architecture offline inventory. The curriculum GitHub Actions workflow now executes its deterministic offline URL inventory. Optional `python3 scripts/audit_full_stack_links.py --check --output full-stack-links.json` checks live HTTP status and redirects when run from a network-enabled checkout. **No comprehensive live URL reachability result is claimed.**
 - **Commits:** `693eef1` refresh QUESTS checklist, `fdbfb12` exact source roster, `6723dbd` exact structure roster, `43238db` regression scenario, `bdcbda4` URL checker and `c24f0fe` CI integration.
 - **Next:** Check actual CI run, finalize real-tree source/structure results and external URL availability, then audit Galaxy placement and the old 29-subject planning figure. See `curriculum/AGENT.md` for a resumable handoff.
+
+
+## Direct full-roster source-prefix verification — 2026-11-05
+
+A fresh, independent, remote-file comparison through the connected GitHub repository service fetched **all eleven current Full Stack subject READMEs** and their **eleven matching upstream `01-edu/public@master` READMEs**. For each of the eleven:
+
+1. The content preceding `\n---\n\n## Reconstruction learning guide` is **exactly equal** to the official upstream original statement text.
+2. The README has **exactly one** editorial guide separator.
+3. All **six required guide headings** are present.
+
+**Result: 11/11 original text prefixes exact, 11/11 single-guide markers, 11/11 complete guide-section sets.** This is concrete source and section verification against live GitHub repository files. It does **not** mean the course exercises themselves have been solved or tested. Original audit blob SHA verification and the image SHA are separately pinned in `SOURCE-MANIFEST.json`.
+
+The connected GitHub commit-status and commit-associated workflow-run queries for `6e86d4a` each returned **empty arrays**. Treat end-to-end GitHub Actions outcome as **unconfirmed**, not as passed or failed. Use the repository Actions interface or an authenticated GitHub checkout to obtain the current run's actual conclusion.
+
+**Next:** Execute `python3 -m unittest scripts.test_full_stack_validators -v`, `python3 scripts/validate_full_stack_sources.py`, `python3 scripts/validate_full_stack_structure.py` and `python3 scripts/audit_full_stack_links.py` in the actual checkout. For live links, run `python3 scripts/audit_full_stack_links.py --check --output full-stack-links.json`. Only after test results, redirects, resource licenses and Galaxy prerequisites are reviewed should the track receive final acceptance.
+
