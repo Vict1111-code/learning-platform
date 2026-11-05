@@ -63,9 +63,15 @@ The three extensions are siblings: they share the base game, but one does not re
 4. After changes, check original content against official `01-edu/public`, validate nested local Markdown links, verify required assets and distinguish live URL failures from historical source preservation.
 5. Keep [INDEX.md](./INDEX.md), [VALIDATION.md](./VALIDATION.md) and [../AGENT.md](../AGENT.md) current. No project solution has been implemented as part of curriculum reconstruction.
 
-## Outstanding
+## Reconstruction status and acceptance checks (2026-11-05)
 
-- Independently pin all eleven original README/audit blob SHAs and source assets; original audit files are present, but authoritative hash comparisons remain.
-- Enrich all eleven project READMEs, starting with the source-verified `graphql` and `make-your-game` base.
-- Add Full Stack structural/link validation and CI checks.
-- Inspect the authoritative Galaxy list before certifying the historical planning count of 29 or moving folders.
+- [x] Inventory **11** actual subject folders, including five optional extensions, and their canonical audits.
+- [x] Pin official `01-edu/public` README and audit Git blob SHAs and the original game illustration in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json).
+- [x] Add individualized Reconstruction learning guides to all **11/11** READMEs without rewriting the originals.
+- [x] Wire Full Stack original-source, structural and synthetic regression checks to curriculum CI; the structural gate now requires **exactly one guide** per README.
+- [x] Inspect original cross-track references to Go Forum and Good Practices; the editorial links resolve in the feature branch while the historical broken links remain in original text.
+- [ ] Verify a successful complete feature-branch GitHub Actions run; committing a workflow is **not** a green test result.
+- [ ] Complete live external-resource checks and assess redirects, availability and usage rights of external assets.
+- [ ] Complete the final exercise-by-exercise semantic/peer-audit review and verify the authoritative Galaxy placements. The old **29** planning count has not been reconciled to named subject nodes; don't assume 18 additional local projects exist.
+
+Read the current [validation log](./VALIDATION.md) and [agent handoff](../AGENT.md) for source-specific caveats and exact commits.
