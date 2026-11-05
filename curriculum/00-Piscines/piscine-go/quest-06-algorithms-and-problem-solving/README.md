@@ -1,33 +1,46 @@
-# Quest 6 — Algorithms and problem solving
+# Quest 06 — Algorithms and Problem Solving
+
+**Sequence status:** editorial and prerequisite-based, not the official 01edu unlock order.
 
 ## Prerequisites
 
-Complete preceding foundational exercises and demonstrate their core concepts.
+Understand integer arithmetic, loops, strings, pointers, recursion, slices and command-line arguments from earlier quests.
 
 ## Learning objectives
 
-Work progressively through the required programming or software-engineering concepts, explain your decisions, handle boundary conditions and test each exercise independently.
+Represent and convert numbers between bases; reason about iterative sequences, bitwise operations and recursive backtracking; integrate pointers and input validation.
 
-## Required exercise order (not alphabetical)
+## Recommended exercise sequence
 
-1. [`printnbrbase`](./printnbrbase/README.md) — complete the original instructions; review any assessment materials provided with the task.
-2. [`atoibase`](./atoibase/README.md) — complete the original instructions; review any assessment materials provided with the task.
-3. [`convertbase`](./convertbase/README.md) — complete the original instructions; review any assessment materials provided with the task.
-4. [`collatzcountdown`](./collatzcountdown/README.md) — complete the original instructions; review any assessment materials provided with the task.
-5. [`activebits`](./activebits/README.md) — complete the original instructions; review any assessment materials provided with the task.
-6. [`eightqueens`](./eightqueens/README.md) — complete the original instructions; review any assessment materials provided with the task.
-7. [`enigma`](./enigma/README.md) — complete the original instructions; review any assessment materials provided with the task.
-8. [`comcheck`](./comcheck/README.md) — complete the original instructions; review any assessment materials provided with the task.
-9. [`doop`](./doop/README.md) — complete the original instructions; review any assessment materials provided with the task.
+1. [printnbrbase](./printnbrbase/README.md) — Validate bases and print signed numbers
+2. [atoibase](./atoibase/README.md) — Parse unsigned values in a custom base
+3. [convertbase](./convertbase/README.md) — Combine radix parsing and conversion
+4. [collatzcountdown](./collatzcountdown/README.md) — Iterate a mathematical sequence and count steps
+5. [activebits](./activebits/README.md) — Inspect bits and count set positions
+6. [enigma](./enigma/README.md) — Reinforce nested pointer operations
+7. [comcheck](./comcheck/README.md) — Match exact command-line arguments
+8. [doop](./doop/README.md) — Handle CLI arithmetic, invalid input and overflow
+9. [eightqueens](./eightqueens/README.md) — Solve a recursive backtracking capstone
+
+## Placement and specification notes
+
+- enigma primarily reinforces pointer skills from Quest 02; comcheck and doop are CLI-oriented and conceptually align with Quest 07. Their physical placement should be revisited during the later cross-quest link-preserving move audit.
+- eightqueens explicitly requires recursion and ascending output.
+- atoibase excludes negative-number testing; convertbase guarantees valid bases and no negative numbers.
+- activebits does not specify handling for negative integers, so do not label an editorial assumption as an official requirement.
 
 ## Completion criteria
 
-- [ ] Implement all exercises and test edge cases.
-- [ ] Understand all requirements and any accompanying assessment criteria.
-- [ ] Explain the concepts and technical decisions without a reference solution.
+- [ ] Preserve signatures and output contracts.
+- [ ] Independently validate stated edge cases and explain complexity.
+- [ ] Test integer/base conversion and special invalid inputs.
+- [ ] Verify recursive eight-queens output and solution order.
+- [ ] Check any original audit criteria before advancing.
 
-## Learning resources
+## Resources
 
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-- [Go specification](https://go.dev/ref/spec)
+- [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [Go recursion](https://gobyexample.com/recursion)
+- [Go pointers](https://go.dev/tour/moretypes/1)
+- [Command-line arguments](https://gobyexample.com/command-line-arguments)
+- [Eight queens puzzle](https://en.wikipedia.org/wiki/Eight_queens_puzzle)
