@@ -28,6 +28,9 @@ jobs:
       - name: Inventory Imperative Go learner-facing external resource URLs
         run: python3 scripts/audit_imperative_links.py
 
+      - name: Regression-test original Architecture source integrity gate
+        run: python3 -m unittest scripts.test_architecture_sources -v
+
       - name: Verify original Architecture Rust source and audits
         run: python3 scripts/validate_architecture_sources.py
 
