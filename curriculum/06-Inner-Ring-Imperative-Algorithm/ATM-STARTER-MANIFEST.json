@@ -1,0 +1,23 @@
+{
+  "verified_at_utc": "2026-11-05",
+  "source_url": "https://assets.01-edu.org/atm-system/atm-system.zip",
+  "verification_run": "https://github.com/Vict1111-code/learning-platform/actions/runs/41982026770",
+  "validation": "Downloaded on GitHub-hosted runner, SHA-256 measured, central-directory and ZIP CRC validated in bounded in-memory inspection; no extraction, build or execution",
+  "downloaded_bytes": 4992,
+  "sha256": "b07495e7541d58b652dc6d404b1bd7b6314bacd72f645a9a5cbfe3d03f0fd07c",
+  "content_type": "application/zip",
+  "zip_valid": true,
+  "entries": 10,
+  "total_uncompressed_bytes": 9210,
+  "unsafe_paths_or_symlinks": [],
+  "files": [
+    "atm-system/Makefile",
+    "atm-system/data/records.txt",
+    "atm-system/data/users.txt",
+    "atm-system/src/main.c",
+    "atm-system/src/auth.c",
+    "atm-system/src/header.h",
+    "atm-system/src/system.c"
+  ],
+  "limitations": "Integrity is relative to the downloaded bytes on the audit date; no upstream signed fingerprint or safety proof, C compilation, account fixture test or learner solution verification has been performed."
+}
