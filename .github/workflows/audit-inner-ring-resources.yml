@@ -1,0 +1,38 @@
+name: Audit Inner Ring learning resources and ATM starter
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - 'curriculum/06-Inner-Ring-Imperative-Algorithm/**'
+      - 'scripts/audit_inner_ring_resources.py'
+      - 'scripts/test_inner_ring_resources.py'
+      - '.github/workflows/audit-inner-ring-resources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resource-audit:
+    name: Verify external URLs and inspect ATM starter ZIP safely
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression-test resource auditor
+        run: python3 -m unittest scripts.test_inner_ring_resources -v
+      - name: Check source and editorial URLs, inspect C starter archive without execution
+        run: |
+          python3 scripts/audit_inner_ring_resources.py --check --inspect-starter --timeout 8 --workers 8 --max-zip-mb 40 --output inner-ring-resource-audit.json
+      - name: Preserve auditable results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inner-ring-resource-audit
+          path: inner-ring-resource-audit.json
+          retention-days: 30
+          if-no-files-found: warn
