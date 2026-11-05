@@ -56,7 +56,14 @@ def main() -> int:
         if not path.is_file():
             errors.append(f"Missing source asset: {relative}")
         else:
-            actual = git_blob_sha(path.read_bytes())
+            payload = path.read_bytes()
+            if relative == "good-practices/README.md":
+                provenance_marker = b"\n---\n\n## Reconstruction provenance"
+                if provenance_marker not in payload:
+                    errors.append("good-practices/README.md: missing editorial provenance boundary")
+                    continue
+                payload = payload.split(provenance_marker, 1)[0]
+            actual = git_blob_sha(payload)
             if actual != expected:
                 errors.append(f"{relative}: original asset mismatch (got {actual}; expected {expected})")
 
