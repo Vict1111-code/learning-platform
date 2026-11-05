@@ -29,9 +29,9 @@ By the end of this project, you will be able to:
 
 The input files are:
 
-- [`sp500.csv` — public copy](https://github.com/elhaouchomar/backtesting-sp500/blob/main/data/sp500.csv) contains the SP500 data. The SP500 is a stock market index that measures the stock performance of 500 large companies listed on stock exchanges in the United States.
+- [`sp500.csv` — original archived dataset](https://github.com/Vict1111-code/Branch-AI/blob/master/subjects/ai/backtesting-on-the-sp500/data/sp500.csv) contains the SP500 data. The SP500 is a stock market index that measures the stock performance of 500 large companies listed on stock exchanges in the United States.
 
-- [`stock_prices.csv` — public copy](https://github.com/elhaouchomar/backtesting-sp500/blob/main/data/stock_prices.csv): contains the close prices for
+- [`stock_prices.csv` — original archived dataset](https://github.com/Vict1111-code/Branch-AI/blob/master/subjects/ai/backtesting-on-the-sp500/data/stock_prices.csv): contains the close prices for
   all the companies that had been in the SP500. It contains a lot of missing
   data.
 
@@ -43,6 +43,8 @@ The input files are:
 _Note: The quality of this data set is not good: some prices are wrong, there are some prices spikes, there are some prices adjustments (share split, dividend distribution) - the price adjustment is corrected in the adjusted close. This data is not provided for this project to let you understand what is bad quality data and how important it is to detect outliers and missing values. The idea is not to correct the full data set manually, but to correct the main problems._
 
 _Note: The corrections will not fix the data, as a result the results may be abnormal compared to results from cleaned financial data. That's not a problem for this small project !_
+
+> **Reconstruction asset note:** Both input CSVs were located in the user's original `Vict1111-code/Branch-AI` archive, under `subjects/ai/backtesting-on-the-sp500/data/`. Download those exact files from the archive, create a local `data/` directory beside this README and place them there as `sp500.csv` and `stock_prices.csv` before running the original notebook/project. This is **not** a claim that the files are embedded in this reconstructed repository. The archived `stock_prices.csv` is approximately 26.7 MB. Original archive Git blob SHAs are recorded in `curriculum/00-Piscines/ASSET-PROVENANCE.md`. The dataset provenance has been established; runtime schema and numerical equivalence remain to be tested.
 
 #### Problem
 
