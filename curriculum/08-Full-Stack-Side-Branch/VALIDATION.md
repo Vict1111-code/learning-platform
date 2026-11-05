@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-05  
 **Branch:** `feat/piscine-progressive-quests`  
-**Status:** Four source-confirmed original project/audit pairs; four individualized learning guides completed. Automation, external starter archive and official Galaxy checks remain to be verified.
+**Status:** Four source-confirmed original project/audit pairs and four individualized guides complete. Strict source/guide CI **passed**. Starter archives, missing original Stock Exchange Sim examples and Galaxy ordering remain pending.
 
 ## Source verification
 
@@ -31,3 +31,13 @@ The current four local original README and four peer-audit Git SHA values **matc
 2. Check live external resources and inspect original framework starter ZIPs and Mister Quiz SQL seed **without executing** untrusted code.
 3. Locate authentic Stock Exchange Sim example fixtures and verify audit/exercise semantics without inventing missing example content.
 4. Reconcile the historical count **nine** and editorial quest order with original named Galaxy nodes and edges. No newly invented exercise folders or learner solutions are implied.
+
+## Source-integrity CI and first-batch sign-off — 2026-11-05
+
+- `scripts/validate_full_stack_side.py` enforces the **exact four-name roster**, original Git blob SHA of four README prefixes and four canonical audits, exactly one marked reconstruction guide containing all six mandatory sections, and valid newly authored editorial/navigation links. Broken relative links in historical source/audit material remain **warnings**, never altered official text.
+- `scripts/test_full_stack_side_validators.py` contains **ten** synthetic regression scenarios, including a configured track-root assertion, original README/audit modification failures, missing/invalid guide failures, broken editorial links, wrong roster and permissible editorial-only changes.
+- The first CI attempt with tests, [run 41986614077](https://github.com/Vict1111-code/learning-platform/actions/runs/41986614077), **failed** due to a copied synthetic index link to `math-skills` (outside this branch), not to any changed official source. Corrected the fixture to `mister-quiz` (commit `dae3075`).
+- The subsequent [GitHub Actions run 41986712826](https://github.com/Vict1111-code/learning-platform/actions/runs/41986712826) on `dae3075ddf8e08b92e5bfee72d517c3a11c31995` **completed successfully**, including the Full Stack Side Branch regression and integrity validation steps.
+- **Original missing assets:** The current `stock-exchange-sim` directory and upstream `01-edu/public/subjects/stock-exchange-sim` directory list only the canonical statement and audit. They do not include the `examples/simple`, `examples/build`, `examples/seller`, `examples/fertilizer`, `examples/errors`, and `examples/checkererror` files referenced within the preserved original documents. Do not claim these original sample-based audit tests have been run.
+- The three source-provided framework starter archives (`mister_quiz.zip`, `netfix.zip`, `shop.zip`) and Mister Quiz's `questions_and_answers.sql` have not yet been downloaded or content-verified. Online learning references and framework compatibility with modern runtimes remain to be examined in a separate acceptance batch.
+- The historical proposed branch count **nine** has not been reconciled against an original named Galaxy export; **four independent subject-and-audit pairs** are verified in this folder. Their relative order in `QUESTS.md` is editorial, not authoritative Galaxy unlock metadata.
