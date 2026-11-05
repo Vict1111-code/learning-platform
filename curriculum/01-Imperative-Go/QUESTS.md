@@ -4,7 +4,7 @@
 
 ## Scope and count reconciliation
 
-The current `curriculum/01-Imperative-Go` tree contains **six base project directories plus 17 extension project directories = 23 exercise/project folders**. The earlier planning catalog mentioned **62** Imperative subjects, but **39 additional project folders have not been confirmed in this directory**. Do not fabricate them or report 62 completed. `good-practices/` is shared reference material, not an exercise.
+The current `curriculum/01-Imperative-Go` tree contains **six base project directories plus 17 extension project directories = 23 subject folders**. The earlier **62** is a **planning count of uncertain origin**, not a verified list of subject names. The historical root README separately lists **61 files**, not 61 projects; counting instruction/audit files as exercises would be incorrect. No set of **39 named missing subjects** has been established. See [CATALOG-RECONCILIATION.md](./CATALOG-RECONCILIATION.md). `good-practices/` is a shared resource, not an exercise.
 
 ## Entry requirements
 
