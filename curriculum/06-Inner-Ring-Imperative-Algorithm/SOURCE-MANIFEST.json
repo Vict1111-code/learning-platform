@@ -1,0 +1,41 @@
+{
+  "source_repository": "01-edu/public",
+  "source_ref": "master",
+  "verified_date": "2026-11-05",
+  "subjects": {
+    "tetris-optimizer": {
+      "readme": "6671dbac299b64f1494698570728814a03653708",
+      "audit": "fd585193236a4ed32ee5416975b079a3c58ea7e7"
+    },
+    "atm-management-system": {
+      "readme": "8e52be526548e3ed5ba45ae380d57c4cf217cc28",
+      "audit": "0d5009e0fcfb84f9c2c559b11e74277a897f8675"
+    },
+    "push-swap": {
+      "readme": "fe38de3f7e2e4e143c59d669da6cdf11520b4001",
+      "audit": "3ddac88894ecf1c6bc033201020740d8d2a28de6"
+    },
+    "my-ls-1": {
+      "readme": "9d54d012da279c3c1060369ccc8692bf9cbf270f",
+      "audit": "b420cc000c2aa5cc12208d1f4f2b1415e202dcb7"
+    },
+    "net-cat": {
+      "readme": "cef9eff88a8d6f36f38c6f18bd06e58cb994162b",
+      "audit": "92892397dbdf7d48227306cced739438ac6ce0b2"
+    }
+  },
+  "fixtures": {
+    "tetris-optimizer/badexample00/README.md": "df6897719cd3968db083f750cbfaf26495be4028",
+    "tetris-optimizer/badexample01/README.md": "d2cc43cc1a428d38c1cb6876ee9643f99cc99b1c",
+    "tetris-optimizer/badexample02/README.md": "f0f583e014afe43c3fac089abc3b9ee51ba5fb05",
+    "tetris-optimizer/badexample03/README.md": "cdf4cf274cbcfab0d07470df202560e3a995bd8c",
+    "tetris-optimizer/badexample04/README.md": "b5469d516eeddd852a75f5d19f0a15def02fc17d",
+    "tetris-optimizer/badformat/README.md": "79d55e8c5ea24c94571a1d4b909e8aecf8fe4850",
+    "tetris-optimizer/goodexample00/README.md": "e962b6b9175e05ab5bae47fe5879272a83692299",
+    "tetris-optimizer/goodexample01/README.md": "db952e36c1ddf3fa6d2790809a0354e985d4f421",
+    "tetris-optimizer/goodexample02/README.md": "1e5ffab8adb64490f813a12e05b4b704b7dd4f51",
+    "tetris-optimizer/goodexample03/README.md": "de955d63587218597a4a385a61e71f93390d63e0",
+    "tetris-optimizer/hardexam/README.md": "23d39487eefc160ee84248f5698b1bbd0059ae94"
+  },
+  "assets": {}
+}
