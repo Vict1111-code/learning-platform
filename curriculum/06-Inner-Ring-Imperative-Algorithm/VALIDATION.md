@@ -28,7 +28,7 @@ All original fixture blob IDs are recorded in [SOURCE-MANIFEST.json](./SOURCE-MA
 
 ## Still pending
 
-Run and verify CI source/audit/fixture hashes, local links and editorial coverage. Verify external learning URLs and [original ATM starter archive](https://assets.01-edu.org/atm-system/atm-system.zip) metadata/contents without running untrusted binaries. Review authoritative Galaxy to reconcile the old **22** planning count with five actual original parent projects and eleven original Tetris fixture READMEs. Source-preserving curriculum documentation is not the learner implementation.
+Original-source, audit, fixture and guide CI gates have passed. Live resource URLs and the [official ATM starter archive](https://assets.01-edu.org/atm-system/atm-system.zip) are now checked; see the dated verification section below. Review authoritative Galaxy to reconcile the old **22** planning count with five actual original parent projects and eleven original Tetris fixture READMEs. Source-preserving curriculum documentation is not the learner implementation.
 
 ## Implemented integrity gates and confirmed CI — 2026-11-05
 
@@ -40,3 +40,30 @@ Run and verify CI source/audit/fixture hashes, local links and editorial coverag
 
 **Current status:** Five out of five verified parent subject guides enriched, with all official README/audit and fixture blobs source-protected, and a confirmed successful CI run. The historical count **22** remains a planning estimate, not an authoritative independent-project count.
 
+
+## Live learning-resource and ATM starter verification — 2026-11-05
+
+The [network-enabled audit run 41982026770](https://github.com/Vict1111-code/learning-platform/actions/runs/41982026770) completed **successfully**: **27 normalized unique URLs, 27 reachable, zero HTTP failures**. It covers external references in the five preserved subject instructions, their original peer audits and their five editorial guides. It retained a detailed JSON evidence artifact, `inner-ring-resource-audit` (ID `13393903779`, 30-day retention).
+
+The first [live audit 41981884979](https://github.com/Vict1111-code/learning-platform/actions/runs/41981884979) recorded 28 URLs (25 reachable, 3 HTTP errors). Diagnosis: the original optional GitHub `gocui` link was duplicated by a trailing bare `?` and a GitHub HTTP `416` HEAD response needed a ranged GET retry. Both URL normalizations were fixed in the **auditor**, without rewriting original source (commit `43e00ba`). The third error was an editorial C-language URL returning HTTP `403`; the ATM learning supplement now references the GNU C manual (commit `33ac848`). Two regression scenarios cover the punctuation and HTTP fallback (commit `a4e8d29`). Both [updated curriculum CI 41982064347](https://github.com/Vict1111-code/learning-platform/actions/runs/41982064347) and [updated network audit 41982064205](https://github.com/Vict1111-code/learning-platform/actions/runs/41982064205) completed **successfully**.
+
+### Original ATM C starter archive
+
+The [official archive](https://assets.01-edu.org/atm-system/atm-system.zip) was downloaded on an isolated GitHub-hosted runner **as data only** and checked via ZIP central directory and CRC, with a bounded 40 MiB download and decompression limits. Its verified properties are pinned in [ATM-STARTER-MANIFEST.json](./ATM-STARTER-MANIFEST.json):
+
+| Property | Verified value |
+| --- | --- |
+| Download size | **4,992 bytes** |
+| ZIP entries | **10** |
+| ZIP CRC/content verification | **Passed** |
+| Unsafe paths or symlinks flagged | **None** |
+| SHA-256 | `b07495e7541d58b652dc6d404b1bd7b6314bacd72f645a9a5cbfe3d03f0fd07c` |
+| Required starter files present | `Makefile`, `data/users.txt`, `data/records.txt`, `src/main.c`, `src/auth.c`, `src/header.h`, `src/system.c` |
+
+**Scope limit:** ZIP integrity means the downloaded archive parses and its CRC data check passed. No source code was compiled or executed, credentials tested, transactions processed, original scores reproduced, or binary safety certified. An observed SHA-256 is a dated fingerprint, not upstream release-signature verification.
+
+### Reproducible validation
+
+Added `scripts/audit_inner_ring_resources.py` for source/editorial URL inventory and optional HTTP+ZIP verification; `scripts/test_inner_ring_resources.py` for seven synthetic regressions (including 416 fallback and bare `?` cleanup); `.github/workflows/audit-inner-ring-resources.yml` to run the live checks and retain JSON evidence; and offline resource checks/regressions to `.github/workflows/validate-curriculum.yml`. Historical original statement and audit Git hashes remain unchanged.
+
+**Remaining acceptance:** Authoritatively reconcile original Galaxy unlock order and the historical **22** planning count against **five** verified independent parent projects and **eleven** Tetris fixture READMEs. Peer-audit semantic review can additionally confirm ATM's `saving` versus `savings` mismatch and edge cases. The final review does not create or certify actual learner solutions.
