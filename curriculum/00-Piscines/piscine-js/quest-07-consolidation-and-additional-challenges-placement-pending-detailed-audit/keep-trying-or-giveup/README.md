@@ -25,3 +25,20 @@ Create function named `timeout`, that takes 2 arguments:
 - [Promises](https://nan-academy.github.io/js-training/examples/promises.js)
 - [setTimeout]( https://devdocs.io/dom/settimeout)
 - [Promise.race](https://devdocs.io/javascript/global_objects/promise/race)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Keep Trying Or Giveup Instructions Create a retry function, that takes 2 arguments: - count : indicates maximum number of retries. - callback : an async function that will be invoked for every attempt. retry returns a fun
+- **Concepts:** functions, arrays, objects, data transformations and algorithms.
+- **Tech stack:** JavaScript, task-specified runtime and APIs.
+- **Prerequisites:** JS primitives, functions, arrays/objects and relevant core libraries.
+- **Expected learning outcomes:** Explain source constraints, implement correct behavior, check boundary and failure cases and justify relevant implementation choices.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [MDN Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
+- [JavaScript.info](https://javascript.info/)

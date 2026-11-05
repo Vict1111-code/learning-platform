@@ -37,3 +37,20 @@ let getJSON = async (url) => url
 
 - [Promise.race](https://devdocs.io/javascript/global_objects/promise/race)
 - [Promise.all](https://devdocs.io/javascript/global_objects/promise/all)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Gougle Search Instructions Create a function named queryServers that takes 2 arguments: - serverName : a string of the name of the server. - q : a string of the query given by the user. You need to construct 2 urls which shoul
+- **Concepts:** functions, arrays, objects, data transformations and algorithms.
+- **Tech stack:** JavaScript, task-specified runtime and APIs.
+- **Prerequisites:** JS primitives, functions, arrays/objects and relevant core libraries.
+- **Expected learning outcomes:** Explain source constraints, implement correct behavior, check boundary and failure cases and justify relevant implementation choices.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [MDN Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
+- [JavaScript.info](https://javascript.info/)

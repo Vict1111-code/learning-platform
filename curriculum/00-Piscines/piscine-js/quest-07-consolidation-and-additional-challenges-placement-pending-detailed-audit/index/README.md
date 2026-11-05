@@ -44,3 +44,20 @@ $
 ### Notions
 
 - [strings/Index](https://golang.org/pkg/strings/#Index)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:** Write a function that behaves like the Index function. 
+- **Concepts:** functions, arrays, objects, data transformations and algorithms.
+- **Tech stack:** JavaScript, task-specified runtime and APIs.
+- **Prerequisites:** JS primitives, functions, arrays/objects and relevant core libraries.
+- **Expected learning outcomes:** Explain source constraints, implement correct behavior, check boundary and failure cases and justify relevant implementation choices.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [MDN Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
+- [JavaScript.info](https://javascript.info/)

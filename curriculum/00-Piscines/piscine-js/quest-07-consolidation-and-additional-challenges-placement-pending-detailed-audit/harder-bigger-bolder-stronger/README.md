@@ -26,3 +26,20 @@ You only need to create & submit the JS file `harder-bigger-bolder-stronger.js`.
 - [append](https://developer.mozilla.org/en-US/docs/Web/API/ParentNode/append)
 - [style](https://developer.mozilla.org/en-US/docs/Web/API/ElementCSSInlineStyle/style)
 - [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Source task focus:**  Harder, bigger, bolder, stronger Instructions Being stuck at home, bored, desperate and coming up with a lot of weird ideas, a friend asks you to develop a tool to measure his ocular skills. One of those [Monoyer charts](https://
+- **Concepts:** functions, arrays, objects, data transformations and algorithms.
+- **Tech stack:** JavaScript, task-specified runtime and APIs.
+- **Prerequisites:** JS primitives, functions, arrays/objects and relevant core libraries.
+- **Expected learning outcomes:** Explain source constraints, implement correct behavior, check boundary and failure cases and justify relevant implementation choices.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [MDN Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
+- [JavaScript.info](https://javascript.info/)
