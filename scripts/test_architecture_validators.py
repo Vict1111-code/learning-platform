@@ -27,10 +27,12 @@ class ArchitectureGateTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name) / "curriculum" / "02-Architecture-Rust"
         self.base.mkdir(parents=True)
-        self.addCleanup(patch.object(structure, "BASE", self.base).stop)
-        self.addCleanup(patch.object(resources, "BASE", self.base).stop)
-        patch.object(structure, "BASE", self.base).start()
-        patch.object(resources, "BASE", self.base).start()
+        structure_patch = patch.object(structure, "BASE", self.base)
+        resource_patch = patch.object(resources, "BASE", self.base)
+        structure_patch.start()
+        resource_patch.start()
+        self.addCleanup(structure_patch.stop)
+        self.addCleanup(resource_patch.stop)
         self.manifest = {"subjects": {name: {} for name in structure.SUBJECTS},
                          "assets": {"rt/raytrace.png": "test-sha"}}
         for name in structure.SUBJECTS:
