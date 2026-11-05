@@ -61,7 +61,7 @@ class FullStackGateTests(unittest.TestCase):
         self.manifest["assets"]["make-your-game/resources/59fps.jpeg"] = (
             sources.blob_sha(img.read_bytes())
         )
-        for name in ("INDEX.md", "QUESTS.md", "VALIDATION.md"):
+        for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
             (self.root / name).write_text(
                 "# " + name + "\n\n[Game](./make-your-game/README.md)\n"
             )
