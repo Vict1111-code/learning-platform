@@ -112,6 +112,12 @@ class FullStackGateTests(unittest.TestCase):
             "https://example.org/docs/",
         )
 
+    def test_markdown_adjacent_slash_is_not_part_of_url(self):
+        self.assertEqual(
+            resources.normalize_url("https://developer.mozilla.org/en-US/docs/Web/CSS/transform)/"),
+            "https://developer.mozilla.org/en-US/docs/Web/CSS/transform",
+        )
+
     def test_manifest_substitution_same_count_fails_both_gates(self):
         # A total-count check alone would falsely accept one replaced subject.
         record = self.manifest["subjects"].pop("graphql")
