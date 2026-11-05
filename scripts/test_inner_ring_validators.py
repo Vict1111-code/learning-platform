@@ -41,7 +41,7 @@ class InnerRingValidatorTests(unittest.TestCase):
             path.parent.mkdir(parents=True)
             path.write_bytes(b"# Fixture original\n")
             self.manifest["fixtures"][rel] = gate.blob_sha(path.read_bytes())
-        for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
+        for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "AUDIT-MATRIX.md", "GALAXY-PLACEMENT-REVIEW.md", "VALIDATION.md"):
             (self.root / name).write_text("[Tetris](./tetris-optimizer/README.md)\n")
         self.save()
 
