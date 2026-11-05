@@ -127,7 +127,8 @@ Read these before changing structure or reporting a completed audit:
 - [x] Enrich `ascii-art` and all five extensions; compare six official instructions and six public audit README texts exactly before editing; restore three original banner files with verified Git blob SHAs.
 - [x] Enrich `ascii-art-web` plus `stylize`, `export-file`, `dockerize`, after verifying all four source instructions and audits against official 01edu (8/8 exact text matches before enrichment).
 - [x] Enrich `groupie-tracker` with `visualizations`, `search-bar`, `filters` and `geolocalization`; verify all five official original statements and all five public peer audits exact (10/10 matches before enrichment).
-- [ ] Enrich remaining **7** Imperative project subjects (16/23 now enriched): `lem-in`, `forum` and its five extensions.
+- [x] Verify `lem-in` original source, peer audit and embedded example corpus (3/3 exact official text matches before enrichment), and append its graph, scheduling and audit-derived learning guide.
+- [ ] Enrich remaining **6** Imperative project subjects (17/23 now enriched): `forum` and its five extensions.
 - [ ] Reconcile earlier 62-path count against authoritative source/catalog/Galaxy; identify which 39 are actually in another path, missing, renamed, or optional before adding folders.
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
@@ -161,6 +162,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Lem-in source, peer audit and graph-learning guide
+- **Verified:** `01-Imperative-Go/lem-in/README.md`, `audit/README.md`, and `examples/README.md` were all full-string matches with `01-edu/public@master/subjects/lem-in/` before editorial enrichment (**3/3 exact**). Relative good-practices and example links resolve; original audit and examples were not modified.
+- **Added:** `lem-in/README.md` now includes graph parsing/validation, BFS/route planning prerequisites, multi-ant scheduling, output contract, independent verification, corner cases, documentation links and the audit's precise performance/turn-bound checks. The example input corpus is contained in Markdown, not standalone `.txt` files.
+- **Audit specifics:** examples 00–05 have maximum turns 6/8/11/6/6/8; bad examples require `ERROR: invalid data format`; examples 06 (100 ants) and 07 (1,000 ants) have source audit performance bounds 1.5 and 2.5 minutes. These limits are **documented**, not empirically tested here.
+- **Evidence and commits:** `fe8f540f` learning enrichment; `e26ee448` validation report. Source integrity is confirmed but no ant simulation was built or benchmarked.
+- **Progress:** **17/23** presently known Imperative projects enriched; **6 Forum subjects** remain. The originally proposed 62-subject count is still unreconciled (23 located).
+- **CI:** Existing GitHub workflow predominantly tests Piscines; inspect the new commit's run independently and add Imperative-specific validation in a later batch.
+- **Next:** read six Forum sources and audits, validate their security and dependency requirements, enrich each, then extend CI to the Imperative path.
+
+
 
 ### 2026-11-05 — Groupie Tracker source audit and five-subject enrichment
 - **Source/audits:** Compared all five Groupie Tracker original `README.md` files and five `audit/README.md` files to `01-edu/public@master/subjects/groupie-tracker[/extension]/`. All **10/10 exact full-text matches** before editorial guidance; audits were not edited.
