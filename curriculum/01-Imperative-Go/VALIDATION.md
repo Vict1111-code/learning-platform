@@ -87,6 +87,30 @@ All eight original files were compared with their matching `01-edu/public@master
 - **Limits:** This was a specification/audit/example verification, not an implementation or execution of a Go ant simulation. Scheduling optimality and hardware-specific performance are untested.
 - **Progress:** 17 of 23 current Imperative project READMEs have individualized learning guides. Six Forum-related projects remain.
 
+## Forum and five extensions — source/audit verification (2026-11-05)
+
+All six original Forum project statements and six public peer audits were compared against `01-edu/public@master/subjects/forum[/extension]/` using exact full-text equality **before** adding editorial learning guides: **12/12 exact matches**. All original audit files remain unchanged.
+
+| Project | Requirements verified from original statement and audit |
+| --- | --- |
+| `forum` | SQLite CREATE/INSERT/SELECT, account registration, sessions, posts, comments, reactions, filtering, Docker |
+| `forum/authentication` | Both Google and GitHub authentication; account/session integration and errors |
+| `forum/image-upload` | PNG/JPEG/GIF support, image persistence, uploads exceeding 20 MB rejected |
+| `forum/moderation` | Guest, user, moderator and admin roles; requests, reports, promotions and demotions |
+| `forum/advanced-features` | Activity records, notifications for reactions/comments, edit and remove functionality |
+| `forum/security` | HTTPS, TLS and timeout configuration, rate limiting, protected passwords, session IDs |
+
+The **12 relative Markdown references in the six original project statements all resolve** to the restored good-practices reference, the parent Forum instructions and the ASCII Art Web Docker extension. Source/audit content was not rewritten. Each README now has an individual `Reconstruction learning guide` with technical concepts, prerequisites, milestones, audit-derived test cases and further reading. Secure password hashing is explicitly identified as a safer modern practice where the historical audit describes password "encryption"; the historical wording is preserved.
+
+**Progress:** All **23/23 currently located Imperative Go project READMEs** have added learning guidance. This is **not** a claim that the older **62-subject** planning catalog is fully imported, nor that every modern URL, peer audit, runtime app, or security implementation was tested.
+
+## Dedicated Imperative Go structural CI (2026-11-05)
+
+- Created `scripts/validate_imperative_go.py` to assert the 23-entry progressive index, prevent duplicate/unlisted project README folders, require per-subject audit files and enriched sections, check relative Markdown links throughout this path and require the three official ASCII banners.
+- Added the Imperative validation step to `.github/workflows/validate-curriculum.yml`, alongside the two existing Piscine validators.
+- First execution ([run 41962397897](https://github.com/Vict1111-code/learning-platform/actions/runs/41962397897)) **failed with one real editorial naming inconsistency**: `go-reloaded` used `## Learning guide — Quest 01` instead of the standardized `## Reconstruction learning guide`. The heading was normalized in commit `f44343e`, without changing the original task.
+- Final CI passing status **must be checked for the new commit** before certifying structural validation.
+
 ## Not yet certified
 
 - [ ] Run a dedicated Imperative Go path validator (the current GitHub Actions workflow validates the Piscines).
@@ -95,9 +119,9 @@ All eight original files were compared with their matching `01-edu/public@master
 - [ ] Validate each external API endpoint; in particular the historical Groupie Tracker Heroku API may be obsolete.
 - [ ] Review the actual audits (beyond byte identity), bonus requirements and core project contracts against learning objectives.
 - [ ] Reconcile the earlier 62-subject catalog with existing GitHub sources/Galaxy; find the real locations of any remaining projects.
-- [ ] Enrich remaining 6 subject READMEs (17/23 currently enriched; next: `forum` and its five extensions).
+- [x] Enrich all 23 currently located Imperative Go subject READMEs. Verify original statements/audits and maintain original tasks.
 - [ ] Update `../AGENT.md` after each completed batch.
 
 ## Immediate next batch
 
-Review the six Forum project files (`ascii-art-web` and its three extensions) and their audit requirements, validate local template/banner paths, and add task-specific skills, milestones and test guidance without changing the original text.
+Investigate the 62-versus-23 subject catalog discrepancy, verify external URL reachability and add dedicated source/audit regression checks.
