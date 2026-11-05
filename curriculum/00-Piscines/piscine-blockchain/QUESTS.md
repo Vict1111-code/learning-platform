@@ -1,98 +1,65 @@
-# BLOCKCHAIN Piscine — Ordered Quest Roadmap
+# BLOCKCHAIN Piscine — Learning Roadmap
 
-> **Proposed learning path:** the sequence below is intentional (NOT alphabetical). All exercises and audit questions remain source-authoritative. Quest grouping and difficulty estimates are editorial and subject to full content/audit verification.
+> **Exercises are numbered by recommended learning progression**, not alphabetically. The original instructions and audits are preserved, and the ordering still needs comprehensive content validation.
 
-## Quest 01 — Cryptography and chain foundations
+## [Quest 1 — Cryptography and chain foundations](./quest-01-cryptography-and-chain-foundations/README.md)
 
-**Entry skills:** Basic computer use and willingness to learn.  
-**Difficulty:** Foundation  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`exploring-blockchains`](./quest-01-cryptography-and-chain-foundations/exploring-blockchains/README.md)
+2. [`hash-file`](./quest-01-cryptography-and-chain-foundations/hash-file/README.md)
+3. [`hash-160`](./quest-01-cryptography-and-chain-foundations/hash-160/README.md)
+4. [`generate-address`](./quest-01-cryptography-and-chain-foundations/generate-address/README.md)
+5. [`random-wallet`](./quest-01-cryptography-and-chain-foundations/random-wallet/README.md)
+6. [`read-secret`](./quest-01-cryptography-and-chain-foundations/read-secret/README.md)
+7. [`signer`](./quest-01-cryptography-and-chain-foundations/signer/README.md)
+8. [`local-node`](./quest-01-cryptography-and-chain-foundations/local-node/README.md)
+9. [`local-node-info`](./quest-01-cryptography-and-chain-foundations/local-node-info/README.md)
+10. [`tracking-network`](./quest-01-cryptography-and-chain-foundations/tracking-network/README.md)
 
-1. [`exploring-blockchains`](./exploring-blockchains/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`hash-file`](./hash-file/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`hash-160`](./hash-160/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`generate-address`](./generate-address/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`random-wallet`](./random-wallet/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`read-secret`](./read-secret/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`signer`](./signer/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`local-node`](./local-node/README.md) — read its instructions, complete the exercise, and review its audit.
-9. [`local-node-info`](./local-node-info/README.md) — read its instructions, complete the exercise, and review its audit.
-10. [`tracking-network`](./tracking-network/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 2 — Accounts and transaction flows](./quest-02-accounts-and-transaction-flows/README.md)
 
-## Quest 02 — Accounts and transaction flows
+1. [`get-account`](./quest-02-accounts-and-transaction-flows/get-account/README.md)
+2. [`retrieve-block-date`](./quest-02-accounts-and-transaction-flows/retrieve-block-date/README.md)
+3. [`retrieve-transaction-value`](./quest-02-accounts-and-transaction-flows/retrieve-transaction-value/README.md)
+4. [`retrieve-transaction-in-out`](./quest-02-accounts-and-transaction-flows/retrieve-transaction-in-out/README.md)
+5. [`send-ether`](./quest-02-accounts-and-transaction-flows/send-ether/README.md)
+6. [`send-eth-transaction`](./quest-02-accounts-and-transaction-flows/send-eth-transaction/README.md)
+7. [`send-transaction`](./quest-02-accounts-and-transaction-flows/send-transaction/README.md)
+8. [`transfers-history`](./quest-02-accounts-and-transaction-flows/transfers-history/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Beginner  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 3 — Contracts, tokens and events](./quest-03-contracts-tokens-and-events/README.md)
 
-1. [`get-account`](./get-account/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`retrieve-block-date`](./retrieve-block-date/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`retrieve-transaction-value`](./retrieve-transaction-value/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`retrieve-transaction-in-out`](./retrieve-transaction-in-out/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`send-ether`](./send-ether/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`send-eth-transaction`](./send-eth-transaction/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`send-transaction`](./send-transaction/README.md) — read its instructions, complete the exercise, and review its audit.
-8. [`transfers-history`](./transfers-history/README.md) — read its instructions, complete the exercise, and review its audit.
+1. [`increment`](./quest-03-contracts-tokens-and-events/increment/README.md)
+2. [`minimal-token`](./quest-03-contracts-tokens-and-events/minimal-token/README.md)
+3. [`usable-token`](./quest-03-contracts-tokens-and-events/usable-token/README.md)
+4. [`eventful-token`](./quest-03-contracts-tokens-and-events/eventful-token/README.md)
+5. [`register`](./quest-03-contracts-tokens-and-events/register/README.md)
+6. [`register-with-events`](./quest-03-contracts-tokens-and-events/register-with-events/README.md)
+7. [`token-sale`](./quest-03-contracts-tokens-and-events/token-sale/README.md)
 
-## Quest 03 — Contracts, tokens and events
+## [Quest 4 — Wallets, DApps and DeFi](./quest-04-wallets-dapps-and-defi/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+1. [`connect-to-metamask`](./quest-04-wallets-dapps-and-defi/connect-to-metamask/README.md)
+2. [`basic-wallet`](./quest-04-wallets-dapps-and-defi/basic-wallet/README.md)
+3. [`basic-swap`](./quest-04-wallets-dapps-and-defi/basic-swap/README.md)
+4. [`buy-tickets`](./quest-04-wallets-dapps-and-defi/buy-tickets/README.md)
+5. [`donation`](./quest-04-wallets-dapps-and-defi/donation/README.md)
+6. [`decentralized-finance`](./quest-04-wallets-dapps-and-defi/decentralized-finance/README.md)
+7. [`non-fungible-cats`](./quest-04-wallets-dapps-and-defi/non-fungible-cats/README.md)
 
-1. [`increment`](./increment/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`minimal-token`](./minimal-token/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`usable-token`](./usable-token/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`eventful-token`](./eventful-token/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`register`](./register/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`register-with-events`](./register-with-events/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`token-sale`](./token-sale/README.md) — read its instructions, complete the exercise, and review its audit.
+## [Quest 5 — Advanced security and integration](./quest-05-advanced-security-and-integration/README.md)
 
-## Quest 04 — Wallets, DApps and DeFi
+1. [`check-document`](./quest-05-advanced-security-and-integration/check-document/README.md)
+2. [`semi-brute`](./quest-05-advanced-security-and-integration/semi-brute/README.md)
+3. [`sign-service`](./quest-05-advanced-security-and-integration/sign-service/README.md)
+4. [`send-hash`](./quest-05-advanced-security-and-integration/send-hash/README.md)
+5. [`send-transaction-to-peer`](./quest-05-advanced-security-and-integration/send-transaction-to-peer/README.md)
+6. [`fun-and-profit`](./quest-05-advanced-security-and-integration/fun-and-profit/README.md)
 
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Intermediate–Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
+## [Quest 6 — Consolidation and additional challenges (placement pending detailed audit)](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
 
-1. [`connect-to-metamask`](./connect-to-metamask/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`basic-wallet`](./basic-wallet/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`basic-swap`](./basic-swap/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`buy-tickets`](./buy-tickets/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`donation`](./donation/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`decentralized-finance`](./decentralized-finance/README.md) — read its instructions, complete the exercise, and review its audit.
-7. [`non-fungible-cats`](./non-fungible-cats/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 05 — Advanced security and integration
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`check-document`](./check-document/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`semi-brute`](./semi-brute/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`sign-service`](./sign-service/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`send-hash`](./send-hash/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`send-transaction-to-peer`](./send-transaction-to-peer/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`fun-and-profit`](./fun-and-profit/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Quest 06 — Consolidation and additional challenges (placement pending detailed audit)
-
-**Entry skills:** Demonstrate learning outcomes from the previous quest.  
-**Difficulty:** Advanced  
-**Completion:** Implement each assigned exercise, verify requirements and edge cases, and answer its audit questions without relying on solutions.
-
-1. [`artists-do-work`](./artists-do-work/README.md) — read its instructions, complete the exercise, and review its audit.
-2. [`lineup`](./lineup/README.md) — read its instructions, complete the exercise, and review its audit.
-3. [`named-festival`](./named-festival/README.md) — read its instructions, complete the exercise, and review its audit.
-4. [`organized-festival`](./organized-festival/README.md) — read its instructions, complete the exercise, and review its audit.
-5. [`time-and-place`](./time-and-place/README.md) — read its instructions, complete the exercise, and review its audit.
-6. [`time-is-money`](./time-is-money/README.md) — read its instructions, complete the exercise, and review its audit.
-
-## Learning resources
-
-- [Ethereum developers](https://ethereum.org/en/developers/docs/)
-- [Solidity](https://docs.soliditylang.org/)
-
-## Verification notes
-
-The final group contains exercises not yet individually classified after reading their complete specifications. Do not interpret it as an official advanced tier. Some source folders (particularly UX/UI) contain several subtasks and AI includes an older archived copy.
+1. [`artists-do-work`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/artists-do-work/README.md)
+2. [`lineup`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/lineup/README.md)
+3. [`named-festival`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/named-festival/README.md)
+4. [`organized-festival`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/organized-festival/README.md)
+5. [`time-and-place`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/time-and-place/README.md)
+6. [`time-is-money`](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/time-is-money/README.md)
