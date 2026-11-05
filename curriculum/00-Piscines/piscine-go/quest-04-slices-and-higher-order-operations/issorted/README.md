@@ -58,15 +58,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise goal:** Write a function IsSorted() that returns true , if the slice of int is sorted, otherwise returns false . - The function passed as an argument func(a, b int) returns a positive int if the first argument is greater than the second argume
-- **Skills and concepts:** typed slices, iteration, callbacks, sorting and complexity.
-- **Tech stack:** Go, pointers and typed collections, terminal and source-allowed packages.
-- **Prerequisites:** Control flow, slices, structs, pointers and function signatures, depending on the original task.
-- **Expected learning:** Meet the original function contract, reason about mutability and invariants, test empty/singleton and boundary cases, and explain time/space costs.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate–Advanced (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; respect original source constraints.
+- **Skills and concepts:** Comparator contracts, adjacent-order invariants, ordering direction and input validation.
+- **Prerequisites:** `sortintegertable`, `compare`, function values and loops.
+- **Expected learning outcomes:** Determine whether input is sorted according to the supplied three-way comparator and construct a test comparator as instructed.
+- **Validation and edge cases:** Test sorted, unsorted, duplicate, empty and singleton slices; do not assume a fixed ascending-only comparator.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go slices](https://go.dev/tour/moretypes/7)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [Primary concept documentation](https://go.dev/ref/spec#Function_types)
+- [Related documentation](https://pkg.go.dev/slices#IsSortedFunc)
