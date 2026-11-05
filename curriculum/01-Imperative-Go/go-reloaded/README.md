@@ -65,3 +65,55 @@ This project will help you learn about :
 
 - The Go file system(**fs**) API
 - String and numbers manipulation
+
+---
+
+## Learning guide — Quest 01: Go Reloaded
+
+> **Editorial supplement:** All original 01edu instructions above are preserved verbatim. The audit in [`audit/README.md`](./audit/README.md) remains authoritative for the peer-review process; the suggestions below are additional learning and validation guidance rather than a reference solution.
+
+### Prerequisite knowledge
+
+- Go Piscine basics: command-line arguments, strings/runes, slices, functions, numeric conversion, conditionals and file reading/writing.
+- Understand UTF-8 versus bytes when editing strings; know how to create reusable functions and manage text without losing intended whitespace.
+- Git/GitHub workflow and the ability to run `go test ./...` for your own test package, subject to the original allowed-import rules.
+
+### Skills, Tech Stack & Concepts
+
+- **Tech stack:** Go, Go standard library, shell, file I/O, `go test`, Git.
+- **Core skills:** Parse CLI input/output file arguments; build an ordered text-transformation pipeline; perform hexadecimal and binary conversion; apply case conversion to a word or a specified number of preceding words; process punctuation groups and paired apostrophes; apply the original article correction condition.
+- **Engineering concepts:** Tokenization versus byte-by-byte processing; overlapping transformations and their order; Unicode-aware versus literal ASCII matching as required by source examples; error handling; reusable units with independent tests; deterministic CLI output.
+- **Estimated level:** Early intermediate project after the Go Piscine (editorial, not an official 01edu difficulty label).
+
+### Suggested implementation milestones (no solution code)
+
+1. Read the full source specification and the peer-audit tests. Create a checklist of every transformation and accepted CLI behavior.
+2. Implement a predictable input-file/output-file workflow with clear error handling. Test that the output file does not inadvertently overwrite the input when that is not intended.
+3. Write independent tests for `(hex)` and `(bin)`, including multiple-digit values and neighboring punctuation.
+4. Implement word case conversions and `(up, n)`/`(low, n)`/`(cap, n)` over the correct previous-word range, including the original examples.
+5. Handle grouped punctuation, spacing, quotes and the source-specified `a` → `an` transformation without disrupting prior transformations.
+6. Run the exact source examples and peer-audit scenarios; document your test coverage and any assumptions.
+
+### Independent validation checklist
+
+- [ ] `go run . input.txt output.txt` reads the supplied input and creates the requested output file.
+- [ ] `1E (hex)` → `30`; `10 (bin)` → `2`.
+- [ ] Single-word case modifiers and counted modifiers affect the correct preceding words.
+- [ ] Punctuation groups such as `...`, `!!`, `!?` keep their intended grouping.
+- [ ] Paired single quotes enclose one or multiple words without unwanted internal spaces.
+- [ ] The original `a` to `an` examples are handled as specified by the subject; do not silently broaden or change the original English rule.
+- [ ] Empty/whitespace-heavy files, repeated transformations and missing files have deliberate documented behavior.
+- [ ] The source's **allowed Go packages** and the [official good-practices document](../good-practices/README.md) are respected.
+- [ ] Tests demonstrate expected output without relying on a hard-coded copy of the source examples.
+
+### Learning Resources
+
+- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
+- [Go standard library: strings](https://pkg.go.dev/strings)
+- [Go standard library: strconv](https://pkg.go.dev/strconv)
+- [Go standard library: os](https://pkg.go.dev/os)
+- [Add a test (Go official tutorial)](https://go.dev/doc/tutorial/add-a-test)
+- [Go testing package](https://pkg.go.dev/testing)
+- [Official 01edu good practices](../good-practices/README.md)
+
+**Original source:** [01-edu/public — go-reloaded](https://github.com/01-edu/public/blob/master/subjects/go-reloaded/README.md). Verified the original source text matches the locally preserved instruction block before this enrichment.
