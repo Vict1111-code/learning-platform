@@ -59,6 +59,13 @@ Initial execution of the strengthened workflow identified 11 broken relative lin
 
 The latest confirmed passing run at the time of this report is [41954511524](https://github.com/Vict1111-code/learning-platform/actions/runs/41954511524), with 404 folders and no structural or local-link errors. The full exercise specifications, external links and placement decisions have **not** yet received final independent semantic audit.
 
+## Exact archived financial inputs recovered — 2026-11-05
+
+- The public wine-quality CSV currently stored under the NumPy exercise was compared with `Vict1111-code/Branch-AI@master/subjects/ai/numpy/data/winequality-red.csv` and has the same Git blob SHA: `9bb4e3cd10475593334526fd8deb9e809800f061`.
+- Both original S&P 500 input CSVs were located in the user's archived `Branch-AI` repository and their duplicate historical source locations have **matching Git blob SHAs**. Their original blob IDs and byte lengths appear in `ASSET-PROVENANCE.md`.
+- The backtesting exercise now points to these original files, not a third-party mirror. They are **external archival dependencies**, not files embedded in this reconstructed repository, so a learner must download them before local execution.
+- The two GitHub Actions runs triggered by the prior report commits (41955391746 and 41955395739) both completed successfully. This verifies strict structural CI for those revisions, but does not validate the numerical contents, all external URLs or pedagogical placement decisions.
+
 ## Content-quality findings
 
 - Initial generic Go learning annotations incorrectly described Bash, Git, JSON and filesystem exercises as Go syntax or algorithm problems. Source-specific corrections were committed for `introduction`, `to-git-or-not-to-git`, `who-are-you`, `now-get-to-work`, `make-it-better` and `pilot`.
