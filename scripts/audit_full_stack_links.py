@@ -21,7 +21,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "curriculum" / "02-Full Stack-Rust"
+BASE = ROOT / "curriculum" / "03-Full-Stack-JS"
 SUBJECTS = (
     "make-your-game", "make-your-game/different-maps", "make-your-game/history",
     "make-your-game/score-handling", "real-time-forum",
@@ -97,7 +97,7 @@ def main() -> int:
                 task_entry = futures[task]
                 task_entry["http"] = task.result()
     report = {
-        "track": "02-Full Stack-Rust",
+        "track": "03-Full-Stack-JS",
         "subject_count": len(SUBJECTS),
         "unique_url_count": len(entries),
         "live_checked": args.check,
