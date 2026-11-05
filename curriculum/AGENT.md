@@ -137,7 +137,7 @@ Read these before changing structure or reporting a completed audit:
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
 
-**Immediate next action:** add automated original-source/audit preservation checks for all 23 Imperative projects, validate external resource links and data dependencies (especially Groupie Tracker), and resolve historical `audit.md` variants. The catalog's 62-subject planning figure remains unverified without a named Galaxy listing.
+**Immediate next action:** systematically test learner-facing external links across all 23 Imperative subjects, especially Groupie Tracker API/data availability; then reconcile 11 historical `audit.md` variants and the named Galaxy order. The now-passing source-provenance CI checks must continue on every implementation.
 
 ### P1 — Extend the same method to the 14 paths/tracks
 
@@ -166,6 +166,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Pinned official Imperative source and audit integrity in CI
+- **Implemented:** `01-Imperative-Go/SOURCE-MANIFEST.json` pins official `01-edu/public@master` Git blob hashes from complete tree `cf255dd85e85da3dfd55aee4873c89b25c14b04c` for **23 project instruction READMEs, 23 canonical audit READMEs and five original assets/references**.
+- **Added:** `scripts/validate_imperative_sources.py` checks the historical README prefixes separately from appended editorial learning guides, verifies audits byte-for-byte, and checks three original ASCII banners, Lem-in examples and the good-practices source prefix. It uses Git blob SHA-1 and runs offline.
+- **CI:** Integrated the provenance checker into `.github/workflows/validate-curriculum.yml`. Initial run `41964059141` flagged the good-practices document because its known editorial appendix was included in the hash; corrected the checker in `07903299b`. **Run [41964161328](https://github.com/Vict1111-code/learning-platform/actions/runs/41964161328) passed** with source/asset verification active.
+- **External resource sample:** Official Go net/http and current Docker build guidance opened successfully. Historical `groupietrackers.herokuapp.com/api` was inaccessible in the verification browser. Direct GitHub API lookup for a formerly indexed `01-edu/groupietrackers-api` repository returned 404; a searchable historical page is not evidence of current accessibility.
+- **Documentation:** Updated `01-Imperative-Go/VALIDATION.md` with checks, failure/fix, and unresolved live API issue. Related commits: `d22cbed` manifest, `a0f85b8` checker, `d023b34` workflow, `0790329` fix, `38ce147` report.
+- **What remains:** Full learner-facing external URL inventory; resolve data/API availability without altering original Groupie audit contracts; examine 11 historical audit variants for provenance; confirm named Galaxy order. There are still **23/23 source-confirmed subject guides**, but this is not runtime/semantic certification.
+- **Next:** inventory and individually test remaining external resource URLs in all 23 Imperative READMEs, preserving historical source links; then complete prerequisite and original audit-variant review.
+
+
 
 ### 2026-11-05 — Imperative Go catalog and legacy file count reconciliation
 - **Verified:** The source repository root README labels Imperative Go **6 Projects | 61 Files**, not 61 projects/exercises. The current reconstructed tree contains exactly **23 subjects** (six main projects + 17 extensions); 23 canonical project READMEs and 23 canonical `audit/README.md` files. Both Git trees (`learning-platform` and `01edu_public`) were fetched, and the present Imperative directory was enumerated.
