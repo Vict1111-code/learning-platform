@@ -60,15 +60,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task requirements in focus:** Write a function ListAt that takes a pointer to the head of the list l and an int pos as parameters. This function should return the pointer to the NodeL in the position pos of the linked list l . - In case of error the function s
-- **Core concepts:** linked-list traversal, node mutation, ownership and pointer safety.
-- **Tech stack:** Go, structs, pointers and functions, terminal.
-- **Prerequisites:** Struct types, pointers, recursion, loops, data structure invariants.
-- **Expected learning:** Preserve valid links and ordering in a structure, implement the requested traversal or mutation, test empty and one-node cases and explain time/space complexity.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial classification).
+- **Tech stack:** Go, Go compiler and terminal; use only source-permitted packages.
+- **Skills and concepts:** Zero-based indexing, traversing from `*NodeL`, invalid-position behavior.
+- **Prerequisites:** `listsize`, integer counters and node pointers.
+- **Expected learning outcomes:** Return a pointer to the node at the requested zero-based position or nil when unavailable.
+- **Validation and edge cases:** Test positions 0, 1, last, negative and out of bounds.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go methods and interfaces](https://go.dev/tour/methods/1)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
