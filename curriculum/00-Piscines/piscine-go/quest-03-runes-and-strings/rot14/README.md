@@ -50,15 +50,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function rot14 that returns the string within the parameter transformed into a rot14 string . Each letter will be replaced by the letter 14 spots ahead in the alphabetical order. - 'z' becomes 'n' and 'Z' becomes 'N'. The case 
-- **Core concepts:** basic algorithms, pure functions and parameter validation.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; honor the original import constraints.
+- **Skills and concepts:** Alphabetical rotation by 14 positions, wraparound with modulo 26, case preservation and nonletter passthrough.
+- **Prerequisites:** Loops, arithmetic, string iteration and character ranges.
+- **Expected learning outcomes:** Transform each alphabetical character by ROT14 while keeping letter case and preserving spaces or punctuation.
+- **Validation and edge cases:** Check a/z and A/Z boundaries, mixed-case text, punctuation, empty strings and rotation wraparound.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
-- [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
+- [Go specification — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+- [Go by Example — Strings and Runes](https://gobyexample.com/strings-and-runes)
