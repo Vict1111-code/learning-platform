@@ -80,15 +80,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function ListSort that sorts the nodes of a linked list by ascending order.
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Advanced (editorial classification).
+- **Tech stack:** Go, Go compiler and terminal; follow the original exercise restrictions.
+- **Skills and concepts:** Sorting singly linked nodes by `Data int`, changing head pointers and preserving links.
+- **Prerequisites:** `sortintegertable`, linked-list traversal and pointer manipulation.
+- **Expected learning outcomes:** Return a head for the integer-node list arranged in ascending order; note that this task introduces `NodeI` instead of `NodeL`.
+- **Validation and edge cases:** Test nil, singleton, duplicates, negatives and reverse-sorted input.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go specification — Struct types](https://go.dev/ref/spec#Struct_types)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
