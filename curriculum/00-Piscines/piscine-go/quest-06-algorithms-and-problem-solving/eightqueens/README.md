@@ -35,15 +35,14 @@ func EightQueens() {
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a function that prints the solutions to the [eight queens puzzle](https://en.wikipedia.org/wiki/Eight_queens_puzzle). Recursivity must be used to solve this problem. It should print something like this : Each solution will be on 
-- **Concepts:** algorithmic problem solving, branching, recurrence and complexity.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Advanced (editorial classification).
+- **Tech stack:** Go toolchain, terminal and source-permitted packages.
+- **Skills and concepts:** Recursive backtracking, search-space pruning, row/column/diagonal conflicts and deterministic ordered output.
+- **Prerequisites:** Recursive functions, arrays or slices, loops, indexing and constraint checking.
+- **Expected learning outcomes:** Print all valid eight-queens placements, one per line, using one-based position digits in ascending order as instructed.
+- **Validation and edge cases:** Validate distinct nonattacking placements, ascending solution order and the required recursive approach.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [Eight queens puzzle](https://en.wikipedia.org/wiki/Eight_queens_puzzle)
+- [Go recursion example](https://gobyexample.com/recursion)
