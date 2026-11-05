@@ -18,7 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import zipfile
 
-BASE = Path(__file__).resolve().parents[1] / "curriculum" / "04-Inner Ring"
+BASE = Path(__file__).resolve().parents[1] / "curriculum" / "06-Inner-Ring-Imperative-Algorithm"
 SUBJECTS = ("tetris-optimizer", "atm-management-system", "push-swap", "my-ls-1", "net-cat")
 BOUNDARY = "\n---\n\n## Reconstruction learning guide"
 URL = re.compile(r"https?://[^\s<>\"']+")
@@ -153,7 +153,7 @@ def main() -> int:
             for future in as_completed(tasks):
                 testers[tasks[future]] = future.result()
     report = {
-        "track": "04-Inner Ring", "subject_count": len(SUBJECTS),
+        "track": "06-Inner-Ring-Imperative-Algorithm", "subject_count": len(SUBJECTS),
         "unique_url_count": len(entries), "live_checked": args.check,
         "zip_inspected": args.inspect_starter,
         "checked_at_utc": datetime.now(timezone.utc).isoformat() if
