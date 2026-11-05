@@ -36,7 +36,7 @@
 
 #### Basic
 
-###### +Does the code obey the [good practices](../../good-practices/README.md)?
+###### +Does the code obey the [good practices](https://github.com/01-edu/public/blob/master/subjects/good-practices/README.md)?
 
 ###### +Is there a test file for this code?
 
