@@ -98,10 +98,14 @@ def inspect_zip(data: bytes) -> dict:
             unsafe = [x.filename for x in info if
                       x.filename.startswith("/") or
                       ".." in Path(x.filename).parts or
-                      (x.external_attr >> 16) & 0o170000 == 0o120000]
-            return {"zip_valid": z.testzip() is None,
+                      ((x.external_attr >> 16) & 0o170000) == 0o120000]
+            total = sum(x.file_size for x in info)
+            # Avoid decompressing an archive bomb during metadata inspection.
+            too_large = total > 200 * 1024 * 1024 or len(info) > 10000
+            return {"zip_valid": False if too_large else z.testzip() is None,
+                    "content_validation_skipped": too_large,
                     "entries": len(info), "unsafe_paths_or_symlinks": unsafe[:20],
-                    "total_uncompressed_bytes": sum(x.file_size for x in info),
+                    "total_uncompressed_bytes": total,
                     "sample_filenames": [x.filename for x in info[:35]]}
     except (zipfile.BadZipFile, RuntimeError, OSError, ValueError) as error:
         return {"zip_valid": False, "error": str(error)[:160]}
