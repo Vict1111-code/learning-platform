@@ -206,3 +206,22 @@ vision-track/
 - [PyTorch Documentation](https://pytorch.org/docs/stable/index.html)
 - [OpenCV Documentation](https://docs.opencv.org/)
 - [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:**  VisionTrack Overview VisionTrack is an advanced computer vision project focused on real-time person detection, tracking, and counting, showcased in an interactive Streamlit web app. This project leverages YOLO (
+- **Tech stack:** Python and source-required image processing/modeling packages.
+- **Skills and concepts:** image features; visual recognition; computer-vision model assessment.
+- **Prerequisites:** arrays, image representation and supervised learning.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://opencv.org/university/free-opencv-course/)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.

@@ -299,3 +299,22 @@ Compute and return the output of the neural network for each of the students. He
 - [Deep Learning](https://srnghn.medium.com/deep-learning-overview-of-neurons-and-activation-functions-1d98286cf1e4)
 
 - [Machine Learning](https://towardsdatascience.com/machine-learning-for-beginners-an-introduction-to-neural-networks-d49f22d238f9)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:**  Neural Networks Overview Last week you learned about some Machine Learning algorithms such as Random Forest or Gradient Boosting. Neural Networks are another type of Machine Learning algorithm that is intensively used bec
+- **Tech stack:** Python, NumPy and the specified ML framework.
+- **Skills and concepts:** feed-forward models; loss functions; backpropagation; optimization.
+- **Prerequisites:** linear algebra, calculus fundamentals and model evaluation.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://developers.google.com/machine-learning/crash-course/neural-networks)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.

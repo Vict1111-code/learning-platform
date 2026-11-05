@@ -188,3 +188,22 @@ We will backtest a **long only** strategy on Apple Inc. Long only means that we 
 - [Resource 5](https://www.investopedia.com/terms/b/backtesting.asp)
 
 - Datafile [`AAPL.csv`](data/AAPL.csv)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Time series data are data that are indexed by a sequence of dates or times. Today, you'll learn how to use methods built into Pandas to work with this index. You'll also learn for instance: - To resample time series to change the frequ
+- **Tech stack:** Python, pandas.
+- **Skills and concepts:** datetime indexing; rolling calculations; resampling; leakage-aware backtesting.
+- **Prerequisites:** pandas and descriptive statistics.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://pandas.pydata.org/docs/user_guide/timeseries.html)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.

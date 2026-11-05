@@ -149,3 +149,22 @@ The goal of this exercise is to learn to train the neural network. Once the arch
 ### Resources
 
 - [Neural network](https://machinelearningmastery.com/tutorial-first-neural-network-python-keras/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** This exercise focuses on using Keras to build and train neural networks. Keras is a high-level deep learning API that runs on top of TensorFlow, designed for fast experimentation with deep neural networks. You'll learn to create sequen
+- **Tech stack:** Python, Keras, TensorFlow.
+- **Skills and concepts:** neural-network model construction; layers; training and evaluation.
+- **Prerequisites:** Python, NumPy and foundational supervised learning.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://keras.io/getting_started/)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.

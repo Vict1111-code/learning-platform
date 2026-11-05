@@ -169,3 +169,22 @@ Preliminary:
 ### Resources
 
 - [Neural network](https://machinelearningmastery.com/tutorial-first-neural-network-python-keras/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** This exercise set focuses on advanced applications of Keras for building and training neural networks. You'll work on both regression and multi-class classification problems, using real-world datasets like the Auto MPG and Iris dataset
+- **Tech stack:** Python, Keras, TensorFlow.
+- **Skills and concepts:** neural-network regression; multiclass classification; activations; model evaluation.
+- **Prerequisites:** neural network basics, regression and classification metrics.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://keras.io/guides/)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.

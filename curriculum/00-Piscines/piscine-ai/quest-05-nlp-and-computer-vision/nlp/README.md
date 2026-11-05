@@ -234,3 +234,22 @@ Steps:
 - [Nlp 2](hhttps://www.geeksforgeeks.org/nlp/word-embeddings-in-nlp/)
 
 - [Sklearn.feature_extraction.text.CountVectorizer](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.CountVectorizer.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** “NLP makes it possible for humans to talk to machines:” This branch of AI enables computers to understand, interpret, and manipulate human language. This technology is one of the most broadly applied areas of machine learning and is cr
+- **Tech stack:** Python, NLP tooling specified by task.
+- **Skills and concepts:** tokenization; linguistic normalization; text representations and evaluation.
+- **Prerequisites:** strings, Python collections and basic probability.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://www.nltk.org/book/)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.

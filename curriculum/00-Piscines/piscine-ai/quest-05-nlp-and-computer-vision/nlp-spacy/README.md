@@ -170,3 +170,22 @@ The data `news_amazon.txt` used is a newspaper about Amazon.
 - [Spacy](https://spacy.io/usage/spacy-101)
 - [NLP 1](https://spacy.io/api/doc)
 - [NLP 2](https://www.analyticsvidhya.com/blog/2021/06/nlp-application-named-entity-recognition-ner-in-python-with-spacy/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:**  spaCy is a natural language processing (NLP) library for Python designed to have fast performance, and with word embedding models built in, it’s perfect for a quick and easy start. We don't need to detail what spaCy does, it is perfec
+- **Tech stack:** Python, spaCy.
+- **Skills and concepts:** linguistic pipelines; tokenization; named entities; rule-based processing.
+- **Prerequisites:** Python strings and introductory NLP.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://spacy.io/usage)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.

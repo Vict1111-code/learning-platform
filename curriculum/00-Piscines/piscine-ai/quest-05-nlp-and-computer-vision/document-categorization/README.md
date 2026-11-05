@@ -151,3 +151,22 @@ document-categorization-tagging/
 - [Hugging Face Transformers](https://huggingface.co/transformers/)
 - [Streamlit Documentation](https://docs.streamlit.io/)
 - [Flask Documentation](https://flask.palletsprojects.com/en/2.0.x/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** The project aims to develop skills in: - Applying NLP and machine learning techniques for document classification and tagging. - Utilizing TensorFlow and SpaCy for efficient NLP model development. - Implementing transfer learning to im
+- **Tech stack:** Python, NLP, scikit-learn.
+- **Skills and concepts:** document preprocessing; feature extraction; text classification; validation.
+- **Prerequisites:** NLP tokenization and supervised classification.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.

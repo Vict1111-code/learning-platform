@@ -305,3 +305,22 @@ How do we know the best model returned by GridSearchCV is good enough and stable
 #### Gridsearch
 
 - [Gridsearch](https://www.dremio.com/wiki/grid-search/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Exercise focus:** Today we will learn how to train and evaluate a machine learning model. You'll learn how to choose the right Machine Learning metric depending on the problem you are solving and to compute it. A metric gives an idea of how good the mod
+- **Tech stack:** Python, scikit-learn.
+- **Skills and concepts:** model fitting; baseline comparisons; classification and regression metrics; experiment reproducibility.
+- **Prerequisites:** classification and regression, train/test splits.
+- **Expected learning outcomes:** Produce and explain the original required outputs; choose appropriate datasets and metrics; verify results and diagnose errors against the source specification and audit.
+- **Estimated difficulty:** Intermediate–Advanced (editorial estimate).
+
+## Curated Learning Resources
+
+- [Topic-specific documentation](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- [Python documentation](https://docs.python.org/3/)
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Additional original exercise resources and audit requirements are retained above.
