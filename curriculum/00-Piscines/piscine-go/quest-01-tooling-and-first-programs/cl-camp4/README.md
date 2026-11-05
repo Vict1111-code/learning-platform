@@ -67,5 +67,5 @@ $
 
 - [Superhero JSON dataset](https://akabab.github.io/superhero-api/api/all.json)
 - [Verified record 1](https://github.com/akabab/superhero-api/blob/master/api/id/1.json)
-- [jq manual](https://jqlang.github.io/jq/manual/)
+- [jq manual](https://jqlang.org/manual/)
 - [Bash environment](https://www.gnu.org/software/bash/manual/html_node/Environment.html)
