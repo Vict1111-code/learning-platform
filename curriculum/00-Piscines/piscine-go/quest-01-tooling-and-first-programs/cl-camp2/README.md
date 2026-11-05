@@ -20,17 +20,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** "keep training ..." Create a file r , which shows R on a line when the cat command is executed A line is a sequence of characters preceding the [end of line](https://en.wikipedia.org/wiki/Newline) character ( '\n' ).
-- **Concepts:** shell commands, files, terminal workflows and Git.
-- **Tech stack:** Go, terminal, Git and any task-specific allowed libraries.
-- **Prerequisites:** Foundational Go syntax, functions, variables and the relevant concepts introduced in earlier quest exercises.
-- **Expected learning:** Explain the requested behavior and edge cases, implement the original interface and test the result independently; discuss approach and complexity when applicable.
-- **Difficulty:** Beginner (estimated).
+- **Estimated difficulty:** Foundation (editorial, not official).
+- **Tech stack:** Bash, Unix shell, Git/GitHub and task-specific standard commands or jq/curl.
+- **Skills and concepts:** Create exact file content and distinguish a final newline from a visible character.
+- **Prerequisites:** Shell file creation, a text editor and `cat`.
+- **Expected learning outcomes:** Create file `r` containing exactly `R` followed by one newline.
+- **Validation and edge cases:** Verify with `cat -e r`; avoid spaces, blank lines and missing terminating newline.
 
 ## Learning Resources
 
-- [Relevant topic guide](https://git-scm.com/book/en/v2)
-- [A Tour of Go](https://go.dev/tour/)
-- [Go by Example](https://gobyexample.com/)
-
-The original requirements and references remain intact.
+- [GNU cat manual](https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html)
+- [Bash redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)
