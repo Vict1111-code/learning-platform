@@ -42,3 +42,20 @@ The use of `[].reduce` and `[].reduceRight` is forbidden for this exercise.
 Array.prototype.reduce = undefined
 Array.prototype.reduceRight = undefined
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Reduce Instructions Create four functions: - fold that receives an array, a function and an accumulator, in this order, and applies the function in the elements of the array starting on the left. - foldRight
+- **Concepts:** higher-order functions, callback contracts and functional composition.
+- **Tech stack:** JavaScript, standard ECMAScript collections and callbacks, source-specified runtime.
+- **Prerequisites:** Arrays, functions, loops, parameters and objects.
+- **Expected outcome:** Explain iteration versus transformation, immutability and callback behavior, match the required interface and test edge cases.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN Array reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [MDN Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions)
+- [JavaScript.info: Array methods](https://javascript.info/array-methods)

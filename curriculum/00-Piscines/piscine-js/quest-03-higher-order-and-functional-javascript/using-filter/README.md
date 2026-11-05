@@ -23,3 +23,20 @@ Create the following functions:
 ### Notions
 
 - [Array.prototype.filter](https://devdocs.io/javascript/global_objects/array/filter)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Using Filter Instructions Create the following functions: > Your solutions must use filter . - filterShortStateName : accepts an array of strings, and returns only those strings which contain less than 7 char
+- **Concepts:** higher-order functions, callback contracts and functional composition.
+- **Tech stack:** JavaScript, standard ECMAScript collections and callbacks, source-specified runtime.
+- **Prerequisites:** Arrays, functions, loops, parameters and objects.
+- **Expected outcome:** Explain iteration versus transformation, immutability and callback behavior, match the required interface and test edge cases.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN Array reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [MDN Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions)
+- [JavaScript.info: Array methods](https://javascript.info/array-methods)
