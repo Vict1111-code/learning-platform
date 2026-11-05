@@ -63,3 +63,21 @@ void main() {
 ```
 
 > Do not use math library, pi = 3.14
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Tech stack:** Dart, Flutter SDK, widget tooling, and the dependencies required by the original task.
+- **Skills and concepts:** Widget tree, constraints, shapes and layout.
+- **Prerequisites:** Dart variables, collections, functions and basic Flutter widgets; follow any additional original constraints.
+- **Expected learning:** Implement the required screen or behavior, explain the widget/data flow, verify success and failure states, and satisfy the audit criteria.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Task-topic official documentation](https://docs.flutter.dev/ui/layout)
+- [Flutter Widget Catalog](https://docs.flutter.dev/ui/widgets)
+- [Dart language documentation](https://dart.dev/language)
+
+Original references and audit requirements above remain unchanged.

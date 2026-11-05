@@ -86,3 +86,21 @@ Learn about these:
 - Add a `QR code` below the image, so that anyone can scan it and get your full contact.
 - Use local assets to store the images.
 - Include icons in the `AppBar` and info, i.e., notifications, menu options, phone number and email.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Tech stack:** Dart, Flutter SDK, widget tooling, and the dependencies required by the original task.
+- **Skills and concepts:** Reusable widgets, visual hierarchy and alignment.
+- **Prerequisites:** Dart variables, collections, functions and basic Flutter widgets; follow any additional original constraints.
+- **Expected learning:** Implement the required screen or behavior, explain the widget/data flow, verify success and failure states, and satisfy the audit criteria.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Task-topic official documentation](https://docs.flutter.dev/ui/layout)
+- [Flutter Widget Catalog](https://docs.flutter.dev/ui/widgets)
+- [Dart language documentation](https://dart.dev/language)
+
+Original references and audit requirements above remain unchanged.

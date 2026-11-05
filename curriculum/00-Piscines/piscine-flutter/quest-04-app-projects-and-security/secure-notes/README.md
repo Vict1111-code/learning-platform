@@ -53,3 +53,21 @@ The app must contain a biometric authentication before users can access their no
 The app can be localized for use in multiple countries and languages. Localizing the app allows it to reach a wider audience and make it easier for non-native speakers to use.
 
 To localize the app, follow the instructions provided by [Flutter](https://docs.flutter.dev/accessibility-and-localization/internationalization).
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Tech stack:** Dart, Flutter SDK, widget tooling, and the dependencies required by the original task.
+- **Skills and concepts:** Persistence, app security and secure handling of user notes.
+- **Prerequisites:** Dart variables, collections, functions and basic Flutter widgets; follow any additional original constraints.
+- **Expected learning:** Implement the required screen or behavior, explain the widget/data flow, verify success and failure states, and satisfy the audit criteria.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Curated Learning Resources
+
+- [Task-topic official documentation](https://docs.flutter.dev/security)
+- [Flutter Widget Catalog](https://docs.flutter.dev/ui/widgets)
+- [Dart language documentation](https://dart.dev/language)
+
+Original references and audit requirements above remain unchanged.

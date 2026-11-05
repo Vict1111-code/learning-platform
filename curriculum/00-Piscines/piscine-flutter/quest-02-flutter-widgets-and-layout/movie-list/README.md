@@ -61,3 +61,21 @@ The `appbar` in this page should have the name of the movie and a back button.
 - [Routes/Push](https://docs.flutter.dev/development/ui/navigation)
 - [AppBar actions](https://docs.flutter.dev/development/ui/widgets/material#AppBar)
 - [Futures, async](https://dart.dev/codelabs/async-await)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Tech stack:** Dart, Flutter SDK, widget tooling, and the dependencies required by the original task.
+- **Skills and concepts:** Dynamic lists, rendering and scroll handling.
+- **Prerequisites:** Dart variables, collections, functions and basic Flutter widgets; follow any additional original constraints.
+- **Expected learning:** Implement the required screen or behavior, explain the widget/data flow, verify success and failure states, and satisfy the audit criteria.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Task-topic official documentation](https://docs.flutter.dev/cookbook/lists/long-lists)
+- [Flutter Widget Catalog](https://docs.flutter.dev/ui/widgets)
+- [Dart language documentation](https://dart.dev/language)
+
+Original references and audit requirements above remain unchanged.

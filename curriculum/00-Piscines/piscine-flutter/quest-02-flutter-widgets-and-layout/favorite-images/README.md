@@ -48,3 +48,21 @@ Here are three possible bonus features you could add to this project:
 - `Cloud storage` to make sure that the user's images are safe, you could implement cloud storage so that the images are stored on a remote server rather than just on the user's device.
 
 - `Sharing options`, to improve the user experience, you could add sharing options so that users can easily share their favorite images on social media platforms or through email or messaging.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Tech stack:** Dart, Flutter SDK, widget tooling, and the dependencies required by the original task.
+- **Skills and concepts:** Media assets, selections and UI state.
+- **Prerequisites:** Dart variables, collections, functions and basic Flutter widgets; follow any additional original constraints.
+- **Expected learning:** Implement the required screen or behavior, explain the widget/data flow, verify success and failure states, and satisfy the audit criteria.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Task-topic official documentation](https://docs.flutter.dev/ui/assets/assets-and-images)
+- [Flutter Widget Catalog](https://docs.flutter.dev/ui/widgets)
+- [Dart language documentation](https://dart.dev/language)
+
+Original references and audit requirements above remain unchanged.

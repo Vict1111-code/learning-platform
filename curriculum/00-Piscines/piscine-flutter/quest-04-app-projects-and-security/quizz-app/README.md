@@ -82,3 +82,21 @@ Here's an example of what the score view could look like:
 - [Widgets](https://docs.flutter.dev/development/ui/widgets)
 - [Stateful/stateless widget](https://docs.flutter.dev/development/ui/interactive#stateful-stateless-widgets)
 - [Routing](https://docs.flutter.dev/development/ui/navigation)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Tech stack:** Dart, Flutter SDK, widget tooling, and the dependencies required by the original task.
+- **Skills and concepts:** Navigation, state, interactive quiz behavior and scoring.
+- **Prerequisites:** Dart variables, collections, functions and basic Flutter widgets; follow any additional original constraints.
+- **Expected learning:** Implement the required screen or behavior, explain the widget/data flow, verify success and failure states, and satisfy the audit criteria.
+- **Estimated difficulty:** Intermediate–Advanced (provisional).
+
+## Curated Learning Resources
+
+- [Task-topic official documentation](https://docs.flutter.dev/cookbook/navigation/navigation-basics)
+- [Flutter Widget Catalog](https://docs.flutter.dev/ui/widgets)
+- [Dart language documentation](https://dart.dev/language)
+
+Original references and audit requirements above remain unchanged.
