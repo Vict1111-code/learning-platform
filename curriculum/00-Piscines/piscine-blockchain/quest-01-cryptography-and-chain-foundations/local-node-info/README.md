@@ -41,3 +41,22 @@ Create a web page called `localNodeInfo.html` that does the following:
 
 - [ethers Provider transaction-methods](https://docs.ethers.io/v5/api/providers/provider/#Provider--network-methods)
 - [web3 providers](https://docs.web3js.org/guides/web3_providers_guide/)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original exercise focus:** Local Node Info To get started, we will create a simple web page that displays basic information from our local node. Instructions Create a web page called localNodeInfo.html that does the following: 1. Loads an Ethereum librar
+- **Concepts:** node RPC information, chain state and network identification.
+- **Tech stack:** Blockchain client/CLI, relevant cryptography or Web3 tooling specified by the exercise; Git and shell.
+- **Prerequisites:** Command-line literacy, binary/hexadecimal encodings and basic cryptographic concepts; complete earlier quest exercises as appropriate.
+- **Expected outcomes:** Follow source constraints, implement or demonstrate the required functionality, and explain correctness and security assumptions against the supplied audit criteria.
+- **Difficulty:** Foundation–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Task-specific primary reference](https://ethereum.org/en/developers/docs/nodes-and-clients/)
+- [Ethereum developer documentation](https://ethereum.org/en/developers/docs/)
+- [Solidity documentation](https://docs.soliditylang.org/)
+
+Original task links and references are retained above.

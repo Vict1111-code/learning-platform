@@ -25,3 +25,22 @@ console.log(verifier(message, pubKey, signature))
 
 - [Module crypto, sign](https://nodejs.org/docs/latest-v14.x/api/crypto.html#crypto_class_sign)
 - [ECDSA](https://cryptobook.nakov.com/digital-signatures/ecdsa-sign-verify-messages)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original exercise focus:** Signer Elliptic curve cryptography is used in most blockchain projects to sign transactions. Using Node.js base library we will practise simple signatures. Instructions - Create a function init() that generates a cryptographic k
+- **Concepts:** digital signatures, public-key cryptography and verification.
+- **Tech stack:** Blockchain client/CLI, relevant cryptography or Web3 tooling specified by the exercise; Git and shell.
+- **Prerequisites:** Command-line literacy, binary/hexadecimal encodings and basic cryptographic concepts; complete earlier quest exercises as appropriate.
+- **Expected outcomes:** Follow source constraints, implement or demonstrate the required functionality, and explain correctness and security assumptions against the supplied audit criteria.
+- **Difficulty:** Foundation–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Task-specific primary reference](https://ethereum.org/en/developers/docs/transactions/)
+- [Ethereum developer documentation](https://ethereum.org/en/developers/docs/)
+- [Solidity documentation](https://docs.soliditylang.org/)
+
+Original task links and references are retained above.

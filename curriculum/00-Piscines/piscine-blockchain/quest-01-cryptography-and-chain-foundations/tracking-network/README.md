@@ -32,3 +32,22 @@ Interface and deliverable
 ### Resources
 
 -[Hyperledger Fabric documentation](https://hyperledger-fabric.readthedocs.io/) -[Chain code tutorials](https://hyperledger-fabric.readthedocs.io/en/release-2.0/chaincode4ade.html)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original exercise focus:** Tracking Network We will create a network to track postal parcels using Hyperledger Fabric. Hyperledger Fabric is a modular blockchain framework. It revolves around a few key concepts. First, the notion of channel, which represent
+- **Concepts:** network events, transactions and node observation.
+- **Tech stack:** Blockchain client/CLI, relevant cryptography or Web3 tooling specified by the exercise; Git and shell.
+- **Prerequisites:** Command-line literacy, binary/hexadecimal encodings and basic cryptographic concepts; complete earlier quest exercises as appropriate.
+- **Expected outcomes:** Follow source constraints, implement or demonstrate the required functionality, and explain correctness and security assumptions against the supplied audit criteria.
+- **Difficulty:** Foundation–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Task-specific primary reference](https://ethereum.org/en/developers/docs/nodes-and-clients/)
+- [Ethereum developer documentation](https://ethereum.org/en/developers/docs/)
+- [Solidity documentation](https://docs.soliditylang.org/)
+
+Original task links and references are retained above.
