@@ -55,9 +55,11 @@ Extract unique concert location strings from the source relation data; geocode r
 
 Use the original audit's Queen/ACDC/Imagine Dragons location expectations when data is available; verify coordinates, duplicate locations, geocoding failure and map legend/markers. Compare the original `audit/README.md` requirements without copying its example output as a hard-coded answer.
 
+**Geocoding clarification:** The browser Geolocation API returns the device's location; it does not convert concert place names into latitude/longitude. Forward geocoding requires a geocoding provider such as Nominatim. The public OSMF Nominatim instance has a strict usage policy (maximum one request per second, identification, attribution and suitable caching); do not treat it as an unrestricted batch-geocoding service.
+
 ### Learning Resources
 
-- [MDN Geolocation API context](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API)
+- [Nominatim Search API — forward geocoding](https://nominatim.org/release-docs/latest/api/Search/)
 - [OpenStreetMap Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/)
 - [Go net/http](https://pkg.go.dev/net/http)
 - [Original 01edu good practices](../../good-practices/README.md)
