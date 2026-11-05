@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-05  
 **Working branch:** `feat/piscine-progressive-quests`  
-**Status:** All 11 original-preserving subject guides completed; strict source/structure/roster gates committed. Final authenticated CI and live link verification remain pending.
+**Status:** All 11 guides enriched. **Full CI passed on commit `f72fbfb` (run 41975397530)**; live external-link verification and official Galaxy ordering remain pending.
 
 ## Verified inventory
 
@@ -188,3 +188,27 @@ The connected GitHub commit-status and commit-associated workflow-run queries fo
 
 **Next:** Execute `python3 -m unittest scripts.test_full_stack_validators -v`, `python3 scripts/validate_full_stack_sources.py`, `python3 scripts/validate_full_stack_structure.py` and `python3 scripts/audit_full_stack_links.py` in the actual checkout. For live links, run `python3 scripts/audit_full_stack_links.py --check --output full-stack-links.json`. Only after test results, redirects, resource licenses and Galaxy prerequisites are reviewed should the track receive final acceptance.
 
+
+## Actual GitHub Actions failure diagnosis and successful rerun — 2026-11-05
+
+**GitHub Actions evidence:** [Successful curriculum validation run 41975397530](https://github.com/Vict1111-code/learning-platform/actions/runs/41975397530) completed with **success** at commit `f72fbfb66866d33af5f7df6dc54feec416c48f14`. Its run job `127072945823` shows all mandatory steps completed successfully. This supersedes earlier notes saying CI had never been confirmed; it does **not** preempt checking later commits.
+
+The preceding failed [run 41975297922](https://github.com/Vict1111-code/learning-platform/actions/runs/41975297922) was inspected through its detailed Actions log. Failure cause: newly adapted `scripts/audit_full_stack_links.py` erroneously set both `BASE` and the report `track` to `02-Full Stack-Rust`. The inventory raised `FileNotFoundError` on `02-Full Stack-Rust/make-your-game/README.md`. Corrected both to `03-Full-Stack-JS` (commit `f72fbfb`), after which the entire workflow succeeded. A new regression assertion now checks the auditor's **unpatched configured root** rather than relying only on a synthetic patched directory (commit `528a2e1`); check the subsequent run to certify that assertion.
+
+### Successful runner diagnostics
+
+| Gate | Recorded runner result |
+| --- | --- |
+| Full Stack synthetic source/structure regression suite | **12 tests passed** (before additional configured-root assertion) |
+| Full Stack original source integrity | **11 subject statements + 11 audits + 1 asset; 0 errors** |
+| Full Stack structure and editorial links | **11 subjects; 0 errors, 12 historical-link warnings** |
+| Full Stack offline external URL inventory | **109 unique external URLs; inventory successful** |
+| Architecture source/structure and regression gates | **Passed**; Architecture source manifest: 8 subjects, 8 audits, 2 legacy audits, 1 asset |
+| Piscine strict validator | **0 broken local links, 0 warnings** |
+| Overall curriculum validation job | **Success** |
+
+**Historical-link warnings:** The 12 Full Stack warnings concern unmodified original README/audit relative links pointing to legacy `good-practices` or `forum` paths. They are not errors in newly authored editorial links. Preserve the original lines for provenance.
+
+**URL inventory breakdown:** Directly read all eleven reconstructed Full Stack READMEs and counted **109 distinct external URLs**: 76 occur in historical sections, 39 in editorial sections, with six shared. Therefore 70 original-only URLs and 33 editorial-only URLs. These are static counts and not 109 confirmed HTTP successes.
+
+**Next acceptance work:** Inspect the latest GitHub Actions run after the regression addition and documentation changes; run live `--check` resource audits in a network-enabled environment; verify official Galaxy ordering and the old planning count of 29. The [source-aware prerequisite matrix](./PREREQUISITES.md) now records explicit, recommended and optional dependencies separately.
