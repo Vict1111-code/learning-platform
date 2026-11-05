@@ -54,7 +54,7 @@ $
 - **Skills and concepts:** Nested pointer levels (`***int`), dereferencing and mutating underlying values.
 - **Prerequisites:** Understanding `*int` and the `PointOne` exercise.
 - **Expected learning:** Navigate three pointer levels and update the original integer without changing the function signature.
-- **Validation:** Respect the original function signature, test the provided example and check boundary cases. Do not assume unspecified division-by-zero behavior is defined by the source.
+- **Validation:** Test that mutation reaches the original integer through all three pointer levels.
 
 ## Learning Resources
 
