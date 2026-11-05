@@ -128,3 +128,53 @@ As bonus for this project there are a couple things you could do:
 - add a rating system, where customers could rate the services they have requested
 - add pages to the service list
 - feel free to implement your own bonus
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning supplement only. The original official 01edu statement above and [canonical peer audit](./audit/README.md) remain untouched; this guide is not an implementation or substitute grading contract.
+
+### Prerequisites
+
+Python fundamentals, Django model/view/template patterns, HTML forms, HTTP sessions and SQL migrations. The original starter targets **Django 3.1.14**, so isolate compatible dependencies rather than assuming a modern Django release behaves identically.
+
+### Skills, Tech Stack & Concepts
+
+- **Original stack:** Python, Django and the [Netfix starter archive](https://assets.01-edu.org/netfix/netfix.zip); the provided `users`, `services` and `main` applications must be completed.
+- **Roles:** Customer (date of birth, requests services) and Company (field of work, creates services); both register/login with unique username and email and password confirmation.
+- **Service constraints:** Company field restricted to the twelve original options; normal companies create services only within their field, while `All in One` companies may create across fields. A service itself cannot have `All in One` as its category.
+- **Marketplace workflow:** Listing by recency/category/popularity, service detail and provider link; only Customers request a service with an address and positive hours, and see computed hourly-price cost and request history in their profiles.
+- **Authorization:** Server-side enforcement of role capabilities and user-specific data; authentication and permissions cannot rely only on hidden UI controls.
+
+### Suggested implementation milestones
+
+1. Pin a compatible Python/Django environment and inspect the starter project. Follow its instruction to define the missing Customer model first and bring migrations into a consistent state.
+2. Implement unique identity registration, role-specific profile fields and login; test duplicate usernames/emails across both roles.
+3. Add Company field restrictions and service creation; prevent wrong-category services except for `All in One` companies.
+4. Build public recent/category/most-requested lists, service details and provider profile navigation.
+5. Add authenticated Customer-only service requests, address/hours validation, and persistent cost calculation; display customer request history and company-provided services in their respective profiles.
+6. Follow the [original audit](./audit/README.md) using two customers and companies of different types. Keep ratings and pagination as optional bonuses.
+
+### Independent test matrix
+
+- [ ] Customer registration includes date of birth; Company registration includes field of work; unique email/username enforced across roles.
+- [ ] All original work fields are accepted and arbitrary fields rejected; `All in One` applies to companies only, not service categories.
+- [ ] Electricity companies create electricity services but not unrelated categories; `All in One` companies create across categories.
+- [ ] Service detail shows creator/company, price, description, category and creation date.
+- [ ] Latest-services list sorts by creation date; category pages filter; most-requested listing reflects service requests.
+- [ ] Only Customers can request services; address and hours required, and total cost matches hourly price × hours.
+- [ ] Company profiles show offered services; Customer profiles show request history without showing passwords.
+- [ ] Rating and pagination additions remain bonus-only.
+
+### Source and dependency caveats
+
+The source explicitly names Django **3.1.14** and a missing Customer model, so a newer framework upgrade is a separate compatibility effort. A company named `All in One` can sell all categories, but `All in One` is *not a valid service field*. The audit contains a misspelling of navigation labels; preserve original text and verify functionality rather than reproducing typos.
+
+### Learning Resources
+
+- [Django documentation](https://docs.djangoproject.com/en/3.1/)
+- [Django authentication](https://docs.djangoproject.com/en/3.1/topics/auth/)
+- [Django models](https://docs.djangoproject.com/en/3.1/topics/db/models/)
+- [OWASP Access Control guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [Original peer audit](./audit/README.md)
