@@ -78,3 +78,20 @@ $ go run .
 -2 -> 1 -> 2 -> 4 -> 9 -> <nil>
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Create a function named SortListInsert , which accepts a pointer to the head of a _sorted_ linked list and an integer. The function should insert a new element into the list, with its Data set to the value of the integer. The element s
+- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
+- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
+- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
+- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
+- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+
+## Learning Resources
+
+- [Go language spec](https://go.dev/ref/spec)
+- [Go by Example](https://gobyexample.com/)
+- [Go recursion examples](https://gobyexample.com/recursion)

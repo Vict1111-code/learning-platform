@@ -83,3 +83,20 @@ $ go run .
 52
 $
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Task focus:** Write a function ListForEach that applies a function given as argument to the data within each node of the list l . - The function given as argument must have a pointer as argument: l List - Copy the functions Add2_node and Subtract3_n
+- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
+- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
+- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
+- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
+- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+
+## Learning Resources
+
+- [Go language spec](https://go.dev/ref/spec)
+- [Go by Example](https://gobyexample.com/)
+- [Go recursion examples](https://gobyexample.com/recursion)
