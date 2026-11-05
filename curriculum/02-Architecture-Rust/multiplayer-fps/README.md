@@ -59,3 +59,45 @@ This project will help you learn about:
 - GUI applications
 - Game mechanics
 - [UDP protocol](https://searchnetworking.techtarget.com/definition/UDP-User-Datagram-Protocol)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: source instructions and [original peer audit](./audit/README.md) above are preserved unchanged. These notes are not a reference solution.
+
+### Prerequisites
+
+Rust ownership, networking sockets and error handling, basic UDP datagrams, game loops, 2-D/3-D coordinate transforms, keyboard input, rendering and testing. `localhost` is a useful **conceptual** networking precursor, but its TCP/HTTP server implementation is not a mandatory dependency of this UDP game.
+
+### Skills, Tech Stack & Concepts
+
+Authoritative server/client responsibilities, UDP socket addressing and datagram size, join/identity handshake, simulation ticks, sequence numbers, unreliable/out-of-order packet handling, player synchronization, input validation, timeouts/disconnects, frame pacing and profiling, maze data structures and three progressively harder levels. The original source requires UDP, not TCP or WebSockets.
+
+### Suggested implementation milestones
+
+1. Implement server and client executables/configuration; ask for server IP:port and username before launching the client graphical interface.
+2. Create a UDP message protocol for joins, movement updates and lifecycle events; validate client input and handle duplicates/out-of-order datagrams and timeouts.
+3. Build at least **three increasingly difficult mazes**, a player camera view, a whole-world minimap with live position and an FPS counter.
+4. Test ten or more simultaneous clients, local client-plus-server and remote client connections; keep world state coherent even when packets are lost or reordered.
+5. Profile rendering and network/simulation update loops and verify **strictly greater than 50 FPS** in the conditions defined by the original audit; run an extended multiplayer session.
+
+### Independent test matrix
+
+- [ ] Compile server and client without warnings; confirm server IP and username prompts, UDP joining and GUI start.
+- [ ] Check wall/player visual style against the historical Maze Wars reference, minimap coverage, position/camera updates and visible FPS.
+- [ ] Exercise three distinct difficulty levels and at least ten concurrent clients; test local server+client and a remote machine where available. The audit also permits multiple localhost clients when cross-machine networking is disallowed.
+- [ ] Conduct a **three-minute** multiplayer run and measure FPS exceeding 50, input responsiveness and state consistency.
+- [ ] Inject packet loss, reordering, duplicate packets, malformed payloads and disconnect/rejoin events as additional robustness checks; these are editorial quality tests rather than expressly listed source audit requirements.
+
+### Source and dependency caveats
+
+The source requires a central client-server architecture **using UDP**. A TCP-only substitution would fail the stated protocol requirement. The historical game video is a visual reference, not source code to reproduce. AI bots, automatic maze generation, maze editor and saved-host history are explicitly bonus features.
+
+### Learning Resources
+
+- [Rust UDP sockets](https://doc.rust-lang.org/std/net/struct.UdpSocket.html)
+- [RFC 768 — UDP](https://www.rfc-editor.org/rfc/rfc768)
+- [Game Programming Patterns — Game Loop](https://gameprogrammingpatterns.com/game-loop.html)
+- [Rust Instant for frame timing](https://doc.rust-lang.org/std/time/struct.Instant.html)
+- [Original peer audit](./audit/README.md)
