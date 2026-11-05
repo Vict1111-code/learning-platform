@@ -57,15 +57,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Original task focus:**  ztail Instructions Write a program that behaves like a simplified tail command that takes at least one file as an argument. The only option to be handled is -c and will be used in all the tests as the first
-- **Concepts:** Go integration tasks, command-line behavior, debugging and previously introduced algorithms as required.
-- **Tech stack:** Go, standard Go toolchain and terminal.
-- **Prerequisites:** Go foundations, functions, strings, arrays, input/output and algorithmic reasoning.
-- **Learning outcomes:** Match required behavior, explain error conditions and constraints, and test source examples and edge cases independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Advanced (editorial, not official).
+- **Tech stack:** Go, terminal, standard libraries only where the original task allows.
+- **Skills and concepts:** Tail-byte extraction, handling `-c` positive values, multiple files, file headers, error aggregation and nonzero process exit.
+- **Prerequisites:** `cat`, `displayfile`, byte slicing, file reading, `os.Args`, errors and exit codes.
+- **Expected learning outcomes:** Print the final N bytes of each named file and process all files even when some reads fail, returning nonzero exit status for errors.
+- **Validation and edge cases:** Test one/multiple files, shorter files, missing files between valid inputs and header formatting. Source examples show byte-count/output inconsistencies; assess against authoritative tests before normalizing.
 
 ## Learning Resources
 
-- [Go documentation](https://go.dev/doc/)
-- [Go by Example](https://gobyexample.com/)
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
+- [os.ReadFile reference](https://pkg.go.dev/os#ReadFile)
+- [os.Exit reference](https://pkg.go.dev/os#Exit)
+- [io reference](https://pkg.go.dev/io)
