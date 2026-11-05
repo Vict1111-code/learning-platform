@@ -44,15 +44,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that returns true if the string passed as a parameter contains only printable characters, otherwise, returns false .
-- **Core concepts:** basic algorithms, pure functions and parameter validation.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, terminal, Go toolchain; only source-permitted packages.
+- **Skills and concepts:** Printable versus control characters, newline and tab detection, rune iteration.
+- **Prerequisites:** String iteration, boolean predicates and character classification.
+- **Expected learning outcomes:** Determine whether every character in the input is printable; distinguish visible characters from control characters.
+- **Validation and edge cases:** Test ordinary letters and the shown newline case, as well as tabs and other controls; Unicode classification and empty-input behavior remain unspecified.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
+- [Go unicode.IsPrint](https://pkg.go.dev/unicode#IsPrint)
 - [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
