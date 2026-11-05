@@ -56,3 +56,28 @@ The three guides were appended *after* the unaltered historical statements; the 
 ## Next batch
 
 Audit and enrich `smart-road`, `rt`, and `multiplayer-fps` individually, then add Architecture structural/link quality gates. Preserve original Filler cross-track source link and document its editorial working equivalent. Preserve original source/audits and keep `../AGENT.md` updated after every implementation batch.
+
+
+## Final three subjects and structural checks — 2026-11-05
+
+- **Smart Road:** appended project-specific prerequisites, fixed-step simulation and reservation/route logic, three speed states, positive spacing, simultaneous-arrival collision tests, arrow/R/Esc controls and audited post-exit statistics. The original Rust Piscine `road_intersection` is the subject-named predecessor; its **precise recreated Piscine quest placement has not yet been identified** in the current Rust `QUESTS.md`, so the subject's official source link is retained rather than asserting a missing local exercise.
+- **Ray Tracing (`rt`):** appended 3-D ray/object geometry, shadows, camera control, valid `P3` generation, resolution checks, four mandatory **800×600** output scenarios, documentation and bonus separation. `rt/raytrace.png` is already pinned by the source manifest. A historical PPM example appears malformed; the Netpbm plain PPM reference clarifies that the actual program should emit valid P3 data rather than copying the example verbatim.
+- **Multiplayer FPS:** appended UDP client/server architecture and protocol, multi-client synchronization, maze/minimap/camera functionality, 10-client threshold, three harder levels, greater-than-50-FPS condition and three-minute test run, plus editorial packet-loss tests. No TCP-only substitution is permissible.
+- **Coverage:** All **8 of 8** source-confirmed Architecture READMEs now have individualized guidance. The eight canonical audit files and one source ray-tracing image remain under the original-source SHA gate.
+- **Structural CI:** new `scripts/validate_architecture_structure.py` enforces the eight-subject roster, one separate editorial guide per subject, prerequisite/skills/milestones/resources headings, manifest and original audit presence, local editorial links, index/quest navigation and source asset presence. Preserved historical links are warned about separately. `.github/workflows/validate-curriculum.yml` now invokes it after the Architecture source-integrity checker.
+- **Local links checked by direct GitHub file retrieval:** `../../00-Piscines/piscine-rust/QUESTS.md`, `../../01-Imperative-Go/ascii-art-web/dockerize/README.md` and both legacy extension `audit.md` files exist on the feature branch. The original Filler relative link `../ascii-art-web/dockerize/README.md` is still broken in this track and intentionally preserved, with the working cross-track route documented editorially.
+- **Legacy audit comparison:** `0-shell/scripting/audit.md` is byte-for-byte identical to `audit/README.md`; `0-shell/job-control/audit.md` **differs** from its canonical `audit/README.md` (the first command is an `ls -lRr /` background job in legacy versus `tar -czf home.tar.gz .` in canonical). Treat the canonical audit in the source manifest as authoritative for this reconstruction; preserve and investigate the legacy variant.
+- **External resource sampling:** The Netpbm PPM format documentation, Rust standard `UdpSocket` documentation and Ray Tracing in One Weekend were discoverable from public web search on this date. This is **not** a per-URL availability audit; SDL2 API, historic sprite providers, YouTube examples, third-party licenses and remaining original links still need direct HTTP-level checking.
+- **Prerequisite review:** `road_intersection` → Smart Road is explicit in the source; Rust vector/geometry → `rt` is conceptually necessary; socket and game-loop skills → Multiplayer FPS are conceptually necessary. `localhost` (HTTP/TCP) is **recommended**, not a proven strict prerequisite for UDP FPS. The six-quest order remains **editorial**; Galaxy official placement and the older target count of 20 remain unresolved.
+
+### Verification boundary
+
+New script and CI wiring were committed. A passing **post-commit** GitHub Actions run must be inspected independently before claiming a green structural gate. No game, renderer, simulator, HTTP server, UDP service or original Filler Docker engine was executed during this editorial batch.
+
+### Remaining Architecture acceptance work
+
+1. Inspect the latest CI result and remedy any structural checker failures, without mutating preserved source statements.
+2. Verify every external resource URL with dated HTTP status, redirect final target and any license/access caveats; historical source URLs should remain verbatim when stale.
+3. Locate `road_intersection` in the source-backed Piscine/Galaxy catalog and decide whether it needs a local alias/reference or a verified placement.
+4. Resolve the historic Job Control audit variance, compare prerequisites to the authoritative Galaxy graph, and reconcile the unsubstantiated planning count of 20.
+5. Record any corrections and next actions in `curriculum/AGENT.md`.
