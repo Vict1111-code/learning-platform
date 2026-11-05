@@ -91,15 +91,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Write a function called Enigma that receives pointers as arguments and move its values around to hide them. This function will put : - a into c . - c into d . - d into b . - b into a .
-- **Concepts:** integration of earlier language and algorithmic skills.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate–Advanced (editorial classification).
+- **Tech stack:** Go toolchain, terminal and source-permitted packages.
+- **Skills and concepts:** Multiple pointer indirection, value rotation, aliasing and temporary storage.
+- **Prerequisites:** `pointone`, `ultimatepointone`, `swap`, dereference operators and type matching.
+- **Expected learning outcomes:** Rotate the four underlying integer values across pointer arguments with different indirection depths exactly as specified.
+- **Validation and edge cases:** Check the supplied initial and final values; understand that the stated mapping `a→c→d→b→a` refers to underlying values, not pointer addresses.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go pointer types](https://go.dev/ref/spec#Pointer_types)
