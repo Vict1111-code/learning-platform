@@ -58,5 +58,5 @@ $
 
 ## Learning Resources
 
-- [s](t)
-- [h](t)
+- [strings.Compare reference](https://pkg.go.dev/strings#Compare)
+- [Go comparison operators](https://go.dev/ref/spec#Comparison_operators)
