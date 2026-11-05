@@ -44,15 +44,13 @@ def main() -> int:
             continue
         text = file.read_text(encoding="utf-8")
         parts = text.split(MARKER)
-        if len(parts) > 2:
-            errors.append(f"{rel}: duplicate reconstruction guides")
+        if len(parts) != 2:
+            errors.append(f"{rel}: expected exactly one reconstruction guide")
         if len(parts) == 2:
             for heading in HEADINGS:
                 if not re.search(r"(?m)^### " + re.escape(heading) + r"\s*$", parts[1]):
                     errors.append(f"{rel}: missing {heading}")
             check_links(file, parts[1], errors)
-        else:
-            warnings.append(f"{rel}: awaiting subject-specific enrichment")
         check_links(file, parts[0], warnings)
         check_links(audit, audit.read_text(encoding="utf-8"), warnings)
     for name in ("INDEX.md", "QUESTS.md", "VALIDATION.md"):
