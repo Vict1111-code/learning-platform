@@ -48,15 +48,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function that returns true if the string passed as the parameter only contains alphanumerical characters or is empty, otherwise, and returns false .
-- **Core concepts:** basic algorithms, pure functions and parameter validation.
-- **Tech stack:** Go, source-permitted standard packages, terminal, Git.
-- **Prerequisites:** Functions, loops, slices, strings and error/edge-case reasoning as appropriate.
-- **Expected outcomes:** Match the exact original contract, handle empty inputs and boundaries, describe algorithmic complexity and validate tests without relying on reference solutions.
-- **Difficulty:** Intermediate (provisional).
+- **Estimated difficulty:** Beginner–Intermediate (editorial classification).
+- **Tech stack:** Go, Go toolchain, terminal; only source-permitted packages.
+- **Skills and concepts:** Alphanumeric character classification, inclusive character ranges, universal-quantification predicates and the explicit empty-string case.
+- **Prerequisites:** Iteration, boolean conditions, rune or byte comparisons and early returns.
+- **Expected learning outcomes:** Return true only for strings consisting entirely of alphanumeric characters, including the empty string as the instruction explicitly permits.
+- **Validation and edge cases:** Check letters, digits, mixed alphanumeric characters, punctuation, spaces and empty input; the source does not define whether non-ASCII Unicode letters qualify.
 
 ## Learning Resources
 
-- [Go Tour: slices](https://go.dev/tour/moretypes/7)
-- [Go strings and runes](https://go.dev/blog/strings)
-- [Go by Example](https://gobyexample.com/)
+- [G](o)
+- [h](t)
