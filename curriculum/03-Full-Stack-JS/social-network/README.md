@@ -250,3 +250,58 @@ This project will help you learn about:
   - Migrations
 - The basics of encryption
 - Websocket
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching and testing supplement only. The original project statement above and [peer audit](./audit/README.md) are preserved; this section is not a modified grading contract.
+
+### Prerequisites
+
+Complete the JavaScript Piscine and relevant [Imperative Go](../../01-Imperative-Go/INDEX.md) HTTP/server foundations. Know browser JavaScript frameworks, Go HTTP handlers, SQL/SQLite, relational modeling, password hashing, cookie-based sessions, WebSocket authentication, access-control checks, Docker and basic testing. [Real-Time Forum](../real-time-forum/README.md) is useful prior practice, not an explicitly mandatory source dependency.
+
+### Skills, Tech Stack & Concepts
+
+- **Mandatory frontend:** A learner-chosen **JavaScript framework** (unlike Real-Time Forum, which bans frontend frameworks), with HTML/CSS, responsive views, API calls and state management.
+- **Backend and data:** Go HTTP services, SQLite, schema migrations applied on startup, structured server/app/database responsibilities, secure password handling, sessions and cookies, image upload support for **JPEG, PNG and GIF**, and authenticated WebSocket endpoints.
+- **Deployment:** The original explicitly requires **two Docker images/containers**: separate frontend and backend. Preserve the documented allowed Go package list, including the permitted migration libraries.
+- **Features:** Registration (email, password, first name, last name, birth date; optional avatar, nickname and about-me), public/private profiles, follow requests, post privacy tiers, group membership/invitations/requests, events/RSVPs, individual and group chat with emojis, and notifications.
+
+### Suggested implementation milestones
+
+1. **Database and migration design:** Model users, sessions, follow requests/follow relations, visibility, posts/comments/uploads, group members/invitations/join requests, events/responses, conversations/messages and notifications. Implement versioned SQLite migrations and test fresh startup and repeat startup.
+2. **Authentication and identity:** Build registration with mandatory/optional fields, unique email handling, hashed passwords, durable cookie-backed sessions, logout from every page and server-side authorization. Test isolation across multiple browsers.
+3. **Profiles and social graph:** Implement public/private profile toggling and guarded profile reads. Public follows are immediate; private follows require accept/decline. Unfollow updates relationships and affected permissions.
+4. **Posts and groups:** Implement uploads (JPG/PNG/GIF), public/followers-only/selected-followers post visibility, comments, group discovery, creator-controlled join requests, member invitations, member-only posts/comments and events with Going/Not Going responses.
+5. **Real-time chat and notifications:** Use authenticated WebSockets, enforce conversation eligibility and group membership on the server, deliver only authorized messages, handle emojis and online events, and present notifications on every page separately from direct messages.
+6. **Production packaging and peer audit:** Build distinct frontend/backend Docker images with documented startup and appropriate ports; verify migrations, persistent storage, browser flows and [official audit](./audit/README.md) scenarios.
+
+### Independent test matrix
+
+- [ ] Registration stores the five required fields, treats avatar/nickname/about-me as optional, rejects duplicate identity, and enforces password/session isolation between two browsers.
+- [ ] Owner sees all own profile details except password; public profiles are visible to others while private-profile information is visible only to accepted followers. Test follow/unfollow, pending accept/decline and privacy toggles.
+- [ ] Posts/comments can include supported images/GIF; visibility is enforced by backend authorization for **public**, **followers-only**, and **creator-selected followers**, including direct API calls that bypass the UI.
+- [ ] Group creator handles join requests, members invite other users, nonmembers cannot view member-only content, and events store title/description/day/time plus Going/Not Going choices.
+- [ ] Individual chats respect the source relationship rule (**at least one follows the other**); distinguish that from its separate instant-delivery condition concerning sender followers and public profiles. Unrelated users cannot start chats or see messages; group chats reach only members.
+- [ ] Follow, invitation, join-request and event notifications appear on every view and are visually distinct from private messages. Test three-browser targeted WebSocket delivery and unauthorized subscription attempts.
+- [ ] Migrations apply on a clean SQLite DB and do not duplicate data when relaunched. Frontend and backend run as separate Docker images/containers with persistent storage and reachable browser UI.
+- [ ] No prohibited Go imports; the frontend actually uses the original **required JS framework**, not a purely vanilla replacement.
+
+### Source and dependency caveats
+
+**Different framework contracts:** Social Network explicitly **requires a JS framework**, whereas earlier Real-Time Forum explicitly forbids one. Do not transfer the latter restriction to this project. Go/SQLite/migrations and two Docker images are mandatory, not suggestions. The original allows specific Go libraries; avoid silently adding alternatives.
+
+**Chat authorization nuance:** The source says users can message where either party follows the other, but also describes the recipient's immediate WebSocket delivery when following the sender or when public. Treat these as distinct statements, test privacy conservatively and document assessor clarification if necessary; do not weaken access control to make notifications easier.
+
+Cross-platform AppImage is an **optional sibling extension requiring the completed Social Network service**. No authenticated application, migration, Docker deployment or WebSocket behavior is implemented by this editorial guide.
+
+### Learning Resources
+
+- [Go HTTP standard library](https://pkg.go.dev/net/http)
+- [SQLite documentation](https://www.sqlite.org/docs.html)
+- [Docker multi-container applications](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
+- [MDN WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+- [OWASP Access Control](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [Original peer audit](./audit/README.md)
