@@ -99,3 +99,37 @@ This project will help you learn about:
 - SQL language
   - Manipulation of databases
 - The basics of encryption
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and the [unaltered peer audit](./audit/README.md) remain authoritative. This guide records prerequisites, engineering implications and independent verification, not a reference implementation.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated level:** Intermediate full-stack Go project (editorial).
+- **Tech stack:** Go and source-allowed packages, SQLite, HTML/CSS, HTTP, Git and tools explicitly required by this source extension.
+- **Prerequisites:** Go HTTP servers and templates, SQL fundamentals, relational modeling, cookies, forms and Docker basics from ASCII Art Web.
+- **Core concepts:** SQLite relational schema (users, posts, comments, categories, reactions), CREATE/SELECT/INSERT queries, registration and login sessions, cookie lifecycle, visibility rules, category filters, likes/dislikes, request/response handling and container deployment.
+
+### Suggested implementation milestones
+
+Design an ER diagram and create normalized tables; implement registration/login and one-active-session semantics as specified; enforce the anonymous versus registered feature boundaries; implement posts/comments and reactions; add three required filters; containerize the application and verify query behavior.
+
+### Independent tests and audit cases
+
+Register with duplicate email and username; attempt invalid and empty login; compare logged-in and anonymous browsers; enforce single-session rules described in the audit; create/read posts and comments; like/dislike and filter by category, own posts and liked posts; inspect SQLite with SELECT; test appropriate HTTP responses and Docker startup.
+
+### Requirement and security interpretation
+
+The historical source describes password storage protection as a **bonus** in the base project, whereas the later Forum Security extension requires protected password storage. For real deployments, use salted password hashing, parameterized SQL and secure session handling from the beginning; do not present plaintext storage as advisable.
+
+### Learning Resources
+
+- [Go HTTP cookies](https://pkg.go.dev/net/http#Cookie)
+- [Go html/template](https://pkg.go.dev/html/template)
+- [SQLite documentation](https://www.sqlite.org/docs.html)
+- [SQLite foreign keys](https://www.sqlite.org/foreignkeys.html)
+- [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [Original good-practices requirements](../good-practices/README.md)
