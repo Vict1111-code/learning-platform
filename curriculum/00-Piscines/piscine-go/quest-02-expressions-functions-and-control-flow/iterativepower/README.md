@@ -44,15 +44,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** Write an iterative function that returns the value of nb to the power of power . Negative powers will return 0 . Overflows do not have to be dealt with. 
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; use only imports and packages permitted by the original statement.
+- **Skills and concepts:** Exponentiation by repeated multiplication, iteration, zero exponent, zero base and negative-exponent handling.
+- **Prerequisites:** `iterativefactorial`, loops, integer multiplication, `if` statements and function parameters.
+- **Expected learning outcomes:** Return `nb` raised to `power` iteratively; return 0 for negative exponents and do not introduce an unsupported overflow requirement.
+- **Validation and edge cases:** Check the provided example, exponent 0, exponent 1, negative exponents, zero base and negative bases.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Go by Example — For](https://gobyexample.com/for)
+- [Go specification — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
