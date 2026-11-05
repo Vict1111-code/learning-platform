@@ -36,6 +36,10 @@ FENCE = re.compile(r"(?ms)^\s*```[^\n]*\n.*?^\s*```\s*$")
 def normalize_url(raw: str) -> str:
     # Markdown syntax may leave closing delimiters after the actual URL.
     url = raw.rstrip(".,;:")
+    # Links immediately followed by prose separators like `)/` must not
+    # accidentally include the separator in the extracted URL.
+    while url.endswith(")/") and url.count(")") > url.count("("):
+        url = url[:-2]
     while url.endswith(")") and url.count(")") > url.count("("):
         url = url[:-1]
     # A Markdown link wrapper can include a following `]`.
