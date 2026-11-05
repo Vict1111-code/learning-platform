@@ -51,3 +51,20 @@ t = time
 _"Truth is ever to be found in simplicity, and not in the multiplicity and confusion of things."_
 
 Isaac Newton
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original exercise focus:**  physics Instructions Isaac Newton has forgotten his laws of physics and needs your help to animate an object on his game. He must use the Second Law of Motion that states, "when the forces acting on an object are unbalanced, 
+- **Core concepts:** JavaScript data processing, algorithms, and control-flow reasoning.
+- **Tech stack:** JavaScript, ECMAScript standard built-ins and task-specified runtime.
+- **Prerequisites:** Variables, functions, strings, array/object operations and earlier basic quests.
+- **Expected outcomes:** Produce exactly the specified results, identify unusual input types, test edge cases and explain any algorithmic complexity.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
+- [MDN Arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [JavaScript.info](https://javascript.info/)

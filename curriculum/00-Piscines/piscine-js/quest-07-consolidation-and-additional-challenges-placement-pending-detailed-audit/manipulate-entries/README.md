@@ -96,3 +96,20 @@ Total cart nutritional facts:
 - [reduce](https://devdocs.io/javascript/global_objects/array/reduce)
 - [entries](https://devdocs.io/javascript/global_objects/object/entries)
 - [fromentries](https://devdocs.io/javascript/global_objects/object/fromentries)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original exercise focus:**  Manipulate Entries Instructions Create 3 functions which work like the .filter , .map and .reduce array methods, but for the entries in the grocery cart. - filterEntries : filters using both key and value, passed as
+- **Core concepts:** object data, collections, iteration, property manipulation and function contracts.
+- **Tech stack:** JavaScript, ECMAScript standard built-ins and task-specified runtime.
+- **Prerequisites:** Variables, functions, strings, array/object operations and earlier basic quests.
+- **Expected outcomes:** Produce exactly the specified results, identify unusual input types, test edge cases and explain any algorithmic complexity.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
+- [MDN Arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [JavaScript.info](https://javascript.info/)

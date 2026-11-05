@@ -35,3 +35,20 @@ const ex = 'If he you want to buy something you have to pay.'
 }
 
 ```
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original exercise focus:**  Pronoun Instructions Create a function named pronoun that accepts a string as its parameter. This function should return an object where each key is a personal pronoun found in the string. The value of each key should be a s
+- **Core concepts:** JavaScript data processing, algorithms, and control-flow reasoning.
+- **Tech stack:** JavaScript, ECMAScript standard built-ins and task-specified runtime.
+- **Prerequisites:** Variables, functions, strings, array/object operations and earlier basic quests.
+- **Expected outcomes:** Produce exactly the specified results, identify unusual input types, test edge cases and explain any algorithmic complexity.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
+- [MDN Arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [JavaScript.info](https://javascript.info/)

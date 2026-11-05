@@ -48,3 +48,20 @@ const nutritionDB = {
 - [reduce](https://devdocs.io/javascript/global_objects/array/reduce)
 - [entries](https://devdocs.io/javascript/global_objects/object/entries)
 - [fromEntries](https://devdocs.io/javascript/global_objects/object/fromentries)
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Original exercise focus:** I do not want onions. I want oranges. Create 3 functions that works like the .filter , .map and .reduce array methods, but for the keys of your grocery cart. You can see their names and how they work in the examples. 
+- **Core concepts:** object data, collections, iteration, property manipulation and function contracts.
+- **Tech stack:** JavaScript, ECMAScript standard built-ins and task-specified runtime.
+- **Prerequisites:** Variables, functions, strings, array/object operations and earlier basic quests.
+- **Expected outcomes:** Produce exactly the specified results, identify unusual input types, test edge cases and explain any algorithmic complexity.
+- **Estimated difficulty:** Intermediate (provisional).
+
+## Learning Resources
+
+- [MDN Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
+- [MDN Arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [JavaScript.info](https://javascript.info/)
