@@ -126,7 +126,8 @@ Read these before changing structure or reporting a completed audit:
 - [ ] Verify all 17 extension source texts, available audit files, local assets and external URL dependencies.
 - [x] Enrich `ascii-art` and all five extensions; compare six official instructions and six public audit README texts exactly before editing; restore three original banner files with verified Git blob SHAs.
 - [x] Enrich `ascii-art-web` plus `stylize`, `export-file`, `dockerize`, after verifying all four source instructions and audits against official 01edu (8/8 exact text matches before enrichment).
-- [ ] Enrich the remaining **12** subject READMEs (11 of 23 now enriched); next: `groupie-tracker` plus four extensions.
+- [x] Enrich `groupie-tracker` with `visualizations`, `search-bar`, `filters` and `geolocalization`; verify all five official original statements and all five public peer audits exact (10/10 matches before enrichment).
+- [ ] Enrich remaining **7** Imperative project subjects (16/23 now enriched): `lem-in`, `forum` and its five extensions.
 - [ ] Reconcile earlier 62-path count against authoritative source/catalog/Galaxy; identify which 39 are actually in another path, missing, renamed, or optional before adding folders.
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
@@ -160,6 +161,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — Groupie Tracker source audit and five-subject enrichment
+- **Source/audits:** Compared all five Groupie Tracker original `README.md` files and five `audit/README.md` files to `01-edu/public@master/subjects/groupie-tracker[/extension]/`. All **10/10 exact full-text matches** before editorial guidance; audits were not edited.
+- **Implementation:** Appended individual prerequisite, Skills/Tech Stack/Concepts, milestone, test and resources sections to `groupie-tracker`, `visualizations`, `search-bar`, `filters`, `geolocalization`. Internal relative links and known source images (`searchExample.png`, `filters_example.png`) resolve in the feature-branch tree.
+- **API blocker:** Original `https://groupietrackers.herokuapp.com/api` and `/api/artists` were inaccessible to the verification tool; status **unconfirmed**, not established permanently dead. Found official `01-edu/groupietrackers-api` project describing the artist/location/date/relation model; no equivalent live server or local runtime dataset validated. Preserve original API expectations and audit values until an authoritative alternative is verified.
+- **Progress:** **16/23** existing Imperative subjects enriched; seven remaining (`lem-in`, `forum` and five forum extensions). The earlier 62-subject catalog remains unresolved.
+- **Commits before this handoff:** `56ed89aa` base, `d825661c` visualizations, `00da16ae` search, `b58bfe81` filters, `595c746f` geolocalization, `e7ddbb2b` validation report.
+- **Limitations:** Source/audit text integrity verified; live API, runtime output, exhaustive external URLs, 39-subject discrepancy and dedicated Imperative CI remain unverified. Check the latest AGENT commit's GitHub Actions outcome independently.
+- **Next:** source/audit comparison and detailed enrichment of `lem-in`; then six Forum subjects and dedicated Imperative CI.
+
+
 
 ### 2026-11-05 — ASCII Art Web and three extensions audited and enriched
 - **Originals:** Directly compared `ascii-art-web`, `stylize`, `export-file` and `dockerize` READMEs plus their four `audit/README.md` files against `01-edu/public@master/subjects/ascii-art-web[/extension]/`. All **8/8 exact original-text matches** before enrichment; original audits not modified.
