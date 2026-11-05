@@ -44,15 +44,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise objective:** Write an iterative function that returns the factorial of the int passed as parameter. Errors (non possible values or overflows) will return 0 . 
-- **Concepts:** functions, iteration, type constraints and exact output requirements.
-- **Tech stack:** Go, Go standard library and source-permitted packages, terminal.
-- **Prerequisites:** Loops, functions, strings, bytes and runes as required by the exercise.
-- **Expected learning outcomes:** Explain the difference between byte length and rune count, validate Unicode edge cases when relevant, preserve the original function contract and test independently.
-- **Estimated difficulty:** Beginner–Intermediate; editorial classification.
+- **Estimated difficulty:** Beginner–Intermediate (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; use only imports and packages permitted by the original statement.
+- **Skills and concepts:** Factorial definition, iterative accumulation, loop bounds, zero factorial, negative-input rejection and integer-overflow detection.
+- **Prerequisites:** `for` loops, integer multiplication, comparisons and function returns.
+- **Expected learning outcomes:** Compute factorial iteratively, returning 0 for impossible inputs or overflow as required by the statement.
+- **Validation and edge cases:** Check 0!, 1!, a small positive input, negative inputs and overflow boundaries for the runtime's `int` size.
 
 ## Learning Resources
 
-- [Go strings, bytes, runes and characters](https://go.dev/blog/strings)
-- [Go by Example: strings and runes](https://gobyexample.com/strings-and-runes)
-- [Go specification](https://go.dev/ref/spec)
+- [Go by Example — For](https://gobyexample.com/for)
+- [Go specification — Integer types](https://go.dev/ref/spec#Integer_types)
+- [Go specification — Integer overflow](https://go.dev/ref/spec#Integer_overflow)
