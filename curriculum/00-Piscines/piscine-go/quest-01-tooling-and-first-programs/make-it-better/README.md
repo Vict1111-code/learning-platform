@@ -44,19 +44,20 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Estimated difficulty:** Intermediate (editorial; not official).
-- **Tech stack:** Unix shell, GNU Coreutils, tar, filesystem.
-- **Skills and concepts:** Permission bits, symbolic links, modification timestamps, directory entries, archive creation.
-- **Prerequisites:** Terminal filesystem operations and reading `ls -l` output.
-- **Expected outcome:** Reproduce the specified file types, timestamps and modes; submit `done.tar` only.
-- **Audit coverage:** No separate audit README was found for this exercise; use the original instruction's output contract and acceptance criteria.
+- **Estimated difficulty:** Intermediate (editorial classification).
+- **Tech stack:** Unix shell, Bash, GitHub, GNU shell utilities; follow the original command constraints.
+- **Skills and concepts:** Filesystem types, Unix permission bits, symlinks, absolute modification timestamps, timezone-sensitive listing and tar archives.
+- **Prerequisites:** `cl-camp1`, `cl-camp2`, `cl-camp7`, `chmod`, `touch`, `ln -s`, `ls -l` and working in directories.
+- **Expected learning outcomes:** Reproduce the complete set of listed entries `0` through `9` and `A`, with specified types, modes and UTC timestamps, then submit only the `done.tar` archive.
+- **Validation and edge cases:** Run the exact supplied `TZ=utc ls -l --time-style='+%F %R' | sed 1d | awk ...` inspection command. Check that item `3` is a symbolic link to `0`, and confirm `tar -tf done.tar` contains the intended entries, with archive metadata preserved.
 
-### Notes
+### Portability and verification notes
 
-Check the original GNU versus macOS command differences and timestamp/timezone formatting.
+Run this in a dedicated temporary Unix filesystem directory, not in the Git repository's root. Git does not track arbitrary Unix permission bits or modification timestamps, so uploading the individual entries to GitHub would not preserve the original challenge's full filesystem contract; the tar archive is the required artifact. Symbolic-link display modes may differ by platform, as the original source notes.
 
 ## Learning Resources
 
-- [GNU chmod](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
-- [GNU touch](https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html)
-- [GNU tar](https://www.gnu.org/software/tar/manual/)
+- [GNU chmod reference](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
+- [GNU touch reference](https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html)
+- [GNU tar reference](https://www.gnu.org/software/tar/manual/)
+- [GNU ln reference](https://www.gnu.org/software/coreutils/manual/html_node/ln-invocation.html)
