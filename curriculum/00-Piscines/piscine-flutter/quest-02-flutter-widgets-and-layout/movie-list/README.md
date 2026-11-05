@@ -79,3 +79,7 @@ The `appbar` in this page should have the name of the movie and a back button.
 - [Dart language documentation](https://dart.dev/language)
 
 Original references and audit requirements above remain unchanged.
+
+## Reconstructed dataset notice
+
+The original `movies.json` file was absent from the reconstructed course repository, and a verified official copy has not yet been located. The adjacent [`movies.json`](./movies.json) is a **clearly labeled demonstration fixture**, not a recovered official 01edu asset. It contains a small set of records for practicing parsing, sorting, navigation, search and layout. Its movie ratings and metadata are illustrative; do **not** treat them as verified IMDb information. Poster links point to a third-party placeholder service and require network access. For official assessment equivalence, the source dataset must still be recovered and compared with this fixture.
