@@ -86,3 +86,22 @@ Notice that `@override` changes the behavior of the `powerButton` method.
 > If you override a method, you can still use the method from the parent class by writing `super.` before invoking the method: `super.disconnectPower()`.
 
 > Don't forget to invoke the constructor of the parent class.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Tech stack:** Dart language, Dart SDK and terminal; Flutter SDK where required by the source.
+- **Skills and concepts:** Modeling entities using classes and constructors.
+- **Prerequisites:** Understand the previous foundational Dart concepts and follow the exercise's original input/output contract.
+- **Expected learning:** Implement the specified program or function, reason about types and edge cases, and explain the solution against the original audit criteria.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Dart language guide](https://dart.dev/language)
+- [Dart functions](https://dart.dev/language/functions)
+- [Dart classes](https://dart.dev/language/classes)
+- [Dart collections](https://dart.dev/language/collections)
+
+Original task references and audits remain preserved above.

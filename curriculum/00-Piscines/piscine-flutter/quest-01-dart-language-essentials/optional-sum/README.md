@@ -28,3 +28,22 @@ void main() {
 > Optional parameters must come after the required parameters.
 
 > You cannot use both optional and named parameters.
+
+---
+
+## Skills, Tech Stack & Concepts
+
+- **Tech stack:** Dart language, Dart SDK and terminal; Flutter SDK where required by the source.
+- **Skills and concepts:** Optional positional parameters and default values.
+- **Prerequisites:** Understand the previous foundational Dart concepts and follow the exercise's original input/output contract.
+- **Expected learning:** Implement the specified program or function, reason about types and edge cases, and explain the solution against the original audit criteria.
+- **Estimated difficulty:** Beginner–Intermediate (provisional).
+
+## Curated Learning Resources
+
+- [Dart language guide](https://dart.dev/language)
+- [Dart functions](https://dart.dev/language/functions)
+- [Dart classes](https://dart.dev/language/classes)
+- [Dart collections](https://dart.dev/language/collections)
+
+Original task references and audits remain preserved above.
