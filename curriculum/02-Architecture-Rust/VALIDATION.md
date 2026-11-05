@@ -26,7 +26,7 @@ Created [QUESTS.md](./QUESTS.md), grouping the eight projects into six editorial
 | `0-shell/scripting` | Exact original text | Script syntax, control flow, variables, source-required `create-dir` example and audit scenarios |
 | `0-shell/job-control` | Exact original text | Process groups, jobs, signals, suspension, foreground/background lifecycle, audit-specific command behavior |
 
-The three guides were appended *after* the unaltered historical statements; the original peer audits were not changed. **3/8** subject READMEs currently enriched; **5** base project READMEs remain.
+The three guides were appended *after* the unaltered historical statements; the original peer audits were not changed. **5/8** subject READMEs currently enriched (three 0-Shell subjects plus Localhost and Filler); **3** base projects remain.
 
 ## Automated original-source integrity gate
 
@@ -34,9 +34,19 @@ The three guides were appended *after* the unaltered historical statements; the 
 - `scripts/validate_architecture_sources.py` checks official README bytes before the clearly separated editorial guidance and checks canonical audit and asset bytes without network access.
 - The script was added to `.github/workflows/validate-curriculum.yml`; [GitHub Actions run 41965484737](https://github.com/Vict1111-code/learning-platform/actions/runs/41965484737) **passed** with the gate enabled.
 
+## Localhost and Filler enrichment — 2026-11-05
+
+- Retrieved both local project statements and canonical audit READMEs and compared them directly with `01-edu/public@master/subjects/localhost/` and `subjects/filler/`: **4/4 exact matches** before appending editorial guidance. The source-preservation validator remains enabled in CI.
+- **Localhost:** New prerequisites, concepts, milestones and independent checks cover the one-thread/one-process event loop, nonblocking epoll/equivalent dispatch, partial reads/writes, HTTP/1.1 parsing, chunked request handling, multiple host/port configuration, request body limits, GET/POST/DELETE, CGI, cookies, error codes, leaks and the original 99.5% controlled-load availability expectation. It explicitly retains the original prohibition on `tokio`, `nix` and prebuilt Rust server frameworks.
+- **Filler:** New guide covers engine stdin/stdout protocol, 2D board/piece parsing, exactly one own-cell overlap, zero opponent-cell overlap, grid bounds, deterministic `X Y\\n` output, required unit tests and audit bot-match targets. Visualizer and defeating `terminator` remain bonus goals.
+- **Source dependency issue:** Original `filler/README.md` references `../ascii-art-web/dockerize/README.md`, which **does not resolve in the Architecture tree**. The correct reconstructed cross-track Docker lesson exists at `../../01-Imperative-Go/ascii-art-web/dockerize/README.md` and is linked in the appended guide. The historical original was not rewritten, so an Architecture-specific link checker must explicitly account for preserved historical links.
+- **External source validation:** Official RFC 9112 and Rust TcpListener docs were accessible. The source-provided `https://assets.01-edu.org/filler/filler.zip` could not be fetched by the web checker; its continued availability or complete contents are **unverified**. The Docker game engine has not been run.
+- **Progress:** **5/8** Architecture subject READMEs enriched; **3 remain** (`smart-road`, `rt`, `multiplayer-fps`). No learner implementation was built.
+
 ## Not yet certified
 
-- [ ] Enrich `localhost`, `filler`, `smart-road`, `rt`, `multiplayer-fps` with project-specific concepts, milestones, test cases and learning resources.
+- [x] Enrich `localhost` and `filler` with original-source/audit-specific guides.
+- [ ] Enrich `smart-road`, `rt`, `multiplayer-fps` with project-specific concepts, milestones, test cases and learning resources.
 - [ ] Add Architecture-specific **structural** coverage (the current new checker covers original/source hashes, not every relative link or required learning section).
 - [ ] Inventory and individually verify modern external links; retain historical source URLs verbatim.
 - [ ] Check the historical `0-shell/job-control/audit.md` and `0-shell/scripting/audit.md` legacy variants for differences from the canonical audits.
@@ -45,4 +55,4 @@ The three guides were appended *after* the unaltered historical statements; the 
 
 ## Next batch
 
-Audit and enrich `localhost` and `filler` individually, then progress to simulations and real-time networking projects. Preserve original source/audits and keep `../AGENT.md` updated after every implementation batch.
+Audit and enrich `smart-road`, `rt`, and `multiplayer-fps` individually, then add Architecture structural/link quality gates. Preserve original Filler cross-track source link and document its editorial working equivalent. Preserve original source/audits and keep `../AGENT.md` updated after every implementation batch.
