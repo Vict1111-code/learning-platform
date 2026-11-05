@@ -51,5 +51,5 @@ $
 
 ## Learning Resources
 
-- [G](o)
-- [h](t)
+- [Go string types](https://go.dev/ref/spec#String_types)
+- [Go strings and runes](https://go.dev/blog/strings)
