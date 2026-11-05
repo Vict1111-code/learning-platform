@@ -17,6 +17,7 @@ from unittest.mock import patch
 
 from scripts import validate_full_stack_sources as sources
 from scripts import validate_full_stack_structure as structure
+from scripts import audit_full_stack_links as resources
 
 
 class FullStackGateTests(unittest.TestCase):
@@ -25,7 +26,7 @@ class FullStackGateTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name) / "curriculum" / "03-Full-Stack-JS"
         self.root.mkdir(parents=True)
-        for module in (sources, structure):
+        for module in (sources, structure, resources):
             override = patch.object(module, "BASE", self.root)
             override.start()
             self.addCleanup(override.stop)
@@ -83,6 +84,18 @@ class FullStackGateTests(unittest.TestCase):
             with self.subTest(module=module.__name__):
                 status, output = self.run_gate(module)
                 self.assertEqual(status, 0, output)
+
+    def test_url_auditor_reads_full_stack_subjects(self):
+        # BASE is patched to the same synthetic root as both validators.
+        self.assertEqual(resources.BASE, self.root)
+        file = self.root / "graphql" / "README.md"
+        file.write_text(file.read_text() +
+                        "\n[Guide](https://example.org/fullstack-resource)\n")
+        entries = resources.inventory()
+        matches = [item for item in entries
+                   if item["url"] == "https://example.org/fullstack-resource"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["editorial_subjects"], ["graphql"])
 
     def test_manifest_substitution_same_count_fails_both_gates(self):
         # A total-count check alone would falsely accept one replaced subject.
