@@ -74,3 +74,47 @@ This project will help you learn about:
 
 - Statistical and Probabilities Calculations
 - Scripting
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning supplement. The official source instructions and [original peer audit](./audit/README.md) remain unchanged; the following is not an implementation or alternative grading contract.
+
+### Prerequisites
+
+Complete [Linear Stats](../linear-stats/README.md) and preferably [Guess It 1](../guess-it-1/README.md). Understand least-squares linear regression, Pearson correlation, incremental statistics, stdin processing, and prediction intervals.
+
+### Skills, Tech Stack & Concepts
+
+- **Permitted languages:** Go, JavaScript, Rust or Python.
+- **Streaming I/O:** One new observed value per stdin line and one whitespace-separated `lower upper` range for the following value.
+- **Advanced forecasting:** Trend estimation, residual error, drift, interval-width/coverage trade-offs, correlation, model comparison and bounded-time computation.
+- **Testing:** Original ZIP-based tester, **Data 4 and Data 5** and baseline opponents specific to the second challenge.
+
+### Suggested implementation milestones
+
+1. Reuse the tester-compatible `student/` plus executable `script.sh` contract from Guess It 1.
+2. Model the observations as `(line_index, value)`; incorporate regression/trend information from Linear Stats while responding promptly to each line.
+3. Build a coherent, valid next-value interval and examine performance on trending, noisy, constant and abrupt-change sequences; do not assume a particular hidden dataset distribution.
+4. Compare to the supplied `big-range`, `linear-regr` and `correlation-coef` opponents on **Data 4 and Data 5**, running each comparator/dataset pair three times.
+5. Follow [the official audit](./audit/README.md). Treat `mse` and `nic` as **bonus**, not mandatory comparisons.
+
+### Independent test matrix
+
+- [ ] Program emits a well-formed `lower upper` range after each input without prompts, labels or debug output.
+- [ ] Executable `student/script.sh` runs from tester root and uses an allowed implementation language.
+- [ ] Trends are computed using the **zero-based x-coordinate interpretation** from Linear Stats, not by treating input values as x.
+- [ ] Against **big-range**, **linear-regr** and **correlation-coef**, score at least two wins in three runs for **each** of Data 4 and Data 5.
+- [ ] Additional `mse` and `nic` opponent victories are bonus-only; long sequences remain performant.
+
+### Source and dependency caveats
+
+The original describes Linear Stats as `linear_stats`, whereas the catalog folder is `linear-stats`. This is a naming variation, not a separate missing subject. Guess It 2 uses **Data 4 and 5**, not Data 1–3. Competitor performance is score-based and stochastic enough that a single test run is not sufficient for the source's three-repeat audit.
+
+### Learning Resources
+
+- [Linear regression](https://en.wikipedia.org/wiki/Linear_regression)
+- [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient)
+- [Prediction interval](https://en.wikipedia.org/wiki/Prediction_interval)
+- [Original peer audit](./audit/README.md)
