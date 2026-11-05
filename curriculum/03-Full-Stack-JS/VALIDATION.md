@@ -106,3 +106,28 @@ Two further Full Stack subject guides have been enriched and verified against up
 
 **Status limitations:** This is specification/peer-audit enrichment, not a running forum implementation, working Go server, live WebSocket test or a confirmed passing GitHub Actions run. Remaining four enriched guides: `social-network`, `social-network/cross-platform-appimage`, `mini-framework`, `bomberman-dom`. Continue source integrity checks, local link review and final strict validator gating.
 
+## Social Network and optional Electron messenger — 2026-11-05
+
+Two additional original instructions and audit pairs have been inspected and enriched, bringing the current Full Stack reconstruction to **9/11 enriched subject READMEs**. Only `mini-framework` and `bomberman-dom` remain.
+
+| Subject | Official original README SHA | Canonical audit SHA | Commit |
+| --- | --- | --- | --- |
+| [Social Network](./social-network/README.md) | `ac1678faec5517c8fc872202b4dc1bd7b0497a11` | `c54712ebb99dab6f62f7012b13e4a987d4bd8cfb` | `63dc981` |
+| [Cross-Platform AppImage](./social-network/cross-platform-appimage/README.md) | `bc7bffbb07782fe7f2f4cb11d434026fd9d4470f` | `1b2ea8f4ee4d651908071be8c8480d123b551ec9` | `888e996` |
+
+Both current README original prefixes **exactly match** the corresponding official `01-edu/public@master` statement text. Each enriched README has one editorial boundary and all six mandatory guide sections. Audits were read, not edited.
+
+### Source-specific semantic findings
+
+- **Frontend framework:** Social Network explicitly **requires a JavaScript framework**, unlike Real-Time Forum's explicit ban. This is a major assessment difference, not an editorial choice.
+- **Backend infrastructure:** Go backend, SQLite database, versioned migrations, cookie/session authentication and **two separate Docker images** are mandatory and audited. Images are required for both frontend and backend.
+- **Identity/privacy:** Five required registration fields plus three optional fields; public follows are immediate but private follows require requests. Public/private profiles and three post visibility levels require server-side access control.
+- **Groups/messages/notifications:** Group invite/join flows, member-only posts and events with Going/Not Going voting, private/group WebSocket chats with emoji, notifications separate from direct messages and visible across pages. The source states a one-direction-follow chat eligibility rule and an additional condition for immediate delivery; both are highlighted separately.
+- **Electron optional extension:** Must interact with the real Social Network website/service, use email/password sessions surviving restarts until logout/expiry, support real-time browser-to-desktop chat/presence, cached read-only offline messages, interactive search and installation on Windows, Linux and macOS. Windows/macOS VM verification appears in the canonical audit; no VM run has been performed.
+
+### Validation limits and next work
+
+Neither the actual Go services, SQLite migrations, two Docker images, Electron packaging nor browser/VM flows have been implemented or run as part of documentation reconstruction. The source-and-audit comparisons above establish documentation fidelity only. The Full Stack source/structure validator scripts remain in CI but their latest green run is not yet independently confirmed.
+
+Next enrich [Mini Framework](./mini-framework/README.md) and [Bomberman DOM](./bomberman-dom/README.md), then tighten guide coverage to strict **11/11**, validate all new local links, inventory remaining original assets and external resources, and reconcile Galaxy placement independently.
+
