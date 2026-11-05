@@ -125,7 +125,8 @@ Read these before changing structure or reporting a completed audit:
 - [x] Update `01-Imperative-Go/INDEX.md` to point to the progressive navigation guide.
 - [ ] Verify all 17 extension source texts, available audit files, local assets and external URL dependencies.
 - [x] Enrich `ascii-art` and all five extensions; compare six official instructions and six public audit README texts exactly before editing; restore three original banner files with verified Git blob SHAs.
-- [ ] Enrich the remaining **16** subject READMEs (7 of 23 now enriched); next: `ascii-art-web` plus three extensions.
+- [x] Enrich `ascii-art-web` plus `stylize`, `export-file`, `dockerize`, after verifying all four source instructions and audits against official 01edu (8/8 exact text matches before enrichment).
+- [ ] Enrich the remaining **12** subject READMEs (11 of 23 now enriched); next: `groupie-tracker` plus four extensions.
 - [ ] Reconcile earlier 62-path count against authoritative source/catalog/Galaxy; identify which 39 are actually in another path, missing, renamed, or optional before adding folders.
 - [ ] Extend CI coverage to path `01-Imperative-Go` and verify dependency links.
 - [ ] Continue pending Piscine semantic/URL gates in a separate audit batch; structural CI passing remains independent.
@@ -159,6 +160,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 ```
 
 ## 8. Implementation log (append newest entries below)
+
+### 2026-11-05 — ASCII Art Web and three extensions audited and enriched
+- **Originals:** Directly compared `ascii-art-web`, `stylize`, `export-file` and `dockerize` READMEs plus their four `audit/README.md` files against `01-edu/public@master/subjects/ascii-art-web[/extension]/`. All **8/8 exact original-text matches** before enrichment; original audits not modified.
+- **Link/asset verification:** All **11 relative Markdown source links** in these four READMEs resolved in the current feature-branch Git tree, including banner files, parent ASCII Art and the shared good-practices resource. No learner application templates/server exist yet, as these are specifications rather than solutions.
+- **Enrichment:** Each of the four README files now has its own prerequisites, skills and concepts, implementation milestones, audit-derived acceptance checks and learning resources. Core HTTP GET/POST and status codes; CSS usability; mandatory file-export headers; Dockerfile/image/container/metadata are differentiated.
+- **Evidence:** Updated `01-Imperative-Go/VALIDATION.md` with the eight exact source/audit comparisons, link results and outstanding runtime tests. **11/23** currently present Imperative subjects have individualized guides; **12** remain.
+- **Commits before this handoff:** `e979c730` (base), `4e078b2c` (stylize), `3d21e81b` (export), `de9e18d2` (dockerize), `89761ae2` (validation).
+- **Unverified:** Actual Go HTTP integration, CSS runtime, container build, exhaustive external URL reachability and missing 39-subject catalog reconciliation. Existing GitHub workflow primarily validates Piscines, not the Imperative Go path.
+- **Next:** review five Groupie Tracker README/audit pairs and API availability, add individual guides, then extend automated Imperative structural validation.
+
+
 
 ### 2026-11-05 — ASCII Art and five extensions verified and enriched
 - **Source verification:** Compared all six ASCII Art source READMEs and all six corresponding audit READMEs against `01-edu/public@master/subjects/ascii-art[/extension]/`. **12/12 exact full-text matches** before enrichment; original audits were not modified.
