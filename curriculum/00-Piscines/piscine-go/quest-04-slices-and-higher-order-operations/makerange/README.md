@@ -50,15 +50,14 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Exercise goal:** Write a function that takes an int min and an int max as parameters. The function must return a slice of int s with all the values between min and max. Min is included, and max is excluded. If min is greater than or equal to max, a nil
-- **Skills and concepts:** typed slices, iteration, callbacks, sorting and complexity.
-- **Tech stack:** Go, pointers and typed collections, terminal and source-allowed packages.
-- **Prerequisites:** Control flow, slices, structs, pointers and function signatures, depending on the original task.
-- **Expected learning:** Meet the original function contract, reason about mutability and invariants, test empty/singleton and boundary cases, and explain time/space costs.
-- **Difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Beginner (editorial, not official).
+- **Tech stack:** Go, Go toolchain and terminal; respect original source constraints.
+- **Skills and concepts:** Slice allocation with `make`, half-open integer intervals, direct indexing and nil slices.
+- **Prerequisites:** Integer loops, slice length, `make` and indexing.
+- **Expected learning outcomes:** Build `[min,max)` and return nil when min >= max, without using `append`.
+- **Validation and edge cases:** Check equal/reversed bounds, zero and negative values; verify the forbidden `append` is absent.
 
 ## Learning Resources
 
-- [Go pointers](https://go.dev/tour/moretypes/1)
-- [Go slices](https://go.dev/tour/moretypes/7)
-- [Effective Go](https://go.dev/doc/effective_go)
+- [Primary concept documentation](https://go.dev/tour/moretypes/13)
+- [Related documentation](https://go.dev/tour/moretypes/10)
