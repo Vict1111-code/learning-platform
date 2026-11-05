@@ -27,3 +27,33 @@ This project will help you learn about:
 - The basics of human-computer interface.
 - The basics of CSS.
 - Linking CSS and HTML.
+
+---
+
+## Reconstruction learning guide
+
+> **Editorial supplement:** the original 01edu statement above and [original peer audit](./audit/README.md) remain intact. This section is not an implementation solution or a replacement for original evaluation criteria.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated level:** Beginner–Intermediate web UI extension (editorial).
+- **Tech stack:** Go, only source-permitted Go packages, HTML and CSS where applicable, shell and Docker when explicitly required.
+- **Prerequisites:** Complete `ascii-art-web`, HTML forms and CSS foundations; preserve all HTTP and rendering behavior.
+- **Core engineering concepts:** CSS layout, accessible contrast, responsive design, interaction feedback, consistent visual hierarchy and readable preformatted ASCII output.
+
+### Implementation milestones
+
+Style the existing form and result display with CSS; test color contrast, keyboard use, narrow screens and error feedback; keep original rendering text unchanged.
+
+### Independent validation and edge cases
+
+Readable foreground/background contrast; responsive resizing without clipping where possible; visible focus and input feedback; interface consistency; original rendering and method handling still work.
+
+Use the original audit for the final acceptance checklist. Validate all existing behavior after adding optional extensions; do not assume a bonus feature changes the base project's required HTTP contract.
+
+### Learning Resources
+
+- [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)
+- [MDN responsive design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design)
+- [W3C WAI tutorials](https://www.w3.org/WAI/tutorials/)
+- [Official 01edu good practices](../../good-practices/README.md)
