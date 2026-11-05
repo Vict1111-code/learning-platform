@@ -64,15 +64,15 @@ $
 
 ## Skills, Tech Stack & Concepts
 
-- **Task focus:** Write a function ListPushFront that inserts a new element NodeL at the beginning of the list l while using the structure List
-- **Concepts:** tree and list algorithms, recursion, structural invariants, pointer updates.
-- **Tech stack:** Go compiler, terminal, standard language constructs and source-permitted packages.
-- **Prerequisites:** Arrays/slices, structs, functions, numeric operations and recursion as relevant.
-- **Learning outcome:** Demonstrate correctness for normal and boundary cases, explain invariants and complexity, and meet the exact task API.
-- **Estimated difficulty:** Advanced relative to early Piscine material; provisional.
+- **Estimated difficulty:** Beginner–Intermediate (editorial classification).
+- **Tech stack:** Go, Go compiler and terminal; use only source-permitted packages.
+- **Skills and concepts:** Singly linked list nodes, head insertion, head/tail invariants, pointer fields.
+- **Prerequisites:** Structs, pointers, heap-allocated nodes and `nil` checks.
+- **Expected learning outcomes:** Insert a new node before the current head, updating tail when the list was empty.
+- **Validation and edge cases:** Test empty and nonempty lists; head order and tail invariants.
 
 ## Learning Resources
 
-- [Go language spec](https://go.dev/ref/spec)
-- [Go by Example](https://gobyexample.com/)
-- [Go recursion examples](https://gobyexample.com/recursion)
+- [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
+- [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
+- [Go specification — Function types](https://go.dev/ref/spec#Function_types)
