@@ -200,3 +200,50 @@ This project will help you learn about :
 - Ways to output data
 - Manipulation of strings
 - Manipulation of structures
+
+---
+
+## Reconstruction learning guide
+
+> **Editorial guidance only.** The original 01edu instructions above, the [original peer audit](./audit/README.md), and the [original example corpus](./examples/README.md) are preserved. This section clarifies study progression and independent verification; it is not an official solution or a substitute for the audit.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated difficulty:** Intermediate to advanced algorithmic Go project (editorial classification).
+- **Tech stack:** Go, permitted Go standard library packages, file I/O, automated Go tests, CLI tooling and Git.
+- **Prerequisites:** Graph representations (adjacency lists), BFS and shortest paths, maps and slices, deterministic parsing, basic scheduling, and overflow/error-aware integer parsing.
+- **Core concepts:** Graph validation and traversal, vertex/edge constraints, multiple feasible start-to-end routes, room occupancy, per-turn tunnel conflicts, ant scheduling, shortest completion time versus shortest single path, and algorithmic complexity.
+- **Correctness distinction:** A shortest path for one ant is not automatically an optimal multi-ant schedule. Evaluate the complete move sequence and number of turns against the requirements of the original peer audit.
+
+### Suggested implementation milestones
+
+1. **Parse and validate:** Read the ant count, room declarations, start/end markers, comments and tunnel links into explicit data structures. Reject invalid counts, duplicate or malformed rooms, unknown endpoints, repeated links and invalid graph structures as required by the source.
+2. **Find feasible paths:** Construct a graph and identify possible paths from the designated start room to end room. Test cycles and disconnected maps without unbounded traversal.
+3. **Plan ant movement:** Evaluate route lengths and congestion, distribute ants where beneficial and produce a safe per-turn schedule with no intermediate-room occupancy conflicts and no tunnel used twice in one turn.
+4. **Produce exact output:** Print the original farm description, a blank line, then each turn in the original `L<ant>-<room>` notation. Preserve source-specified error output for bad input.
+5. **Check and optimize:** Verify every emitted move against room/tunnel constraints; compare turn counts against the audit's scenarios before optimizing allocation and runtime.
+
+### Independent validation and audit checklist
+
+- [ ] Parse the [official example cases](./examples/README.md) `example00`–`example07` as well as `badexample00` and `badexample01`. The example corpus is in a Markdown reference: copy its code blocks into input files; they are **not** separate `.txt` files in this curriculum tree.
+- [ ] Validate the official maximum turn counts: `example00` **6**, `example01` **8**, `example02` **11**, `example03` **6**, `example04` **6**, `example05` **8**.
+- [ ] Invalid inputs, including zero ants and a malformed graph, return the source-required `ERROR: invalid data format` prefix without crashing.
+- [ ] The audit's larger cases `example06` (100 ants) and `example07` (1,000 ants) meet the stated performance limits when measured on a comparable machine (audit gives 1.5 and 2.5 minutes respectively; results are hardware-dependent).
+- [ ] Every ant starts in `##start`, moves at most once per turn and eventually reaches `##end`.
+- [ ] No two ants occupy the same intermediate room in a turn; each tunnel is used at most once per turn.
+- [ ] Cycles, self-links, duplicate edges, unknown room names, no route and duplicate start/end markers are handled deliberately.
+- [ ] Results are correct on repeated runs; any different but valid schedules are checked for validity and completion time rather than rejected for not matching an example line-for-line.
+- [ ] The original allowed-packages restriction, CLI interface and [official good-practices reference](../good-practices/README.md) are respected.
+
+### Learning Resources
+
+- [Go standard library — bufio](https://pkg.go.dev/bufio)
+- [Go standard library — strconv](https://pkg.go.dev/strconv)
+- [Go standard library — testing](https://pkg.go.dev/testing)
+- [Breadth-first search — conceptual overview](https://en.wikipedia.org/wiki/Breadth-first_search)
+- [Shortest-path problem — background](https://en.wikipedia.org/wiki/Shortest_path_problem)
+- [Go official — adding a test](https://go.dev/doc/tutorial/add-a-test)
+- [Original peer audit](./audit/README.md)
+- [Source-provided examples](./examples/README.md)
+
+**Provenance:** The unchanged project instruction, audit and examples were directly compared with `01-edu/public@master/subjects/lem-in/` on 2026-11-05 and matched exactly before this guide was appended. No executable ant-farm solution was built or benchmarked during this reconstruction.
