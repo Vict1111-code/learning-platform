@@ -15,7 +15,3 @@
 ## [Quest 3 — Full interface design](./quest-03-full-interface-design/README.md)
 
 1. [`building-an-interface`](./quest-03-full-interface-design/building-an-interface/README.md)
-
-## [Quest 4 — Consolidation and additional challenges (placement pending detailed audit)](./quest-04-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
-
-

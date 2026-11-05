@@ -35,7 +35,3 @@
 
 1. [`quizz-app`](./quest-04-app-projects-and-security/quizz-app/README.md)
 2. [`secure-notes`](./quest-04-app-projects-and-security/secure-notes/README.md)
-
-## [Quest 5 — Consolidation and additional challenges (placement pending detailed audit)](./quest-05-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
-
-

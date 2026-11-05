@@ -37,7 +37,3 @@
 2. [`nlp-spacy`](./quest-05-nlp-and-computer-vision/nlp-spacy/README.md)
 3. [`document-categorization`](./quest-05-nlp-and-computer-vision/document-categorization/README.md)
 4. [`vision-track`](./quest-05-nlp-and-computer-vision/vision-track/README.md)
-
-## [Quest 06 — Consolidation and additional challenges (placement pending detailed audit)](./quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/README.md)
-
-
