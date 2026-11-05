@@ -50,15 +50,15 @@ func main() {
 
 ## Skills, Tech Stack & Concepts
 
-- **Task objective:** Fix the following program.
-- **Concepts:** integration of earlier language and algorithmic skills.
-- **Tech stack:** Go, terminal CLI, Git and relevant standard packages (subject to task restrictions).
-- **Prerequisites:** Earlier exercises in Go syntax, strings, arrays, functions and algorithms.
-- **Expected outcomes:** Implement the required program, verify command/output behavior and edge cases, explain algorithm/data-flow decisions and test independently.
-- **Estimated difficulty:** Intermediate–Advanced (provisional).
+- **Estimated difficulty:** Intermediate–Advanced (editorial, not official).
+- **Tech stack:** Go, terminal, standard libraries only where the original task allows.
+- **Skills and concepts:** Compilation debugging, struct and enum-like constants, pointer versus value receivers/parameters, return types and missing names.
+- **Prerequisites:** `point`, `pilot`, structs, pointers, functions, boolean expressions and Go compiler diagnostics.
+- **Expected learning outcomes:** Repair the supplied door-state program so that declarations, function signatures, state updates and main-package structure are internally consistent.
+- **Validation and edge cases:** Check compilation and expected door transitions; the supplied program does not include a complete output contract, so distinguish diagnostic expectations from original instructions.
 
 ## Learning Resources
 
-- [Go command-line arguments](https://gobyexample.com/command-line-arguments)
-- [Go file reading](https://gobyexample.com/reading-files)
-- [Go language specification](https://go.dev/ref/spec)
+- [Go by Example — Structs](https://gobyexample.com/structs)
+- [Go specification — Function declarations](https://go.dev/ref/spec#Function_declarations)
+- [Go Tour — Pointers to structs](https://go.dev/tour/moretypes/4)
