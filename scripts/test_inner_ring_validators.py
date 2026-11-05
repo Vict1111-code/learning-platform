@@ -104,6 +104,19 @@ class InnerRingValidatorTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("WARN:", out)
 
+    def test_missing_audit_matrix_is_rejected(self):
+        (self.root / "AUDIT-MATRIX.md").unlink()
+        status, out = self.run_gate()
+        self.assertEqual(status, 1)
+        self.assertIn("AUDIT-MATRIX.md: missing track documentation", out)
+
+    def test_broken_galaxy_review_link_is_rejected(self):
+        path = self.root / "GALAXY-PLACEMENT-REVIEW.md"
+        path.write_text(path.read_text() + "\n[Broken](./missing-node-export.json)\n")
+        status, out = self.run_gate()
+        self.assertEqual(status, 1)
+        self.assertIn("missing-node-export.json", out)
+
     def test_new_editorial_notes_do_not_modify_source_hash(self):
         path = self.root / "net-cat" / "README.md"
         path.write_text(path.read_text() + "\nFurther learning notes\n")
