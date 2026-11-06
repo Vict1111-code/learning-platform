@@ -87,11 +87,11 @@ The four original statements/audits and four appended learning guides contain **
 
 The refined [GitHub Actions run 42231534600](https://github.com/Vict1111-code/learning-platform/actions/runs/42231534600) **passed**. A 403 is reported as **access-restricted**, not as verified content. Subsequent [run 42231858872](https://github.com/Vict1111-code/learning-platform/actions/runs/42231858872) also **passed** on the newly committed traceability document. The historical example URLs were not rewritten inside the canonical original specifications.
 
-The resource-audit script `scripts/audit_architecture_outer_resources.py` and **ten** synthetic resource inspector tests `scripts/test_architecture_outer_resources.py` provide offline provenance/normalization checks, limited live network probes, source-versus-editorial URL classification, localhost/placeholder suppression and safe in-memory ZIP inspection. Both are included in regular curriculum CI; the dedicated network-enabled workflow retains the full live report.
+The resource-audit script `scripts/audit_architecture_outer_resources.py` and **eleven** synthetic resource inspector tests `scripts/test_architecture_outer_resources.py` provide offline provenance/normalization checks, limited live network probes, source-versus-editorial URL classification, localhost/placeholder suppression and safe in-memory ZIP inspection. Both are included in regular curriculum CI; the dedicated network-enabled workflow retains the full live report.
 
 ### Source statement versus peer-audit semantic review
 
-[AUDIT-TRACEABILITY.md](./AUDIT-TRACEABILITY.md) records **39 distinct requirement areas** across wget, System Monitor, Core War and Zappy, categorized as explicit original audit checks, partially covered checks, source-only requirements and portability/conflict cases. It preserves all original statement/audit bytes. Important examples:
+[AUDIT-TRACEABILITY.md](./AUDIT-TRACEABILITY.md) records **40 distinct requirement areas** across wget, System Monitor, Core War and Zappy, categorized as explicit original audit checks, partially covered checks, source-only requirements and portability/conflict cases. It preserves all original statement/audit bytes. Important examples:
 
 - **wget:** Reference checks cover one-file download/progress, `-O/-P/-B/-i/--rate-limit` and mirroring; audit uses `--reject` while statement also describes `-R`. Preserve both spellings as a compatibility question, not proof one flag is optional.
 - **System Monitor:** Original audit compares live statistics to `who`, `top`, `free`, `/proc/net/dev`, `ifconfig` and an IBM-specific thermal sensor. The last two commands/paths are not portable; alternate modern comparisons are editorial recommendations only.
