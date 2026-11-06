@@ -29,7 +29,7 @@ DOM creation, event dispatch, timing, animation and interactive UI. Be able to e
 
 ## Alternate published original versions (optional source comparison)
 
-[Four official `-dom` source variants, complete with their HTML/JS fixtures](./alternate-official-versions/README.md) are preserved as **optional alternate versions** of existing tasks. They are not included in the 14 required Quest 06 exercise count or asserted as extra Galaxy unlocks.
+[Four official `-dom` source variants, complete with their HTML/JS fixtures](../source-variants/README.md) are preserved as **optional alternate versions** of existing tasks. They are not included in the 14 required Quest 06 exercise count or asserted as extra Galaxy unlocks.
 
 ## Completion criteria
 
