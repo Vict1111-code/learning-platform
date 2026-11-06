@@ -10,7 +10,7 @@ import re
 BASE = Path(__file__).resolve().parents[1] / "curriculum" / "07-Architecture-Outer-Branch"
 SUBJECTS = {"corewar", "system-monitor", "wget", "zappy"}
 ASSETS = {
-    "corewar/data/config.md",
+    "corewar/data/config.md", "corewar/data/playground.zip",
     "system-monitor/mem.gif", "system-monitor/network.gif",
     "system-monitor/system.gif", "zappy/sound.png",
 }
@@ -46,7 +46,7 @@ def main() -> int:
     if set(manifest.get("subjects", {})) != SUBJECTS:
         errors.append("subject roster differs from four verified original projects")
     if set(manifest.get("assets", {})) != ASSETS:
-        errors.append("original asset roster differs from five verified files")
+        errors.append("original asset roster differs from six verified files")
     for name in sorted(SUBJECTS):
         statement = BASE / name / "README.md"
         audit = BASE / name / "audit" / "README.md"
