@@ -146,6 +146,9 @@ jobs:
       - name: Verify recovered official Go BST source-prefix hashes and quest placement
         run: python3 scripts/validate_recovered_go_bst.py
 
+      - name: Validate recovered official Rust subjects, runner and quest navigation
+        run: python3 scripts/validate_recovered_rust_exercises.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
