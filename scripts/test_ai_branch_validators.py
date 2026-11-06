@@ -27,25 +27,35 @@ class AIValidatorTests(unittest.TestCase):
         self.original = b"# Historic local statement\n"
         self.audit = b"# Historic audit\n"
         self.reference = b"# Saved AI Branch copy\n"
-        manifest = {"subjects": {}}
+        manifest = {"subjects": {}, "assets": {}}
         for name in gate.SUBJECTS:
             folder = self.root / name
             (folder / "audit").mkdir(parents=True)
-            (folder / "_from-Branch-AI-repo").mkdir()
+            if name in gate.LEGACY:
+                (folder / "_from-Branch-AI-repo").mkdir()
             guide = "\n\n".join(f"### {heading}\n\nDetails" for heading in gate.HEADINGS)
             (folder / "README.md").write_bytes(
                 self.original + gate.BOUNDARY + b"\n\n" + guide.encode() +
                 b"\n\n[Audit](./audit/README.md)\n")
             (folder / "audit" / "README.md").write_bytes(self.audit)
-            (folder / "_from-Branch-AI-repo" / "README.md").write_bytes(self.reference)
+            if name in gate.LEGACY:
+                (folder / "_from-Branch-AI-repo" / "README.md").write_bytes(self.reference)
             manifest["subjects"][name] = {
                 "local_original_readme": gate.blob_sha(self.original),
                 "local_original_audit": gate.blob_sha(self.audit),
                 "preserved_branch_ai_copy_readme": gate.blob_sha(self.reference),
                 "official_upstream_readme": "a" * 40,
                 "official_upstream_audit": "b" * 40,
-                "upstream_exact_match": False,
+                "upstream_exact_match": name in gate.OFFICIAL,
             }
+            if name in gate.OFFICIAL:
+                manifest["subjects"][name]["official_upstream_readme"] = gate.blob_sha(self.original)
+                manifest["subjects"][name]["official_upstream_audit"] = gate.blob_sha(self.audit)
+        for rel in gate.ASSETS:
+            asset = self.root / rel
+            asset.parent.mkdir(parents=True, exist_ok=True)
+            asset.write_bytes(b"canonical fixture bytes\n")
+            manifest["assets"][rel] = gate.blob_sha(asset.read_bytes())
         (self.root / "SOURCE-MANIFEST.json").write_text(json.dumps(manifest))
         for name in gate.DOCS:
             (self.root / name).write_text("[Titanic](./kaggle-titanic/README.md)\n")
@@ -103,6 +113,26 @@ class AIValidatorTests(unittest.TestCase):
         m["subjects"]["fabricated"] = m["subjects"].pop("credit-scoring")
         p.write_text(json.dumps(m))
         self.assertIn("source roster", self.check()[1])
+
+    def test_official_import_requires_exact_provenance(self):
+        p = self.root / "SOURCE-MANIFEST.json"
+        m = json.loads(p.read_text())
+        m["subjects"]["numpy"]["upstream_exact_match"] = False
+        p.write_text(json.dumps(m))
+        self.assertIn("imported official source must be identified as exact", self.check()[1])
+
+    def test_dataset_tampering_fails(self):
+        p = self.root / "numpy/data/winequality-red.csv"
+        p.write_bytes(b"corrupted")
+        self.assertIn("original dataset missing or modified", self.check()[1])
+
+    def test_missing_large_pandas_data_fails(self):
+        (self.root / "pandas/data/Ecommerce_purchases.txt").unlink()
+        self.assertIn("original dataset missing or modified", self.check()[1])
+
+    def test_missing_audit_of_imported_source_fails(self):
+        (self.root / "data-wrangling-with-pandas/audit/README.md").write_bytes(b"tampered")
+        self.assertIn("peer-audit Git blob mismatch", self.check()[1])
 
     def test_editorial_only_change_allowed(self):
         p = self.root / "kaggle-titanic" / "README.md"
