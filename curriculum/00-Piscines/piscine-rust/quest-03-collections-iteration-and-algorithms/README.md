@@ -39,13 +39,16 @@ Vectors, maps, iterators, string transforms, arrays, matrices and algorithm anal
 25. [`matrix_mult`](./matrix_mult/README.md) — follow the source instructions, verify edge cases and explain the approach.
 26. [`matrix_transposition`](./matrix_transposition/README.md) — follow the source instructions, verify edge cases and explain the approach.
 27. [`matrix_multiplication`](./matrix_multiplication/README.md) — Scale a tuple-based 2×2 Matrix (distinct original Matrix type)
-28. [`searching`](./searching/README.md) — follow the source instructions, verify edge cases and explain the approach.
-29. [`binary_search`](./binary_search/README.md) — Find a target index in a sorted borrowed integer slice
-30. [`insertion_sort`](./insertion_sort/README.md) — In-place insertion sorting with exact iteration count; compare intermediate and completed output
-31. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
-32. [`flat_tree`](./flat_tree/README.md) — Flatten a borrowed BTreeSet to a sorted Vec
-33. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
-34. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
+28. [`matrix_determinant`](./matrix_determinant/README.md) — Compute determinant of 3×3 signed integer matrices
+29. [`matrix_transposition_4by3`](./matrix_transposition_4by3/README.md) — Transpose a tuple-based 4×3 matrix to 3×4
+30. [`searching`](./searching/README.md) — follow the source instructions, verify edge cases and explain the approach.
+31. [`binary_search`](./binary_search/README.md) — Find a target index in a sorted borrowed integer slice
+32. [`insertion_sort`](./insertion_sort/README.md) — In-place insertion sorting with exact iteration count; compare intermediate and completed output
+33. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
+34. [`flat_tree`](./flat_tree/README.md) — Flatten a borrowed BTreeSet to a sorted Vec
+35. [`slices_to_map`](./slices_to_map/README.md) — Build borrowed-reference HashMap from paired slices
+36. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
+37. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
