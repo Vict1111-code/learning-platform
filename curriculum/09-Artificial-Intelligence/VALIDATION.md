@@ -31,3 +31,13 @@ Five new editorial guides were appended to local README statements, retaining th
 ## Safety and reproducibility
 
 Use authorized datasets only, avoid real-world credit underwriting or sentiment surveillance, and document model bias and evaluation leakage. Full source integrity does not imply consent, privacy compliance, model accuracy, or safe downstream deployment.
+
+## Implemented source and provenance CI — 2026-11-06
+
+The first [AI-specific curriculum validation run 42216690065](https://github.com/Vict1111-code/learning-platform/actions/runs/42216690065) completed **successfully** on commit `c80ea1235`. Actual GitHub Actions logs confirmed **11 synthetic regressions passed** and **AI track gate: five adapted local statements, audits and archived source copies; 0 errors, 2 historical link warnings**. These two original material warnings were deliberately not addressed by rewriting preserved original text.
+
+- `scripts/validate_ai_branch.py` pins the existing *local pre-enrichment* README Git blob prefixes and unchanged local peer audits, verifies the five preserved `_from-Branch-AI-repo/README.md` copies, exactly one reconstruction guide boundary per parent, all six required guide sections and valid editorial/navigation local links.
+- `scripts/test_ai_branch_validators.py` supplies **11** synthetic cases: correct track root and clean fixture; altered local statement, audit or archived reference; missing guide/heading; broken editorial link; false claim of official byte parity; fabricated subject name; permissible guide-only addition.
+- Both scripts are integrated into `.github/workflows/validate-curriculum.yml`. Existing original relative links are warnings, whereas new editorial or track-navigation broken links cause CI failures.
+- Importantly, **these green checks prove local preservation, not equality to today's official `01-edu/Branch-AI@master`**. Separate upstream and local hashes are pinned in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json), and the version discrepancy is documented in [PROVENANCE.md](./PROVENANCE.md).
+- **Pending acceptance:** Source-backed integration and exercise-level audits for the additional **17 named upstream AI directories**, external resource/dataset verification and official Galaxy node-and-edge placement. No training/data pipelines or learner solutions have been executed.
