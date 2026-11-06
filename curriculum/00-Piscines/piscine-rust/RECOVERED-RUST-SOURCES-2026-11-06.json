@@ -1,0 +1,22 @@
+{
+  "source_repository": "01-edu/public",
+  "source_revision": "cf255dd85e85da3dfd55aee4873c89b25c14b04c",
+  "recovered": [
+    {
+      "slug": "is_anagram",
+      "readme_sha": "53375e686806a302056b44ad3ce4e607692e9815",
+      "runner_sha": null
+    },
+    {
+      "slug": "binary_search",
+      "readme_sha": "fb98d17f908971c29267907d3cbeade817f2cd25",
+      "runner_sha": null
+    },
+    {
+      "slug": "flat_tree",
+      "readme_sha": "b61ae6470eea02f6def16c671c498c880ba6728d",
+      "runner_sha": "12604a06244a639a4a687c90bed3e6e8892fdaba"
+    }
+  ],
+  "note": "These are original upstream Git blob SHAs at pinned revision. All three source directories had no audit/ subdirectory. No learner solutions were executed."
+}
