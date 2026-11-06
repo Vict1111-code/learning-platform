@@ -14,7 +14,8 @@ ASSETS = {
     "system-monitor/mem.gif", "system-monitor/network.gif",
     "system-monitor/system.gif", "zappy/sound.png",
 }
-DOCS = ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md")
+DOCS = ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md",
+        "AUDIT-TRACEABILITY.md", "GALAXY-EVIDENCE.md")
 BOUNDARY = b"\n---\n\n## Reconstruction learning guide"
 HEADINGS = (
     "Prerequisites", "Skills, Tech Stack & Concepts",
