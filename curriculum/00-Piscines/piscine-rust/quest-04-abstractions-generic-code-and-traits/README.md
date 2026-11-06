@@ -20,10 +20,11 @@ Traits, generic constraints, closures, method design, object modeling and reusab
 6. [`macro_map`](./macro_map/README.md) — Build HashMap values using a reusable macro
 7. [`generics_list`](./generics_list/README.md) — follow the source instructions, verify edge cases and explain the approach.
 8. [`roman_numbers`](./roman_numbers/README.md) — follow the source instructions, verify edge cases and explain the approach.
-9. [`changes`](./changes/README.md) — follow the source instructions, verify edge cases and explain the approach.
-10. [`circle`](./circle/README.md) — follow the source instructions, verify edge cases and explain the approach.
-11. [`rgb_match`](./rgb_match/README.md) — follow the source instructions, verify edge cases and explain the approach.
-12. [`macro_calculator`](./macro_calculator/README.md) — follow the source instructions, verify edge cases and explain the approach.
+9. [`roman_numbers_iter`](./roman_numbers_iter/README.md) — Extend earlier RomanNumber exercise with Iterator
+10. [`changes`](./changes/README.md) — follow the source instructions, verify edge cases and explain the approach.
+11. [`circle`](./circle/README.md) — follow the source instructions, verify edge cases and explain the approach.
+12. [`rgb_match`](./rgb_match/README.md) — follow the source instructions, verify edge cases and explain the approach.
+13. [`macro_calculator`](./macro_calculator/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
