@@ -16,7 +16,18 @@
       "slug": "flat_tree",
       "readme_sha": "b61ae6470eea02f6def16c671c498c880ba6728d",
       "runner_sha": "12604a06244a639a4a687c90bed3e6e8892fdaba"
+    },
+    {
+      "slug": "insertion_sort",
+      "readme_sha": "d581fa3f56865976cde75beaccb3dc70f71f046b",
+      "runner_sha": "cdd55c7d06070344a407a9cf153e79dfa6dd2ee4",
+      "assets": [
+        {
+          "path": "Insertion-Sort-demo.png",
+          "sha": "a1b886391fe845cccdf0bbd3162854c88252fc8f"
+        }
+      ]
     }
   ],
-  "note": "These are original upstream Git blob SHAs at pinned revision. All three source directories had no audit/ subdirectory. No learner solutions were executed."
+  "note": "Four original Rust subject directories now recovered with original README prefixes, two original main.rs runners and exact original binary PNG asset for insertion_sort. None contains public audit/ at pinned source. No learner solutions executed."
 }
