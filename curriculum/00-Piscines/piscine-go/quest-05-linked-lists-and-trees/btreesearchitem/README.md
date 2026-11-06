@@ -76,6 +76,32 @@ $
 
 ## Reconstruction learning guide (editorial addition; original statement above preserved)
 
-**Prerequisite:** `btreeinsertdata` and binary-tree node/link representation. **Skills, Tech Stack & Concepts:** Go pointers, comparison-based tree search, nil-safe recursion/iteration and node identity. **Practice:** test empty tree, missing key, root match, both subtrees and repeated calls; return the existing matching node rather than creating a new one. **Learning Resources:** [Go pointers](https://go.dev/tour/moretypes/1), [binary search trees](https://en.wikipedia.org/wiki/Binary_search_tree).
+Return the existing matching node pointer (or nil when none exists).
 
-**Source provenance:** [official original](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/btreesearchitem/README.md), Git blob `a364f57a5207d0f9eed2f5e19816539bd3e62211`. This addition does not change the assessed function signature or provide a solution. No public `audit/README.md` has been verified for this subject.
+### Prerequisites
+
+Complete `btreeinsertdata`, understand the `TreeNode` structure and pointer links. For traversal tasks, review the existing `btreeapplyinorder` task as a comparative example.
+
+## Skills, Tech Stack & Concepts
+
+Go structs and pointers, binary-search tree lookup, value comparison, preserving node identity.
+
+### Implementation milestones
+
+1. Interpret the exact published Go function signature and original tree layout.
+2. Design your traversal or search with correct nil behavior.
+3. Implement without changing the published interface or original examples.
+4. Test identity/order and regression cases independently.
+
+### Edge cases and assessment guidance
+
+Check nil root, root hit, left/right descendants, absent key and verify returned pointer is the same node. Duplicate policy remains subject to original tree contract. No public official peer-audit README was found at the conventional `subjects/btreesearchitem/audit/README.md` path; do not claim private assessor behavior.
+
+## Learning Resources
+
+- [Go pointers](https://go.dev/tour/moretypes/1)
+- [Binary search tree](https://en.wikipedia.org/wiki/Binary_search_tree)
+
+### Original source provenance
+
+[Official statement](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/btreesearchitem/README.md). The original statement remains byte-identical above this divider. This supplement is not part of the original task contract.
