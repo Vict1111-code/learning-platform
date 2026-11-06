@@ -195,3 +195,46 @@ This project will help you learn about:
 - Mirror websites
   - Follow links
 - File system (fs)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+Go (as shown in original examples) or another compiled language, HTTP request/response lifecycle, URL parsing, filesystems, concurrency and safe path handling. Learn from [the original wget specification](https://www.gnu.org/software/wget/manual/wget.html).
+
+### Skills, Tech Stack & Concepts
+
+Build a **non-interactive downloader**, not a shell wrapper for GNU wget. The statement demonstrates Go, but permits a compiled language of choice. Required functions include download status, timestamps, size, saved path, progress, output name/directory, background mode, rate limiting, asynchronous list downloads and offline site mirroring. Mirror modifiers cover rejected suffixes, excluded directories and converted links.
+
+### Suggested implementation milestones
+
+1. Parse one URL, response status, headers and content length, stream into a safely chosen output path without reading the entire file into memory.
+2. Report original timestamp format, status, byte/MB display, progress, speed and remaining time; handle unknown content length and HTTP errors.
+3. Implement `-O` and `-P`, safely resolving paths and avoiding accidental overwrite or directory traversal.
+4. Add `-B` background mode with `wget-log` and `--rate-limit` for k/M units, checking timing with local fixtures.
+5. Implement `-i` for concurrent file downloads; bound workers and verify simultaneous progress without corruption.
+6. Implement `--mirror`, `-R`, `-X` and `--convert-links`, with same-origin scope rules and relative resource resolution. Audit against the original [peer test plan](./audit/README.md).
+
+### Independent test matrix
+
+- [ ] Correct status/timestamps, file size, output filename, progress and failure messages.
+- [ ] Renamed/directory output is byte-identical to a local fixture, and attempts to write outside the chosen destination are rejected.
+- [ ] Background mode writes `wget-log`, while rate limits restrict observed throughput.
+- [ ] List mode downloads all files concurrently and handles a single failed URL without truncating other outputs.
+- [ ] Mirroring saves HTML/CSS and referenced resources, obeys suffix/path exclusions and converts internal links for offline use.
+- [ ] Test against a controlled local HTTP server, not arbitrary public sites with changing content.
+
+### Source and dependency caveats
+
+Original audit example URLs are historical and may no longer serve the same bytes. The mirror flag affects remote websites; honor access permissions, rate limits and robots guidance, and restrict any automated test to owned/local domains. Do not assume an old external Go archive remains available. Background-mode process semantics vary by OS.
+
+### Learning Resources
+
+- [Go net/http](https://pkg.go.dev/net/http)
+- [Go URL handling](https://pkg.go.dev/net/url)
+- [GNU wget manual](https://www.gnu.org/software/wget/manual/wget.html)
+- [Original audit](./audit/README.md)
