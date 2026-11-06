@@ -26,7 +26,8 @@
 - [x] Preserve five original supporting source assets and independently append four individualized six-section guides.
 - [x] Record actual original SHA-1 blob IDs in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json).
 - [ ] Run and confirm strict source/guide/asset/relative-link CI validation.
-- [ ] Safely check live external project resources; Core War original playground/champion test assets require provenance review.
+- [x] Restore and SHA/CRC-check the official Core War playground archive without executing binaries. Its original `players_src` paths still require audit-name reconciliation.
+- [ ] Safely check other live external project resources, including the System Monitor C++ starter.
 - [ ] Validate exact official Galaxy placements and the historical count **14** against an authoritative named node list and unlock edges.
 
 See [PREREQUISITES.md](./PREREQUISITES.md), [VALIDATION.md](./VALIDATION.md) and [curriculum/AGENT.md](../AGENT.md).
