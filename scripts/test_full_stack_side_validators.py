@@ -25,7 +25,7 @@ class FullStackSideValidatorTests(unittest.TestCase):
         self.addCleanup(p.stop)
         self.original = b"# official statement\n"
         self.audit = b"# official audit\n"
-        manifest = {"subjects": {}, "assets": {}}
+        manifest = {"subjects": {}, "assets": {}, "fixtures": {}}
         for subject in gate.SUBJECTS:
             path = self.root / subject
             (path / "audit").mkdir(parents=True)
@@ -42,6 +42,11 @@ class FullStackSideValidatorTests(unittest.TestCase):
                 "readme": gate.blob_sha(self.original),
                 "audit": gate.blob_sha(self.audit),
             }
+        for rel in gate.FIXTURES:
+            path = self.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"# original fixture bytes\n")
+            manifest["fixtures"][rel] = gate.blob_sha(path.read_bytes())
         (self.root / "SOURCE-MANIFEST.json").write_text(json.dumps(manifest))
         for doc in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "MISSING-EXAMPLES.md", "VALIDATION.md"):
             (self.root / doc).write_text("[Mister Quiz](./mister-quiz/README.md)\n")
@@ -115,6 +120,30 @@ class FullStackSideValidatorTests(unittest.TestCase):
         status, out = self.result()
         self.assertEqual(status, 1)
         self.assertIn("subject roster mismatch", out)
+
+    def test_restored_fixture_tampering_fails(self):
+        file = self.root / "stock-exchange-sim/examples/simple/simple.log"
+        file.write_bytes(b"altered fixture")
+        status, output = self.result()
+        self.assertEqual(status, 1)
+        self.assertIn("altered original fixture", output)
+
+    def test_missing_large_fertilizer_log_fails(self):
+        file = self.root / "stock-exchange-sim/examples/fertilizer/fertilizer.log"
+        file.unlink()
+        status, output = self.result()
+        self.assertEqual(status, 1)
+        self.assertIn("missing or altered original fixture", output)
+
+    def test_fixture_roster_substitution_fails(self):
+        path = self.root / "SOURCE-MANIFEST.json"
+        data = json.loads(path.read_text())
+        value = data["fixtures"].pop("stock-exchange-sim/examples/simple/simple")
+        data["fixtures"]["stock-exchange-sim/examples/imaginary"] = value
+        path.write_text(json.dumps(data))
+        status, output = self.result()
+        self.assertEqual(status, 1)
+        self.assertIn("fixture roster mismatch", output)
 
     def test_editorial_addition_preserves_hash(self):
         file = self.root / "shop" / "README.md"
