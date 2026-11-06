@@ -10,7 +10,7 @@ def blob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdiges
 def validate():
     m=json.loads((BASE/"RECOVERED-RUST-SOURCES-2026-11-06.json").read_text())
     problems=[]
-    if len(m["recovered"])!=3: problems.append("Expected three sources")
+    if len(m["recovered"])!=4: problems.append("Expected four sources")
     q=(BASE/QUEST/"README.md").read_text()
     index=(BASE/"QUESTS.md").read_text()
     for item in m["recovered"]:
@@ -24,6 +24,9 @@ def validate():
         runner=d/"main.rs"; expected=item["runner_sha"]
         if expected is None and runner.exists(): problems.append(name+": unexpected main.rs")
         if expected is not None and (not runner.is_file() or blob(runner.read_bytes())!=expected): problems.append(name+": original main.rs changed")
+        for asset in item.get("assets", []):
+            ap=d/asset["path"]
+            if not ap.is_file() or blob(ap.read_bytes())!=asset["sha"]: problems.append(name+": original asset missing or modified: "+asset["path"])
         if "./"+name+"/README.md" not in q: problems.append(name+": missing quest link")
         if "./"+QUEST+"/"+name+"/README.md" not in index: problems.append(name+": missing index link")
     return problems
