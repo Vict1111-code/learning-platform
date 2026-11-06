@@ -7,7 +7,7 @@
 | [Mister Quiz](./mister-quiz/README.md) | PHP, Laravel and [starter archive](https://assets.01-edu.org/mister-quiz/mister_quiz.zip); optional question SQL seed | PHP, routes, Blade, migrations, MySQL, authentication | Original supplied starter code; **no requirement to finish Netfix or Shop** |
 | [Netfix](./netfix/README.md) | Python, **Django 3.1.14** and [starter archive](https://assets.01-edu.org/netfix/netfix.zip) | Python, Django ORM, views, forms, templates and authorization | Original starter specifically begins with missing Customer model |
 | [Shop](./shop/README.md) | **Ruby 3.0.0, Rails 6.1.3**, Devise and [starter archive](https://assets.01-edu.org/shop/shop.zip) | Ruby, Rails MVC, migrations, account authorization and session carts | Original supplied Rails app |
-| [Stock Exchange Sim](./stock-exchange-sim/README.md) | **Any compiled language**; original process configurations and log checker | Discrete-event simulation, scheduling, resource reservation, parsing | No original prerequisite from three web apps; **original example files missing locally** |
+| [Stock Exchange Sim](./stock-exchange-sim/README.md) | **Any compiled language**; original process configurations and log checker | Discrete-event simulation, scheduling, resource reservation, parsing | No original prerequisite from three web apps; **13 official example files recovered and pinned in the source manifest** |
 
 ## Source/audit caveats
 
