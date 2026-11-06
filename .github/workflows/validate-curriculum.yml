@@ -98,6 +98,12 @@ jobs:
       - name: Verify Full Stack Side Branch sources, audits and four guides
         run: python3 scripts/validate_full_stack_side.py
 
+      - name: Regression-test Full Stack Side Branch resource and ZIP/SQL inspector
+        run: python3 -m unittest scripts.test_full_stack_side_resources -v
+
+      - name: Inventory Full Stack Side Branch external resources (offline)
+        run: python3 scripts/audit_full_stack_side_resources.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
