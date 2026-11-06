@@ -26,20 +26,23 @@ Vectors, maps, iterators, string transforms, arrays, matrices and algorithm anal
 12. [`spelling`](./spelling/README.md) — follow the source instructions, verify edge cases and explain the approach.
 13. [`scores`](./scores/README.md) — follow the source instructions, verify edge cases and explain the approach.
 14. [`string_permutation`](./string_permutation/README.md) — follow the source instructions, verify edge cases and explain the approach.
-15. [`arrange_it`](./arrange_it/README.md) — follow the source instructions, verify edge cases and explain the approach.
-16. [`diamond_creation`](./diamond_creation/README.md) — follow the source instructions, verify edge cases and explain the approach.
-17. [`get_products`](./get_products/README.md) — follow the source instructions, verify edge cases and explain the approach.
-18. [`vector_operations`](./vector_operations/README.md) — follow the source instructions, verify edge cases and explain the approach.
-19. [`lalgebra_scalar`](./lalgebra_scalar/README.md) — define the numeric `Scalar` supertrait required by the vector and matrix tasks.
-20. [`lalgebra_vector`](./lalgebra_vector/README.md) — follow the source instructions, verify edge cases and explain the approach.
-21. [`matrix`](./matrix/README.md) — follow the source instructions, verify edge cases and explain the approach.
-22. [`matrix_ops`](./matrix_ops/README.md) — follow the source instructions, verify edge cases and explain the approach.
-23. [`matrix_mult`](./matrix_mult/README.md) — follow the source instructions, verify edge cases and explain the approach.
-24. [`matrix_transposition`](./matrix_transposition/README.md) — follow the source instructions, verify edge cases and explain the approach.
-25. [`searching`](./searching/README.md) — follow the source instructions, verify edge cases and explain the approach.
-26. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
-27. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
-28. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
+15. [`is_anagram`](./is_anagram/README.md) — Recognize anagrams without modifying borrowed inputs
+16. [`arrange_it`](./arrange_it/README.md) — follow the source instructions, verify edge cases and explain the approach.
+17. [`diamond_creation`](./diamond_creation/README.md) — follow the source instructions, verify edge cases and explain the approach.
+18. [`get_products`](./get_products/README.md) — follow the source instructions, verify edge cases and explain the approach.
+19. [`vector_operations`](./vector_operations/README.md) — follow the source instructions, verify edge cases and explain the approach.
+20. [`lalgebra_scalar`](./lalgebra_scalar/README.md) — define the numeric `Scalar` supertrait required by the vector and matrix tasks.
+21. [`lalgebra_vector`](./lalgebra_vector/README.md) — follow the source instructions, verify edge cases and explain the approach.
+22. [`matrix`](./matrix/README.md) — follow the source instructions, verify edge cases and explain the approach.
+23. [`matrix_ops`](./matrix_ops/README.md) — follow the source instructions, verify edge cases and explain the approach.
+24. [`matrix_mult`](./matrix_mult/README.md) — follow the source instructions, verify edge cases and explain the approach.
+25. [`matrix_transposition`](./matrix_transposition/README.md) — follow the source instructions, verify edge cases and explain the approach.
+26. [`searching`](./searching/README.md) — follow the source instructions, verify edge cases and explain the approach.
+27. [`binary_search`](./binary_search/README.md) — Find a target index in a sorted borrowed integer slice
+28. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
+29. [`flat_tree`](./flat_tree/README.md) — Flatten a borrowed BTreeSet to a sorted Vec
+30. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
+31. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
