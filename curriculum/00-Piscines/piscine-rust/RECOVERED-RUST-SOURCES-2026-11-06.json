@@ -27,7 +27,31 @@
           "sha": "a1b886391fe845cccdf0bbd3162854c88252fc8f"
         }
       ]
+    },
+    {
+      "slug": "reverse_it",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "4f4e203a29f4e33001b0daadec67b08b1f149a46",
+      "runner_sha": "75d0e6e26cec1a1f83593631a5dbc502ac90cb3b"
+    },
+    {
+      "slug": "matrix_multiplication",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "26e9487f7bff681f3f1afaec93837827f2256fcd",
+      "runner_sha": "373500e84710466ac066b63736bea29885cae5ad"
+    },
+    {
+      "slug": "matrix_display",
+      "quest": "quest-04-abstractions-generic-code-and-traits",
+      "readme_sha": "73944e52ad5567af8377d2eec9d4a25238981551",
+      "runner_sha": "cbc34ec577b544be3262be16241abd1808b80497"
+    },
+    {
+      "slug": "macro_map",
+      "quest": "quest-04-abstractions-generic-code-and-traits",
+      "readme_sha": "42fa581f6ee0eb93efbac3fca10513ecd8592d9d",
+      "runner_sha": null
     }
   ],
-  "note": "Four original Rust subject directories now recovered with original README prefixes, two original main.rs runners and exact original binary PNG asset for insertion_sort. None contains public audit/ at pinned source. No learner solutions executed."
+  "note": "Eight authentic Rust source directories recovered from pinned first-party revision. All originals retained; four main.rs files, one original PNG; no pinned first-party audit/ folder for these subjects. Four new projects include split Quest 03 / Quest 04 placement."
 }
