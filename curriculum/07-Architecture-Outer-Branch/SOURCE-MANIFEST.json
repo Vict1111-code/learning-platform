@@ -1,0 +1,40 @@
+{
+  "verified_date_utc": "2026-11-06",
+  "upstream_repository": "01-edu/public",
+  "upstream_ref": "master",
+  "source_rule": "Original README prefixes and canonical audit README files are Git-blob SHA protected. Editorial guides follow a single boundary; source and audit bytes are preserved unchanged.",
+  "subjects": {
+    "corewar": {
+      "readme": "2196a46ead751cbe7b739408d4ef44685460d5cd",
+      "audit": "54830f2c365e2f4940b4596d50a8b88d0ac8c031"
+    },
+    "system-monitor": {
+      "readme": "98f2444749ea26ff7afdf5b18394382e9e0460a7",
+      "audit": "f984c416b528a897cfb5715d02ee6a2a5f252e8f"
+    },
+    "wget": {
+      "readme": "a4365b623351e0fe522901063019e896d6cdb96e",
+      "audit": "72bccfe99126c930282c2236f43c681f372ba19f"
+    },
+    "zappy": {
+      "readme": "1b3acefab96c250d02bd59af57f4e174e7113eba",
+      "audit": "083f7c53ec471bb495ccb08f2a95d88f3c33a7eb"
+    }
+  },
+  "assets": {
+    "corewar/data/config.md": "68ce75c5da60b5fe676d08698ca3f25c3d164153",
+    "system-monitor/mem.gif": "31a2bc1278cebfb204896c3afecdadb7e59160aa",
+    "system-monitor/network.gif": "168a68b4d06f0d8e76a10e5999c7911bff17e1b5",
+    "system-monitor/system.gif": "45ff15f0f9078f39420169eb77cb443b9e941fc2",
+    "zappy/sound.png": "ecc5ec30d1a882fe32f411d3f7fb07eb386c2b4d"
+  },
+  "source_gaps": [
+    "corewar/data/playground.zip",
+    "corewar/players_src/valid",
+    "corewar/players_src/invalid",
+    "corewar/ameba.s"
+  ],
+  "historical_planning_count": 14,
+  "verified_independent_parents": 4,
+  "galaxy_unlock_graph_verified": false
+}
