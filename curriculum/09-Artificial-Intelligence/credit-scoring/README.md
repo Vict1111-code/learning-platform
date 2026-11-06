@@ -120,3 +120,49 @@ Remember, creating a great credit scoring model is like baking a perfect cake - 
 ### Resources
 
 - [Interpreting machine learning models](https://neptune.ai/blog/ml-model-interpretation-tools)
+
+---
+
+## Reconstruction learning guide
+
+> This is a separate educational supplement. The *pre-existing local statement* above and its audit are byte-preserved. The original upstream `01-edu/Branch-AI` versions differ; see [track provenance](../PROVENANCE.md). This guide does not replace an official evaluator or prove model performance.
+
+### Prerequisites
+
+Python, pandas, NumPy, supervised classification, stratified train/validation splits, class imbalance, ROC-AUC, and model calibration. Complete an introductory [Titanic classification exercise](../kaggle-titanic/README.md) first as **recommended preparation**, not a documented official unlock.
+
+### Skills, Tech Stack & Concepts
+
+- **Task:** Predict probability of loan default, not simply a yes/no label; target discrimination **test AUC at least 0.55**, with the original statement's 0.62 benchmark treated as an aspirational target.
+- **Stack:** Python, pandas/scikit-learn, appropriate classification estimators, preprocessing and feature engineering pipelines, SHAP explanations and Plotly visualizations.
+- **Artifacts:** Reproducible EDA notebook, trained pipeline/model and `model_report.txt`, training/validation learning curves, prediction routine, and three client-specific reports, including one correct and one incorrect training prediction plus one test client.
+- **Interpretability:** Distinguish global feature importances from local client-level contributions. Explain uncertainty and validate explanations against the model's actual preprocessing.
+
+### Suggested implementation milestones
+
+1. Read the source data dictionary and inspect schemas, outcome distribution, missing values, joins and data leakage risks; separate train/validation sets before fitting preprocessors.
+2. Build a simple documented baseline, then a leakage-safe feature-engineering/classification pipeline; evaluate ROC-AUC and class balance effects.
+3. Tune on validation folds and assess generalization with learning curves. Keep final held-out evaluation separated from feature/threshold tuning.
+4. Save a reproducible model, report training methodology, AUC, why plain accuracy is misleading, overfitting controls and limitations.
+5. Produce global feature-importance analysis plus SHAP and Plotly explanations for three selected clients; retain saved outputs and link each to a specific model revision.
+6. Compare the full deliverable tree with the [original peer audit](./audit/README.md), identifying mandatory versus optional Dash dashboard features.
+
+### Independent test matrix
+
+- [ ] EDA covers leakage, missingness, class imbalance and meaningful features.
+- [ ] AUC evaluation uses held-out labels correctly; model files and prediction pipeline reload reproducibly.
+- [ ] Saved learning curves and `model_report.txt` explain performance and stopping decisions.
+- [ ] Three client reports include actual probabilities, local SHAP explanation and comparisons.
+- [ ] The source-required username/file-date and required artifact structure are present.
+- [ ] Optional interactive dashboard is not confused with mandatory interpretability outputs.
+
+### Source and dependency caveats
+
+The current reconstructed source/audit differ from today's official `01-edu/Branch-AI` versions; see [track provenance](../PROVENANCE.md). The phrase “probability of default” requires calibration checks beyond ROC-AUC if a prediction is to be interpreted as a numerical risk probability. Real credit scoring can affect people's access to finance: use consented public data and discuss fairness, privacy, proxy discrimination and explainability. **Do not use this classroom model for lending decisions.**
+
+### Learning Resources
+
+- [Scikit-learn model evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- [Scikit-learn common pitfalls and data leakage](https://scikit-learn.org/stable/common_pitfalls.html)
+- [SHAP documentation](https://shap.readthedocs.io/en/latest/)
+- [Original local audit](./audit/README.md)
