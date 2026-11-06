@@ -370,3 +370,46 @@ You can use external libraries (for example graphic libraries) in order to achie
 
 - [Turing Machine](https://en.wikipedia.org/wiki/Turing_machine)
 - [Von Neumann Architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+Compiled-language programming, memory layout, byte order, parsers/assemblers, CPU instruction encoding, finite-state machines and safe deterministic scheduling. Standard-library-only requirements and memory-safety constraints apply.
+
+### Skills, Tech Stack & Concepts
+
+Create **two independent tools**: a parser/assembler that converts valid `.s` champions to big-endian `.cor` binaries, and a virtual machine executing up to four champions in a circular memory arena. Model instructions, registers, carry flag, execution-cycle costs, process forks, liveness and deterministic winner selection. Original source allows any compiled language and strongly restricts external packages, especially parser libraries.
+
+### Suggested implementation milestones
+
+1. Read the [official config file](./data/config.md) and binary format; design opcode/parameter metadata, big-endian readers and exact error semantics.
+2. Build an assembler parser with labels, operands and source validation. Reject invalid input without creating `.cor`; emit reproducible binary bytes.
+3. Build VM load/validation (signature, declared program size and permitted maximum), evenly spaced champions and greeting/error messages.
+4. Implement circular memory, fetch/decode cycle costs, invalid instruction recovery, PC movement, register/carry updates and process fork scheduling.
+5. Implement `live` and periodic checks with guaranteed finite stop; report winner deterministically and dump 32 hexadecimal bytes per row for `-d`.
+6. Verify invalid/valid assembler test programs and compare binaries against the official playground; test the required champion against `ameba.s` in both player orders, as required by the [peer audit](./audit/README.md).
+
+### Independent test matrix
+
+- [ ] No-arg help and nonexistent input return meaningful responses without crashes or leaks.
+- [ ] Invalid assembler input produces an error on stderr, nonzero exit status and no output binary.
+- [ ] Valid assembled players match reference big-endian bytecode when the official playground is available.
+- [ ] VM rejects corrupt `.cor` headers and program sizes; handles 1–4 inputs and valid dumps.
+- [ ] Cycle scheduling, fork order, carry, liveness, arena wraparound and deterministic results are repeatable.
+- [ ] Champion fulfills source-required adversarial `ameba` tests where original assets are available.
+
+### Source and dependency caveats
+
+The canonical audit references `data/playground.zip`, `players_src/valid`, `players_src/invalid` and an ameba opponent. The reconstructed directory currently contains `data/config.md` but not those original test assets; they require authenticated provenance/availability review before claiming runnable peer-audit parity. **Do not invent** official fixture content. Bonus disassembler, macros and visualizer are optional.
+
+### Learning Resources
+
+- [Endianness](https://en.wikipedia.org/wiki/Endianness)
+- [GNU binary utilities](https://www.gnu.org/software/binutils/)
+- [Original configuration](./data/config.md)
+- [Original audit](./audit/README.md)
