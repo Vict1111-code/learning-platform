@@ -1,0 +1,42 @@
+{
+  "source_repo": "01-edu/public",
+  "commit": "cf255dd85e85da3dfd55aee4873c89b25c14b04c",
+  "classification": "alternate-published-source-version; not asserted as additional Galaxy unlock or required Quest 06 exercise",
+  "variants": [
+    {
+      "slug": "get-them-all-dom",
+      "parent": "get-them-all",
+      "readme": "2644c5bf5e45056a44c621cc14e3072252c70b7c",
+      "files": {
+        "get-them-all.data.js": "9252ee70e48d6a6322eeed036c1fcd54673a4441",
+        "get-them-all.html": "c936a7902bd516af36d672865b50e2de04cc5201"
+      }
+    },
+    {
+      "slug": "gossip-grid-dom",
+      "parent": "gossip-grid",
+      "readme": "f7acd449683580b937f935882e3f5bb5f47dc808",
+      "files": {
+        "gossip-grid.data.js": "ebecd9b4d92e4a85a85faa4c1f3cd90064ca8abb",
+        "gossip-grid.html": "b593c46b1c37b8ae6819ad691060c3191bcf7940"
+      }
+    },
+    {
+      "slug": "fifty-shades-of-cold-dom",
+      "parent": "fifty-shades-of-cold",
+      "readme": "9ad8d2e840fd8c96869cbe906de039c63aa6c3ec",
+      "files": {
+        "fifty-shades-of-cold.data.js": "29d21ec4b2dc1cb5fb15b3fd1ca2d6ce5cdb9da7",
+        "fifty-shades-of-cold.html": "8bb0fe563edf5b1e98eb719b7ab745fbe90a4269"
+      }
+    },
+    {
+      "slug": "build-brick-and-break-dom",
+      "parent": "build-brick-and-break",
+      "readme": "d90b848421c334e4b07bb5058ee8cafcaead0022",
+      "files": {
+        "build-brick-and-break.html": "c8d6bceca174d08b7a3e6ba3f27f02243b44010d"
+      }
+    }
+  ]
+}
