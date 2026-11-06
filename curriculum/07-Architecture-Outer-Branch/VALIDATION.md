@@ -108,3 +108,34 @@ Therefore the older project-planning total **14** and exact unlock dependencies 
 
 **Overall status:** All **four parent source/audit pairs** and **six local source assets** preserved; two original ZIP archives (Core War and System Monitor) byte-level checked without execution; **35 accessible external URLs**, **two placeholders**, **one access-restricted**; four semantic audit comparisons documented; official Galaxy graph export still unavailable. The remaining tasks are assessor-specific ambiguities, current runtime compatibility and official Galaxy unlock evidence—not unexplained loss of original source documents.
 
+## Follow-up: authenticated source history, exact fixture paths and assessor escalation — 2026-11-06
+
+The three remaining acceptance questions were investigated against the original upstream repository, its published history and the byte-verified local Core War playground ZIP. **Two evidence mismatches are now conclusively characterized; none received an official assessor ruling. The official Galaxy export remains unavailable.**
+
+### Original Core War playground content now enumerated
+
+Added deterministic read-only `scripts/audit_architecture_outer_open_questions.py` and two synthetic fixture/path regression tests in `scripts/test_architecture_outer_open_questions.py`, integrated into `.github/workflows/validate-curriculum.yml`. [Runner 42235006205](https://github.com/Vict1111-code/learning-platform/actions/runs/42235006205) **passed** and reported **56 actual file entries in the 60-entry archive**, including `playground/asm_ref`, `playground/vm_ref`, many `playground/players_src/*.s` sample programs and **seven files** under `playground/players_src/invalid/` (six `.s` and one `.k`). The ZIP contains **no directory contents matching `playground/players_src/valid/`** and **no `ameba.s`**. These absences were previously unconfirmed; they are now **source-archive-verified**.
+
+Original audit text definitely references `players_src/valid` and `ameba.s`. The original README contains embedded ameba example code but not a separately supplied `ameba.s`. [Official Core War addition commit](https://github.com/01-edu/public/commit/100a80d975227e8b5d41e0550f051ade075abf28) confirms this is the genuine source-provided playground ZIP, not a substitute. However, this commit does **not** prescribe which top-level sample programs should count as valid, nor whether the assessor creates `ameba.s` from the README. **Assessor clarification required.** No provided binary was extracted or executed.
+
+### Zappy first incantation remains contradictory, now checked automatically
+
+The evidence script and actual CI log capture the original first ritual resource-table row:
+
+`|  1-2  |         1         |  1   |    0    |   0   |    0     |   0    |    0     |`
+
+This requires **one player and one jade** for level 1→2. The original same-document prose requires **two or more players** to begin enchantment, while the canonical audit asks reviewers to follow the **table**. An inspection of first-party Zappy source revision history and repository issue/commit search found no authenticated rule choosing one over the other. **No official resolution was obtained.** A precise single-player test case and request for an official ruling appear in [ASSESSOR-CLARIFICATIONS.md](./ASSESSOR-CLARIFICATIONS.md). Do not silently hardcode a guessed official interpretation.
+
+### Official Galaxy graph status
+
+Four source slugs remain verified, but a named and versioned first-party Galaxy **node/edge/unlock graph export was not located** in the inspected public source/history/graph-renderer repositories. The `01-edu/graph` repository is a generic renderer and does not define a course unlock graph. The historic **14** count and exact unlock edges therefore remain unverified and **must not be reported as resolved**. The required fields and reproducible verification method are in [GALAXY-EVIDENCE.md](./GALAXY-EVIDENCE.md) and the assessor package.
+
+### Recorded evidence and current status
+
+- [OPEN-QUESTIONS-EVIDENCE.json](./OPEN-QUESTIONS-EVIDENCE.json) records precise confirmed observations and **explicit null/unresolved Galaxy metadata**.
+- [ASSESSOR-CLARIFICATIONS.md](./ASSESSOR-CLARIFICATIONS.md) provides three ready-to-submit, evidence-backed questions for a genuine 01edu content maintainer or Galaxy administrator. **This document has not been sent to any external assessor.**
+- [AUDIT-TRACEABILITY.md](./AUDIT-TRACEABILITY.md) now records the exact ZIP file list findings and first ritual table contradiction. Original source statements and audits remain SHA protected.
+- The new read-only script and synthetic tests run in GitHub Actions. Previous runner `42235006205` and updated-source-doc run `42235707984` **passed**; verify final latest workflow separately.
+
+**Remaining external dependency:** Receive first-party written clarification (or signed/committed source change) for Core War valid-file arrangement, ameba source provenance and Zappy level 1→2 rules, and a versioned Galaxy export with node IDs, slugs, predecessor edges and revision. Without those external artifacts, further confident claims would be fabrication. No student implementations were built or graded.
+
