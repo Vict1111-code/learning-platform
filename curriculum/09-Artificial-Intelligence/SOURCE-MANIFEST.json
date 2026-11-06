@@ -2,7 +2,7 @@
   "verified_date_utc": "2026-11-06",
   "local_source": "Vict1111-code/learning-platform@feat/piscine-progressive-quests before editorial enrichment",
   "upstream_source": "01-edu/Branch-AI@master/subjects/ai",
-  "source_warning": "Current reconstructed parent/audit and preserved _from-Branch-AI copies are version-different from current official upstream. Local hashes are conservation checks ONLY, not official-byte equivalence.",
+  "source_warning": "The five pre-existing adapted subjects do NOT byte-match current Branch-AI. Three newly imported foundational subjects (numpy, pandas and data-wrangling-with-pandas) are exact upstream originals for statements and audits. Never conflate the two versions.",
   "subjects": {
     "credit-scoring": {
       "local_original_readme": "7e45d7aeed8661e901c9cc554be7412ad2034961",
@@ -43,6 +43,35 @@
       "official_upstream_audit": "08749423a88e1dfee75b6c6f6e2d2f0f6833ab7b",
       "preserved_branch_ai_copy_readme": "602b3533643798cb0638cde825fe2ee9ec944a12",
       "upstream_exact_match": false
+    },
+    "numpy": {
+      "local_original_readme": "b73a62308f7ea8580f1d5071818ad186ed8d5e64",
+      "local_original_audit": "2c20fb3e6255443ed4c12001ddde50b0974bb725",
+      "official_upstream_readme": "b73a62308f7ea8580f1d5071818ad186ed8d5e64",
+      "official_upstream_audit": "2c20fb3e6255443ed4c12001ddde50b0974bb725",
+      "upstream_exact_match": true
+    },
+    "pandas": {
+      "local_original_readme": "65fa987a74633a7d8710588fd97e1bde5521123c",
+      "local_original_audit": "5b4659dbe55f7f0937e381d4417b9c05410b0e98",
+      "official_upstream_readme": "65fa987a74633a7d8710588fd97e1bde5521123c",
+      "official_upstream_audit": "5b4659dbe55f7f0937e381d4417b9c05410b0e98",
+      "upstream_exact_match": true
+    },
+    "data-wrangling-with-pandas": {
+      "local_original_readme": "bdfe26a3775727780d6153920337a8468096e7a1",
+      "local_original_audit": "266976c5eb48552d3c8e39fbd8cb9f7b32a090de",
+      "official_upstream_readme": "bdfe26a3775727780d6153920337a8468096e7a1",
+      "official_upstream_audit": "266976c5eb48552d3c8e39fbd8cb9f7b32a090de",
+      "upstream_exact_match": true
     }
+  },
+  "assets": {
+    "numpy/data/model_forecasts.txt": "fc8bc14c18bc7e00ec536f900e20ad03fbe619d8",
+    "numpy/data/winequality-red.csv": "9bb4e3cd10475593334526fd8deb9e809800f061",
+    "numpy/data/winequality.names": "4e1de1f26d714b5212811eaea96e4564dc2ca0fb",
+    "pandas/data/iris.csv": "0a1b2563c703c81f92ce0f78671cc051d798a6f8",
+    "pandas/data/iris.data": "6afec080b8c4e1efea97110eeca77a44cb7ecd76",
+    "pandas/data/Ecommerce_purchases.txt": "15fa2909bf0e4f0b8760f2dc1b929a564d70f7e4"
   }
 }
