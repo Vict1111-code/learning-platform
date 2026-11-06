@@ -110,6 +110,12 @@ jobs:
       - name: Verify AI branch five source versions, audits and learning guides
         run: python3 scripts/validate_ai_branch.py
 
+      - name: Regression-test Architecture Outer Branch source and asset integrity
+        run: python3 -m unittest scripts.test_architecture_outer_validators -v
+
+      - name: Verify Architecture Outer Branch originals and learning guides
+        run: python3 scripts/validate_architecture_outer.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
