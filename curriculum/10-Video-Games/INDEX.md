@@ -12,3 +12,7 @@
 | the-pages | `the-pages` | yes | - |  |
 | stealth-boom | `stealth-boom` | yes | - |  |
 | jumpo | `jumpo` | yes | - |  |
+
+## Progressive learning roadmap
+
+See [QUESTS.md](./QUESTS.md) for the provisional four-quest learner sequence, source/audit links, verified local dependency and remaining Galaxy provenance checks. This sequence is editorial; use the user-provided Galaxy map for visual comparison, not as a substitute for first-party unlock metadata.
