@@ -355,3 +355,46 @@ The graphic part can be developed in a language of your choice [Javascript, Pyth
 - Implement a seed in the server and client so that specific scenarios could be reproduced.
 
 > Attention: `siege` is a stressing tool, use it ONLY to test your own server. Do **NEVER** use it on any server/website without the owner's permission. If you do so you would have illegally DDoSed a server and could face serious troubles.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+TCP socket programming, concurrent event-loop servers, network protocol design, state machines, multi-agent decision logic, GUI rendering and deterministic game simulation. Plan the server, autonomous client and visualization as separate independently testable processes.
+
+### Skills, Tech Stack & Concepts
+
+Build a TCP **world server**, one or more **autonomous AI clients**, and a **graphic client** showing the game. Players gather food and six stone types on a wraparound map, survive using time-based food consumption, and perform incantations to reach level 8. One team wins when **six players reach level 8**. The client and graphic implementation languages are selectable; preserve the explicit wire protocol and timing contract.
+
+### Suggested implementation milestones
+
+1. Design the grid and world states with wraparound coordinates, bounded resources, team slots, player levels and food/tick accounting.
+2. Implement the original server CLI (`-p -x -y -n -c [-t]`) and TCP handshake, validating unknown teams and port-in-use errors.
+3. Implement nonblocking buffered commands in arrival order, per-player action durations (`action/t`), sight, inventory, movement and food decay.
+4. Add gather/drop, broadcast/sound direction, kick, fork/team membership and incantation stone/player requirements, including a stalled ceremony.
+5. Implement an autonomous client that makes independent decisions to survive, collect stones and coordinate evolution, respecting the source's outstanding-request limit.
+6. Render a graphic map with world/player/resource state using a separately connected graphics client, and run timed multi-client integration tests against the [original peer audit](./audit/README.md).
+
+### Independent test matrix
+
+- [ ] Missing args produce expected usage; successful connection returns `WELCOME`.
+- [ ] Invalid team or occupied port is handled; socket requests cannot hang indefinitely.
+- [ ] Torus wraparound, vision radius, food consumption and action timing behave correctly at edge coordinates.
+- [ ] Resource pick/drop, broadcast, kick, fork and incantation are consistent and stateful.
+- [ ] Autonomous clients connect, survive and collaborate without manual turn-by-turn intervention.
+- [ ] Graphic client connects and shows the same synchronized world state as the authoritative server.
+- [ ] Use load testing only against a locally owned test server.
+
+### Source and dependency caveats
+
+The source's ascension table starts with a single-player level 1→2 requirement while prose elsewhere states that enchantment begins with at least two players. This is a genuine source ambiguity: document how your engine resolves it, seek assessor confirmation and preserve the original. The audit's `siege` stress-test command must never target third-party infrastructure. GUI/AI programming language freedom does not remove the TCP server contract.
+
+### Learning Resources
+
+- [POSIX socket overview](https://man7.org/linux/man-pages/man7/socket.7.html)
+- [Python selectors concepts](https://docs.python.org/3/library/selectors.html)
+- [Original audit](./audit/README.md)
