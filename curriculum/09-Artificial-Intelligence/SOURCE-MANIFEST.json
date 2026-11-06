@@ -1,0 +1,48 @@
+{
+  "verified_date_utc": "2026-11-06",
+  "local_source": "Vict1111-code/learning-platform@feat/piscine-progressive-quests before editorial enrichment",
+  "upstream_source": "01-edu/Branch-AI@master/subjects/ai",
+  "source_warning": "Current reconstructed parent/audit and preserved _from-Branch-AI copies are version-different from current official upstream. Local hashes are conservation checks ONLY, not official-byte equivalence.",
+  "subjects": {
+    "credit-scoring": {
+      "local_original_readme": "7e45d7aeed8661e901c9cc554be7412ad2034961",
+      "local_original_audit": "3c31f99776e5053fa583180864c3f28fe941f55a",
+      "official_upstream_readme": "7fe8cbb438940a6aecda4c26e4a6d62c1191c5cb",
+      "official_upstream_audit": "4a4ce9cc8f6b16295d88567a9e36d0016b1896f6",
+      "preserved_branch_ai_copy_readme": "2e05b4bfb733eb40bad1b15b2495d4f0553fa3c5",
+      "upstream_exact_match": false
+    },
+    "emotions-detector": {
+      "local_original_readme": "df2a0b791dae06cedae1f184794f4ead6b5947a3",
+      "local_original_audit": "a9d85ffd618a5e4e5a4091f907cfaa753230a696",
+      "official_upstream_readme": "704e95a94aec6d5a48941d3c7c85b86b4a3b8c84",
+      "official_upstream_audit": "70b5d66fb6a7d3fa80a43f3e0c160e7254259a61",
+      "preserved_branch_ai_copy_readme": "eb1196c5d03387aabddfbfdd7b4c87525074df5f",
+      "upstream_exact_match": false
+    },
+    "kaggle-titanic": {
+      "local_original_readme": "9e1c8f64ce56b07b093dfe8de98d5cace38094ed",
+      "local_original_audit": "363b2bcad15c171cbd0456380e3ad2f5d97baafe",
+      "official_upstream_readme": "c3ded921ac66ab84bb2c92681de6e1c9493095c0",
+      "official_upstream_audit": "b26f7d175616759361f1f052da2203883d8681b3",
+      "preserved_branch_ai_copy_readme": "a04e50d4ef86ad2ba024fef1f995594be7c0e76c",
+      "upstream_exact_match": false
+    },
+    "nlp-scraper": {
+      "local_original_readme": "71209fb802ecc80e335c1691f62a389ce49e2237",
+      "local_original_audit": "225dbeba46d7ae0612b9f8c842a0a29534e8c957",
+      "official_upstream_readme": "89e435d1089574df2060851346bc1fe6ab45c8a2",
+      "official_upstream_audit": "6232a2611f39a8ca780bb6d3227a121de695848d",
+      "preserved_branch_ai_copy_readme": "10bd7458368f37c37218eb929c1000be2aa78c87",
+      "upstream_exact_match": false
+    },
+    "sp500-strategies": {
+      "local_original_readme": "04405907b71a7f4867d9aef35824dfc2e55b0205",
+      "local_original_audit": "4994363010f7fa1d1ae2f8c67a0cc5212b05a905",
+      "official_upstream_readme": "94d9640d21ae8c30e0a6b0501b914e099b36bc3e",
+      "official_upstream_audit": "08749423a88e1dfee75b6c6f6e2d2f0f6833ab7b",
+      "preserved_branch_ai_copy_readme": "602b3533643798cb0638cde825fe2ee9ec944a12",
+      "upstream_exact_match": false
+    }
+  }
+}
