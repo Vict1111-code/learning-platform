@@ -17,6 +17,6 @@ The **four** verified parent projects have source-exact original statements, can
 3. [Core War — assembler, virtual machine and deterministic arena](./corewar/README.md) ([audit](./corewar/audit/README.md)).
 4. [Zappy — TCP multiplayer world, autonomous clients and GUI](./zappy/README.md) ([audit](./zappy/audit/README.md)).
 
-Follow [QUESTS.md](./QUESTS.md), [PREREQUISITES.md](./PREREQUISITES.md) and [VALIDATION.md](./VALIDATION.md). The [source manifest](./SOURCE-MANIFEST.json) pins eight original statement/audit blobs and five supplied assets.
+Follow [QUESTS.md](./QUESTS.md), [PREREQUISITES.md](./PREREQUISITES.md) and [VALIDATION.md](./VALIDATION.md). The [source manifest](./SOURCE-MANIFEST.json) pins eight original statement/audit blobs and **six supplied assets**, including the restored [Core War playground ZIP](./COREWAR-PLAYGROUND-MANIFEST.json).
 
 **Scope caveat:** The existing map note on `make-your-own` and the ambiguous old `aget` label remains a research note, not proof of missing graded projects. The historical **14** count is not verified against official Galaxy node identifiers or prerequisite edges. Do not invent missing subjects or treat this proposed sequence as the official unlock order.
