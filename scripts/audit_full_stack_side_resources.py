@@ -18,7 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import zipfile
 
-BASE = Path(__file__).resolve().parents[1] / "curriculum" / "04-Full Stack Side Branch"
+BASE = Path(__file__).resolve().parents[1] / "curriculum" / "08-Full-Stack-Side-Branch"
 SUBJECTS = ("mister-quiz", "netfix", "shop", "stock-exchange-sim")
 BOUNDARY = "\n---\n\n## Reconstruction learning guide"
 URL = re.compile(r"https?://[^\s<>\"']+")
@@ -187,7 +187,7 @@ def main() -> int:
     if args.inspect_starters:
         seed = inspect_sql_seed(SQL_SEED, args.timeout, min(args.max_zip_mb * 1024 * 1024, 5 * 1024 * 1024))
     report = {
-        "track": "04-Full Stack Side Branch", "subject_count": len(SUBJECTS),
+        "track": "08-Full-Stack-Side-Branch", "subject_count": len(SUBJECTS),
         "unique_url_count": len(entries), "live_checked": args.check,
         "zip_inspected": args.inspect_starters,
         "checked_at_utc": datetime.now(timezone.utc).isoformat() if
