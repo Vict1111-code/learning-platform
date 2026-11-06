@@ -1,0 +1,38 @@
+name: Audit Full Stack Side Branch starter assets
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - 'curriculum/08-Full-Stack-Side-Branch/**'
+      - 'scripts/audit_full_stack_side_resources.py'
+      - 'scripts/test_full_stack_side_resources.py'
+      - '.github/workflows/audit-full-stack-side-resources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resource-audit:
+    name: Check links and inspect framework ZIPs and SQL without execution
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check resource audit safety regressions
+        run: python3 -m unittest scripts.test_full_stack_side_resources -v
+      - name: Audit learning URLs and inert source downloads
+        run: |
+          python3 scripts/audit_full_stack_side_resources.py --check --inspect-starters --timeout 12 --workers 8 --max-zip-mb 40 --output full-stack-side-resource-audit.json
+      - name: Store resource evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-stack-side-resource-audit
+          path: full-stack-side-resource-audit.json
+          retention-days: 30
+          if-no-files-found: warn
