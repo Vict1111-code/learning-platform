@@ -8,6 +8,21 @@ import re
 
 BASE = Path(__file__).resolve().parents[1] / "curriculum" / "08-Full-Stack-Side-Branch"
 SUBJECTS = {"mister-quiz", "netfix", "shop", "stock-exchange-sim"}
+FIXTURES = {
+    "stock-exchange-sim/examples/build/build",
+    "stock-exchange-sim/examples/build/build.log",
+    "stock-exchange-sim/examples/checkererror/testchecker",
+    "stock-exchange-sim/examples/checkererror/testchecker.log",
+    "stock-exchange-sim/examples/errors/error1",
+    "stock-exchange-sim/examples/errors/error2",
+    "stock-exchange-sim/examples/errors/error3",
+    "stock-exchange-sim/examples/fertilizer/fertilizer",
+    "stock-exchange-sim/examples/fertilizer/fertilizer.log",
+    "stock-exchange-sim/examples/seller/seller",
+    "stock-exchange-sim/examples/seller/seller.log",
+    "stock-exchange-sim/examples/simple/simple",
+    "stock-exchange-sim/examples/simple/simple.log",
+}
 BOUNDARY = b"\n---\n\n## Reconstruction learning guide"
 HEADINGS = ("Prerequisites", "Skills, Tech Stack & Concepts",
             "Suggested implementation milestones", "Independent test matrix",
@@ -35,6 +50,8 @@ def main() -> int:
     warnings: list[str] = []
     if set(manifest["subjects"]) != SUBJECTS:
         errors.append("Official Full Stack Side Branch subject roster mismatch")
+    if set(manifest.get("fixtures", {})) != FIXTURES:
+        errors.append("Official Stock Exchange Sim fixture roster mismatch")
     for name in sorted(SUBJECTS):
         readme = BASE / name / "README.md"
         audit = BASE / name / "audit" / "README.md"
@@ -58,6 +75,10 @@ def main() -> int:
             check_links(readme, editorial, errors)
         check_links(readme, parts[0].decode("utf-8"), warnings)
         check_links(audit, audit.read_text(encoding="utf-8"), warnings)
+    for fixture in sorted(FIXTURES):
+        file = BASE / fixture
+        if not file.is_file() or blob_sha(file.read_bytes()) != manifest.get("fixtures", {}).get(fixture):
+            errors.append(f"{fixture}: missing or altered original fixture")
     for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "MISSING-EXAMPLES.md", "VALIDATION.md"):
         file = BASE / name
         if not file.is_file():
@@ -68,7 +89,7 @@ def main() -> int:
         p = BASE / asset
         if not p.is_file() or blob_sha(p.read_bytes()) != sha:
             errors.append(f"{asset}: missing or changed pinned asset")
-    print(f"Full Stack Side Branch gate: {len(SUBJECTS)} original statements/audits/guides; "
+    print(f"Full Stack Side Branch gate: {len(SUBJECTS)} original statements/audits/guides, {len(FIXTURES)} fixtures; "
           f"{len(errors)} errors; {len(warnings)} historical-link warnings")
     for issue in errors:
         print("ERROR:", issue)
