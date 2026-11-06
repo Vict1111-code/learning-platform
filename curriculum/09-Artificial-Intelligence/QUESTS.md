@@ -1,48 +1,62 @@
-# AI Branch — Progressive learning quests
+# Artificial Intelligence — Source-backed progressive learning quests
 
-> Editorial teaching sequence only, **not** a verified Galaxy unlock graph. Eight currently present and individually enriched subjects, including three original-byte-exact foundational exercises, with **22 named upstream AI directories** in total.
+> **22/22 named subjects** from [official `01-edu/Branch-AI/subjects/ai`](https://github.com/01-edu/Branch-AI/tree/master/subjects/ai) are represented locally. This is a curated pedagogical progression, **not** an official Galaxy unlock graph. The five historical adapted capstones are not current-upstream-byte-identical; all other seventeen subject instructions and audits are exact official copies, with source SHA evidence.
 
-## Foundational prerequisites
+## Quest 01 — Python numerical and data foundations
 
-Python, Linux or a reproducible notebook environment, Git/GitHub, basic probability and statistics, numerical computing, data cleaning, supervised learning, evaluation design, and responsible data use.
+1. [NumPy](./numpy/README.md) — arrays, shape, dtype, slicing, broadcasting, NaN, wine analysis, combinatorial optimization; 10 original exercises.
+2. [Pandas](./pandas/README.md) — DataFrames, electricity consumption, e-commerce analysis and missing values; 5 exercises.
+3. [Visualizations](./visualizations/README.md) — pandas charts, Matplotlib subplots, Plotly and source-provided figure references; 8 exercises.
+4. [Data Wrangling with Pandas](./data-wrangling-with-pandas/README.md) — concat, merge, indexed joins, apply/agg, winsorization, unstack; 7 exercises.
+5. [Time Series with Pandas](./time-series-with-pandas/README.md) — datetime index, returns, resampling, multi-asset comparisons and backtesting; 5 exercises.
 
-## Quest 00 — Numerical and tabular foundations
+## Quest 02 — Supervised machine learning fundamentals
 
-0. [NumPy](./numpy/README.md) — ten exercises covering arrays, slicing, broadcasting, NaN, wine analysis and permutations.
-0. [Pandas](./pandas/README.md) — five exercises for DataFrame construction, electricity readings, e-commerce and missing values.
-0. [Data wrangling with Pandas](./data-wrangling-with-pandas/README.md) — seven exercises for concatenation, joining, MultiIndex, groupby and unstack.
+6. [Linear Regression with Scikit-learn](./linear-regression-with-scikit-learn/README.md) — estimators, 1D regression, data splitting, diabetes progression, optional gradient descent.
+7. [Classification with Scikit-learn](./classification-with-scikit-learn/README.md) — logistic regression, sigmoid, decision boundaries, train/test split, breast-cancer classification and optional multiclass.
 
-These three statements and audits were imported from **official `01-edu/Branch-AI` without modifying original text**. Their original datasets are pinned in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json).
+> The official classification folder is named `classification-with-scikit-learn ` with a **trailing space**. The reconstructed local folder trims only the directory name; source text, audit, figures and official path mapping remain intact. See [NEW-OFFICIAL-SUBJECTS.json](./NEW-OFFICIAL-SUBJECTS.json).
 
-## Quest 01 — Introductory classification
+## Quest 03 — Evaluation and production-aware modeling
 
-1. [Kaggle Titanic](./kaggle-titanic/README.md) — start with exploratory analysis, baseline classification, preprocessing pipelines, train/validation separation and valid Kaggle submission.
+8. [Train and Evaluate Machine Learning Models](./train-and-evalute-machine-learning-models/README.md) — regression/classification metrics, imbalance, algorithm comparisons and GridSearchCV. Original typo `evalute` preserved in path.
+9. [Machine Learning Pipeline](./machine-learning-pipeline/README.md) — missing-value imputation, encoding, scaling and leak-free sklearn pipelines.
+10. [Model Selection Methodology](./model-selection-methodology/README.md) — k-fold, cross-validation, grid search, validation and learning curves.
 
-## Quest 02 — Text intelligence
+## Quest 04 — Statistical learning capstones
 
-2. [NLP Scraper](./nlp-scraper/README.md) — authorized source acquisition, 300 recent articles, spaCy organization detection, supervised topic classification (original **>95%** test accuracy), sentiment and environmental-incident similarity ranking. Avoid presenting inferred company associations as proven wrongdoing.
+11. [Kaggle Titanic](./kaggle-titanic/README.md) — tabular survival classification and reproducible competition submission.
+12. [Forest Cover Type Prediction](./forest-cover-type-prediction/README.md) — cartographic multiclass classification, EDA, model selection and final predictions.
 
-## Quest 03 — Computer vision
+## Quest 05 — Deep learning fundamentals
 
-3. [Emotions Detector](./emotions-detector/README.md) — from-scratch Keras/TensorFlow CNN, TensorBoard, original **>60%** test accuracy, OpenCV face preprocessing and one-per-second facial-expression predictions. Output is **expression-class prediction**, not a verified reading of inner feelings.
+13. [Neural Networks](./neural-networks/README.md) — neuron, log loss, forward propagation and regression via NumPy.
+14. [Keras](./keras/README.md) — Sequential API, dense layers, architecture and training.
+15. [Keras 2](./keras-2/README.md) — optimizers, tabular regression, multiclass softmax and tuning.
+16. [Emotions Detector](./emotions-detector/README.md) — CNNs, TensorBoard and facial-expression/video classification; interpret expression labels cautiously, not as verified mental states.
 
-## Quest 04 — Interpretable predictive modeling
+## Quest 06 — Language processing
 
-4. [Credit Scoring](./credit-scoring/README.md) — credit-default probability and classification performance, original **AUC ≥55%** minimum, SHAP local explanations, leakage/imbalance testing and three example clients. Classroom modeling only, not actual underwriting.
+17. [Natural Language Processing](./natural-language-processing/README.md) — lowercase, punctuation, tokenization, stop words, stemming and bag of words.
+18. [NLP with spaCy](./natural-language-processing-with-spacy/README.md) — embeddings, sentence similarity, NER and POS tagging.
+19. [NLP Scraper](./nlp-scraper/README.md) — authorized news collection, topic classification, organization extraction, sentiment and environmental-incident keyword ranking.
 
-## Quest 05 — Financial time series and strategy testing
+## Quest 07 — Financial data and interpretable decisions
 
-5. [SP500 Strategies](./sp500-strategies/README.md) — historical equity features, strictly chronological training, at least ten temporal folds, correctly shifted next-day targets, out-of-fold signals and backtest metrics against the S&P 500. Explain survivor/look-ahead/selection biases.
+20. [Backtesting on the SP500](./backtesting-on-the-sp500/README.md) — index and constituent data cleaning, monthly stock signals and backtesting.
+21. [SP500 Strategies](./sp500-strategies/README.md) — time-series cross-validation, historical equity prediction and comparison of backtests.
+22. [Credit Scoring](./credit-scoring/README.md) — classification discrimination, calibrated probabilities, explanatory SHAP artifacts and fairness review. **Educational demonstration only; not real lending underwriting.**
 
-## Evidence and completion
+## Completion and provenance
 
-- [x] Inspect five existing adapted AI-branch subject directories, audits, images and retained source-copy folders.
-- [x] Identify official `01-edu/Branch-AI` as the relevant upstream; distinguish local adapted source versions from current official blob hashes.
-- [x] Append five individual six-section learning guides while preserving original local statement prefixes and audits.
-- [x] Record the **22 official named directories** and import the first three foundations: **eight now present; fourteen not yet reconstructed**.
-- [ ] Run and confirm automated source, guide, local-link and provenance integrity checks.
-- [ ] Import remaining 14 source-confirmed AI subjects from official upstream, preserving original source/audit bytes and **folder-name anomalies** as relevant.
-- [ ] Verify training datasets and external reference links under source-aware size and network limits.
-- [ ] Obtain official Galaxy node-and-edge evidence to reconcile old planning count **27** and actual ordering.
+- [x] Locate **all 22 named official AI subject directories** and original audit paths.
+- [x] Restore **17 exact original statement/audit pairs** from official `01-edu/Branch-AI` (3 previous, 14 new), including all corresponding supplied assets.
+- [x] Preserve the five pre-existing adapted statement/audit pairs rather than silently substituting a different edition.
+- [x] Add **22 individualized** six-section learning guides.
+- [x] Record separate source identities and **44 SHA-pinned original supporting assets** in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json), [NEW-OFFICIAL-SUBJECTS.json](./NEW-OFFICIAL-SUBJECTS.json) and [PROVENANCE.md](./PROVENANCE.md).
+- [x] Verify actual source-integrity CI, original files and learning guides.
+- [ ] Check external URLs and source-specified remote datasets, especially the two historical missing NLP BBC CSV links.
+- [ ] Independently review every original audit against reconstructed skill assumptions and confirm library/version compatibility.
+- [ ] Obtain the **authoritative Galaxy node and prerequisite-edge export** before declaring this editorial sequence official. The historical planning count **27** remains distinct from 22 source-directory names.
 
-Refer to [PROVENANCE.md](./PROVENANCE.md), [PREREQUISITES.md](./PREREQUISITES.md), [VALIDATION.md](./VALIDATION.md) and [curriculum/AGENT.md](../AGENT.md).
+Every main project statement or audit stays unchanged in its verified provenance tier. No student model, notebook or project implementation has been built or graded by this reconstruction.
