@@ -19,6 +19,14 @@ An authoritative **non-truncated** first-party Git Trees API inventory is now av
 
 **Additional manual-review candidate:** `btreeprintroot` is also present officially but its published example uses `printRoot` while expected function declares `PrintRoot` with a different tree shape from the other Quest 05 subjects; hold for separate semantic placement/source-contract investigation rather than silently altering it.
 
+### Further Go Piscine recovery batch (2026-11-06)
+
+Ten more source-backed original Go exercises were located in the pinned official directory tree and recovered: `alphacount`, `checknumber`, `countalpha`, `countcharacter`, `cameltosnakecase` (Quest 03), `addfront`, `countnegative`, `chunk` (Quest 04), and `digitlen`, `canjump` (Quest 06). Pinned official subject directories contained **ten README.md files and seven source main.go examples**, but **no audit/ directories**. All seventeen original files are preserved; editorial guides follow the source boundary. `RECOVERED-EXERCISES-2026-11-06.json` pins the exact original blob SHA for each; `scripts/validate_recovered_go_exercises.py` checks original prefixes, runners, and quest navigation in CI.
+
+**Functional caveats:** `alphacount` and `countalpha` are distinct official subjects with overlapping learning outcomes; they were not consolidated. `canjump` demands **exact** jumps, not maximum allowed jumps. The `chunk` output is side-effect printing, not a returned slice. Do not overwrite these contracts to match conventional algorithms.
+
+From the **original pinned 455 unmatched-name candidates**, thirteen names have now been individually recovered in two Go batches, leaving **442 unresolved candidates in that baseline**. This is *not* a recomputed global current-tree diff and not an assertion that every remaining candidate is an exercise. Eight-Piscine indexed folder total is now **417**, pending source CI on latest commits.
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.
@@ -48,7 +56,7 @@ git ls-tree -r --name-only HEAD curriculum/ > reconstructed-curriculum-files.txt
 
 | Area | Verified observation | Status / next action |
 | --- | --- | --- |
-| Go Piscine | 404 currently indexed exercises across eight Piscines including restored official Rust `lalgebra_scalar`; **403** folders were originally reorganized | Expand comparison to all first-party source roots, not only old imported folders |
+| Go Piscine | **131** currently indexed Go exercises; **417** across all eight Piscines after 13 source-backed Go recoveries (original 403-folder reorganization remains historical) | Continue identifying official upstream omissions and distinguish historic baseline from current count |
 | Imperative Go | Six parents and 17 extensions = 23 verified local projects; historical `62` planning number is not a verified named subject list | Compare exact upstream slugs before asserting any omitted subjects |
 | Architecture Rust | Eight verified local project subjects; older `20` planning figure is unverified | Complete official roster reconciliation |
 | Architecture Outer Branch | Four first-party verified projects (`wget`, `system-monitor`, `corewar`, `zappy`); `14` is unverified as a named count | Obtain authoritative Galaxy node roster/edges |
@@ -63,10 +71,20 @@ git ls-tree -r --name-only HEAD curriculum/ > reconstructed-curriculum-files.txt
 | `btreeapplypreorder` | `01-edu/public@cf255dd8`; blob `5c9f154a` | `00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeapplypreorder` | missing-confirmed; restored | `946820d` | Original prefix protected; conventional public audit path not found |
 | `btreeapplypostorder` | `01-edu/public@cf255dd8`; blob `4c5f6121` | `00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeapplypostorder` | missing-confirmed; restored | `6726ddb` | Original prefix protected; conventional public audit path not found |
 | `btreesearchitem` | `01-edu/public@cf255dd8`; blob `a364f57a` | `00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreesearchitem` | missing-confirmed; restored | `feb0ff1` | Original prefix protected; conventional public audit path not found |
-| *(remaining 452 baseline unmatched-name candidates)* | See pinned full-name diff JSON | — | needs source/alias classification | — | — |
+| `alphacount` | `cf255dd8`; `03647742` | Go Quest 03 / alphacount | missing-confirmed; restored | `a880bd2` | Original README, no original audit directory |
+| `checknumber` | `cf255dd8`; `573cb683` | Go Quest 03 / checknumber | missing-confirmed; restored | `fe94c4f` | Original README + main.go |
+| `countalpha` | `cf255dd8`; `84e60060` | Go Quest 03 / countalpha | missing-confirmed; restored | `4dcb8c6` | Original README + main.go; overlaps alphacount in topic |
+| `countcharacter` | `cf255dd8`; `24f5c6c9` | Go Quest 03 / countcharacter | missing-confirmed; restored | `0a77e8b` | Original README + main.go |
+| `cameltosnakecase` | `cf255dd8`; `a89d85d1` | Go Quest 03 / cameltosnakecase | missing-confirmed; restored | `16c7af9` | Original README + main.go |
+| `addfront` | `cf255dd8`; `93bccde8` | Go Quest 04 / addfront | missing-confirmed; restored | `d9181bb` | Original README, no original audit directory |
+| `countnegative` | `cf255dd8`; `ceefe0d0` | Go Quest 04 / countnegative | missing-confirmed; restored | `a5a73a1` | Original README, no original audit directory |
+| `chunk` | `cf255dd8`; `7a05a106` | Go Quest 04 / chunk | missing-confirmed; restored | `e07a9b2` | Original README + main.go |
+| `digitlen` | `cf255dd8`; `f8d3acaa` | Go Quest 06 / digitlen | missing-confirmed; restored | `c84150b` | Original README + main.go |
+| `canjump` | `cf255dd8`; `604d584a` | Go Quest 06 / canjump | missing-confirmed; restored | `fc349e8` | Original README + main.go; exact-step, not maximum-jump |
+| *(remaining 442 baseline unmatched-name candidates)* | See pinned full-name diff JSON | — | needs source/alias classification | — | — |
 
 ## Completion gate
 
 No path is eligible to be labeled **complete against the public official catalog** until its first-party subject roster, nested extensions, alias mappings, missing-subject recovery log, authentic audit/asset checks and CI status are reconciled to pinned versions. Existing source-preservation and structural checks remain valid within their stated limited scope, but **do not certify inventory completeness**.
 
-**Immediate follow-up:** obtain a complete official `01-edu/public` recursive tree listing and current feature-branch curriculum listing at immutable commit SHAs; generate a subject-root diff, classify every discrepancy, then recover the first confirmed omitted subjects with original artifacts and validation.
+**Immediate follow-up:** continue classifying the remaining 442 unmatched-name candidates from the pinned baseline, prioritizing exercises with unambiguous technical prerequisites; refresh the full diff against a new immutable feature-branch commit after batches. Verify the ten new Go source-hash CI gate and repeat for other Piscines and tracks.
