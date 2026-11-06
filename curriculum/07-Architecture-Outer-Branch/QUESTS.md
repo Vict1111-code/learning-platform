@@ -23,11 +23,13 @@
 ## Completion gates
 
 - [x] Verify four original project READMEs and four original audits against official upstream Git blobs.
-- [x] Preserve five original supporting source assets and independently append four individualized six-section guides.
+- [x] Preserve six original supporting source assets and independently append four individualized six-section guides.
 - [x] Record actual original SHA-1 blob IDs in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json).
-- [ ] Run and confirm strict source/guide/asset/relative-link CI validation.
+- [x] Run and confirm strict source/guide/asset/relative-link CI validation, including 15 source-integrity and four original-playground ZIP regression tests.
 - [x] Restore and SHA/CRC-check the official Core War playground archive without executing binaries. Its original `players_src` paths still require audit-name reconciliation.
-- [ ] Safely check other live external project resources, including the System Monitor C++ starter.
-- [ ] Validate exact official Galaxy placements and the historical count **14** against an authoritative named node list and unlock edges.
+- [x] Live-check the public external URLs (35 reachable, two placeholders, one access-restricted) and safely download, SHA-check and CRC-check the original 30-entry System Monitor C++ starter ZIP.
+- [x] Compare all four original statements against their peer audits and record explicit, partial and conflicting requirements in [AUDIT-TRACEABILITY.md](./AUDIT-TRACEABILITY.md).
+- [x] Investigate official repository source identities, map ambiguities and the separate 01edu graph-rendering repository; record what can be established in [GALAXY-EVIDENCE.md](./GALAXY-EVIDENCE.md).
+- [ ] Obtain an **authoritative Galaxy node-and-edge export** to certify exact placements and the historical count **14**. No such export was identified in this review.
 
 See [PREREQUISITES.md](./PREREQUISITES.md), [VALIDATION.md](./VALIDATION.md) and [curriculum/AGENT.md](../AGENT.md).
