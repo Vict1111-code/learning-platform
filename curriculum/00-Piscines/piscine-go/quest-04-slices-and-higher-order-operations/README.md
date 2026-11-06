@@ -12,15 +12,18 @@ Work progressively through the required programming or software-engineering conc
 
 1. [`makerange`](./makerange/README.md) — complete the original instructions; review any assessment materials provided with the task.
 2. [`appendrange`](./appendrange/README.md) — complete the original instructions; review any assessment materials provided with the task.
-3. [`sortintegertable`](./sortintegertable/README.md) — complete the original instructions; review any assessment materials provided with the task.
-4. [`foreach`](./foreach/README.md) — complete the original instructions; review any assessment materials provided with the task.
-5. [`map`](./map/README.md) — complete the original instructions; review any assessment materials provided with the task.
-6. [`any`](./any/README.md) — complete the original instructions; review any assessment materials provided with the task.
-7. [`countif`](./countif/README.md) — complete the original instructions; review any assessment materials provided with the task.
-8. [`issorted`](./issorted/README.md) — complete the original instructions; review any assessment materials provided with the task.
-9. [`max`](./max/README.md) — complete the original instructions; review any assessment materials provided with the task.
-10. [`compact`](./compact/README.md) — complete the original instructions; review any assessment materials provided with the task.
-11. [`unmatch`](./unmatch/README.md) — complete the original instructions; review any assessment materials provided with the task.
+3. [`addfront`](./addfront/README.md) — Prepend a string to a string slice
+4. [`countnegative`](./countnegative/README.md) — Count negative values in integer slices
+5. [`chunk`](./chunk/README.md) — Partition a slice into groups and print in specified format
+6. [`sortintegertable`](./sortintegertable/README.md) — complete the original instructions; review any assessment materials provided with the task.
+7. [`foreach`](./foreach/README.md) — complete the original instructions; review any assessment materials provided with the task.
+8. [`map`](./map/README.md) — complete the original instructions; review any assessment materials provided with the task.
+9. [`any`](./any/README.md) — complete the original instructions; review any assessment materials provided with the task.
+10. [`countif`](./countif/README.md) — complete the original instructions; review any assessment materials provided with the task.
+11. [`issorted`](./issorted/README.md) — complete the original instructions; review any assessment materials provided with the task.
+12. [`max`](./max/README.md) — complete the original instructions; review any assessment materials provided with the task.
+13. [`compact`](./compact/README.md) — complete the original instructions; review any assessment materials provided with the task.
+14. [`unmatch`](./unmatch/README.md) — complete the original instructions; review any assessment materials provided with the task.
 
 ## Completion criteria
 
