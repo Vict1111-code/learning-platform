@@ -134,6 +134,32 @@ class AIValidatorTests(unittest.TestCase):
         (self.root / "data-wrangling-with-pandas/audit/README.md").write_bytes(b"tampered")
         self.assertIn("peer-audit Git blob mismatch", self.check()[1])
 
+    def test_exact_twenty_two_subjects_present_in_validator(self):
+        self.assertEqual(len(gate.SUBJECTS), 22)
+        self.assertEqual(len(gate.LEGACY), 5)
+        self.assertEqual(len(gate.OFFICIAL), 17)
+        self.assertEqual(len(gate.ASSETS), 44)
+
+    def test_imported_linear_regression_animation_is_pinned(self):
+        rel = "linear-regression-with-scikit-learn/w2_day01_linear_regression_video.gif"
+        self.assertIn(rel, gate.ASSETS)
+        path = self.root / rel
+        path.write_bytes(b"edited gif")
+        self.assertIn("original dataset missing or modified", self.check()[1])
+
+    def test_official_visualization_figure_tamper_fails(self):
+        rel = "visualizations/w1day03_ex6_plot1.png"
+        self.assertIn(rel, gate.ASSETS)
+        (self.root / rel).write_bytes(b"changed")
+        self.assertIn("original dataset missing or modified", self.check()[1])
+
+    def test_current_official_hash_mismatch_fails(self):
+        path = self.root / "SOURCE-MANIFEST.json"
+        m = json.loads(path.read_text())
+        m["subjects"]["classification-with-scikit-learn"]["official_upstream_readme"] = "0"*40
+        path.write_text(json.dumps(m))
+        self.assertIn("imported statement SHA differs from official expected SHA", self.check()[1])
+
     def test_editorial_only_change_allowed(self):
         p = self.root / "kaggle-titanic" / "README.md"
         p.write_text(p.read_text() + "\nMore training notes\n")
