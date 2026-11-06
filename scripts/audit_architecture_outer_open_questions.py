@@ -22,7 +22,7 @@ def inspect(root: Path=ROOT) -> dict:
         sources=[n for n in files if n.endswith(".s")]
     subject=(root/"zappy/README.md").read_text().split("\n---\n\n## Reconstruction learning guide")[0]
     # The source uses a markdown table with player counts and '1 > 2' heading.
-    rows=[line for line in subject.splitlines() if line.lstrip().startswith("|") and re.search(r"\b(?:1\s*(?:>|→|->|to)\s*2|level\s*1)\b",line,re.I)]
+    rows=[line for line in subject.splitlines() if re.match(r"^\|\s*1\s*[-–→]\s*2\s*\|", line)]
     return {"corewar":{
        "zip_file_count":len(files),
        "reference_binaries":[n for n in files if n.endswith(("asm_ref","vm_ref"))],
