@@ -21,14 +21,20 @@
     }
   },
   "assets": {},
-  "historical_assets_pending": [
-    "stock-exchange-sim/examples/simple/simple",
-    "stock-exchange-sim/examples/build/build",
-    "stock-exchange-sim/examples/seller/seller",
-    "stock-exchange-sim/examples/fertilizer/fertilizer",
-    "stock-exchange-sim/examples/errors/error1",
-    "stock-exchange-sim/examples/errors/error2",
-    "stock-exchange-sim/examples/errors/error3",
-    "stock-exchange-sim/examples/checkererror/testchecker"
-  ]
+  "fixtures": {
+    "stock-exchange-sim/examples/build/build": "ecd4e21b6623b4c63fd0cdae4a21e07a48483075",
+    "stock-exchange-sim/examples/build/build.log": "bf8b2ba803749620bce562914ab0a07795c8d7c1",
+    "stock-exchange-sim/examples/checkererror/testchecker": "ecd4e21b6623b4c63fd0cdae4a21e07a48483075",
+    "stock-exchange-sim/examples/checkererror/testchecker.log": "f53865ca319ae1c361ec1d8455aaae36b77b6aeb",
+    "stock-exchange-sim/examples/errors/error1": "3b498fb3485a879e4122da562e57d84bfce0f3f8",
+    "stock-exchange-sim/examples/errors/error2": "2339269ccad23d3fef463bd26a99673a9c67efd1",
+    "stock-exchange-sim/examples/errors/error3": "f37aba7f3770facde1d44a9739db0c450fbf3e34",
+    "stock-exchange-sim/examples/fertilizer/fertilizer": "8e11bf5d909b621dbb4651dbcec6d414bdc09b3d",
+    "stock-exchange-sim/examples/fertilizer/fertilizer.log": "825dd3ffa82bb3e91d3cd9e1517eedfdf68b71bc",
+    "stock-exchange-sim/examples/seller/seller": "e031baa7c96c20bd3c6ec5b219de3631ff352748",
+    "stock-exchange-sim/examples/seller/seller.log": "06a140043c0536353edb20242c789204e079636c",
+    "stock-exchange-sim/examples/simple/simple": "cbf68a8f61c0d468a832a1bd222555f0bfbf6fb9",
+    "stock-exchange-sim/examples/simple/simple.log": "a721ede6c9145e7f847d2450c1aa7144376a8432"
+  },
+  "fixture_source": "01-edu/public@master/subjects/stock-exchange-sim/examples; 13 verified Git blob SHA values, recovered 2026-11-06"
 }
