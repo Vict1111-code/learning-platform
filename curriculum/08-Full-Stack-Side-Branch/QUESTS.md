@@ -30,7 +30,7 @@ The fourth subject differs from the web-framework exercises; its placement in th
 - [x] Pin original Git blob hashes in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json).
 - [ ] Run and confirm automated original-source/guide/link validation.
 - [ ] Verify three framework starter ZIPs and the Mister Quiz SQL seed file safely, without executing downloaded projects.
-- [ ] Investigate **missing Stock Exchange Sim example files** referenced by its official audit before certifying executable audit coverage.
+- [x] Restore and Git-hash-check all **13 authentic Stock Exchange Sim example files** referenced by the original peer audit. This establishes fixture presence, not a passing student implementation.
 - [ ] Reconcile the historical **nine** planning count with the authoritative named Galaxy node list.
 
 See [PREREQUISITES.md](./PREREQUISITES.md), [VALIDATION.md](./VALIDATION.md) and the [curriculum handoff](../AGENT.md).
