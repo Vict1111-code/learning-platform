@@ -38,3 +38,7 @@
 - [ ] Add automated integrity/link/asset validation and review placements against the supplied Galaxy at readable node-level resolution.
 
 **No learner project was built, compiled or peer-audited in this batch.** This document is navigation guidance, not a completion certificate.
+
+## Source integrity and audit provenance
+
+Read [PROVENANCE-AND-AUDIT.md](./PROVENANCE-AND-AUDIT.md) and [LOCAL-SNAPSHOT-MANIFEST.json](./LOCAL-SNAPSHOT-MANIFEST.json) before claiming equivalence to an upstream original. Ten original-looking local READMEs and ten peer audits are now **pinned local snapshots**, not authenticated first-party originals. A new offline validator checks these local hashes and four example images; it does **not** download starter ZIPs or test gameplay. The only confirmed cross-project import requirement remains Widget Factory → Zombie AI. Source and Galaxy placement verification are still open.
