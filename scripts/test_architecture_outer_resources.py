@@ -88,6 +88,21 @@ class ArchitectureOuterResourcesTests(unittest.TestCase):
         self.assertEqual(requests, ["HEAD", "GET"])
         self.assertEqual(result["outcome"], "reachable")
 
+    def test_placeholder_domains_not_probed(self):
+        with patch.object(audit, "urlopen", side_effect=AssertionError("Do not request placeholders")):
+            result = audit.probe("https://some_url.ogr/file.zip", 1)
+        self.assertEqual(result["outcome"], "example_only")
+
+    def test_markdown_url_parenthesis_and_question_normalized(self):
+        self.assertEqual(audit.normalize("https://public.01-edu.org/subjects/good-practices/README.md)?"),
+                         "https://public.01-edu.org/subjects/good-practices/README.md")
+
+    def test_quora_http_403_classified_as_access_restricted(self):
+        with patch.object(audit, "urlopen", side_effect=HTTPError(
+                "https://www.quora.com/example", 403, "Forbidden", {}, None)):
+            result = audit.probe("https://www.quora.com/example", 1)
+        self.assertEqual(result["outcome"], "access_restricted")
+
     def test_localhost_is_not_an_external_http_failure(self):
         with patch.object(audit, "urlopen", side_effect=AssertionError("No local probe")):
             result = audit.probe("http://localhost/phpmyadmin/", 0.1)
