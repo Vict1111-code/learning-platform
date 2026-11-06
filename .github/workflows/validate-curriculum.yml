@@ -116,6 +116,12 @@ jobs:
       - name: Verify Architecture Outer Branch originals and learning guides
         run: python3 scripts/validate_architecture_outer.py
 
+      - name: Regression-test Core War official ZIP safe inspector
+        run: python3 -m unittest scripts.test_corewar_playground -v
+
+      - name: Verify original Core War playground ZIP integrity without execution
+        run: python3 scripts/inspect_corewar_playground.py --output corewar-playground-audit.json
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
