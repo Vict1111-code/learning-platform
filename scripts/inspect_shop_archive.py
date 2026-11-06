@@ -20,7 +20,7 @@ SHOP_URL = "https://assets.01-edu.org/shop/shop.zip"
 
 
 def scan_zip(path: Path, expanded_limit: int = 900 * 1024 * 1024,
-             max_entries: int = 30000) -> dict:
+             max_entries: int = 50000) -> dict:
     with zipfile.ZipFile(path) as z:
         members = z.infolist()
         total = sum(x.file_size for x in members)
