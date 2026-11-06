@@ -39,10 +39,11 @@ Vectors, maps, iterators, string transforms, arrays, matrices and algorithm anal
 25. [`matrix_transposition`](./matrix_transposition/README.md) — follow the source instructions, verify edge cases and explain the approach.
 26. [`searching`](./searching/README.md) — follow the source instructions, verify edge cases and explain the approach.
 27. [`binary_search`](./binary_search/README.md) — Find a target index in a sorted borrowed integer slice
-28. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
-29. [`flat_tree`](./flat_tree/README.md) — Flatten a borrowed BTreeSet to a sorted Vec
-30. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
-31. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
+28. [`insertion_sort`](./insertion_sort/README.md) — In-place insertion sorting with exact iteration count; compare intermediate and completed output
+29. [`hashing`](./hashing/README.md) — follow the source instructions, verify edge cases and explain the approach.
+30. [`flat_tree`](./flat_tree/README.md) — Flatten a borrowed BTreeSet to a sorted Vec
+31. [`simple_hash`](./simple_hash/README.md) — follow the source instructions, verify edge cases and explain the approach.
+32. [`edit_distance`](./edit_distance/README.md) — follow the source instructions, verify edge cases and explain the approach.
 
 ## Completion criteria
 
