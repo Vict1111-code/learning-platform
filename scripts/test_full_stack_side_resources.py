@@ -88,6 +88,11 @@ class FullStackSideResourcesTests(unittest.TestCase):
         self.assertEqual(requests, ["HEAD", "GET"])
         self.assertEqual(result["outcome"], "reachable")
 
+    def test_localhost_is_not_an_external_http_failure(self):
+        with patch.object(audit, "urlopen", side_effect=AssertionError("No local probe")):
+            result = audit.probe("http://localhost/phpmyadmin/", 0.1)
+        self.assertEqual(result["outcome"], "local_development_only")
+
     def test_seed_parser_no_execution(self):
         class Response:
             url = "https://example.org/questions.sql"
