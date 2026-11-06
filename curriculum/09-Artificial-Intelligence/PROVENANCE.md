@@ -1,43 +1,45 @@
-# Artificial Intelligence — Source provenance and version differences
+# Artificial Intelligence — Upstream provenance and version controls
 
-**Checked:** 2026-11-06  
-**Current branch:** `feat/piscine-progressive-quests`  
-**Authoritative upstream subject collection:** [`01-edu/Branch-AI/subjects/ai`](https://github.com/01-edu/Branch-AI/tree/master/subjects/ai).
+**Verified:** 2026-11-06  
+**Official upstream:** [01-edu/Branch-AI — subjects/ai](https://github.com/01-edu/Branch-AI/tree/master/subjects/ai)  
+**Exact import commit:** `97c1d1b7030d2e7057d938d4e6ecc8e40fd764fa`  
+**Feature branch:** `feat/piscine-progressive-quests`
 
-## Critical source distinction
+## Complete original subject inventory
 
-The five originally reconstructed top-level subject statements and their canonical local audits were **not exact Git blob matches** to the current official `01-edu/Branch-AI@master` counterparts. Their headings, wording and, in some cases, audit lengths differ. The archived `_from-Branch-AI-repo/` copies likewise use different Git hashes. This is **not a failure of the local preservation check**, but it means we must **not label these five source prefixes current official upstream byte-identical**.
+All **22 named directories** from the official upstream `subjects/ai` tree are now represented under this track, with their original instructions, audits and supplied assets preserved in one of two provenance tiers.
 
-[Source manifest](./SOURCE-MANIFEST.json) records *separate* SHA-1 Git blob fingerprints for the local pre-enrichment READMEs, local audits, preserved local Branch-AI-copy READMEs, and current official source/audit pairs. The validator only enforces the immutability of existing local material. Any later migration from local adapted text back to current upstream should be a **deliberate versioned change** with a visible diff and an independent decision—not a silent rewrite.
+| Provenance tier | Subjects | Preservation contract |
+| --- | ---: | --- |
+| **Source-exact official** | **17** (three initial foundations + fourteen newly restored subjects) | Exact original README prefix and peer-audit Git SHA; all official accompanying files preserved and pinned |
+| **Historical local adaptation** | **5** (`credit-scoring`, `emotions-detector`, `kaggle-titanic`, `nlp-scraper`, `sp500-strategies`) | Immutable existing local statement/audit bytes, preserved original reference-copy files and **separate current-upstream hashes** |
 
-## Upstream inventory
+The five adapted subject and audit versions **are not byte-identical** to the current official `01-edu/Branch-AI@master` versions. Do not describe those five as currently official-byte-exact or silently replace them. The track's [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json) records all **22** identities, both provenance tiers, and **44** Git-SHA-pinned supporting files.
 
-The official `subjects/ai/` directory has **22 named subdirectories** in the inspected upstream revision. The five previously adapted subjects are: `credit-scoring`, `emotions-detector`, `kaggle-titanic`, `nlp-scraper` and `sp500-strategies`.
+## Fourteen-subject restoration
 
-The following **17** directory names were originally absent locally. **Three have now been source-exact imported** (`numpy`, `pandas`, `data-wrangling-with-pandas`), leaving **14 still absent**:
+The previously missing fourteen official subject trees were imported using [scripts/import_remaining_ai.py](../../scripts/import_remaining_ai.py) and [the GitHub Actions import workflow](https://github.com/Vict1111-code/learning-platform/actions/runs/42224892020). The workflow cloned the actual upstream commit, copied the complete source trees including original audits, binary pictures, larger animations and data, verified exact original prefixes and every supplied file against the official bytes, then committed all fourteen with **separate six-section editorial guides**.
 
-- `backtesting-on-the-sp500`
-- `classification-with-scikit-learn ` (upstream name has a **trailing space**)
-- `data-wrangling-with-pandas`
-- `forest-cover-type-prediction`
-- `keras-2`
-- `keras`
-- `linear-regression-with-scikit-learn`
-- `machine-learning-pipeline`
-- `model-selection-methodology`
-- `natural-language-processing-with-spacy`
-- `natural-language-processing`
-- `neural-networks`
-- `numpy`
-- `pandas`
-- `time-series-with-pandas`
-- `train-and-evalute-machine-learning-models` (**official spelling**)
-- `visualizations`
+The official source directory `classification-with-scikit-learn ` ends with a **trailing space**. For compatible filesystem/navigation handling, the local directory is `classification-with-scikit-learn`. The import manifest [NEW-OFFICIAL-SUBJECTS.json](./NEW-OFFICIAL-SUBJECTS.json) pins both literal directory names and every original Git blob SHA. Likewise, `train-and-evalute-machine-learning-models` intentionally retains the original misspelling; do not silently rename source IDs.
 
-These are **verified repository directory names**, not yet verified Galaxy curriculum nodes or unlock edges. Some appear preparatory exercises rather than five-project-capstone equivalents, so a flat count of 22 must not automatically be treated as an assessed 22-project capstone track. The older historical planning number **27** has not been reconciled to a complete authoritative list of Galaxy nodes.
+## Exact official subjects and levels
 
-## Local supplemental resources and assets
+Foundational numerical/data subjects: `numpy`, `pandas`, `visualizations`, `data-wrangling-with-pandas`, `time-series-with-pandas`.
 
-Each local subject has `_from-Branch-AI-repo/` with preserved reference files, and local project-specific assets and audits. These existing resources should remain intact. [VALIDATION.md](./VALIDATION.md) records what has not yet been inspected individually, including data-asset links and potentially missing NLP topic CSV files.
+Supervised learning/evaluation: `linear-regression-with-scikit-learn`, `classification-with-scikit-learn`, `train-and-evalute-machine-learning-models`, `machine-learning-pipeline`, `model-selection-methodology`.
 
-**Decision:** Keep the five adapted README prefix versions unchanged, preserve three newly imported official source/audit pairs exactly, and continue source-backed reconstruction of the remaining fourteen official directories. No unofficial/fabricated project folders should be created from the historical 27 count.
+Deep learning and language: `neural-networks`, `keras`, `keras-2`, `natural-language-processing`, `natural-language-processing-with-spacy`.
+
+Official source-backed capstones: `forest-cover-type-prediction`, `backtesting-on-the-sp500`.
+
+Adapted local capstones: `credit-scoring`, `emotions-detector`, `kaggle-titanic`, `nlp-scraper`, `sp500-strategies`.
+
+Some are multi-exercise day projects and others are standalone capstones. **Twenty-two source directory names are not proof that the official Galaxy contains exactly 22 nodes**, nor that the historical planning estimate of **27** is accurate. An authoritative Galaxy node-and-edge export is still required to certify actual unlock rules.
+
+## Integrity versus learner outcomes
+
+[The AI source validator](../../scripts/validate_ai_branch.py) enforces the exact 22-subject roster, five historical local versions, 17 source-exact statement/audit pairs, **44 binary/text source asset hashes**, mandatory editorial guide headings and valid new local links. The validator intentionally leaves historical local source links untouched, including two existing `nlp-scraper` missing BBC CSV links.
+
+This work establishes **authenticity and documentation completeness**, not student program correctness. No model training, Kaggle submission, financial backtest, CNN inference, installed dependency runtime or end-to-end original peer audit was executed during restoration. Live URL validation, external datasets and source-by-source semantics are separate acceptance gates.
+
+See [QUESTS.md](./QUESTS.md) for the recommended educational order, [PREREQUISITES.md](./PREREQUISITES.md) for learning dependencies, and [VALIDATION.md](./VALIDATION.md) for test evidence.
