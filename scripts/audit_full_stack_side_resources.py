@@ -152,8 +152,8 @@ def inspect_sql_seed(url: str, timeout: float, limit: int) -> dict:
                 text = data.decode("utf-8-sig")
                 result["utf8_valid"] = True
                 result["line_count"] = len(text.splitlines())
-                result["contains_sql_insert"] = bool(re.search(r"(?i)\\bINSERT\\s+INTO\\b", text))
-                result["contains_sql_create"] = bool(re.search(r"(?i)\\bCREATE\\s+TABLE\\b", text))
+                result["contains_sql_insert"] = bool(re.search(r"(?i)\bINSERT\s+INTO\b", text))
+                result["contains_sql_create"] = bool(re.search(r"(?i)\bCREATE\s+TABLE\b", text))
             except UnicodeError:
                 result["utf8_valid"] = False
             return result
