@@ -102,12 +102,12 @@ class ArchitectureOuterValidatorTests(unittest.TestCase):
     def test_broken_editorial_link_rejected(self):
         p = self.root / "system-monitor" / "README.md"
         p.write_text(p.read_text() + "\n[bad](./missing_file.md)\n")
-        self.assertIn("broken relative link missing_file.md", self.check()[1])
+        self.assertIn("broken relative link ./missing_file.md", self.check()[1])
 
     def test_broken_navigation_link_rejected(self):
         p = self.root / "QUESTS.md"
         p.write_text("[bad](./missing_quest.md)\n")
-        self.assertIn("broken relative link missing_quest.md", self.check()[1])
+        self.assertIn("broken relative link ./missing_quest.md", self.check()[1])
 
     def test_editorial_notes_are_allowed(self):
         p = self.root / "wget" / "README.md"
