@@ -46,6 +46,13 @@ The first-party `subjects/insertion_sort` tree was examined at pinned official c
 
 The Rust Piscine guide and parent QUESTS were both updated, and the `RECOVERED-RUST-SOURCES-2026-11-06.json` manifest now records the fourth Rust recovery including binary asset hash. `scripts/validate_recovered_rust_exercises.py` checks all four README original-prefix hashes, sample runners, original PNG and navigation. This brings Rust Piscine to **93** indexed exercises and all eight Piscines to **421**. The pinned baseline unmatched-name queue becomes **438** candidates after 17 independently verified recoveries (13 Go + 4 Rust); candidate classification is still outstanding. No learner implementation or original grader was run.
 
+
+### Additional original Rust recovery (2026-11-06, eight total Rust recovered)
+
+Four original upstream Rust directories `reverse_it` (README SHA `4f4e203a29f4e33001b0daadec67b08b1f149a46`, main.rs SHA `75d0e6e26cec1a1f83593631a5dbc502ac90cb3b`), `matrix_multiplication` (README `26e9487f7bff681f3f1afaec93837827f2256fcd`, runner `373500e84710466ac066b63736bea29885cae5ad`), `matrix_display` (README `73944e52ad5567af8377d2eec9d4a25238981551`, runner `cbc34ec577b544be3262be16241abd1808b80497`), and `macro_map` (README `42fa581f6ee0eb93efbac3fca10513ecd8592d9d`, no runner) were verified from pinned `01-edu/public@cf255dd8` and all authentic text files recovered. No `audit/` files exist in these four pinned first-party subject roots. **Do not conflate the two `Matrix` types:** multiplication's tuple structure is different from Display's `Vec<Vec<i32>>` wrapper.
+
+Placed `reverse_it` and `matrix_multiplication` in Rust Quest 03; `matrix_display` and `macro_map` in Quest 04. Both quest guides and root `QUESTS.md` were synchronized. Updated pinned Rust manifest to 8 subjects and extended the CI source-integrity validator across both quests. Current Rust Piscine total **97**, total eight Piscines **425**. Original pinned unmatched-directory candidates after 21 verified Go/Rust recoveries: **434 unresolved classifications**, not 434 certified missing exercises. Check current GitHub Actions run before claiming updated integrity validator passes.
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.
@@ -80,7 +87,7 @@ git ls-tree -r --name-only HEAD curriculum/ > reconstructed-curriculum-files.txt
 | Architecture Rust | Eight verified local project subjects; older `20` planning figure is unverified | Complete official roster reconciliation |
 | Architecture Outer Branch | Four first-party verified projects (`wget`, `system-monitor`, `corewar`, `zappy`); `14` is unverified as a named count | Obtain authoritative Galaxy node roster/edges |
 | Video Games | Ten verified local statement/audit pairs; ten named nodes visible in supplied Galaxy screenshot; source origin of exact local bytes not yet matched to official upstream | Locate source archive, enumerate other upstream game subjects and compare to working-tree aliases |
-| Rust Piscine | 93 indexed Rust exercises after 4 source-backed restorations; **421 total exercises across eight Piscines** | Inspect original assets of pending `insertion_sort` and audit further Rust subject gaps |
+| Rust Piscine | **97** indexed Rust exercises after eight source-backed restorations; **425** across eight Piscines | Classify next missing Rust source subjects and confirm latest CI |
 | All remaining paths | Existing category counts are planning estimates | Perform first-party source inventory as each path is opened |
 
 ## Project-by-project addition ledger
@@ -105,10 +112,14 @@ git ls-tree -r --name-only HEAD curriculum/ > reconstructed-curriculum-files.txt
 | `flat_tree` | `cf255dd8`; `b61ae647` | Rust Quest 03 / flat_tree | missing-confirmed; restored | `95e0f06` | README and original main.rs preserved |
 | `is_anagram` | `cf255dd8`; `53375e68` | Rust Quest 03 / is_anagram | missing-confirmed; restored | `04ea83d` | Official README, no public audit directory |
 | `insertion_sort` | `cf255dd8`; `d581fa3f` | Rust Quest 03 / insertion_sort | missing-confirmed; restored | `f245adb` | Original README, main.rs and PNG with SHA-verified byte copy |
-| *(remaining 438 baseline unmatched-name candidates)* | See pinned full-name diff JSON | — | needs source/alias classification | — | — |
+| `reverse_it` | `cf255dd8`; `4f4e203a` | Rust Quest 03 / reverse_it | missing-confirmed; restored | `2631051` | Original README and main.rs |
+| `matrix_multiplication` | `cf255dd8`; `26e9487f` | Rust Quest 03 / matrix_multiplication | missing-confirmed; restored | `ef4968b` | Original README and main.rs; tuple-based Matrix |
+| `matrix_display` | `cf255dd8`; `73944e52` | Rust Quest 04 / matrix_display | missing-confirmed; restored | `990c673` | Original README and main.rs; distinct Display-based Matrix |
+| `macro_map` | `cf255dd8`; `42fa581f` | Rust Quest 04 / macro_map | missing-confirmed; restored | `810abbc` | Original README; no original main.rs |
+| *(remaining 434 baseline unmatched-name candidates)* | See pinned full-name diff JSON | — | needs source/alias classification | — | — |
 
 ## Completion gate
 
 No path is eligible to be labeled **complete against the public official catalog** until its first-party subject roster, nested extensions, alias mappings, missing-subject recovery log, authentic audit/asset checks and CI status are reconciled to pinned versions. Existing source-preservation and structural checks remain valid within their stated limited scope, but **do not certify inventory completeness**.
 
-**Immediate follow-up:** continue classifying the remaining 438 unmatched-name candidates from the pinned baseline, prioritizing exercises with unambiguous technical prerequisites; refresh the full diff against a new immutable feature-branch commit after batches. Verify the ten new Go source-hash CI gate and repeat for other Piscines and tracks.
+**Immediate follow-up:** continue classifying the remaining 434 unmatched-name candidates from the pinned baseline, prioritizing exercises with unambiguous technical prerequisites; refresh the full diff against a new immutable feature-branch commit after batches. Verify the ten new Go source-hash CI gate and repeat for other Piscines and tracks.
