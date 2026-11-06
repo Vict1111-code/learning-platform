@@ -104,6 +104,12 @@ jobs:
       - name: Inventory Full Stack Side Branch external resources (offline)
         run: python3 scripts/audit_full_stack_side_resources.py
 
+      - name: Regression-test AI branch local version and provenance protection
+        run: python3 -m unittest scripts.test_ai_branch_validators -v
+
+      - name: Verify AI branch five source versions, audits and learning guides
+        run: python3 scripts/validate_ai_branch.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
