@@ -1,0 +1,37 @@
+name: Inspect original Shop Rails ZIP safely
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - 'scripts/inspect_shop_archive.py'
+      - 'scripts/test_shop_archive.py'
+      - '.github/workflows/audit-shop-large-zip.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-shop-zip:
+    name: Stream Shop ZIP, hash bytes and inspect entries without execution
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline safety regressions
+        run: python3 -m unittest scripts.test_shop_archive -v
+      - name: Inspect original large Rails archive as inert data
+        run: |
+          python3 scripts/inspect_shop_archive.py --max-download-mb 135 --max-expanded-mb 900 --timeout 35 --output shop-original-archive-audit.json
+      - name: Preserve byte hash and ZIP metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shop-original-archive-audit
+          path: shop-original-archive-audit.json
+          retention-days: 30
+          if-no-files-found: warn
