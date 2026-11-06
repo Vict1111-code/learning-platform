@@ -64,3 +64,47 @@ The original Core War audit refers to `players_src/valid` and an `ameba.s` oppon
 3. **Galaxy placement:** Historical planning count **14**, old `make-your-own` note, ambiguous `aget` label, and actual official unlock edges require authoritative named node/edge data. **Four original parent projects** are verified; do not invent ten further projects.
 4. **Runtime limits:** Source/ZIP CRC and CI checks are documentation/source integrity verification only. No learner assembler, VM, wget, monitor, AI client/server or GUI was built, run or graded.
 
+## Live resources, complete semantic comparison and official Galaxy investigation — 2026-11-06
+
+**This section supersedes the earlier live-link/semantic-review TODO wording above.** The original statement and audit files remain unchanged; the source-integrity validator protects the exact four parent pairs and six supplied source assets.
+
+### System Monitor source ZIP — live and inert verification
+
+The [network-enabled audit run 42231534600](https://github.com/Vict1111-code/learning-platform/actions/runs/42231534600) downloaded `https://assets.01-edu.org/system-monitor/system-monitor.zip` and confirmed **676,510 compressed bytes**, SHA-256 `e9b9ec84c1d390e152f28149b12bfdde07738dc87750b1820bac00bbacbb4faf`, **30 entries**, **2,874,412 expanded bytes**, valid ZIP CRC, and **no flagged unsafe paths or symlinks**. Original starter components include `main.cpp`, `system.cpp`, `network.cpp`, `mem.cpp`, `header.h`, `Makefile`, Dear ImGui source, SDL backend and OpenGL support. **No archive was extracted or executed.** A successful static ZIP validation is *not* C++ build or runtime GUI confirmation.
+
+[RESOURCE-VALIDATION.json](./RESOURCE-VALIDATION.json) saves the verified bytes/fingerprint, link outcomes and access limitations. The full per-URL live JSON is retained as a 30-day GitHub Actions artifact by `.github/workflows/audit-architecture-outer-resources.yml`.
+
+### External learning URLs: authoritative result of refined classifier
+
+The four original statements/audits and four appended learning guides contain **38 distinct web URL strings**. Following an initial raw-extraction pass that counted one trailing `)?` as part of a Markdown URL, the auditor normalized that URL correctly and identified original illustrative domains without probing them remotely.
+
+| Classification | Count | Meaning |
+| --- | ---: | --- |
+| Public HTTP reachable | **35** | HEAD or bounded range GET succeeded at audit time |
+| Original source placeholders | **2** | `link_of_your_choice.com` and `some_url.ogr` are **examples**, not broken resources |
+| Restricted by destination | **1** | The original Quora article returned HTTP 403; link content was **not** independently accessible |
+| Confirmed broken public URLs | **0** | No URL among the actual public targets returned a confirmed 404/network failure in the refined run |
+
+The refined [GitHub Actions run 42231534600](https://github.com/Vict1111-code/learning-platform/actions/runs/42231534600) **passed**. A 403 is reported as **access-restricted**, not as verified content. Subsequent [run 42231858872](https://github.com/Vict1111-code/learning-platform/actions/runs/42231858872) also **passed** on the newly committed traceability document. The historical example URLs were not rewritten inside the canonical original specifications.
+
+The resource-audit script `scripts/audit_architecture_outer_resources.py` and **ten** synthetic resource inspector tests `scripts/test_architecture_outer_resources.py` provide offline provenance/normalization checks, limited live network probes, source-versus-editorial URL classification, localhost/placeholder suppression and safe in-memory ZIP inspection. Both are included in regular curriculum CI; the dedicated network-enabled workflow retains the full live report.
+
+### Source statement versus peer-audit semantic review
+
+[AUDIT-TRACEABILITY.md](./AUDIT-TRACEABILITY.md) records **39 distinct requirement areas** across wget, System Monitor, Core War and Zappy, categorized as explicit original audit checks, partially covered checks, source-only requirements and portability/conflict cases. It preserves all original statement/audit bytes. Important examples:
+
+- **wget:** Reference checks cover one-file download/progress, `-O/-P/-B/-i/--rate-limit` and mirroring; audit uses `--reject` while statement also describes `-R`. Preserve both spellings as a compatibility question, not proof one flag is optional.
+- **System Monitor:** Original audit compares live statistics to `who`, `top`, `free`, `/proc/net/dev`, `ifconfig` and an IBM-specific thermal sensor. The last two commands/paths are not portable; alternate modern comparisons are editorial recommendations only.
+- **Core War:** Original audit compares assembler output to `asm_ref` and executes the learner champion against ameba, but the restored source ZIP listing does not confirm the exact named `players_src/valid` and `ameba.s` paths. Original built-in ameba **source example** is not an independently authenticated external sample file; runnable audit parity still needs assessor path clarification.
+- **Zappy:** Source has a real conflict: first ritual participant table says **one** for level 1→2, while prose says **two or more** are needed to begin an enchantment. The original audit tests the source table, and invokes HTTP-oriented `siege` against a raw TCP game server; local protocol-specific testing is more diagnostically meaningful, but does not replace the official audit.
+
+No learner program has been compiled, trained, executed or evaluated in this review. The matrix is a **source-to-audit analysis**, not an assessor report.
+
+### Official Galaxy evidence, and remaining uncertainty
+
+[GALAXY-EVIDENCE.md](./GALAXY-EVIDENCE.md) records exact verified source identities for the four subjects, the old visual-label ambiguity `aget`/wget, and the unconfirmed map label `make-your-own`. Inspection of the official `01-edu/public/subjects` listing confirmed these four original source directories but **no literal `make-your-own` subject**; `subjects/your-own` is an unrelated JavaScript reduce/filter/map exercise. The public `01-edu/graph` repository contains SVG graph rendering code and **not** a versioned Galaxy curriculum node/edge export.
+
+Therefore the older project-planning total **14** and exact unlock dependencies are **not verified**; the four-project order is editorial. Do not create ten unsupported placeholders to force the count or treat the teaching path as a Galaxy rule. To close this gate, obtain a first-party export identifying canonical node IDs, titles, source paths and predecessor/unlock edges.
+
+**Overall status:** All **four parent source/audit pairs** and **six local source assets** preserved; two original ZIP archives (Core War and System Monitor) byte-level checked without execution; **35 accessible external URLs**, **two placeholders**, **one access-restricted**; four semantic audit comparisons documented; official Galaxy graph export still unavailable. The remaining tasks are assessor-specific ambiguities, current runtime compatibility and official Galaxy unlock evidence—not unexplained loss of original source documents.
+
