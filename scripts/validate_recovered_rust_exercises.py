@@ -10,11 +10,11 @@ def blob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdiges
 def validate():
     m=json.loads((BASE/"RECOVERED-RUST-SOURCES-2026-11-06.json").read_text())
     problems=[]
-    if len(m["recovered"])!=4: problems.append("Expected four sources")
-    q=(BASE/QUEST/"README.md").read_text()
+    if len(m["recovered"])!=8: problems.append("Expected eight sources")
     index=(BASE/"QUESTS.md").read_text()
     for item in m["recovered"]:
-        name=item["slug"]; d=BASE/QUEST/name; p=d/"README.md"
+        name=item["slug"]; quest=item.get("quest", QUEST); d=BASE/quest/name; p=d/"README.md"
+        q=(BASE/quest/"README.md").read_text()
         if not p.is_file(): problems.append(name+": README missing"); continue
         body=p.read_text()
         if body.count(DIVIDER)!=1: problems.append(name+": unique original boundary missing"); continue
@@ -28,7 +28,7 @@ def validate():
             ap=d/asset["path"]
             if not ap.is_file() or blob(ap.read_bytes())!=asset["sha"]: problems.append(name+": original asset missing or modified: "+asset["path"])
         if "./"+name+"/README.md" not in q: problems.append(name+": missing quest link")
-        if "./"+QUEST+"/"+name+"/README.md" not in index: problems.append(name+": missing index link")
+        if "./"+quest+"/"+name+"/README.md" not in index: problems.append(name+": missing index link")
     return problems
 if __name__=="__main__":
     errors=validate()
