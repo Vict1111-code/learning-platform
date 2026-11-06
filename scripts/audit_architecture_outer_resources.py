@@ -29,7 +29,7 @@ SQL_SEED = None
 
 
 def normalize(raw: str) -> str:
-    url = raw.rstrip(".,;:`")
+    url = raw.rstrip(".,;:`?")
     while url.endswith(")/") and url.count(")") > url.count("("):
         url = url[:-2]
     while url.endswith(")") and url.count(")") > url.count("("):
@@ -66,6 +66,9 @@ def inventory() -> list[dict]:
 
 def probe(url: str, timeout: float) -> dict:
     hostname = (urlsplit(url).hostname or "").lower()
+    if hostname in {"link_of_your_choice.com", "some_url.ogr"} or hostname.endswith(".example"):
+        return {"outcome": "example_only", "status": None,
+                "reason": "placeholder in preserved original instructions, not an actual web resource"}
     if hostname in ("localhost", "127.0.0.1", "::1") or hostname.endswith(".localhost"):
         return {"outcome": "local_development_only", "status": None,
                 "reason": "local service requires a user-configured development environment"}
@@ -82,8 +85,11 @@ def probe(url: str, timeout: float) -> dict:
                         "content_type": response.headers.get("Content-Type"),
                         "content_length": response.headers.get("Content-Length")}
         except HTTPError as error:
-            if method == "HEAD" and error.code in (403, 405, 416, 501):
+            if method == "HEAD" and error.code in (401, 403, 405, 416, 429, 501):
                 continue
+            if error.code in (401, 403, 429):
+                return {"outcome": "access_restricted", "status": error.code,
+                        "method": method, "final_url": error.url}
             return {"outcome": "http_error", "status": error.code,
                     "method": method, "final_url": error.url}
         except (TimeoutError, URLError, OSError) as error:
