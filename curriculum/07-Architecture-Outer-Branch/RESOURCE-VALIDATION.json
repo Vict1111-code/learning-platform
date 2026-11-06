@@ -1,0 +1,54 @@
+{
+  "verified_date_utc": "2026-11-06",
+  "run": "https://github.com/Vict1111-code/learning-platform/actions/runs/42231534600",
+  "full_detail_artifact": "https://github.com/Vict1111-code/learning-platform/actions/runs/42231534600",
+  "inventory": {
+    "unique_source_and_editorial_url_strings": 38,
+    "reachable_public_urls": 35,
+    "example_only": 2,
+    "access_restricted": 1,
+    "confirmed_public_link_failures": 0
+  },
+  "known_exceptions": [
+    {
+      "url": "https://link_of_your_choice.com",
+      "classification": "example_only",
+      "reason": "Original wget audit literal placeholder, not intended real target"
+    },
+    {
+      "url": "https://some_url.ogr/file.zip",
+      "classification": "example_only",
+      "reason": "Original wget statement illustrative invalid URL"
+    },
+    {
+      "url": "https://www.quora.com/How-exactly-does-Mirror-Site-works-and-how-it-is-done",
+      "classification": "access_restricted",
+      "status": 403,
+      "reason": "Automated HTTP access forbidden, not evidence page content vanished"
+    }
+  ],
+  "system_monitor_starter": {
+    "url": "https://assets.01-edu.org/system-monitor/system-monitor.zip",
+    "outcome": "downloaded",
+    "downloaded_bytes": 676510,
+    "sha256": "e9b9ec84c1d390e152f28149b12bfdde07738dc87750b1820bac00bbacbb4faf",
+    "zip_valid": true,
+    "zip_crc_valid": true,
+    "entries": 30,
+    "total_uncompressed_bytes": 2874412,
+    "unsafe_paths_or_symlinks": [],
+    "confirmed_filenames": [
+      "system-monitor/Makefile",
+      "system-monitor/main.cpp",
+      "system-monitor/system.cpp",
+      "system-monitor/mem.cpp",
+      "system-monitor/network.cpp",
+      "system-monitor/header.h",
+      "system-monitor/imgui/lib/imgui.h",
+      "system-monitor/imgui/lib/backend/imgui_impl_sdl.cpp",
+      "system-monitor/imgui/lib/backend/imgui_impl_opengl3.cpp"
+    ],
+    "content_extracted_or_executed": false
+  },
+  "limitations": "Historical, time-variable network observations. All original URLs remain unchanged. HTTP 200/redirect and ZIP CRC are not proof of successful C++ build, runtime compatibility, learner completion, license compliance, or safety of executing third-party code. Original peer-audit downloads should use a local test server and authorized sites."
+}
