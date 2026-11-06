@@ -35,9 +35,16 @@ Recovered three individually verified official Rust exercises absent from the pi
 - `flat_tree`: source README Git blob `b61ae6470eea02f6def16c671c498c880ba6728d`; original `main.rs` example Git blob `12604a06244a639a4a687c90bed3e6e8892fdaba`; uses a borrowed `BTreeSet<T>` to produce ordered owned values.
 - `is_anagram`: source README Git blob `53375e686806a302056b44ad3ce4e607692e9815`; checks anagrams between borrowed strings.
 
-All three official source directories were inspected and contain **no public `audit/`**; only `flat_tree` contains a `main.rs` support file, which was restored. The original text is preserved before a separately marked editorial learner guide. See [Rust source manifest](./00-Piscines/piscine-rust/RECOVERED-RUST-SOURCES-2026-11-06.json) and `scripts/validate_recovered_rust_exercises.py`; Quest 03 now has **31** exercises, the Rust Piscine **92**, and the eight Piscines **420**. These totals are subject to verifying CI after workflow integration.
+All three official source directories were inspected and contain **no public `audit/`**; only `flat_tree` contains a `main.rs` support file, which was restored. The original text is preserved before a separately marked editorial learner guide. See [Rust source manifest](./00-Piscines/piscine-rust/RECOVERED-RUST-SOURCES-2026-11-06.json) and `scripts/validate_recovered_rust_exercises.py`; Quest 03 now has **31** exercises, the Rust Piscine **92**, and the eight Piscines **421** after insertion_sort recovery. These totals are subject to verifying CI after workflow integration.
 
-The original comparison's unmatched-name candidate remainder decreases **442 → 439** after these three confirmed restorations. This is not a fresh official-to-current full-tree comparison. `insertion_sort` is a confirmed official Rust subject also under review but deliberately **not recovered yet** because its original directory includes `Insertion-Sort-demo.png`, which must be transferred and SHA-verified along with the README and `main.rs`; importing only the statement would leave an incomplete source directory.
+The original comparison's unmatched-name candidate remainder decreases **442 → 438** after four confirmed Rust restorations. This is not a fresh official-to-current full-tree comparison. `insertion_sort` is a confirmed official Rust subject also under review but deliberately **not recovered yet** because its original directory includes `Insertion-Sort-demo.png`; it was subsequently recovered with byte-identical Git blob along with the README and `main.rs`.
+
+
+### Original insertion_sort asset recovery (2026-11-06)
+
+The first-party `subjects/insertion_sort` tree was examined at pinned official commit `cf255dd85e85da3dfd55aee4873c89b25c14b04c`; it contains exactly the README (`d581fa3f56865976cde75beaccb3dc70f71f046b`), sample `main.rs` (`cdd55c7d06070344a407a9cf153e79dfa6dd2ee4`) and `Insertion-Sort-demo.png` (`a1b886391fe845cccdf0bbd3162854c88252fc8f`). The binary PNG was read via official GitHub base64 endpoint and recreated with the GitHub Git Blob API; Git returned the **identical Git blob SHA**. It was committed using the Git Trees/Commit API without a lossy encoding. Original README and main.rs then added separately. All three source files are present in Rust Quest 03/insertion_sort; the original README text is retained before an editorial guidance divider.
+
+The Rust Piscine guide and parent QUESTS were both updated, and the `RECOVERED-RUST-SOURCES-2026-11-06.json` manifest now records the fourth Rust recovery including binary asset hash. `scripts/validate_recovered_rust_exercises.py` checks all four README original-prefix hashes, sample runners, original PNG and navigation. This brings Rust Piscine to **93** indexed exercises and all eight Piscines to **421**. The pinned baseline unmatched-name queue becomes **438** candidates after 17 independently verified recoveries (13 Go + 4 Rust); candidate classification is still outstanding. No learner implementation or original grader was run.
 
 ## Mandatory procedure for every future track
 
@@ -73,7 +80,7 @@ git ls-tree -r --name-only HEAD curriculum/ > reconstructed-curriculum-files.txt
 | Architecture Rust | Eight verified local project subjects; older `20` planning figure is unverified | Complete official roster reconciliation |
 | Architecture Outer Branch | Four first-party verified projects (`wget`, `system-monitor`, `corewar`, `zappy`); `14` is unverified as a named count | Obtain authoritative Galaxy node roster/edges |
 | Video Games | Ten verified local statement/audit pairs; ten named nodes visible in supplied Galaxy screenshot; source origin of exact local bytes not yet matched to official upstream | Locate source archive, enumerate other upstream game subjects and compare to working-tree aliases |
-| Rust Piscine | 92 indexed Rust exercises after 3 source-backed restorations; **420 total exercises across eight Piscines** | Inspect original assets of pending `insertion_sort` and audit further Rust subject gaps |
+| Rust Piscine | 93 indexed Rust exercises after 4 source-backed restorations; **421 total exercises across eight Piscines** | Inspect original assets of pending `insertion_sort` and audit further Rust subject gaps |
 | All remaining paths | Existing category counts are planning estimates | Perform first-party source inventory as each path is opened |
 
 ## Project-by-project addition ledger
@@ -97,10 +104,11 @@ git ls-tree -r --name-only HEAD curriculum/ > reconstructed-curriculum-files.txt
 | `binary_search` | `cf255dd8`; `fb98d17f` | Rust Quest 03 / binary_search | missing-confirmed; restored | `bf28f3b` | Official README, no public audit directory |
 | `flat_tree` | `cf255dd8`; `b61ae647` | Rust Quest 03 / flat_tree | missing-confirmed; restored | `95e0f06` | README and original main.rs preserved |
 | `is_anagram` | `cf255dd8`; `53375e68` | Rust Quest 03 / is_anagram | missing-confirmed; restored | `04ea83d` | Official README, no public audit directory |
-| *(remaining 439 baseline unmatched-name candidates)* | See pinned full-name diff JSON | — | needs source/alias classification | — | — |
+| `insertion_sort` | `cf255dd8`; `d581fa3f` | Rust Quest 03 / insertion_sort | missing-confirmed; restored | `f245adb` | Original README, main.rs and PNG with SHA-verified byte copy |
+| *(remaining 438 baseline unmatched-name candidates)* | See pinned full-name diff JSON | — | needs source/alias classification | — | — |
 
 ## Completion gate
 
 No path is eligible to be labeled **complete against the public official catalog** until its first-party subject roster, nested extensions, alias mappings, missing-subject recovery log, authentic audit/asset checks and CI status are reconciled to pinned versions. Existing source-preservation and structural checks remain valid within their stated limited scope, but **do not certify inventory completeness**.
 
-**Immediate follow-up:** continue classifying the remaining 439 unmatched-name candidates from the pinned baseline, prioritizing exercises with unambiguous technical prerequisites; refresh the full diff against a new immutable feature-branch commit after batches. Verify the ten new Go source-hash CI gate and repeat for other Piscines and tracks.
+**Immediate follow-up:** continue classifying the remaining 438 unmatched-name candidates from the pinned baseline, prioritizing exercises with unambiguous technical prerequisites; refresh the full diff against a new immutable feature-branch commit after batches. Verify the ten new Go source-hash CI gate and repeat for other Piscines and tracks.
