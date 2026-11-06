@@ -128,6 +128,9 @@ jobs:
       - name: Inventory Architecture Outer Branch external links (offline)
         run: python3 scripts/audit_architecture_outer_resources.py
 
+      - name: Regression-test Core War fixture paths and Zappy contradictory requirements
+        run: python3 -m unittest scripts.test_architecture_outer_open_questions -v
+
       - name: Enumerate original Core War ZIP fixture paths and Zappy ritual contradictions
         run: python3 scripts/audit_architecture_outer_open_questions.py --output architecture-outer-open-questions.json
 
