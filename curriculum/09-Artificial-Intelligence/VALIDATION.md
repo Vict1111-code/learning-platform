@@ -62,3 +62,32 @@ The first [AI-specific curriculum validation run 42216690065](https://github.com
 
 **Next:** Preserve original assets and audits while importing the next source-verified foundations (e.g. `visualizations`, `linear-regression-with-scikit-learn`, other sklearn/ML pipeline exercises), separately handling larger binary visualization GIFs and datasets. Verify original linked household-power CSV and missing NLP BBC files with reliable provenance, and audit external URL relevance. Continue updating `curriculum/AGENT.md` after every implementation batch.
 
+## Full 22-subject restoration acceptance — 2026-11-06
+
+**Result:** All **fourteen remaining** official AI directories were restored from `01-edu/Branch-AI@97c1d1b7030d2e7057d938d4e6ecc8e40fd764fa` by the [successful GitHub Actions import workflow 42224892020](https://github.com/Vict1111-code/learning-platform/actions/runs/42224892020). The controlled runner compared every imported original README prefix, original audit and all accompanying file bytes against that official checkout **before committing**. The workflow's first attempt, [run 42224710803](https://github.com/Vict1111-code/learning-platform/actions/runs/42224710803), failed because sparse-checkout handling omitted the upstream `classification-with-scikit-learn ` directory's trailing space; it did **not commit a partial import**. The corrected workflow made a full shallow checkout and passed.
+
+### Verified scope
+
+| Item | Verified count | Verification contract |
+| --- | ---: | --- |
+| Total AI subject directories | **22** | Exact roster from official `subjects/ai` source |
+| Current official statement/audit pairs | **17** | 3 earlier imported NumPy/Pandas foundations + 14 newly imported, source-byte-identical |
+| Pre-existing adapted local statement/audit pairs | **5** | SHA-pinned local prefixes and audits, explicitly **not** labeled current-upstream exact |
+| Original supporting files | **44** | Git blob SHA pinned per file, including source data, PNGs, and ~18.8 MB linear-regression GIF |
+| Editorial learning guides | **22** | Exactly one supplement with all six required guide headings |
+| Official unresolved source-directory imports | **0** | All 22 names present; official Galaxy node mapping remains separate |
+| Integrity/regression tests | **19** | Real passing GitHub Actions tests for roster, version provenance, data edits, large original GIF and plot tampering |
+
+The 14-subject byte-verified import manifest is [NEW-OFFICIAL-SUBJECTS.json](./NEW-OFFICIAL-SUBJECTS.json). [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json) incorporates it into the original 8-subject record and pins all **44** assets. The original source directory `classification-with-scikit-learn ` has a trailing space; the local name is `classification-with-scikit-learn`, with the exact upstream mapping explicitly recorded. The original spelling `train-and-evalute-machine-learning-models` is preserved.
+
+**Actual successful CI:** [Curriculum validation run 42225581742](https://github.com/Vict1111-code/learning-platform/actions/runs/42225581742) completed **successfully**. Its logs reported **19 AI source regression tests passed** and **AI track gate: 5 adapted + 17 official statements/audits, 44 data files; 0 errors, 2 historical link warnings**. The two warnings concern pre-existing `nlp-scraper` relative references to `bbc_news_train.csv` and `bbc_news_tests.csv`; these local adapted originals remain untouched. All other previously configured cross-track CI gates also passed in the same run.
+
+The editorial sequence now groups the 22 subjects into seven progressive quests, not an asserted official unlock order. An updated [full catalog](./INDEX.md), [provenance table](./PROVENANCE.md) and [prerequisite matrix](./PREREQUISITES.md) retain this distinction.
+
+### Remaining acceptance
+
+1. **Live external URL verification** and source-linked remote dataset availability, especially the missing BBC topic CSV files and original household power consumption data. Link availability is not guaranteed by Git hash source integrity.
+2. **Exercise-by-exercise semantic audit** of every official statement and source audit, including older dependency/library-version differences and editorial statements that could be mistaken for mandatory prerequisites.
+3. **Official Galaxy graph**: authentic node names/IDs, paths and unlock edges must be obtained before reconciling the historical count **27** against the **22** verified upstream subject directories. Do not fabricate five new projects.
+4. **Runtime implementation/assessment**: no learner submissions, model training runs, competitions, backtests or functional peer-audit outputs were executed; documentation and source restoration alone do not certify these outcomes.
+
