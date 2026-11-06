@@ -1,10 +1,18 @@
 # AI Branch — Progressive learning quests
 
-> Editorial teaching sequence only, **not** a verified Galaxy unlock graph. Five currently present and separately enriched source-backed subject folders, with **22 named upstream AI directories** available for continued source-authenticated reconstruction.
+> Editorial teaching sequence only, **not** a verified Galaxy unlock graph. Eight currently present and individually enriched subjects, including three original-byte-exact foundational exercises, with **22 named upstream AI directories** in total.
 
 ## Foundational prerequisites
 
 Python, Linux or a reproducible notebook environment, Git/GitHub, basic probability and statistics, numerical computing, data cleaning, supervised learning, evaluation design, and responsible data use.
+
+## Quest 00 — Numerical and tabular foundations
+
+0. [NumPy](./numpy/README.md) — ten exercises covering arrays, slicing, broadcasting, NaN, wine analysis and permutations.
+0. [Pandas](./pandas/README.md) — five exercises for DataFrame construction, electricity readings, e-commerce and missing values.
+0. [Data wrangling with Pandas](./data-wrangling-with-pandas/README.md) — seven exercises for concatenation, joining, MultiIndex, groupby and unstack.
+
+These three statements and audits were imported from **official `01-edu/Branch-AI` without modifying original text**. Their original datasets are pinned in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json).
 
 ## Quest 01 — Introductory classification
 
@@ -28,12 +36,12 @@ Python, Linux or a reproducible notebook environment, Git/GitHub, basic probabil
 
 ## Evidence and completion
 
-- [x] Inspect five existing AI-branch subject directories, audits, images and retained source-copy folders.
+- [x] Inspect five existing adapted AI-branch subject directories, audits, images and retained source-copy folders.
 - [x] Identify official `01-edu/Branch-AI` as the relevant upstream; distinguish local adapted source versions from current official blob hashes.
 - [x] Append five individual six-section learning guides while preserving original local statement prefixes and audits.
-- [x] Record the **22 official named directories**, five present and **17 not yet reconstructed**.
+- [x] Record the **22 official named directories** and import the first three foundations: **eight now present; fourteen not yet reconstructed**.
 - [ ] Run and confirm automated source, guide, local-link and provenance integrity checks.
-- [ ] Import remaining 17 source-confirmed AI subjects from official upstream, preserving original source/audit bytes and **folder-name anomalies** as relevant.
+- [ ] Import remaining 14 source-confirmed AI subjects from official upstream, preserving original source/audit bytes and **folder-name anomalies** as relevant.
 - [ ] Verify training datasets and external reference links under source-aware size and network limits.
 - [ ] Obtain official Galaxy node-and-edge evidence to reconcile old planning count **27** and actual ordering.
 
