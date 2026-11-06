@@ -210,3 +210,51 @@ Remember, the goal of this project is not just to beat the S&P 500 in a backtest
 ### Resources
 
 You can find the data required for this project in this : [link](https://assets.01-edu.org/ai-branch/project4/project04-20221031T173034Z-001.zip)
+
+---
+
+## Reconstruction learning guide
+
+> This is a separate educational supplement. The *pre-existing local statement* above and its audit are byte-preserved. The original upstream `01-edu/Branch-AI` versions differ; see [track provenance](../PROVENANCE.md). This guide does not replace an official evaluator or prove model performance.
+
+### Prerequisites
+
+Python pandas multi-index data, NumPy, time series, supervised pipelines, cross-validation, rolling financial features and backtesting basics. Understand look-ahead bias, survivorship bias, transaction costs and cash/position accounting.
+
+### Skills, Tech Stack & Concepts
+
+- **Data:** S&P 500 OHLC price history and constituent OHLCV, with source-prescribed train period and **2017-onward held-out test**.
+- **Target:** At decision day D, predict the sign of the return realized **from D+1 to D+2**, using only information available no later than D.
+- **Model selection:** At least **ten** chronological/blocking validation folds, each training window over two years, split by dates (never the same date in both train/validation), and no test leakage.
+- **Features:** Bollinger bands, RSI, MACD and other past-only indicators. Save fold metrics (AUC, accuracy, log loss), feature importances, selected model and hyperparameters.
+- **Trading:** Out-of-fold probabilities as the signal; backtest long-only, long/short or stock picking with correct day alignment, strategy versus benchmark PnL and maximum drawdown.
+
+### Suggested implementation milestones
+
+1. Validate both original datasets' dates, tickers and corporate-action assumptions; create a dated ticker multi-index and isolate the 2017+ period before tuning.
+2. Build lagged features and next-period labels, explicitly testing that feature timestamps precede realized target returns.
+3. Implement blocking and expanding-time-series split algorithms with at least ten valid folds; plot date boundaries and check no overlap.
+4. Fit preprocessing/models **independently in each fold**, aggregate out-of-fold probability predictions and compare selected training metrics.
+5. Convert appropriately shifted signals into daily positions, compute PnL using the matching **future** returns, and avoid shift errors.
+6. Save `ml_metrics_train.csv`, `top_10_feature_importance.csv`, `selected_model.pkl`, `ml_signal.csv`, `strategy.png` and `report.md`; validate with [local audit](./audit/README.md).
+
+### Independent test matrix
+
+- [ ] Train/test split is date based and untouched by hyperparameter selection.
+- [ ] Ten or more folds have adequate history and no same-date or label leakage.
+- [ ] Each out-of-fold signal comes from a model fit only to earlier appropriate training rows.
+- [ ] Feature computation and target shifting exclude information from the future.
+- [ ] Daily PnL uses D+1/D+2 realized prices for a decision at D and compares equivalent investment budgets.
+- [ ] Strategy plot, benchmark, max drawdown and train/test metrics are reproducible.
+- [ ] Survivorship and omitted COVID-19 period limitations are explicitly recorded.
+
+### Source and dependency caveats
+
+The original describes simplified historical constituents and excludes a period of market history; both introduce potentially material bias. A strong in-sample or backtested return is **not a reliable forecast of live trading profitability**; fees, slippage and changing index membership matter. The 2017 test-set boundary reflects original exercise data, not the current market. See [PROVENANCE.md](../PROVENANCE.md) for source version discrepancies.
+
+### Learning Resources
+
+- [Scikit-learn TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html)
+- [Pandas time series](https://pandas.pydata.org/docs/user_guide/timeseries.html)
+- [Investopedia maximum drawdown](https://www.investopedia.com/terms/d/drawdown.asp)
+- [Original local audit](./audit/README.md)
