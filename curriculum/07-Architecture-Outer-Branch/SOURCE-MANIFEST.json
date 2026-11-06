@@ -26,10 +26,10 @@
     "system-monitor/mem.gif": "31a2bc1278cebfb204896c3afecdadb7e59160aa",
     "system-monitor/network.gif": "168a68b4d06f0d8e76a10e5999c7911bff17e1b5",
     "system-monitor/system.gif": "45ff15f0f9078f39420169eb77cb443b9e941fc2",
-    "zappy/sound.png": "ecc5ec30d1a882fe32f411d3f7fb07eb386c2b4d"
+    "zappy/sound.png": "ecc5ec30d1a882fe32f411d3f7fb07eb386c2b4d",
+    "corewar/data/playground.zip": "65d289b6497570705cad162fd236108b62f896b3"
   },
   "source_gaps": [
-    "corewar/data/playground.zip",
     "corewar/players_src/valid",
     "corewar/players_src/invalid",
     "corewar/ameba.s"
