@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-06",
+  "source_status": "local_snapshot_only_not_upstream_authenticated",
+  "provenance_note": "Hashes below belong to the user's existing feature branch, NOT proven original upstream 01edu project hashes. Do not call official source equivalence verified.",
+  "projects": {
+    "firing-range": {
+      "statement_git_blob_sha": "6fdd1c1f1f50bfefb199a11990d24cf6619f3da6",
+      "audit_git_blob_sha": "f3bbd49b7df1939d269071a665a78a8f39892895",
+      "first_party_upstream_verified": false
+    },
+    "widget-factory": {
+      "statement_git_blob_sha": "43dffb54af7f66d7acac95e09db9cde08a6ab531",
+      "audit_git_blob_sha": "510de2534706b72e63a6e8dce55a8657b0d04f33",
+      "first_party_upstream_verified": false
+    },
+    "army-of-one": {
+      "statement_git_blob_sha": "f888856591e0532b4d1a61a07289bd37432861d9",
+      "audit_git_blob_sha": "769cc1929322c79f129338d90a84445ec7c3ff7c",
+      "first_party_upstream_verified": false
+    },
+    "vehicle-physics": {
+      "statement_git_blob_sha": "39f888a3807da0f60cbdf3850702798b9fe4ec44",
+      "audit_git_blob_sha": "8212eb14a3379804ce3a6adc1571a93d811a5ab3",
+      "first_party_upstream_verified": false
+    },
+    "zombie-ai": {
+      "statement_git_blob_sha": "b7e28871ed2588eca5dc08a1264a2427a65c784f",
+      "audit_git_blob_sha": "b0a0bab5d2e25729b06b07d6348a9e389fb316e2",
+      "first_party_upstream_verified": false
+    },
+    "nascar-online-alpha": {
+      "statement_git_blob_sha": "a429c1d5ce4313260058bcd6d6367201659fcc31",
+      "audit_git_blob_sha": "391e1024b83a221cec3a9e0c05f284b751d998b4",
+      "first_party_upstream_verified": false
+    },
+    "mouse-vr": {
+      "statement_git_blob_sha": "1e07944d630b777abd8a51b2fde3e7daeaf28c00",
+      "audit_git_blob_sha": "56c30fb649e9d4356d8ba9185b8cf717cffd54d6",
+      "first_party_upstream_verified": false
+    },
+    "the-pages": {
+      "statement_git_blob_sha": "55a9d8c882e7e567d1122ae294f1b0c38fa4e12c",
+      "audit_git_blob_sha": "1c81047ded971f0e698d04c340fba47ab7c43168",
+      "first_party_upstream_verified": false
+    },
+    "stealth-boom": {
+      "statement_git_blob_sha": "03290a0a5ac635b29b65afe729d3f187acce696a",
+      "audit_git_blob_sha": "a2ec089e1596926750007196a4e70e68554da853",
+      "first_party_upstream_verified": false
+    },
+    "jumpo": {
+      "statement_git_blob_sha": "0d4a2f66ba6e05376dc51e3cb802210f817dba3f",
+      "audit_git_blob_sha": "4363836d32817f42393e8655f912df2b0b9c2dc5",
+      "first_party_upstream_verified": false
+    }
+  },
+  "local_assets": {
+    "firing-range/resources/fgm.jpg": "c6604989ebf0f3ed3a1b2785fc63ff17985eca5f",
+    "firing-range/resources/example1.jpg": "3f99487ca5155b4793ff93f422887c7bc6041f32",
+    "firing-range/resources/example2.jpg": "2285b16661750b2b3b2741f6f82bc5d5e07fe95f",
+    "stealth-boom/resources/mgsmeme.png": "e4576997496f2226d366638400e304c976a9fb08"
+  },
+  "required_dependency_edges": [
+    [
+      "widget-factory",
+      "zombie-ai"
+    ]
+  ]
+}
