@@ -54,6 +54,32 @@ $
 
 ## Reconstruction learning guide (editorial addition; original statement above preserved)
 
-**Prerequisite:** binary-tree node structure, insertion and preorder traversal. **Skills, Tech Stack & Concepts:** Go pointers, recursion, tree traversal, callback functions and deterministic visit order. **Practice:** check empty root, one-node tree, balanced and skewed trees; ensure parent before each child and callback once per node. **Learning Resources:** [Go functions](https://go.dev/ref/spec#Function_types), [tree traversal](https://en.wikipedia.org/wiki/Tree_traversal).
+Visit each node before exploring its descendants (root–left–right).
 
-**Source provenance:** [official original](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/btreeapplypreorder/README.md), Git blob `5c9f154a68298d1bc8ecc5b501603d4123be6556`. This addition does not change the assessed function signature or provide a solution. No public `audit/README.md` has been verified for this subject.
+### Prerequisites
+
+Complete `btreeinsertdata`, understand the `TreeNode` structure and pointer links. For traversal tasks, review the existing `btreeapplyinorder` task as a comparative example.
+
+## Skills, Tech Stack & Concepts
+
+Go pointers, recursive tree traversal, callback function signatures, ordered side effects.
+
+### Implementation milestones
+
+1. Interpret the exact published Go function signature and original tree layout.
+2. Design your traversal or search with correct nil behavior.
+3. Implement without changing the published interface or original examples.
+4. Test identity/order and regression cases independently.
+
+### Edge cases and assessment guidance
+
+Empty tree should not call the callback; singleton calls it once; multi-node examples follow root-left-right order. Keep the original callback signature. No public official peer-audit README was found at the conventional `subjects/btreeapplypreorder/audit/README.md` path; do not claim private assessor behavior.
+
+## Learning Resources
+
+- [Go function types](https://go.dev/ref/spec#Function_types)
+- [Tree traversal](https://en.wikipedia.org/wiki/Tree_traversal)
+
+### Original source provenance
+
+[Official statement](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/btreeapplypreorder/README.md). The original statement remains byte-identical above this divider. This supplement is not part of the original task contract.
