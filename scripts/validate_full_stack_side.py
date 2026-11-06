@@ -58,7 +58,7 @@ def main() -> int:
             check_links(readme, editorial, errors)
         check_links(readme, parts[0].decode("utf-8"), warnings)
         check_links(audit, audit.read_text(encoding="utf-8"), warnings)
-    for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
+    for name in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "MISSING-EXAMPLES.md", "VALIDATION.md"):
         file = BASE / name
         if not file.is_file():
             errors.append(f"{name}: missing track documentation")
