@@ -134,6 +134,12 @@ jobs:
       - name: Enumerate original Core War ZIP fixture paths and Zappy ritual contradictions
         run: python3 scripts/audit_architecture_outer_open_questions.py --output architecture-outer-open-questions.json
 
+      - name: Regression-test Video Games source and audit integrity validator
+        run: python3 -m unittest scripts.test_video_games -v
+
+      - name: Validate Video Games local sources, audits, assets and navigation
+        run: python3 scripts/validate_video_games.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
