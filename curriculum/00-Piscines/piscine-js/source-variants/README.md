@@ -4,10 +4,10 @@ These are four separately named first-party 01edu public-source versions **not c
 
 | Original variant | Compare with | Bundled authentic support files |
 | --- | --- | --- |
-| [`get-them-all-dom`](./get-them-all-dom/README.md) | [`get-them-all`](../get-them-all/README.md) | `get-them-all.data.js`, `get-them-all.html` |
-| [`gossip-grid-dom`](./gossip-grid-dom/README.md) | [`gossip-grid`](../gossip-grid/README.md) | `gossip-grid.data.js`, `gossip-grid.html` |
-| [`fifty-shades-of-cold-dom`](./fifty-shades-of-cold-dom/README.md) | [`fifty-shades-of-cold`](../fifty-shades-of-cold/README.md) | `fifty-shades-of-cold.data.js`, `fifty-shades-of-cold.html` |
-| [`build-brick-and-break-dom`](./build-brick-and-break-dom/README.md) | [`build-brick-and-break`](../build-brick-and-break/README.md) | `build-brick-and-break.html` |
+| [`get-them-all-dom`](./get-them-all-dom/README.md) | [`get-them-all`](../quest-06-browser-dom-and-interaction/get-them-all/README.md) | `get-them-all.data.js`, `get-them-all.html` |
+| [`gossip-grid-dom`](./gossip-grid-dom/README.md) | [`gossip-grid`](../quest-06-browser-dom-and-interaction/gossip-grid/README.md) | `gossip-grid.data.js`, `gossip-grid.html` |
+| [`fifty-shades-of-cold-dom`](./fifty-shades-of-cold-dom/README.md) | [`fifty-shades-of-cold`](../quest-06-browser-dom-and-interaction/fifty-shades-of-cold/README.md) | `fifty-shades-of-cold.data.js`, `fifty-shades-of-cold.html` |
+| [`build-brick-and-break-dom`](./build-brick-and-break-dom/README.md) | [`build-brick-and-break`](../quest-06-browser-dom-and-interaction/build-brick-and-break/README.md) | `build-brick-and-break.html` |
 
 **Preservation:** See [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json) for upstream README and fixture SHA hashes; source-prefix and fixture byte integrity are CI checked. Related text does not prove identical assessed behavior or Galaxy placement.
 
