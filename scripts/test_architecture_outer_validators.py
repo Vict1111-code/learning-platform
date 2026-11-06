@@ -80,6 +80,10 @@ class ArchitectureOuterValidatorTests(unittest.TestCase):
         (self.root / "corewar" / "data" / "config.md").unlink()
         self.assertIn("original asset missing or modified", self.check()[1])
 
+    def test_missing_original_playground_zip_rejected(self):
+        (self.root / "corewar" / "data" / "playground.zip").unlink()
+        self.assertIn("original asset missing or modified", self.check()[1])
+
     def test_wrong_subject_roster_rejected(self):
         self.manifest["subjects"]["invented"] = self.manifest["subjects"].pop("zappy")
         self.save_manifest()
