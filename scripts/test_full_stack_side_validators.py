@@ -43,7 +43,7 @@ class FullStackSideValidatorTests(unittest.TestCase):
                 "audit": gate.blob_sha(self.audit),
             }
         (self.root / "SOURCE-MANIFEST.json").write_text(json.dumps(manifest))
-        for doc in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "VALIDATION.md"):
+        for doc in ("INDEX.md", "QUESTS.md", "PREREQUISITES.md", "MISSING-EXAMPLES.md", "VALIDATION.md"):
             (self.root / doc).write_text("[Mister Quiz](./mister-quiz/README.md)\n")
 
     def result(self):
