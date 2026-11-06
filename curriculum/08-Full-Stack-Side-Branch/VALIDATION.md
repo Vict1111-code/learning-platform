@@ -1,8 +1,8 @@
 # Full Stack Side Branch — Original source and audit validation
 
-**Updated:** 2026-11-05  
+**Updated:** 2026-11-06  
 **Branch:** `feat/piscine-progressive-quests`  
-**Status:** Four source-confirmed original project/audit pairs and four individualized guides complete. Strict source/guide CI **passed**. Starter archives, missing original Stock Exchange Sim examples and Galaxy ordering remain pending.
+**Status:** Four source-confirmed original project/audit pairs and four individualized guides complete; strict CI passed. **30/30 public URLs reachable, two starter ZIPs and the quiz SQL seed verified.** Large Rails ZIP content inspection, missing Stock Exchange Sim fixtures and official Galaxy ordering remain pending.
 
 ## Source verification
 
@@ -41,3 +41,33 @@ The current four local original README and four peer-audit Git SHA values **matc
 - **Original missing assets:** The current `stock-exchange-sim` directory and upstream `01-edu/public/subjects/stock-exchange-sim` directory list only the canonical statement and audit. They do not include the `examples/simple`, `examples/build`, `examples/seller`, `examples/fertilizer`, `examples/errors`, and `examples/checkererror` files referenced within the preserved original documents. Do not claim these original sample-based audit tests have been run.
 - The three source-provided framework starter archives (`mister_quiz.zip`, `netfix.zip`, `shop.zip`) and Mister Quiz's `questions_and_answers.sql` have not yet been downloaded or content-verified. Online learning references and framework compatibility with modern runtimes remain to be examined in a separate acceptance batch.
 - The historical proposed branch count **nine** has not been reconciled against an original named Galaxy export; **four independent subject-and-audit pairs** are verified in this folder. Their relative order in `QUESTS.md` is editorial, not authoritative Galaxy unlock metadata.
+
+## Live external resource, starter ZIP and SQL audit — 2026-11-06
+
+**Verified run:** [Full Stack Side Branch live audit 42211583243](https://github.com/Vict1111-code/learning-platform/actions/runs/42211583243) and [curriculum validation 42211583496](https://github.com/Vict1111-code/learning-platform/actions/runs/42211583496) both completed **successfully** on commit `449694b6`. The inventory totals **31 distinct URLs** across the four canonical original statements/audits and appended guides. **30/30 public URLs were reachable**, with no public HTTP or network failures; **one** `http://localhost/phpmyadmin/` URL was intentionally classified `local_development_only` and never probed remotely. A local development address is not a broken public learning resource.
+
+### Source-supplied assets
+
+| Asset | Actual runner result | Fingerprint / scope |
+| --- | --- | --- |
+| [Mister Quiz ZIP](https://assets.01-edu.org/mister-quiz/mister_quiz.zip) | **12,240,429 bytes**, valid ZIP, **8,172 entries**, CRC passed; no unsafe paths/symlinks flagged | SHA-256 `7d97339008e620e329d0ba3a6fb49f950097279f33625aff329797fe22f68489` |
+| [Netfix ZIP](https://assets.01-edu.org/netfix/netfix.zip) | **66,244 bytes**, valid ZIP, **89 entries**, CRC passed; no unsafe paths/symlinks flagged | SHA-256 `34a45bf3eec9bc03ad320bff5f483426bb244a6adc45662077ae3f293fbf9e23` |
+| [Shop ZIP](https://assets.01-edu.org/shop/shop.zip) | HTTP reachable, declared **117,981,060 bytes**; intentionally **not downloaded** because it exceeds the 40 MiB cap | **No SHA-256 or ZIP-content certification** |
+| [Mister Quiz SQL seed](https://assets.01-edu.org/mister-quiz/questions_and_answers.sql) | **10,425 bytes**, UTF-8 valid, 303 lines, SQL `INSERT INTO` present, no `CREATE TABLE` detected | SHA-256 `c2fdb40f66d6b43bae07674edeb4776041b4cb9db7364bacd50066347c812440` |
+
+Full dated fingerprint manifest: [ASSET-VERIFICATION.json](./ASSET-VERIFICATION.json). These are **observed byte fingerprints**, not upstream signed releases or proof of runtime compatibility/security. Nothing in the ZIPs was extracted, compiled, run or imported into a database. SQL is inspected only as text; the original application's migrations/schema still need to be applied for a real learner implementation.
+
+### Audit tooling and corrected regressions
+
+- `scripts/audit_full_stack_side_resources.py` creates a per-URL provenance inventory, performs bounded live HTTP checks, safely inspects the two smaller starter ZIPs using ZIP CRC and path checks, refuses oversized downloads and inspects the quiz SQL as inert UTF-8 text. It does not execute source files or SQL.
+- `scripts/test_full_stack_side_resources.py` contains **nine** synthetic tests, including URL deduplication, correct track path, inert ZIP checks, traversal detection, HTTP 416 retry, SQL marker recognition and **no remote HTTP probe of localhost**.
+- The first runs of the new checks failed because the SQL keyword regex used incorrect escape sequences, so `INSERT INTO` was not recognized. Corrected in commit `34dd755`. Next, the HTTP audit reported a dead **editorial** scheduling Wikipedia URL, replaced with a university scheduling reference (commit `bc3c351`). The original `localhost/phpmyadmin` development URL is now correctly tagged `local_development_only` without a network request (commits `a970347`, `449694b`). **No original statement or audit text was modified.**
+- Network-enabled workflow `.github/workflows/audit-full-stack-side-resources.yml` retains the detailed `full-stack-side-resource-audit.json` artifact for 30 days, while offline resource tests/inventory are part of `.github/workflows/validate-curriculum.yml`.
+- The original source/guide validator has been extended to require [MISSING-EXAMPLES.md](./MISSING-EXAMPLES.md) alongside the track documents, with matching fixture updates. That document enumerates authentic Stock Exchange Sim example paths referenced in the original audit but **not present** in inspected original/local subject directory listings, and establishes a provenance-first restoration procedure. **No synthetic fixture substitutes were created.**
+
+### Remaining acceptance
+
+1. **Shop:** Evaluate its ~118 MB original archive in a separately controlled, larger-resource environment if needed, with explicit storage/memory caps and no execution; currently URL is reachable but ZIP integrity and contents **unverified**.
+2. **Stock Exchange Sim:** Recover authentic `examples/**` assets from official or otherwise authoritative source evidence, then extend source manifests. Do not certify missing-file original audit cases as runnable.
+3. **Galaxy:** Confirm the historical proposed nine-subject count against named official node/edge metadata. Four subject-and-audit pairs are currently source-confirmed; existing quest order is editorial.
+4. Application implementation tests, framework security upgrades, model correctness and assessor pass/fail are **outside documentation reconstruction**. Original upstream bytes must continue to be preserved exactly.
