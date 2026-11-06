@@ -83,3 +83,9 @@
 | Zappy | Yes | One-vs-two-player ritual contradiction and `siege`/TCP mismatch |
 
 The matrix records original-source semantic matches, partial coverage, and contradictions. It **does not grade any implementations**. Do not modify the official statement/audit bytes to address disagreements; seek canonical assessor clarification or record an editorial test alternative, explicitly labeled as such.
+
+## Exact source-vs-archive follow-up — 2026-11-06
+
+The [automated read-only archive inspector](../../scripts/audit_architecture_outer_open_questions.py) has now listed the original Core War `playground.zip` contents, detecting **56 regular file entries among 60 ZIP entries**, `playground/asm_ref`, `playground/vm_ref`, and **seven invalid fixtures** under `playground/players_src/invalid/` (**six `.s` and one `.k`**). It detected **zero entries** under `playground/players_src/valid/` and **zero files named `ameba.s`**. There are many top-level `playground/players_src/*.s` examples, but classifying them as the official `valid/` set would require assessor approval. The original [Core War playground-addition commit](https://github.com/01-edu/public/commit/100a80d975227e8b5d41e0550f051ade075abf28) supports the authenticity of the ZIP, **not** a solution to this path mismatch.
+
+For Zappy, the script extracted the literal first table row—`|  1-2  |         1         |  1   | ... |`—and separately confirmed the original statement's two-player prose and the audit's instruction to follow the table. Git history review did not identify an authenticated erratum resolving this contradiction. The questions and reproducible acceptance scenarios are in [ASSESSOR-CLARIFICATIONS.md](./ASSESSOR-CLARIFICATIONS.md). No official original text or canonical peer audit has been changed.
