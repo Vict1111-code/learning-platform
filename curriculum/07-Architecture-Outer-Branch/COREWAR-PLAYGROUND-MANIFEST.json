@@ -1,0 +1,24 @@
+{
+  "verified_date_utc": "2026-11-06",
+  "source_url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/corewar/data/playground.zip",
+  "upstream_git_blob_sha": "65d289b6497570705cad162fd236108b62f896b3",
+  "download_bytes": 2129895,
+  "sha256": "6375eb8212f1d9b26fa75fe73114fe5cbe0ad95285656fdafa27f5ed583c2aed",
+  "zip_entries": 60,
+  "uncompressed_bytes": 8844209,
+  "zip_valid": true,
+  "crc_valid": true,
+  "unsafe_paths_or_symlinks": [],
+  "verified_run": "https://github.com/Vict1111-code/learning-platform/actions/runs/42229809563",
+  "notable_contents": [
+    "playground/asm_ref",
+    "playground/vm_ref",
+    "playground/players_src/",
+    "playground/players_src/invalid/",
+    "playground/players_src/crab.s",
+    "playground/players_src/empty_player.s",
+    "playground/Dockerfile",
+    "playground/README.md"
+  ],
+  "limitations": "ZIP content is original-byte/CRC verified as inert data; no extraction, execution, reference assembler/VM run, security verification, or student implementation audit performed. Source audit mentions players_src/valid and ameba.s, but the examined archive listing uses players_src top-level with an invalid subtree; exact original reference paths require further reconciliation."
+}
