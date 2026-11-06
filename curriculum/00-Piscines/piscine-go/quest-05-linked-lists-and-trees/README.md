@@ -39,20 +39,23 @@ Build and traverse linked lists; preserve head/tail invariants when mutating nod
 ### Binary-search trees
 
 16. [`btreeinsertdata`](./btreeinsertdata/README.md) — Build BST nodes with Left, Right and Parent links
-17. [`btreeapplyinorder`](./btreeapplyinorder/README.md) — Visit nodes left-root-right
-18. [`btreeapplybylevel`](./btreeapplybylevel/README.md) — Visit nodes breadth-first
-19. [`btreelevelcount`](./btreelevelcount/README.md) — Calculate height in levels
-20. [`btreemin`](./btreemin/README.md) — Find minimum node via left links
-21. [`btreemax`](./btreemax/README.md) — Find maximum node via right links
-22. [`btreeisbinary`](./btreeisbinary/README.md) — Validate the full BST ordering invariant
-23. [`btreetransplant`](./btreetransplant/README.md) — Replace a subtree with consistent Parent/root links
-24. [`btreedeletenode`](./btreedeletenode/README.md) — Delete a BST node while preserving ordering
+17. [`btreeapplypreorder`](./btreeapplypreorder/README.md) — Visit nodes root-left-right
+18. [`btreeapplypostorder`](./btreeapplypostorder/README.md) — Visit nodes left-right-root
+19. [`btreeapplyinorder`](./btreeapplyinorder/README.md) — Visit nodes left-root-right
+20. [`btreeapplybylevel`](./btreeapplybylevel/README.md) — Visit nodes breadth-first
+21. [`btreelevelcount`](./btreelevelcount/README.md) — Calculate height in levels
+22. [`btreemin`](./btreemin/README.md) — Find minimum node via left links
+23. [`btreemax`](./btreemax/README.md) — Find maximum node via right links
+24. [`btreeisbinary`](./btreeisbinary/README.md) — Validate the full BST ordering invariant
+25. [`btreesearchitem`](./btreesearchitem/README.md) — Find an existing TreeNode by Data before transplant/deletion
+26. [`btreetransplant`](./btreetransplant/README.md) — Replace a subtree with consistent Parent/root links
+27. [`btreedeletenode`](./btreedeletenode/README.md) — Delete a BST node while preserving ordering
 
 ## Source and prerequisite notes
 
 - `listpushfront` through `listclear` use `NodeL`/`List` with `interface{}` data. `listsort`, `sortedlistmerge` and `sortlistinsert` use the separate integer-only `NodeI`; do not conflate the node types.
 - The original `listforeachif` statement's `IsPositiveNode` example asserts `int` even for additional numeric type cases; review the supplied snippet critically when testing instead of silently modifying the preserved source.
-- `btreetransplant` and `btreedeletenode` sample programs call `BTreeSearchItem`, but there is no corresponding exercise in the listed quest roadmap. Before those tasks, learners need a working search helper or equivalent way to obtain a `*TreeNode`; this is a documented prerequisite gap, **not** an added official assignment.
+- `btreetransplant` and `btreedeletenode` sample programs use `BTreeSearchItem`. The authentic official `btreesearchitem` subject has now been recovered and placed before both; complete it before using that helper.
 - Some tree instructions do not specify duplicate-key or nil-root policies; do not present editorial test ideas as official audit requirements.
 
 ## Completion criteria
