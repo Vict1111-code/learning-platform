@@ -146,6 +146,9 @@ jobs:
       - name: Verify recovered official Go BST source-prefix hashes and quest placement
         run: python3 scripts/validate_recovered_go_bst.py
 
+      - name: Verify recovered official JavaScript subjects and source hashes
+        run: python3 scripts/validate_recovered_js_exercises.py
+
       - name: Validate recovered official Rust subjects, runner and quest navigation
         run: python3 scripts/validate_recovered_rust_exercises.py
 
