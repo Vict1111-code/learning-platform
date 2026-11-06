@@ -128,6 +128,9 @@ jobs:
       - name: Inventory Architecture Outer Branch external links (offline)
         run: python3 scripts/audit_architecture_outer_resources.py
 
+      - name: Enumerate original Core War ZIP fixture paths and Zappy ritual contradictions
+        run: python3 scripts/audit_architecture_outer_open_questions.py --output architecture-outer-open-questions.json
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
