@@ -22,28 +22,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Clone official AI source with partial checkout
+      - name: Clone official AI source including trailing-space directory
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth=1 --filter=blob:none --sparse \
+          git clone --depth=1 \
             https://github.com/01-edu/Branch-AI.git "$RUNNER_TEMP/official-ai"
-          git -C "$RUNNER_TEMP/official-ai" sparse-checkout set --cone \
-            'subjects/ai/backtesting-on-the-sp500' \
-            'subjects/ai/classification-with-scikit-learn ' \
-            'subjects/ai/forest-cover-type-prediction' \
-            'subjects/ai/keras-2' \
-            'subjects/ai/keras' \
-            'subjects/ai/linear-regression-with-scikit-learn' \
-            'subjects/ai/machine-learning-pipeline' \
-            'subjects/ai/model-selection-methodology' \
-            'subjects/ai/natural-language-processing-with-spacy' \
-            'subjects/ai/natural-language-processing' \
-            'subjects/ai/neural-networks' \
-            'subjects/ai/time-series-with-pandas' \
-            'subjects/ai/train-and-evalute-machine-learning-models' \
-            'subjects/ai/visualizations'
           git -C "$RUNNER_TEMP/official-ai" rev-parse HEAD
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])/"official-ai"/"subjects"/"ai"
+          actual = root/"classification-with-scikit-learn "
+          assert actual.is_dir(), f"Upstream trailing-space source directory missing: {list(root.iterdir())}"
+          print("Exact trailing-space source directory verified")
+          PY
       - name: Import official statements, canonical audits, all supplied assets and individual guides
         env:
           SOURCE_ROOT: ${{ runner.temp }}/official-ai
