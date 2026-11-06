@@ -116,3 +116,48 @@ Iteration 3:
 Iteration 4:
 
 - Good luck !
+
+---
+
+## Reconstruction learning guide
+
+> This is a separate educational supplement. The *pre-existing local statement* above and its audit are byte-preserved. The original upstream `01-edu/Branch-AI` versions differ; see [track provenance](../PROVENANCE.md). This guide does not replace an official evaluator or prove model performance.
+
+### Prerequisites
+
+Python, pandas data cleaning, basic classification metrics, train/validation splitting and reproducible notebooks. This is the recommended **first supervised-learning project** in the current AI-branch set.
+
+### Skills, Tech Stack & Concepts
+
+- **Goal:** Solve the Titanic passenger survival prediction problem with documented experiments and a valid Kaggle submission.
+- **Stack:** Python, pandas, NumPy, scikit-learn, notebooks, imputation, categorical encoding, train/test partitioning, feature engineering and submission CSV validation.
+- **Evaluation:** Distinguish local validation accuracy from the competition's hidden-test score; prevent leakage from encoding/imputation before validation.
+- **Communication:** Record hypotheses, experimental iterations, feature changes, resulting validation scores and comparison with the simplest working baseline.
+
+### Suggested implementation milestones
+
+1. Download the challenge datasets from Kaggle under its terms and inspect columns, labels, missingness, class frequencies and target availability.
+2. Establish a deterministic train/validation split and a simple baseline before feature engineering.
+3. Build a full preprocessing/classification pipeline and test feature hypotheses (ticket classes, family size, fare, cabin availability, sex and age) without reading held-out labels.
+4. Evaluate locally with a defensible metric and submit a correctly shaped prediction CSV to Kaggle; log leaderboard score separately.
+5. Improve iteratively, compare validation and public leaderboard signals and document potential overfitting to the public leaderboard.
+6. Verify required original output, the profile/submission artifacts and iterations against [the local audit](./audit/README.md).
+
+### Independent test matrix
+
+- [ ] File schemas and target availability are correct; test labels are never used in training.
+- [ ] Validation experiments are reproducible and preprocessing is fit on training data only.
+- [ ] Submission contains exactly the expected passenger identifiers and binary predictions.
+- [ ] At least one baseline and documented improvement attempt are compared without score fabrication.
+- [ ] Original project-specific deliverables and profile requirements match the peer audit.
+
+### Source and dependency caveats
+
+Kaggle score and leaderboard availability depend on current platform access and competition rules; do not invent submission scores. The Titanic dataset is a historical educational benchmark, not an endorsement of demographic-feature models for high-impact decisions. The reconstructed local source is an edited version of the current official Branch-AI subject; see [PROVENANCE.md](../PROVENANCE.md).
+
+### Learning Resources
+
+- [Kaggle Titanic competition](https://www.kaggle.com/competitions/titanic)
+- [Scikit-learn pipelines](https://scikit-learn.org/stable/modules/compose.html)
+- [Pandas user guide](https://pandas.pydata.org/docs/user_guide/index.html)
+- [Original local audit](./audit/README.md)
