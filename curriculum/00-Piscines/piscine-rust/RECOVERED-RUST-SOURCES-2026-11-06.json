@@ -51,7 +51,44 @@
       "quest": "quest-04-abstractions-generic-code-and-traits",
       "readme_sha": "42fa581f6ee0eb93efbac3fca10513ecd8592d9d",
       "runner_sha": null
+    },
+    {
+      "slug": "matrix_determinant",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "37b0a96f364d659616c87e2e4cbf5f64b4611070",
+      "runner_sha": "33ef98afc8eb5c91a75ba470d4ed237f0ab5348b",
+      "assets": [
+        {
+          "path": "determinant-of-a-3x3-matrix-formula-3.png",
+          "sha": "a513cdb8acbdd18bb0f448a652631fab1afe728e"
+        }
+      ]
+    },
+    {
+      "slug": "matrix_transposition_4by3",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "34a18bbdc01b2c0b901a0fe0c9a07a0c764e4b10",
+      "runner_sha": null
+    },
+    {
+      "slug": "slices_to_map",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "7f04ca10da43eba35fe1ee1018c0b232ac1068ed",
+      "runner_sha": null
+    },
+    {
+      "slug": "roman_numbers_iter",
+      "quest": "quest-04-abstractions-generic-code-and-traits",
+      "readme_sha": "4c9de39d328bc1ea991ef3e4c7df10ed68d15cf4",
+      "runner_sha": null,
+      "depends_on": "roman_numbers"
+    },
+    {
+      "slug": "step_iterator",
+      "quest": "quest-04-abstractions-generic-code-and-traits",
+      "readme_sha": "8da1adae485a1cf9fa2b57064aa6aa33a578c0a7",
+      "runner_sha": null
     }
   ],
-  "note": "Eight authentic Rust source directories recovered from pinned first-party revision. All originals retained; four main.rs files, one original PNG; no pinned first-party audit/ folder for these subjects. Four new projects include split Quest 03 / Quest 04 placement."
+  "note": "13 original Rust subjects restored from pinned 01-edu/public, with source README hashes, original runners and binary assets. No public audit directories were observed for these added source trees; index paths are mapped per manifest. Original instructions preserved above marked editorial guide."
 }
