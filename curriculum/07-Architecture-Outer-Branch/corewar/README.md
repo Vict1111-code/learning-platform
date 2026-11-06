@@ -405,7 +405,7 @@ Create **two independent tools**: a parser/assembler that converts valid `.s` ch
 
 ### Source and dependency caveats
 
-The canonical audit references `data/playground.zip`, `players_src/valid`, `players_src/invalid` and an ameba opponent. The reconstructed directory currently contains `data/config.md` but not those original test assets; they require authenticated provenance/availability review before claiming runnable peer-audit parity. **Do not invent** official fixture content. Bonus disassembler, macros and visualizer are optional.
+The canonical audit references `data/playground.zip`, `players_src/valid`, `players_src/invalid` and an ameba opponent. The **official original playground ZIP is now restored** in [data/playground.zip](./data/playground.zip) and verified by Git blob SHA and ZIP CRC without executing its included reference binaries. The archive contains `playground/players_src/` examples and an `invalid/` subtree, but the audit's `valid/` folder and an `ameba.s` file were **not confirmed as matching paths** in the inspected ZIP listing; reconcile with authoritative assessor evidence before declaring all tests runnable. See [asset verification](../COREWAR-PLAYGROUND-MANIFEST.json). Bonus disassembler, macros and visualizer are optional.
 
 ### Learning Resources
 
