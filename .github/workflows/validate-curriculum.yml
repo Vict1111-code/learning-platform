@@ -146,6 +146,9 @@ jobs:
       - name: Verify recovered official Go BST source-prefix hashes and quest placement
         run: python3 scripts/validate_recovered_go_bst.py
 
+      - name: Verify complete official alternate DOM source versions and fixtures
+        run: python3 scripts/validate_js_dom_alternates.py
+
       - name: Verify recovered original JavaScript DOM subjects
         run: python3 scripts/validate_recovered_js_dom.py
 
