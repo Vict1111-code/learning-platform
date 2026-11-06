@@ -172,3 +172,49 @@ Balance technical prowess with psychological insight: as you fine-tune your CNN 
 - [Hack the CNN](https://medium.com/@ageitgey/machine-learning-is-fun-part-8-how-to-intentionally-trick-neural-networks-b55da32b7196)
 
 - [Convolutional Neural Network](https://arxiv.org/pdf/1812.06387.pdf)
+
+---
+
+## Reconstruction learning guide
+
+> This is a separate educational supplement. The *pre-existing local statement* above and its audit are byte-preserved. The original upstream `01-edu/Branch-AI` versions differ; see [track provenance](../PROVENANCE.md). This guide does not replace an official evaluator or prove model performance.
+
+### Prerequisites
+
+Python and NumPy, image arrays, supervised learning, train/validation/test methodology, convolutional networks and basic OpenCV image processing. Start with MNIST and logistic regression before training a CNN.
+
+### Skills, Tech Stack & Concepts
+
+- **Required:** Train a from-scratch CNN with Keras/TensorFlow for seven facial-expression labels: Happy, Sad, Angry, Surprise, Fear, Disgust, Neutral. The supplied data and official statement specify **over 60%** accuracy on `test_with_emotions.csv`.
+- **Mandatory evidence:** TensorBoard integration and training screenshot, learning curves, chosen-model architecture explanation, saved `final_emotion_model.keras` and executable prediction scripts.
+- **Live pipeline:** Detect/crop faces, convert to 48×48 grayscale, produce approximately 20/21 frame samples for a 20-second test video, and print at least one labeled prediction with probability per second from webcam or recorded video.
+- **Optional:** Transfer learning and adversarial-image experiment; neither substitutes for the required independently trained CNN.
+
+### Suggested implementation milestones
+
+1. Reproduce the original training/test CSV schema and baseline logistic regression with appropriate image normalization.
+2. Train a small CNN, tracking train/validation metrics via TensorBoard. Establish reproducible seeds and identify overfitting using held-out curves.
+3. Save final model, architecture text, learning-curve image and mandatory TensorBoard screenshot.
+4. Build reliable face localization and 48×48 grayscale preprocessing using the same transformation applied during training.
+5. Implement timestamped webcam/recorded-video predictions and a reproducible 20-second sample-output test.
+6. Review the [canonical local audit](./audit/README.md) and confirm the mandatory model and live-video deliverables independently of any bonus pretrained model.
+
+### Independent test matrix
+
+- [ ] Training/test separation is maintained and the reported >60% test-set result is reproducible.
+- [ ] TensorBoard, final model, architecture explanation and learning curves are saved.
+- [ ] Preprocessing yields 20–21 48×48 grayscale face crops from the prescribed video clip.
+- [ ] Live/recorded pipeline produces at least one timestamped expression prediction per second with probability.
+- [ ] Graceful handling of absent face/webcam does not crash the program.
+- [ ] Optional pretrained/adversarial enhancements are separated from mandatory source requirements.
+
+### Source and dependency caveats
+
+A model trained on facial expression images recognizes **visual-expression classes**, not a person's actual emotions, intentions, mental state or truthfulness. Facial-expression datasets may have demographic and contextual biases; present predictions as uncertain and avoid surveillance or consequential judgments. The original statement's recorded-video fallback is appropriate when webcam permission or hardware is unavailable. Local source/audit contents differ from current upstream Branch-AI; see [PROVENANCE.md](../PROVENANCE.md).
+
+### Learning Resources
+
+- [TensorFlow image classification](https://www.tensorflow.org/tutorials/images/classification)
+- [Keras model saving](https://keras.io/guides/serialization_and_saving/)
+- [OpenCV video handling](https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html)
+- [Original local audit](./audit/README.md)
