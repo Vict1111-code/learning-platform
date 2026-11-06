@@ -6,11 +6,18 @@
 **User archive sources:** [Vict1111-code/01edu_public](https://github.com/Vict1111-code/01edu_public) and [Vict1111-code/Branch-AI](https://github.com/Vict1111-code/Branch-AI)  
 **Current target:** [learning-platform](https://github.com/Vict1111-code/learning-platform)
 
-## Important status
+## Verified pinned first-pass inventory — 2026-11-06
 
-**This is an active discovery requirement, not a completed inventory.** The user inspected the official repository and found further projects not yet included locally. Do not assume that existing per-track indexes contain every public project, that every official `subjects/` directory belongs to the Galaxy, or that previous planning counts are definitive.
+An authoritative **non-truncated** first-party Git Trees API inventory is now available, contrary to the earlier discovery limitation:
 
-The GitHub connector used in this batch can read known file paths and search indexed files, but no complete pinned first-party `01-edu/public` recursive tree export was obtained. Therefore **the number and names of all additional missing subjects are currently unverified**. Do not invent missing names, record hypothetical subjects as confirmed, or silently change folder totals.
+- Official `01-edu/public` commit `cf255dd85e85da3dfd55aee4873c89b25c14b04c`, `subjects/` tree SHA `b78ec066b3c1123fc72c65d983aa5190c3f29d79`: **807 immediate entries**, of which **801 are directories**. An upstream directory is not automatically a Galaxy project.
+- Reconstructed `learning-platform` feature branch comparison baseline commit `69983e2d3047305f48975f195dc3797f76b1341a`, `curriculum/` tree SHA `3c9859df69cf89b4e0f91b88844d7c3898e7b8df`: **15 track/Piscine subtrees** fetched recursively, **all non-truncated**.
+- First-pass exact-name directory-segment intersection: **346** upstream names found somewhere under the curriculum, **455** upstream names without an exact-name match. These are **455 candidate differences, NOT 455 certified missing projects**. Renames, aliases, source-only helpers, non-Galaxy subjects and path semantics still require manual classification; present names do not certify source equivalence.
+- Complete snapshot evidence: [OFFICIAL-SUBJECT-DIFF-2026-11-06.json](./OFFICIAL-SUBJECT-DIFF-2026-11-06.json) (first-pass commit `b67eb71`). This result is tied to the pinned baseline before new recovery commits and must **not** be reported as a live current-branch count.
+
+**First individually verified recoveries:** Official `subjects/btreeapplypreorder`, `subjects/btreeapplypostorder` and `subjects/btreesearchitem` were each confirmed as original official Go exercises, absent by slug in the pinned baseline, and restored with original README bytes plus separately marked editorial learning guides into Go Piscine Quest 05. Their original upstream Git blob hashes are `5c9f154a68298d1bc8ecc5b501603d4123be6556`, `4c5f6121bc9987491dc681642d61c728bb8cda02`, and `a364f57a5207d0f9eed2f5e19816539bd3e62211`, respectively. The expected `subjects/<slug>/audit/README.md` paths have **not** been established as available; no private audits or assets were invented. New source-prefix validation: `scripts/validate_recovered_go_bst.py`, included in curriculum CI. Go Piscine indexed folders should increase from 118 to **121**, and all Piscine exercise folders from 404 to **407**, pending post-commit CI confirmation.
+
+**Additional manual-review candidate:** `btreeprintroot` is also present officially but its published example uses `printRoot` while expected function declares `PrintRoot` with a different tree shape from the other Quest 05 subjects; hold for separate semantic placement/source-contract investigation rather than silently altering it.
 
 ## Mandatory procedure for every future track
 
@@ -53,7 +60,10 @@ git ls-tree -r --name-only HEAD curriculum/ > reconstructed-curriculum-files.txt
 | Official subject slug | Official source commit and blob | Existing reconstructed path | Classification | Recovery commit | Audit and assets validated |
 | --- | --- | --- | --- | --- | --- |
 | `lalgebra_scalar` | See Rust Piscine restoration handoff in `AGENT.md`; reconfirm pinned source during global sweep | `00-Piscines/piscine-rust/` (see quest index) | Previously missing; restored | Refer to existing restoration history | Structure documented; full semantic provenance audit still open |
-| *(awaiting authoritative recursive tree comparison)* | — | — | unresolved | — | — |
+| `btreeapplypreorder` | `01-edu/public@cf255dd8`; blob `5c9f154a` | `00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeapplypreorder` | missing-confirmed; restored | `946820d` | Original prefix protected; conventional public audit path not found |
+| `btreeapplypostorder` | `01-edu/public@cf255dd8`; blob `4c5f6121` | `00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeapplypostorder` | missing-confirmed; restored | `6726ddb` | Original prefix protected; conventional public audit path not found |
+| `btreesearchitem` | `01-edu/public@cf255dd8`; blob `a364f57a` | `00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreesearchitem` | missing-confirmed; restored | `feb0ff1` | Original prefix protected; conventional public audit path not found |
+| *(remaining 452 baseline unmatched-name candidates)* | See pinned full-name diff JSON | — | needs source/alias classification | — | — |
 
 ## Completion gate
 
