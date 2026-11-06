@@ -13,11 +13,10 @@ import re
 
 BASE = Path(__file__).resolve().parents[1] / "curriculum" / "09-Artificial-Intelligence"
 LEGACY = {"credit-scoring", "emotions-detector", "kaggle-titanic", "nlp-scraper", "sp500-strategies"}
-OFFICIAL = {"numpy", "pandas", "data-wrangling-with-pandas"}
+OFFICIAL = {"backtesting-on-the-sp500", "classification-with-scikit-learn", "data-wrangling-with-pandas", "forest-cover-type-prediction", "keras", "keras-2", "linear-regression-with-scikit-learn", "machine-learning-pipeline", "model-selection-methodology", "natural-language-processing", "natural-language-processing-with-spacy", "neural-networks", "numpy", "pandas", "time-series-with-pandas", "train-and-evalute-machine-learning-models", "visualizations"}
 SUBJECTS = LEGACY | OFFICIAL
-ASSETS = {"numpy/data/model_forecasts.txt", "numpy/data/winequality-red.csv",
-          "numpy/data/winequality.names", "pandas/data/iris.csv",
-          "pandas/data/iris.data", "pandas/data/Ecommerce_purchases.txt"}
+ASSETS = {"backtesting-on-the-sp500/data/fundamentals.csv", "backtesting-on-the-sp500/data/sp500.csv", "backtesting-on-the-sp500/data/stock_prices.csv", "backtesting-on-the-sp500/images/w1_weekend_plot_pnl.png", "classification-with-scikit-learn/data/breast-cancer-wisconsin.data", "classification-with-scikit-learn/data/breast-cancer-wisconsin.names", "classification-with-scikit-learn/w2_day2_ex2_q1.png", "classification-with-scikit-learn/w2_day2_ex3_q1.png", "classification-with-scikit-learn/w2_day2_ex3_q3.png", "classification-with-scikit-learn/w2_day2_ex3_q5.png", "classification-with-scikit-learn/w2_day2_ex3_q6.png", "forest-cover-type-prediction/images/w2_weekend_confusion_matrix.png", "forest-cover-type-prediction/images/w2_weekend_learning_curve.png", "keras-2/auto-mpg.csv", "linear-regression-with-scikit-learn/w2_day01_linear_regression_video.gif", "linear-regression-with-scikit-learn/w2_day1_ex2_q1.png", "linear-regression-with-scikit-learn/w2_day1_ex2_q3.png", "linear-regression-with-scikit-learn/w2_day1_ex5_q1.png", "linear-regression-with-scikit-learn/w2_day1_ex5_q5.png", "linear-regression-with-scikit-learn/w2_day1_ex5_q6.png", "linear-regression-with-scikit-learn/w2_day1_ex5_q8.png", "machine-learning-pipeline/data/breast-cancer.csv", "machine-learning-pipeline/data/breast_cancer_readme.txt", "model-selection-methodology/w2_day5_ex5_q1.png", "model-selection-methodology/w2_day5_ex5_q2.png", "natural-language-processing-with-spacy/resources/news_amazon.txt", "natural-language-processing-with-spacy/w3day05ex1_plot.png", "neural-networks/w3_day1_neural_network.png", "neural-networks/w3_day1_neuron.png", "numpy/data/model_forecasts.txt", "numpy/data/winequality-red.csv", "numpy/data/winequality.names", "pandas/data/Ecommerce_purchases.txt", "pandas/data/iris.csv", "pandas/data/iris.data", "time-series-with-pandas/data/AAPL.csv", "train-and-evalute-machine-learning-models/w2_day4_ex4_q3.png", "visualizations/w1day03_ex1_plot1.png", "visualizations/w1day03_ex2_plot1.png", "visualizations/w1day03_ex3_plot1.png", "visualizations/w1day03_ex4_plot1.png", "visualizations/w1day03_ex5_plot1.png", "visualizations/w1day03_ex6_plot1.png", "visualizations/w1day03_ex7_plot1.png"}
+
 BOUNDARY = b"\n---\n\n## Reconstruction learning guide"
 HEADINGS = (
     "Prerequisites", "Skills, Tech Stack & Concepts",
@@ -48,9 +47,9 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
     if set(manifest.get("subjects", {})) != SUBJECTS:
-        errors.append("AI source roster must match eight verified local parents")
+        errors.append("AI source roster must match twenty-two verified parent subjects")
     if set(manifest.get("assets", {})) != ASSETS:
-        errors.append("AI original dataset roster must match six pinned files")
+        errors.append("AI original asset roster must match forty-four pinned files")
     for name in sorted(SUBJECTS):
         statement = BASE / name / "README.md"
         audit = BASE / name / "audit" / "README.md"
