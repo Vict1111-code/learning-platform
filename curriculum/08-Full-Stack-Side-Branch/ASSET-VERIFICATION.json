@@ -1,0 +1,70 @@
+{
+  "verified_utc": "2026-11-06",
+  "source": "GitHub Actions hosted runner",
+  "run": "https://github.com/Vict1111-code/learning-platform/actions/runs/42211583243",
+  "validation": "HTTP reachability; bounded (40 MiB) in-memory ZIP download, central-directory/path and CRC test; SQL UTF-8/text-only inspection; no extraction, database import, compilation or execution",
+  "external_urls": {
+    "unique_total": 31,
+    "public_reachable": 30,
+    "local_development_only": 1,
+    "public_failures": 0
+  },
+  "assets": [
+    {
+      "project": "mister-quiz",
+      "url": "https://assets.01-edu.org/mister-quiz/mister_quiz.zip",
+      "outcome": "downloaded",
+      "bytes": 12240429,
+      "sha256": "7d97339008e620e329d0ba3a6fb49f950097279f33625aff329797fe22f68489",
+      "zip_valid": true,
+      "entries": 8172,
+      "uncompressed_bytes": 42552408,
+      "unsafe_paths_or_symlinks": [],
+      "example_files": [
+        "mister_quiz/README.md",
+        "mister_quiz/public/index.php",
+        "mister_quiz/app/Models/Question.php",
+        "mister_quiz/app/Models/Quiz.php"
+      ]
+    },
+    {
+      "project": "netfix",
+      "url": "https://assets.01-edu.org/netfix/netfix.zip",
+      "outcome": "downloaded",
+      "bytes": 66244,
+      "sha256": "34a45bf3eec9bc03ad320bff5f483426bb244a6adc45662077ae3f293fbf9e23",
+      "zip_valid": true,
+      "entries": 89,
+      "uncompressed_bytes": 76805,
+      "unsafe_paths_or_symlinks": [],
+      "example_files": [
+        "netfix/netfix/settings.py",
+        "netfix/services/forms.py",
+        "netfix/services/templates/services/single_service.html"
+      ]
+    },
+    {
+      "project": "shop",
+      "url": "https://assets.01-edu.org/shop/shop.zip",
+      "outcome": "metadata_only_too_large",
+      "content_length": 117981060,
+      "download_limit_bytes": 41943040,
+      "zip_valid": null,
+      "sha256": null,
+      "comment": "Archive HTTP reachable but intentionally not downloaded or ZIP-validated due to the configured 40 MiB safety limit."
+    },
+    {
+      "project": "mister-quiz",
+      "url": "https://assets.01-edu.org/mister-quiz/questions_and_answers.sql",
+      "outcome": "downloaded_text_only",
+      "bytes": 10425,
+      "sha256": "c2fdb40f66d6b43bae07674edeb4776041b4cb9db7364bacd50066347c812440",
+      "utf8_valid": true,
+      "line_count": 303,
+      "contains_insert_into": true,
+      "contains_create_table": false,
+      "comment": "SQL has been inspected as inert text, not imported or executed; requires application schema/migrations."
+    }
+  ],
+  "limits": "Downloaded checksums are observed historical fingerprints, not upstream signed releases or a security guarantee. Tool output never proves student implementations run or pass audit. URL availability is time-sensitive."
+}
