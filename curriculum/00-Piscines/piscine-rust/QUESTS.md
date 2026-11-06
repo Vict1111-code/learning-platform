@@ -70,10 +70,11 @@ Follow the numbered exercise sequence; it reflects proposed concept progression 
 25. [`matrix_transposition`](./quest-03-collections-iteration-and-algorithms/matrix_transposition/README.md)
 26. [`searching`](./quest-03-collections-iteration-and-algorithms/searching/README.md)
 27. [`binary_search`](./quest-03-collections-iteration-and-algorithms/binary_search/README.md)
-28. [`hashing`](./quest-03-collections-iteration-and-algorithms/hashing/README.md)
-29. [`flat_tree`](./quest-03-collections-iteration-and-algorithms/flat_tree/README.md)
-30. [`simple_hash`](./quest-03-collections-iteration-and-algorithms/simple_hash/README.md)
-31. [`edit_distance`](./quest-03-collections-iteration-and-algorithms/edit_distance/README.md)
+28. [`insertion_sort`](./quest-03-collections-iteration-and-algorithms/insertion_sort/README.md)
+29. [`hashing`](./quest-03-collections-iteration-and-algorithms/hashing/README.md)
+30. [`flat_tree`](./quest-03-collections-iteration-and-algorithms/flat_tree/README.md)
+31. [`simple_hash`](./quest-03-collections-iteration-and-algorithms/simple_hash/README.md)
+32. [`edit_distance`](./quest-03-collections-iteration-and-algorithms/edit_distance/README.md)
 
 ## [Quest 04 — Traits, generics and reusable abstractions](./quest-04-abstractions-generic-code-and-traits/README.md)
 
