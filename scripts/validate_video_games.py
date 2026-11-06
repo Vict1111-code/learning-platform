@@ -29,6 +29,14 @@ def validate(base=TRACK, manifest_path=MANIFEST):
         problems.append("Manifest must not certify official upstream equivalence")
     index = (base / "INDEX.md").read_text(encoding="utf-8")
     quests = (base / "QUESTS.md").read_text(encoding="utf-8")
+    galaxy_visual_order = [
+        "firing-range", "widget-factory", "army-of-one", "vehicle-physics",
+        "zombie-ai", "nascar-online-alpha", "mouse-vr", "the-pages",
+        "stealth-boom", "jumpo",
+    ]
+    positions = [quests.find(f"./{name}/README.md") for name in galaxy_visual_order]
+    if any(pos < 0 for pos in positions) or positions != sorted(positions):
+        problems.append("QUESTS.md deviates from user-supplied Galaxy Video Games node sequence")
     for name, record in sorted(projects.items()):
         if not re.fullmatch(r"[a-z][a-z0-9-]+", name):
             problems.append(f"Invalid project folder name: {name}")
