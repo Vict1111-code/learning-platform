@@ -112,6 +112,8 @@ Follow the numbered exercise sequence in each quest; it is **intentional, not al
 13. [`physics`](./quest-06-browser-dom-and-interaction/physics/README.md)
 14. [`build-brick-and-break`](./quest-06-browser-dom-and-interaction/build-brick-and-break/README.md)
 
+**Source-version appendix:** [four authentic alternate DOM versions](./quest-06-browser-dom-and-interaction/alternate-official-versions/README.md) — not additional required Quest 06 tasks.
+
 ## [Quest 07 — Dates, calendars and scheduling](./quest-07-date-time-and-scheduling/README.md)
 
 1. [`date-is`](./quest-07-date-time-and-scheduling/date-is/README.md)
