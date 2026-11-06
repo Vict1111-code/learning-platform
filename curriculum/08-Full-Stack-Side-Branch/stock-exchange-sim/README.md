@@ -264,7 +264,7 @@ Algorithms and data structures, maps, queues, graph dependencies, discrete-event
 3. Implement a bounded-time scheduling algorithm and produce parseable `cycle:process_name` logs, current stocks and the final cycle. Repeated runs need not generate identical optimal schedules.
 4. Build a checker that replays each start, rejects unknown processes/negative available stocks and reports the offending cycle/process with final state.
 5. Supply a finite original example and a cyclic original example with a defensible cutoff; test that the latter runs multiple cycles without falsely claiming an infinite optimized solution.
-6. Compare outputs to the [canonical audit](./audit/README.md): simple/build/seller/fertilizer cases, error1/2/3 parser errors, and build/seller/checkererror logs. Use original source-linked examples when they become available.
+6. Compare outputs to the [canonical audit](./audit/README.md): simple/build/seller/fertilizer cases, error1/2/3 parser errors, and build/seller/checkererror logs. Use the recovered [original official example files](./examples/simple/simple) and all six example directories; confirm each file's hash against [the source manifest](../SOURCE-MANIFEST.json).
 
 ### Independent test matrix
 
@@ -278,7 +278,7 @@ Algorithms and data structures, maps, queues, graph dependencies, discrete-event
 
 ### Source and dependency caveats
 
-**Source asset gap:** The original README and audit refer to paths like `examples/simple/simple`, `examples/build/build`, `examples/seller/seller`, `examples/fertilizer/fertilizer`, `examples/errors/error1` and checker logs. The reconstructed project currently has only README and audit: **those original example assets are not locally present**. Do not invent them or claim the audit was executed. They require a separate upstream asset investigation. The second argument is a *wall-clock waiting-time budget*, not a simulated cycle limit; the audit includes fractional seconds `0.0003`.
+**Original assessment files restored:** The original README and audit reference files under `examples/simple/`, `examples/build/`, `examples/seller/`, `examples/fertilizer/`, `examples/errors/` and `examples/checkererror/`. All **13 authentic original files** were recovered from `01-edu/public@master` and pinned to their exact Git blobs; see [the fixture recovery report](../MISSING-EXAMPLES.md). Their presence enables the original fixture-based checks, but **does not mean a student solution or the checker has been executed**. The second argument is a *wall-clock waiting-time budget*, not a simulated cycle limit; the audit includes fractional seconds `0.0003`.
 
 ### Learning Resources
 
