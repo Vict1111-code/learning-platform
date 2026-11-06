@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-06  
 **Branch:** `feat/piscine-progressive-quests`  
-**Status:** Four source-confirmed original project/audit pairs and four individualized guides complete; strict CI passed. **30/30 public URLs reachable, two starter ZIPs and the quiz SQL seed verified.** Large Rails ZIP content inspection, missing Stock Exchange Sim fixtures and official Galaxy ordering remain pending.
+**Status:** Four source-backed original projects/audits and four editorial guides source-verified; **all 13 original Stock Exchange Sim example files restored and hash-protected; all three starter ZIPs CRC-validated**; 30/30 external public URLs reachable. Official Galaxy count and unlock order remain unverified.
 
 ## Source verification
 
@@ -71,3 +71,36 @@ Full dated fingerprint manifest: [ASSET-VERIFICATION.json](./ASSET-VERIFICATION.
 2. **Stock Exchange Sim:** Recover authentic `examples/**` assets from official or otherwise authoritative source evidence, then extend source manifests. Do not certify missing-file original audit cases as runnable.
 3. **Galaxy:** Confirm the historical proposed nine-subject count against named official node/edge metadata. Four subject-and-audit pairs are currently source-confirmed; existing quest order is editorial.
 4. Application implementation tests, framework security upgrades, model correctness and assessor pass/fail are **outside documentation reconstruction**. Original upstream bytes must continue to be preserved exactly.
+
+
+## Original Stock Exchange Sim fixtures recovered; Shop ZIP CRC passed — 2026-11-06
+
+**Critical correction to the earlier entries on this page:** The statement that the original upstream `stock-exchange-sim` subject had only `README.md` and `audit/`, or that its `examples/` directory did not exist, was **incorrect**. The official [`01-edu/public@master` directory](https://github.com/01-edu/public/tree/master/subjects/stock-exchange-sim/examples) has **six subdirectories and thirteen original configuration/log files**. The older missing-fixture claims in the dated historical sections above are superseded by this verified finding.
+
+The thirteen files were restored to the reconstructed `stock-exchange-sim/examples/` path, including the **2,164,755-byte `fertilizer/fertilizer.log`** downloaded using a restricted GitHub Actions workflow that verified both its file length and exact upstream Git blob SHA before committing. All **13/13** recovered file Git blob IDs have now been verified against the original GitHub directory metadata; hashes and expected path roster are pinned in [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json). [MISSING-EXAMPLES.md](./MISSING-EXAMPLES.md) now documents the **resolved historical gap**, despite retaining its old filename for stable links.
+
+- The original parent `README.md` prefixes and canonical audit texts were **not edited**. Only the appended Stock Exchange Sim learning guide was updated to reference restored authentic files.
+- `scripts/validate_full_stack_side.py` now requires exactly the original **13 fixture paths** and verifies their blob SHAs, alongside the prior four original statements, four audits and six editorial guide sections per project.
+- `scripts/test_full_stack_side_validators.py` now includes **three additional negative fixture regressions** (tampering, deleted `fertilizer.log`, substituted same-count fixture). The synthetic clean fixture was updated to supply correct fixture data. [Curriculum run 42213543088](https://github.com/Vict1111-code/learning-platform/actions/runs/42213543088) passed the fixture integrity regression suite and actual branch validator.
+- Restoring official tests **does not** imply that learner-written Stock Exchange Sim scheduler or checker executables were run or passed.
+
+**Large Shop starter ZIP:** The official [`shop.zip`](https://assets.01-edu.org/shop/shop.zip) was downloaded as inert data on the GitHub-hosted runner with an isolated temporary disk file, **135 MiB maximum compressed size**, **900 MiB expanded-size limit** and **50,000-entry cap**, with no extraction or execution. [Inspection run 42213769953](https://github.com/Vict1111-code/learning-platform/actions/runs/42213769953) passed all five ZIP-safety tests and produced:
+
+| Property | Verified result |
+| --- | --- |
+| Download size | **117,981,060 bytes** |
+| SHA-256 | `f538f6581a8922cf0c90523ca8b162edb6ad19c31c238c6b2f2d3b6b1e2e653b` |
+| ZIP directory and CRC | **Valid; complete CRC test passed** |
+| Archive entries | **38,168** |
+| Uncompressed bytes | **284,317,310** |
+| Unsafe paths, symlinks or encrypted entries | **None flagged** |
+| Rails application indicators | `Gemfile`, `config/routes.rb`, `products_helper.rb`, registrations controller — **present** |
+
+The earlier first Shop run skipped CRC due to a deliberate 30,000-entry cap; after safely increasing the cap to 50,000, ZIP CRC validation succeeded. The original framework archives for **Mister Quiz, Netfix and Shop have now all been downloaded, hashed and CRC checked**; their observed fingerprints are recorded in [ASSET-VERIFICATION.json](./ASSET-VERIFICATION.json). No app, binary, gem, dependency or SQL file was executed.
+
+### Updated acceptance status and remaining boundary
+
+- **Original text and fixture provenance:** Four official README/audit pairs and **13** official Stock Exchange Sim fixtures have source-hash integrity checks.
+- **External asset checks:** **30/30 public URLs reachable**, one intentionally excluded localhost development URL; three framework ZIPs pass static ZIP integrity checks; Mister Quiz SQL seed has a recorded SHA and UTF-8/SQL-marker validation.
+- **Runnable learner outcomes:** No actual learner projects have been built or tested. Source/asset verification cannot establish project functionality, security or successful grading.
+- **Remaining authoritative curriculum decision:** Verify official Galaxy node identities and unlock edges. The historical planning count **nine** is unproven versus the **four** verified main subjects; thirteen nested Stock Exchange Sim input/log fixtures must **not** be counted as independent exercises.
