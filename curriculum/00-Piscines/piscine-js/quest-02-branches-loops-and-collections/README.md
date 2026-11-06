@@ -25,27 +25,17 @@ Loops, indexing, slicing, string transforms, arrays and basic algorithmic data. 
 11. [`unbreakable`](./unbreakable/README.md) — implement the exercise, check constraints and test edge cases.
 12. [`reverser`](./reverser/README.md) — implement the exercise, check constraints and test edge cases.
 13. [`collections`](./collections/README.md) — implement the exercise, check constraints and test edge cases.
-0. [`js-nested-array-reverser`](./js-nested-array-reverser/README.md) — Reverse and flatten 2D string arrays
-0. [`js-bubble-sort-analyzer`](./js-bubble-sort-analyzer/README.md) — Sort with explicit comparisons, iterations and swaps
-0. [`js-insertion-sort-analyzer`](./js-insertion-sort-analyzer/README.md) — Compare insertion sort iteration and swap counts
-14. [`blood_types_s`](./blood_types_s/README.md) — implement the exercise, check constraints and test edge cases.
-15. [`molecules-cells`](./molecules-cells/README.md) — implement the exercise, check constraints and test edge cases.
-16. [`all`](./all/README.md) — implement the exercise, check constraints and test edge cases.
-17. [`quantifiers`](./quantifiers/README.md) — implement the exercise, check constraints and test edge cases.
-18. [`count-leap-years`](./count-leap-years/README.md) — implement the exercise, check constraints and test edge cases.
-19. [`dog-years`](./dog-years/README.md) — implement the exercise, check constraints and test edge cases.
+14. [`js-nested-array-reverser`](./js-nested-array-reverser/README.md) — Reverse and flatten 2D string arrays
+15. [`js-bubble-sort-analyzer`](./js-bubble-sort-analyzer/README.md) — Sort with explicit comparisons, iterations and swaps
+16. [`js-insertion-sort-analyzer`](./js-insertion-sort-analyzer/README.md) — Compare insertion sort iteration and swap counts
+17. [`blood_types_s`](./blood_types_s/README.md) — implement the exercise, check constraints and test edge cases.
+18. [`molecules-cells`](./molecules-cells/README.md) — implement the exercise, check constraints and test edge cases.
+19. [`all`](./all/README.md) — implement the exercise, check constraints and test edge cases.
+20. [`quantifiers`](./quantifiers/README.md) — implement the exercise, check constraints and test edge cases.
+21. [`count-leap-years`](./count-leap-years/README.md) — implement the exercise, check constraints and test edge cases.
+22. [`dog-years`](./dog-years/README.md) — implement the exercise, check constraints and test edge cases.
 
 ## Completion criteria
-
-- [ ] Complete all listed exercises in the order shown.
-- [ ] Explain the key concept and why the implementation meets its input/output contract.
-- [ ] Test boundary cases and review any available original assessment notes.
-
-## Learning resources
-
-- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
-- [JavaScript.info](https://javascript.info/)
-- [ECMAScript language specification](https://tc39.es/ecma262/)## Completion criteria
 
 - [ ] Complete all listed exercises in the order shown.
 - [ ] Explain the key concept and why the implementation meets its input/output contract.
