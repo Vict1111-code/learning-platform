@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 import zipfile
 
 BASE = Path(__file__).resolve().parents[1] / "curriculum" / "08-Full-Stack-Side-Branch"
@@ -68,6 +69,10 @@ def inventory() -> list[dict]:
 
 
 def probe(url: str, timeout: float) -> dict:
+    hostname = (urlsplit(url).hostname or "").lower()
+    if hostname in ("localhost", "127.0.0.1", "::1") or hostname.endswith(".localhost"):
+        return {"outcome": "local_development_only", "status": None,
+                "reason": "local service requires a user-configured development environment"}
     for method in ("HEAD", "GET"):
         try:
             request = Request(url, method=method, headers={
