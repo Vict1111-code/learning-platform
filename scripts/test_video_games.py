@@ -10,7 +10,7 @@ class VideoGamesTests(unittest.TestCase):
         base = Path(root)
         project = base / "widget-factory"
         (project / "audit").mkdir(parents=True)
-        (base / "INDEX.md").write_text("widget-factory", encoding="utf-8")
+        (base / "INDEX.md").write_text("`widget-factory`", encoding="utf-8")
         (base / "QUESTS.md").write_text("[Widget](./widget-factory/README.md)", encoding="utf-8")
         src = b"# Widget Factory"
         audit = b"# Audit"
