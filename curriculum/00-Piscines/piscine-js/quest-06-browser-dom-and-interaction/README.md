@@ -27,6 +27,10 @@ DOM creation, event dispatch, timing, animation and interactive UI. Be able to e
 13. [`physics`](./physics/README.md) — implement the exercise, check constraints and test edge cases.
 14. [`build-brick-and-break`](./build-brick-and-break/README.md) — implement the exercise, check constraints and test edge cases.
 
+## Alternate published original versions (optional source comparison)
+
+[Four official `-dom` source variants, complete with their HTML/JS fixtures](./alternate-official-versions/README.md) are preserved as **optional alternate versions** of existing tasks. They are not included in the 14 required Quest 06 exercise count or asserted as extra Galaxy unlocks.
+
 ## Completion criteria
 
 - [ ] Complete all listed exercises in the order shown.
