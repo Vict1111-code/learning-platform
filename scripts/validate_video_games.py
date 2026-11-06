@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TRACK = ROOT / "curriculum" / "10-Video-Games"
 MANIFEST = TRACK / "LOCAL-SNAPSHOT-MANIFEST.json"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
-LINK_RE = re.compile(r"""!?\[[^\]]*\]\(([^)]+)\)|(?:src|href)=['"]([^'"]+)['"]""")
+LINK_RE = re.compile(r'''!?\[[^\]]*\]\(([^)]+)\)|(?:src|href)=['"]([^'"]+)['"]''')
 
 
 def blob_sha(data):
