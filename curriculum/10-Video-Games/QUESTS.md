@@ -4,27 +4,29 @@
 >
 > The existing [INDEX.md](./INDEX.md) identifies **10 named project directories**, not an independently certified list of the historical planning estimate of **25**. Preserve all official statements, peer audits, assets and existing directories.
 
-## Quest 01 — Core Unreal Engine foundations
+## Quest 01 — Core gameplay and interface (Galaxy visual order)
 
-1. [Widget Factory](./widget-factory/README.md) — [audit](./widget-factory/audit/README.md): inputs, pause screen, menu widgets and graphics settings.
-2. [Army of One](./army-of-one/README.md) — [audit](./army-of-one/audit/README.md): third-person input, animation blueprints, aiming and upper/lower-body animation.
-3. [Firing Range](./firing-range/README.md) — [audit](./firing-range/audit/README.md): weapons, projectile physics, moving targets and HUD feedback.
+1. [Firing Range](./firing-range/README.md) — [audit](./firing-range/audit/README.md): weapons, projectile physics, moving targets and HUD feedback.
+2. [Widget Factory](./widget-factory/README.md) — [audit](./widget-factory/audit/README.md): inputs, pause screen, menu widgets and graphics settings.
+3. [Army of One](./army-of-one/README.md) — [audit](./army-of-one/audit/README.md): third-person input, animation blueprints, aiming and upper/lower-body animation.
 
-## Quest 02 — Physics and exploration
+## Quest 02 — Physics and enemy behavior
 
 4. [Vehicle Physics](./vehicle-physics/README.md) — [audit](./vehicle-physics/audit/README.md): car blueprint inheritance, possession, entering and exiting vehicles.
-5. [Mouse VR](./mouse-vr/README.md) — [audit](./mouse-vr/audit/README.md): scene capture, panoramic materials and mouse-only interaction.
+5. [Zombie AI](./zombie-ai/README.md) — [audit](./zombie-ai/audit/README.md): wave spawning and combat. **Confirmed statement dependency:** migrate the Widget Factory settings.
 
-## Quest 03 — AI and complete game loops
+## Quest 03 — Network sessions and immersive navigation
 
-6. [Zombie AI](./zombie-ai/README.md) — [audit](./zombie-ai/audit/README.md): wave spawning and combat. **Confirmed instruction dependency:** migrate settings from the earlier Widget Factory project.
-7. [The Pages](./the-pages/README.md) — [audit](./the-pages/audit/README.md): environmental navigation, pursuing enemy and collectibles.
-8. [Stealth Boom](./stealth-boom/README.md) — [audit](./stealth-boom/audit/README.md): stealth-oriented AI, animations and playable mission loop.
+6. [Nascar Online Alpha](./nascar-online-alpha/README.md) — [audit](./nascar-online-alpha/audit/README.md): extend the Epic Vehicle Game starter with online racing; Vehicle Physics is conceptual preparation, not a verified required input project.
+7. [Mouse VR](./mouse-vr/README.md) — [audit](./mouse-vr/audit/README.md): scene capture, panoramic materials and mouse-only interaction.
 
-## Quest 04 — Platforms and multiplayer
+## Quest 04 — Complete games and platforms
 
-9. [Jumpo](./jumpo/README.md) — [audit](./jumpo/audit/README.md): Paper2D side-scrolling, touch input and Android SDK packaging.
-10. [Nascar Online Alpha](./nascar-online-alpha/README.md) — [audit](./nascar-online-alpha/audit/README.md): extend the separately supplied Vehicle Game starter with online racing. **Vehicle Physics is editorial preparation, not proven to be a required input project.**
+8. [The Pages](./the-pages/README.md) — [audit](./the-pages/audit/README.md): environmental navigation, pursuing enemy and collectibles.
+9. [Stealth Boom](./stealth-boom/README.md) — [audit](./stealth-boom/audit/README.md): stealth AI, animations and playable mission loop.
+10. [Jumpo](./jumpo/README.md) — [audit](./jumpo/audit/README.md): Paper2D side-scrolling, touch input and Android SDK packaging.
+
+**Visual sequencing:** The project order above follows the visible Video Games branch nodes from the user-supplied Galaxy screenshot (top to bottom). It does **not** prove sequential unlock requirements or official hidden dependency rules.
 
 ## Evidence and quality gates
 
