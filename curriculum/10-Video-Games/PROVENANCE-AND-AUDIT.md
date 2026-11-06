@@ -7,7 +7,7 @@
 1. **Verified local repository:** 10/10 READMEs and 10/10 `audit/README.md` files were directly fetched from the working branch. Their Git blob SHA-1 identities are pinned in [LOCAL-SNAPSHOT-MANIFEST.json](./LOCAL-SNAPSHOT-MANIFEST.json). This proves the bytes in this repository, **not** their original author or upstream identity.
 2. **Unresolved first-party origin:** Direct attempts to locate `subjects/firing-range/README.md` in `01-edu/public@master` returned 404. Code searches of the public 01edu repo for several Unreal project names also returned no results. The corresponding `subjects/<project>/README.md` paths in the user's `01edu_public` copy did not resolve. No official source/audit byte-equivalence certification is made for any of these ten.
 3. **External instructional assets:** README references below have been inventoried; URLs are **not** authenticated by successful download/CRC or version/size checks. Treat these as pending external-resource gates.
-4. **Official Galaxy:** user-provided image shows the Video Games branch and named nodes. It does **not** establish machine-readable prerequisite conditions, precise branch IDs or a certified historical count of 25.
+4. **Official Galaxy:** user-provided image shows the Video Games branch and named nodes. The **ten named Video Games nodes are visible** in this screenshot, top to bottom: `firing-range`, `widget-factory`, `army-of-one`, `vehicle-physics`, `zombie-ai`, `nascar-online-alpha`, `mouse-vr`, `the-pages`, `stealth-boom`, `jumpo`. Their visual order is reflected in QUESTS.md and enforced by the offline validator. The image does **not** establish machine-readable unlock conditions, precise branch IDs or a certified historical count of 25.
 
 ## Source and assessment ledger
 
