@@ -282,7 +282,7 @@ Algorithms and data structures, maps, queues, graph dependencies, discrete-event
 
 ### Learning Resources
 
-- [Resource-constrained project scheduling](https://en.wikipedia.org/wiki/Resource-constrained_project_scheduling)
+- [Resource-constrained project scheduling](https://www.projectmanagement.ugent.be/research/project_scheduling/rcpsp/algorithms)
 - [Discrete-event simulation](https://en.wikipedia.org/wiki/Discrete-event_simulation)
 - [Python heapq concepts (language-neutral priority queues)](https://docs.python.org/3/library/heapq.html)
 - [Original peer audit](./audit/README.md)
