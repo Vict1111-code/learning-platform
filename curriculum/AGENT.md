@@ -779,3 +779,13 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 
 ### 2026-11-25 — Integration baseline reconciliation
 - User explicitly authorized integration into master. Preserve feature and master history via PR #1; previous branch restrictions apply to historical entries only. Recovered the master-only audit handoff above verbatim. This is a development baseline, not a completed curriculum release. Open source, Galaxy and asset verification items remain outstanding. Require current CI before merging.
+
+
+### 2026-11-25 — Post-integration documentation and continuation protocol
+- Verified GitHub comparison of master (ef833986e1140c3d2ace13900dd30ddc53caf504) against feat/piscine-progressive-quests: feature ahead 0, behind 1; no outstanding feature commits. This confirms ancestry, not completeness or current CI.
+- Last documented counts: 801 pinned upstream subject roots; 435 indexed Piscine exercises across eight Piscines; 31 recovered distinct exercises (13 Go, 13 Rust, 5 JS); four optional JS DOM alternatives; 420 derived unmatched-name candidates, not confirmed missing Galaxy tasks. Do not present historical counts as a fresh inventory.
+- Root README refreshed with learning entry points, provenance, status and maintenance workflow. Root AGENT.md provides a concise entry point to this canonical chronological handoff. Preserve this historical log verbatim.
+- Branch policy: start subsequent work from current master on a new feature branch, use pull requests, require actual successful current CI before merge. Historical instructions to work on the original feature branch are superseded.
+- Next: verify current baseline CI; recompute pinned official vs local complete non-truncated tree inventory; classify remaining names (unique, alias, variant, fixture, out of scope, unresolved); recover genuine omissions with original assets and hashes; update indexes, tests and this handoff. Keep editorial prerequisite ordering distinct from official Galaxy unlock edges.
+- Outstanding parallel gates: Shop ZIP only metadata-verified, authentic Stock Exchange Sim examples missing, Galaxy unlock metadata unavailable, Core War reference paths and Zappy ritual-rule contradiction unresolved. Do not invent official fixtures or claim unexecuted tests passed.
+- This documentation batch does not change curriculum subjects or validators, and does not establish a completed release.
