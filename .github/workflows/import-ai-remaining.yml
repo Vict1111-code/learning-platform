@@ -1,0 +1,81 @@
+name: Import remaining fourteen original AI subjects
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - '.github/workflows/import-ai-remaining.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/piscine-progressive-quests
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone official AI source including trailing-space directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth=1 \
+            https://github.com/01-edu/Branch-AI.git "$RUNNER_TEMP/official-ai"
+          git -C "$RUNNER_TEMP/official-ai" rev-parse HEAD
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])/"official-ai"/"subjects"/"ai"
+          actual = root/"classification-with-scikit-learn "
+          assert actual.is_dir(), f"Upstream trailing-space source directory missing: {list(root.iterdir())}"
+          print("Exact trailing-space source directory verified")
+          PY
+      - name: Import official statements, canonical audits, all supplied assets and individual guides
+        env:
+          SOURCE_ROOT: ${{ runner.temp }}/official-ai
+        run: |
+          python3 scripts/import_remaining_ai.py \
+            --source "$SOURCE_ROOT" \
+            --output curriculum/09-Artificial-Intelligence \
+            --manifest curriculum/09-Artificial-Intelligence/NEW-OFFICIAL-SUBJECTS.json
+      - name: Verify every restored original file against official Git object hashes
+        env:
+          SOURCE_ROOT: ${{ runner.temp }}/official-ai
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          src = Path(os.environ["SOURCE_ROOT"]) / "subjects/ai"
+          root = Path("curriculum/09-Artificial-Intelligence")
+          report = json.loads((root/"NEW-OFFICIAL-SUBJECTS.json").read_text())
+          def sha(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          for name, m in report["subjects"].items():
+              parent = root/name
+              official = src/m["upstream_directory"]
+              current = (parent/"README.md").read_bytes().split(b"\n---\n\n## Reconstruction learning guide",1)
+              assert len(current)==2 and current[0] == (official/"README.md").read_bytes(), name
+              assert sha(current[0])==m["official_upstream_readme"], name
+              assert (parent/"audit/README.md").read_bytes()==(official/"audit/README.md").read_bytes(), name
+              for rel, expected in m["assets"].items():
+                  assert sha((parent/rel).read_bytes()) == expected, (name, rel)
+                  assert (parent/rel).read_bytes()==(official/rel).read_bytes(), (name,rel)
+          print("14/14 original statements and audits, and all original asset bytes source-verified")
+          PY
+      - name: Commit verified imported AI trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- curriculum/09-Artificial-Intelligence
+          git commit -m "restore(ai): import fourteen official exercise trees, audits, assets and guides"
+          git push origin HEAD:feat/piscine-progressive-quests

@@ -199,3 +199,52 @@ This project will help you learn about :
   - [Goroutines](https://tour.golang.org/concurrency/1)
 - Mutexes
 - IP and [ports](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching and audit supplement only. The original 01edu instructions above and [canonical peer audit](./audit/README.md) remain unchanged. This guide is not a reference implementation or substitute assessment.
+
+### Prerequisites
+
+[Imperative Go](../../01-Imperative-Go/INDEX.md), TCP sockets, command-line processes, goroutines, channels/mutexes, buffered I/O and concurrency tests. This prepares for real-time multi-user applications later in the Full Stack track.
+
+### Skills, Tech Stack & Concepts
+
+- **Required language:** Go. Source-listed imports are limited to `io`, `log`, `os`, `fmt`, `net`, `sync`, `time`, `bufio`, `errors`, `strings` and `reflect`.
+- **Server contract:** TCP chat listener on port **8989** unless one valid port is provided; invalid argument count displays exactly `[USAGE]: ./TCPChat $port`.
+- **Clients:** Telnet/netcat compatible; each connection receives the original Linux-logo welcome prompt and must supply a nonempty name. A maximum of **10 simultaneous connections**.
+- **Chat semantics:** Timestamps and sender names, synchronized message fan-out, no broadcast of empty input, existing history replay on join, join/leave notices and graceful disconnect isolation.
+- **Concurrency:** Go goroutines plus channels or mutexes, avoiding races and blocking one slow connection from indefinitely stalling other clients.
+
+### Suggested implementation milestones
+
+1. Implement listener setup, default/explicit port handling, usage errors and one single-client TCP session.
+2. Implement welcome banner and name acquisition, refusing empty names and managing ten-client capacity correctly.
+3. Add synchronized user registry, timestamped message history and fan-out to clients; test join-history replay order.
+4. Implement join/leave announcements and cleanup on EOF or abrupt disconnect without stopping the server or remaining clients.
+5. Run three or more independent TCP clients and the [source peer audit](./audit/README.md) for message delivery, history, timestamps and package restrictions.
+6. Stress-test concurrent writers/readers and race conditions; keep optional nickname changes, multi-room chat, persistent logs and extra TUI libraries as bonuses.
+
+### Independent test matrix
+
+- [ ] Port **8989** is the default; a supplied port works; two arguments trigger the exact usage message.
+- [ ] Each client sees the Linux welcome logo and name prompt; empty names are rejected.
+- [ ] Two or three clients receive all correctly timestamped/name-tagged messages.
+- [ ] Clients joining late receive prior chat messages, then subsequent updates without gaps or unexpected duplicates.
+- [ ] Empty messages are not broadcast. A departed client triggers a leave notice and does not disconnect survivors.
+- [ ] The server enforces the maximum ten connections and remains stable with simultaneous messages and dropped clients.
+- [ ] Goroutines and channels or mutexes are used; every import follows the source-listed allowed package set.
+- [ ] Bonus features are reported separately from mandatory chat behavior.
+
+### Source and dependency caveats
+
+The source introduction describes generic NetCat's TCP/UDP capabilities, but the **assigned chat server is TCP**, not a requirement to implement UDP. The project is implemented in Go even though it sits between the Imperative and Algorithm rings. Historical source link to Good Practices is preserved; the reconstructed counterpart is [Imperative Go Good Practices](../../01-Imperative-Go/good-practices/README.md). The example transcript's terminal prompts are illustrative; the audit assesses the actual network behavior.
+
+### Learning Resources
+
+- [Go net package](https://pkg.go.dev/net)
+- [Go sync package](https://pkg.go.dev/sync)
+- [Go concurrency patterns](https://go.dev/blog/pipelines)
+- [Original peer audit](./audit/README.md)

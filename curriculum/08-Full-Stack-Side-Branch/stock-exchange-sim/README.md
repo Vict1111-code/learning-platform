@@ -239,3 +239,50 @@ Error detected
 at 10:build_product stock insufficient
 $
 ```
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning supplement only. The original official 01edu statement above and [canonical peer audit](./audit/README.md) remain untouched; this guide is not an implementation or substitute grading contract.
+
+### Prerequisites
+
+Algorithms and data structures, maps, queues, graph dependencies, discrete-event simulations and resource-constrained scheduling. Any **compiled language** is permitted, not just Go.
+
+### Skills, Tech Stack & Concepts
+
+- **Two programs:** A scheduling/optimization executable reads a process configuration and a maximum *real waiting time*; a second independent checker validates the generated `cycle:process_name` log and reports bad or insufficient resources.
+- **Model:** Initial quantities of stocks; named processes with input resources, outputs and duration; one `optimize:(...)` directive for elapsed time and/or output stock.
+- **Algorithms:** Event-driven simulation, concurrent process start when stocks allow, reservation of scarce input materials, completion events, dependency scheduling, termination for finite workloads and bounded best-effort behavior for self-sustaining cycles.
+- **Deliverables:** At least **two original process configurations**: one finite/resource-exhausting and one self-sustaining; logs usable by the checker.
+
+### Suggested implementation milestones
+
+1. Write a strict parser for comments, stocks, `name:(inputs):(outputs):duration` processes and the optimize directive. Reject missing names, invalid formats and missing process blocks.
+2. Model stock reservations and in-flight process completions. Do not allow two simultaneous starts to spend the same limited units.
+3. Implement a bounded-time scheduling algorithm and produce parseable `cycle:process_name` logs, current stocks and the final cycle. Repeated runs need not generate identical optimal schedules.
+4. Build a checker that replays each start, rejects unknown processes/negative available stocks and reports the offending cycle/process with final state.
+5. Supply a finite original example and a cyclic original example with a defensible cutoff; test that the latter runs multiple cycles without falsely claiming an infinite optimized solution.
+6. Compare outputs to the [canonical audit](./audit/README.md): simple/build/seller/fertilizer cases, error1/2/3 parser errors, and build/seller/checkererror logs. Use the recovered [original official example files](./examples/simple/simple) and all six example directories; confirm each file's hash against [the source manifest](../SOURCE-MANIFEST.json).
+
+### Independent test matrix
+
+- [ ] Exactly two executable programs, a scheduler and checker, run from valid command arguments.
+- [ ] Two distinct user-authored process configurations exist, one finite and one cyclic; both follow the input grammar.
+- [ ] Initial stocks cannot go negative at a process start; parallel starts use correct resource accounting.
+- [ ] Schedules emit `cycle:process_name` lines and final cycle/stock information; checker replays correct logs and rejects oversubscribed logs.
+- [ ] Parse missing process names, absent processes and malformed optimize rules with specific errors.
+- [ ] A self-sustaining case can stop within the waiting-time budget and demonstrate repeated processing; a tighter budget produces fewer simulated cycles.
+- [ ] Verify all audit-referenced example files exist **before** claiming an executable test pass.
+
+### Source and dependency caveats
+
+**Original assessment files restored:** The original README and audit reference files under `examples/simple/`, `examples/build/`, `examples/seller/`, `examples/fertilizer/`, `examples/errors/` and `examples/checkererror/`. All **13 authentic original files** were recovered from `01-edu/public@master` and pinned to their exact Git blobs; see [the fixture recovery report](../MISSING-EXAMPLES.md). Their presence enables the original fixture-based checks, but **does not mean a student solution or the checker has been executed**. The second argument is a *wall-clock waiting-time budget*, not a simulated cycle limit; the audit includes fractional seconds `0.0003`.
+
+### Learning Resources
+
+- [Resource-constrained project scheduling](https://www.projectmanagement.ugent.be/research/project_scheduling/rcpsp/algorithms)
+- [Discrete-event simulation](https://en.wikipedia.org/wiki/Discrete-event_simulation)
+- [Python heapq concepts (language-neutral priority queues)](https://docs.python.org/3/library/heapq.html)
+- [Original peer audit](./audit/README.md)

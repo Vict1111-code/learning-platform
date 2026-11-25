@@ -93,3 +93,55 @@ This project will help you learn about:
   - JS Websockets
 - SQL language
   - Manipulation of databases
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning supplement only. The original 01edu specification above and its [peer audit](./audit/README.md) are preserved; this is not a project solution or a change to grading rules.
+
+### Prerequisites
+
+Complete the JavaScript Piscine (DOM, forms, events, asynchronous HTTP requests and client-side navigation), Go HTTP fundamentals, SQL/SQLite basics and authentication/session concepts. The original project explicitly builds on the earlier [Go Forum](../../01-Imperative-Go/forum/README.md); study its posts, comments, categories and persistence before extending it with real-time behavior.
+
+### Skills, Tech Stack & Concepts
+
+- **Required stack:** Go backend, SQLite storage, WebSockets, vanilla JavaScript frontend, HTML and CSS. The original requires **a single HTML file**, with navigation handled through JavaScript. React, Angular, Vue and comparable frontend frameworks/libraries are prohibited.
+- **Permitted Go dependencies:** Standard packages; Gorilla WebSocket; the listed SQLite, bcrypt and UUID packages. Check exact imports against the preserved original Allowed Packages section.
+- **System concepts:** Password hashing, authenticated sessions/cookies, user input validation, posts/categories/comments, Go goroutines/channels, WebSocket connection lifecycle, server-side authorization, online presence, chat history pagination, throttle/debounce and DOM state updates.
+- **Original UI/data contracts:** Registration includes nickname, age, gender, first name, last name, email and password. Login accepts **nickname OR email** with password; logout works on every in-app view. Posts have categories, with comments shown on opening a post. A permanently available chat sidebar shows user online/offline states and orders known conversations by most recent message; users with no messages follow alphabetical ordering.
+
+### Suggested implementation milestones
+
+1. Inspect [Go Forum](../../01-Imperative-Go/forum/README.md) and its [peer audit](../../01-Imperative-Go/forum/audit/README.md). Design a minimal schema for users, sessions, post categories, comments, conversation participants and chat messages.
+2. Implement registration with all required fields, validation, password hashing and login by nickname **or** email. Authenticate protected HTTP and WebSocket routes and support logout from any JavaScript-rendered view.
+3. Create the one-HTML-file vanilla JS navigation, post feed, category-aware post creation and comments displayed when a post is opened.
+4. Add a Go WebSocket hub/session model, authenticated private messages and the always-visible online/offline user list. Keep per-conversation message ordering deterministic and private to participants.
+5. Load the most recent **10** messages when opening a chat, then fetch **10 more** on upward scrolling with throttling/debouncing and stable pagination across new incoming messages. Show the sender's username and message date, and deliver incoming messages and notifications without a page refresh.
+6. Execute the [official peer audit](./audit/README.md) with two separate signed-in users/browsers. Record authentication, persistence, message ordering, pagination and disconnect/reconnect tests.
+
+### Independent test matrix
+
+- [ ] Anonymous users cannot access the forum. Valid registration requires all seven specified fields; invalid or unregistered accounts cannot log in.
+- [ ] Registered users authenticate with **either** nickname/password or email/password and can log out from any view; expired sessions deny WebSocket access.
+- [ ] Posts and category assignments persist; comments are accessible by opening the corresponding post.
+- [ ] Two browser sessions using different users see live presence and private messages with **sender name and date**, without refreshing; third-party users cannot read another pair's conversation.
+- [ ] Online/offline sidebar remains visible. Recent conversation activity controls ordering; previously unmessaged users use alphabetical order.
+- [ ] Opening a chat displays the last **10** messages; upward scroll loads **exactly 10 more** per request without duplicate items or repeated request bursts. Test histories of 0, 1, 10, 11, 20, 21 and more messages.
+- [ ] Check allowed Go packages and no client-side frameworks, and verify the app runs from one HTML file while using JavaScript view transitions.
+
+### Source and dependency caveats
+
+The historical statement's `../forum/README.md#Communication` relative link no longer resolves after the reconstructed tracks were separated. The actual prerequisite exists at [Imperative Go / Forum](../../01-Imperative-Go/forum/README.md); preserve the original link text above and use this editorial cross-track link for navigation.
+
+The original introductory line jokes about live video/screen sharing and explicitly retracts both; these are **not required features**. User profiles and image attachments are bonuses in the peer audit, not mandatory. The **Typing in Progress** extension is separate and should follow successful real-time messaging.
+
+### Learning Resources
+
+- [MDN WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+- [Go net/http](https://pkg.go.dev/net/http)
+- [Gorilla WebSocket documentation](https://pkg.go.dev/github.com/gorilla/websocket)
+- [SQLite documentation](https://www.sqlite.org/docs.html)
+- [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [MDN throttle/debounce overview](https://developer.mozilla.org/en-US/docs/Glossary/Debounce)
+- [Original peer audit](./audit/README.md)

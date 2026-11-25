@@ -135,3 +135,51 @@ This project will help you learn about:
 - Terminal UI
 - Memory management
 - Pipes and child processes
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching and audit supplement only. The original 01edu instructions above and [canonical peer audit](./audit/README.md) remain unchanged. This guide is not a reference implementation or substitute assessment.
+
+### Prerequisites
+
+Basic imperative algorithms, file I/O, branching and loops; introductory **C** (functions, structs, arrays, pointers, memory allocation and input validation); Makefile-based compilation. This is a cross-language systems project, not a Go-only exercise.
+
+### Skills, Tech Stack & Concepts
+
+- **Required language:** **C**. Start from the supplied [ATM starter archive](https://assets.01-edu.org/atm-system/atm-system.zip), which includes `src/auth.c`, `src/system.c`, `src/main.c`, `src/header.h`, `Makefile`, `data/users.txt` and `data/records.txt`.
+- **Required features:** Unique-name registration, updating an owned account's country/phone, viewing one owned account with type-specific interest, permitted deposits/withdrawals, deletion and transfer of ownership to an existing user.
+- **Bank-account rules:** Current accounts have no interest; savings 7%, fixed01 4%/1 year, fixed02 5%/2 years, fixed03 8%/3 years. Fixed accounts cannot accept transactions; withdrawals must not exceed available funds.
+- **Persistence:** Changes must appear in text files or an accepted alternative relational database, as the original audit explicitly supports both. Protect owner/account boundaries and handle invalid IDs.
+
+### Suggested implementation milestones
+
+1. Inspect the original starter code, compile it with its Makefile, diagram the account/user file format, and establish baseline tests for existing authentication and accounts.
+2. Implement unique username validation and durable registration; prevent malformed or duplicate records.
+3. Implement account lookup and type-specific interest calculation/formatting, taking the peer audit's dated examples as acceptance tests.
+4. Implement update-only country/phone, then deposits and withdrawals with minimum-balance and fixed-account restrictions.
+5. Add persistent account deletion and ownership transfer; verify both source and recipient account lists, including unauthorized account access.
+6. Execute the [canonical audit](./audit/README.md) end to end, testing persistence by restarting the application. Optional two-terminal transfer notifications, password encryption, TUI and SQLite migrations are **bonus**, not substitutes for required features.
+
+### Independent test matrix
+
+- [ ] New user appears in persistent storage; duplicate names fail; existing login remains functional.
+- [ ] A nonowned or nonexistent account cannot be updated; only country/phone updates persist.
+- [ ] The audit's examples show monthly savings interest and annual fixed-account interest correctly, with dates and two-decimal monetary formatting.
+- [ ] Current accounts show the required no-interest message; fixed01/02/03 reject deposits and withdrawals.
+- [ ] Withdrawals cannot exceed balance; valid deposits/withdrawals persist after restart.
+- [ ] Delete existing owned accounts; reject nonexistent deletions; transfer ownership to another existing user and update both users' views.
+- [ ] The executable builds from the supplied C starter project; baseline `users.txt`/`records.txt` are not corrupted by failed operations.
+
+### Source and dependency caveats
+
+The original source refers to account type **`savings`**, while an audit example uses **`saving`**; test and document how the submitted implementation reconciles this conflict rather than silently altering upstream text. The original archive includes example plaintext passwords; never use its credentials for real financial applications. The assignment is an **educational mock ATM**, not production banking software; do not claim real financial-grade security. No request for real accounts or transactions is implied.
+
+### Learning Resources
+
+- [C language overview](https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html)
+- [GNU Make manual](https://www.gnu.org/software/make/manual/)
+- [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
+- [SQLite](https://www.sqlite.org/docs.html)
+- [Original peer audit](./audit/README.md)

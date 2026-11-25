@@ -1,0 +1,16 @@
+{
+  "source": "01-edu/public",
+  "source_revision": "cf255dd85e85da3dfd55aee4873c89b25c14b04c",
+  "quest": "quest-06-browser-dom-and-interaction",
+  "subjects": [
+    {
+      "slug": "first-words-dom",
+      "sha": "302341a6b953a53a14f189495fac16be3efd5913"
+    },
+    {
+      "slug": "action-reaction-dom",
+      "sha": "1dffd1e1e0b529fdba45da8ef2a6eddbd09ac52a"
+    }
+  ],
+  "source_tree_note": "Each official top-level subject directory contains only README.md; no audit or runner/assets at pinned source. Two named original exercises integrated independently, without asserting official Galaxy nodes."
+}

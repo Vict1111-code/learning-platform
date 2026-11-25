@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Avatar",
+    "genre": "Science Fiction",
+    "imdbRating": "7.9",
+    "poster": "https://placehold.co/300x450/png?text=Avatar",
+    "year": 2009,
+    "actors": [
+      "Sample cast"
+    ],
+    "description": "Demonstration record for the reconstructed Flutter exercise."
+  },
+  {
+    "title": "The Inventors",
+    "genre": "Drama",
+    "imdbRating": "8.6",
+    "poster": "https://placehold.co/300x450/png?text=The+Inventors",
+    "year": 2025,
+    "actors": [
+      "Alex Example",
+      "Morgan Example"
+    ],
+    "description": "Fictional sample movie for local UI development."
+  },
+  {
+    "title": "Nebula Run",
+    "genre": "Adventure",
+    "imdbRating": "8.1",
+    "poster": "https://placehold.co/300x450/png?text=Nebula+Run",
+    "year": 2024,
+    "actors": [
+      "Taylor Example",
+      "Jordan Example"
+    ],
+    "description": "Fictional sample movie for local UI development."
+  },
+  {
+    "title": "Clockwork Island",
+    "genre": "Animation",
+    "imdbRating": "7.3",
+    "poster": "https://placehold.co/300x450/png?text=Clockwork+Island",
+    "year": 2023,
+    "actors": [
+      "Casey Example"
+    ],
+    "description": "Fictional sample movie for local UI development."
+  }
+]

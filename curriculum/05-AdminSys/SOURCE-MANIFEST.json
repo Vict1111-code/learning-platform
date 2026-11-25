@@ -1,0 +1,37 @@
+{
+  "source_repository": "01-edu/public",
+  "source_ref": "master",
+  "verified_date": "2026-11-05",
+  "subjects": {
+    "linux": {
+      "readme": "c419b940ae6a055a09b65c5d7557b114eb842d28",
+      "audit": "174c79f9b8c184b1a3cb90838b3c0e31c3f08eac"
+    },
+    "login": {
+      "readme": "0c0fdf6ef8f7d199249695737e0be2bd0240c1b1",
+      "audit": "f4852ba1902910d9811b537d4fca9f2eeb6136d3"
+    },
+    "add-vm": {
+      "readme": "f699ac3a71a782d59cb0ca8ca2cc834050b158b5",
+      "audit": "3cd59ba5f67952d70cce8696b7aa5320e566ce23"
+    },
+    "connect": {
+      "readme": "3b27e093101b8247355ed6b665d46aa0be078e15",
+      "audit": "de5c3188dce966506ff24d2ca0424bd24917d044"
+    },
+    "remote": {
+      "readme": "0c66e75c960e0a43f47371395d3e22108c5501cd",
+      "audit": "2418260667336527fe96b8103a7c9d2d3fec0e73"
+    },
+    "scan": {
+      "readme": "28cc87292a45f7a50f4e399b2665e881c732174a",
+      "audit": "17df2c97cf30faeda91e4c8d769bce026be88ae2"
+    }
+  },
+  "assets": {
+    "linux/tux.png": "30b73cee7b23cc75f69943e966ae0a3882d933ef",
+    "login/tron.jpg": "0db8ea33b5f1da5c1441e8f99152f56b5bc45d1e",
+    "scan/scan1.png": "baff87f65cf83bc6fa1742482e508c729e9fbf53",
+    "scan/scan2.png": "6195dfd0946832a61be080d0d59a8b6172696f11"
+  }
+}

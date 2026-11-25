@@ -38,3 +38,35 @@ We encourage you to add any other additional features that you find relevant.
 
 - Real-time notifications
 - Users activity tracking
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and the [unaltered peer audit](./audit/README.md) remain authoritative. This guide records prerequisites, engineering implications and independent verification, not a reference implementation.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated level:** Intermediate product workflows (editorial).
+- **Tech stack:** Go and source-allowed packages, SQLite, HTML/CSS, HTTP, Git and tools explicitly required by this source extension.
+- **Prerequisites:** Stable Forum content CRUD, reactions, users/sessions and authorization checks.
+- **Core concepts:** Notifications on reactions/comments, per-user activity history, edit/remove ownership, referential integrity, consistency of post/comment relationships.
+
+### Suggested implementation milestones
+
+Store or derive a member activity stream from posts, reactions and comments; notify post authors of relevant events; implement updates and deletions with ownership checks; verify consistent visibility after changes.
+
+### Independent tests and audit cases
+
+Activity shows authored posts, liked/disliked posts and comments with parent context; authors receive each notification type; post/comment edits and deletion work; other users cannot mutate unrelated content; stale notifications are handled sensibly.
+
+### Requirement and security interpretation
+
+The audit checks that events appear for their correct user. Avoid generating notifications for the wrong author or exposing private activity between accounts.
+
+### Learning Resources
+
+- [SQLite triggers](https://www.sqlite.org/lang_createtrigger.html)
+- [Go database/sql](https://pkg.go.dev/database/sql)
+- [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [Original good-practices requirements](../../good-practices/README.md)

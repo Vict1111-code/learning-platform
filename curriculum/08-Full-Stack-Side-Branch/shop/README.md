@@ -103,3 +103,51 @@ As bonus for this project there are a couple things you could do:
 - You can find a way to remove items from the cart one by one.
 - You can implement your own display and design.
 - You can add a payment method.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning supplement only. The original official 01edu statement above and [canonical peer audit](./audit/README.md) remain untouched; this guide is not an implementation or substitute grading contract.
+
+### Prerequisites
+
+Ruby fundamentals, Rails controllers/models/views, relational persistence, associations, migrations, browser sessions and authentication/authorization. Work from the [supplied Rails starter](https://assets.01-edu.org/shop/shop.zip), not an unrelated e-commerce template.
+
+### Skills, Tech Stack & Concepts
+
+- **Original versions:** Ruby **3.0.0**, Rails **6.1.3** with Devise-based registration/account changes.
+- **Account flow:** Finish `registrations_controller` permitted attributes for sign-up and account changes, including `current_password` for account editing.
+- **Seller workflow:** Ads include title, model, description, price, brand, color/finish, condition and images; seller names are visible via `products_helper.rb`; only the original creator may edit or permanently delete an ad.
+- **Shopping cart:** A `Cart` model, `models/concerns/current_cart.rb`, per-user or guest session ownership, add/remove and Empty Cart, updated total/quantity, timed status flashes and anonymous-to-authenticated cart continuity.
+
+### Suggested implementation milestones
+
+1. Install pinned Ruby/Rails dependencies in an isolated environment, inspect the starter routes, models, helpers and controllers, migrate and seed without overwriting existing app functionality.
+2. Complete Devise `sign_up_params` and `account_update_params`; test signup, login and account editing.
+3. Implement product advertising with correct attributes, seller identification and server-side edit/delete authorization.
+4. Define Cart and cart-item associations, calculate monetary totals precisely, display cart-count badge, add/remove notifications and individual removals.
+5. Use `current_cart` for an anonymous cart and migrate its items on login without leaking them into another account's cart; implement confirmed Empty Cart redirecting home.
+6. Execute the [original peer audit](./audit/README.md) for two users, guest-to-login cart continuity, five-item counts, removal totals and ownership boundaries.
+
+### Independent test matrix
+
+- [ ] Signup and account edits permit only the specified Devise attributes.
+- [ ] Ads display the seller name and all required product fields; author can edit/delete, unrelated users cannot.
+- [ ] Cart badge shows one and then five after adding products, and four after one is removed; totals update correctly.
+- [ ] Adding/removing items produces the correct temporary messages; Empty Cart asks for confirmation and returns home.
+- [ ] A second authenticated user starts with a separate cart; guest items persist after login into the chosen user's cart.
+- [ ] Duplicated products from the same seller retain separate cart-item behavior when requested; distinguish source audit bonus from mandatory quantity rules.
+- [ ] Payment integration, categories/brands, inline add-to-cart and redesign remain optional bonuses.
+
+### Source and dependency caveats
+
+The original Rails version and dependency versions are historical and may require a compatible isolated Ruby runtime. The source mentions optional individual-item removal in its Bonus list even though the mandatory cart requirements already call for individual removal; implement the **mandatory** removal, and interpret the bonus as enhanced quantity handling. Never turn the bonus payment feature into a grading prerequisite.
+
+### Learning Resources
+
+- [Ruby on Rails guides](https://guides.rubyonrails.org/)
+- [Devise](https://github.com/heartcombo/devise)
+- [Rails Active Record associations](https://guides.rubyonrails.org/association_basics.html)
+- [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [Original peer audit](./audit/README.md)

@@ -1,0 +1,20 @@
+{
+  "source": "01-edu/public",
+  "revision": "cf255dd85e85da3dfd55aee4873c89b25c14b04c",
+  "quest": "quest-02-branches-loops-and-collections",
+  "subjects": [
+    {
+      "name": "js-nested-array-reverser",
+      "sha": "24ed0888817fdbb39da5bd0ccbea6563ab2442c3"
+    },
+    {
+      "name": "js-bubble-sort-analyzer",
+      "sha": "c6a2c934cdb60e5df87e6d4689ecd55b210c0e3d"
+    },
+    {
+      "name": "js-insertion-sort-analyzer",
+      "sha": "39986a54b9d5e3082ab9d75741cf78eddf1c0421"
+    }
+  ],
+  "source_directory_scope": "Each first-party pinned directory contains only README.md; no original audit or separate asset/runner."
+}

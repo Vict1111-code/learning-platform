@@ -65,3 +65,37 @@ $ for ((i = 0 ; i < 5 ; i++)); do echo $i; done
 $ exit
 student$
 ```
+
+---
+
+## Reconstruction learning guide
+
+> **Editorial supplement, not the original 01edu grading contract.** The historical source instructions above and the [original peer audit](./audit/README.md) are retained without changes.
+
+### Prerequisites
+
+A working base 0-shell command dispatcher, Rust collections, parser states, variables and control flow.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated difficulty:** Advanced parser/interpreter extension (editorial).
+- **Tech stack:** Rust/Cargo, Unix command-line, source-permitted OS facilities.
+- **Core concepts:** Reading script files, command sequencing, control-flow syntax, loops, functions, local/environment variables, interpolation, executable script behavior and interpreter states.
+
+### Suggested implementation milestones
+
+Define syntax the interpreter can recognize; support source-required interactive and file-driven constructs; create the `create-dir` script; verify that it asks for a name and distinguishes a new directory from an existing one.
+
+### Independent validation and audit considerations
+
+Run `create-dir` in normal terminal and within the student interpreter as audit specifies; repeat to verify `Directory exist`; run interactive `for` loop and function/variable examples; show invalid script syntax handling.
+
+**Assessment scope difference:** The scripting extension is much broader than the base shell. Its source examples use `bash create-dir.sh` and Bash-like constructs; determine exactly what the extension's audit expects rather than assuming the base no-external-binaries restriction alone fully specifies a scripting language.
+
+### Learning Resources
+
+- [Rust std::fs::read_to_string](https://doc.rust-lang.org/std/fs/fn.read_to_string.html)
+- [Rust enums and pattern matching](https://doc.rust-lang.org/book/ch06-00-enums.html)
+- [Rust std::io](https://doc.rust-lang.org/std/io/)
+- [Rust std::collections](https://doc.rust-lang.org/std/collections/)
+- [Original peer audit](./audit/README.md)

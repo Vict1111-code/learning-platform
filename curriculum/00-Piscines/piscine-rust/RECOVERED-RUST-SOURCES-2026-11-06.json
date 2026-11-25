@@ -1,0 +1,94 @@
+{
+  "source_repository": "01-edu/public",
+  "source_revision": "cf255dd85e85da3dfd55aee4873c89b25c14b04c",
+  "recovered": [
+    {
+      "slug": "is_anagram",
+      "readme_sha": "53375e686806a302056b44ad3ce4e607692e9815",
+      "runner_sha": null
+    },
+    {
+      "slug": "binary_search",
+      "readme_sha": "fb98d17f908971c29267907d3cbeade817f2cd25",
+      "runner_sha": null
+    },
+    {
+      "slug": "flat_tree",
+      "readme_sha": "b61ae6470eea02f6def16c671c498c880ba6728d",
+      "runner_sha": "12604a06244a639a4a687c90bed3e6e8892fdaba"
+    },
+    {
+      "slug": "insertion_sort",
+      "readme_sha": "d581fa3f56865976cde75beaccb3dc70f71f046b",
+      "runner_sha": "cdd55c7d06070344a407a9cf153e79dfa6dd2ee4",
+      "assets": [
+        {
+          "path": "Insertion-Sort-demo.png",
+          "sha": "a1b886391fe845cccdf0bbd3162854c88252fc8f"
+        }
+      ]
+    },
+    {
+      "slug": "reverse_it",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "4f4e203a29f4e33001b0daadec67b08b1f149a46",
+      "runner_sha": "75d0e6e26cec1a1f83593631a5dbc502ac90cb3b"
+    },
+    {
+      "slug": "matrix_multiplication",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "26e9487f7bff681f3f1afaec93837827f2256fcd",
+      "runner_sha": "373500e84710466ac066b63736bea29885cae5ad"
+    },
+    {
+      "slug": "matrix_display",
+      "quest": "quest-04-abstractions-generic-code-and-traits",
+      "readme_sha": "73944e52ad5567af8377d2eec9d4a25238981551",
+      "runner_sha": "cbc34ec577b544be3262be16241abd1808b80497"
+    },
+    {
+      "slug": "macro_map",
+      "quest": "quest-04-abstractions-generic-code-and-traits",
+      "readme_sha": "42fa581f6ee0eb93efbac3fca10513ecd8592d9d",
+      "runner_sha": null
+    },
+    {
+      "slug": "matrix_determinant",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "37b0a96f364d659616c87e2e4cbf5f64b4611070",
+      "runner_sha": "33ef98afc8eb5c91a75ba470d4ed237f0ab5348b",
+      "assets": [
+        {
+          "path": "determinant-of-a-3x3-matrix-formula-3.png",
+          "sha": "a513cdb8acbdd18bb0f448a652631fab1afe728e"
+        }
+      ]
+    },
+    {
+      "slug": "matrix_transposition_4by3",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "34a18bbdc01b2c0b901a0fe0c9a07a0c764e4b10",
+      "runner_sha": null
+    },
+    {
+      "slug": "slices_to_map",
+      "quest": "quest-03-collections-iteration-and-algorithms",
+      "readme_sha": "7f04ca10da43eba35fe1ee1018c0b232ac1068ed",
+      "runner_sha": null
+    },
+    {
+      "slug": "roman_numbers_iter",
+      "quest": "quest-04-abstractions-generic-code-and-traits",
+      "readme_sha": "4c9de39d328bc1ea991ef3e4c7df10ed68d15cf4",
+      "runner_sha": null,
+      "depends_on": "roman_numbers"
+    },
+    {
+      "slug": "step_iterator",
+      "quest": "quest-04-abstractions-generic-code-and-traits",
+      "readme_sha": "8da1adae485a1cf9fa2b57064aa6aa33a578c0a7",
+      "runner_sha": null
+    }
+  ],
+  "note": "13 original Rust subjects restored from pinned 01-edu/public, with source README hashes, original runners and binary assets. No public audit directories were observed for these added source trees; index paths are mapped per manifest. Original instructions preserved above marked editorial guide."
+}

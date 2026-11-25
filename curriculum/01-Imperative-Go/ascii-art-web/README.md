@@ -60,3 +60,34 @@ In the root project directory create a `README.MD` file with the following secti
 ### Usage
 
 - [Here's an example](http://patorjk.com/software/taag/#p=display&f=Graffiti&t=Type%20Something%20).
+
+---
+
+## Reconstruction learning guide
+
+> **Editorial supplement:** the original 01edu statement above and [original peer audit](./audit/README.md) remain intact. This section is not an implementation solution or a replacement for original evaluation criteria.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated level:** Intermediate Go web project (editorial).
+- **Tech stack:** Go, only source-permitted Go packages, HTML and CSS where applicable, shell and Docker when explicitly required.
+- **Prerequisites:** Complete `ascii-art` and banner loading; understand Go functions, file errors, HTTP request methods, HTML and forms.
+- **Core engineering concepts:** `net/http` routing, GET and POST semantics, form decoding, `html/template`, HTML escaping, reusable renderer services and HTTP status/error paths.
+
+### Implementation milestones
+
+Reuse the original banner renderer as a pure function; serve an HTML form on GET `/`; process text and banner on POST `/ascii-art`; render output without losing whitespace; return accurate status codes.
+
+### Independent validation and edge cases
+
+GET `/` returns HTML and usable controls; valid POST returns matching `standard`, `shadow` and `thinkertoy` renderings; malformed form returns 400; unavailable assets return 404 where specified; unexpected server errors return 500; unsupported methods are handled deliberately.
+
+Use the original audit for the final acceptance checklist. Validate all existing behavior after adding optional extensions; do not assume a bonus feature changes the base project's required HTTP contract.
+
+### Learning Resources
+
+- [Go net/http](https://pkg.go.dev/net/http)
+- [Go html/template](https://pkg.go.dev/html/template)
+- [Go httptest](https://pkg.go.dev/net/http/httptest)
+- [Go testing tutorial](https://go.dev/doc/tutorial/add-a-test)
+- [Official 01edu good practices](../good-practices/README.md)

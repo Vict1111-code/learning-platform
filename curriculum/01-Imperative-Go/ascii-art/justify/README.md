@@ -89,3 +89,29 @@ This project will help you learn about :
 - The Go file system(**fs**) API
 - Data manipulation
 - Terminal display
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and [audit](./audit/README.md) remain intact, with no replacement of assessment requirements.
+
+### Skills, Tech Stack & Concepts
+
+- **Difficulty:** Intermediate–Advanced (editorial).
+- **Tech stack:** Go, source-permitted packages, Git and terminal.
+- **Prerequisites:** Base renderer, ASCII glyph widths, runes, terminal size awareness and string spacing.
+- **Concepts:** Line width, terminal dimensions, spaces between glyphs, left/right/center/justify alignment and source-defined flags.
+
+### Implementation milestones and validation
+
+Measure unaligned rendered rows first; implement alignments independently; verify output remains within supported terminal widths.
+
+**Independent test cases:** All four align types, multiple words, spaces, narrow terminals within original tested limits and malformed flags. Compare against original examples and audit questions; avoid hardcoded example output.
+
+### Learning Resources
+
+- [Go strings](https://pkg.go.dev/strings)
+- [Go io](https://pkg.go.dev/io)
+- [Go fmt](https://pkg.go.dev/fmt)
+- [Official good practices](../../good-practices/README.md)

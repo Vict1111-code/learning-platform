@@ -1,0 +1,36 @@
+name: Audit Full Stack external learning resources
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - 'scripts/audit_full_stack_links.py'
+      - 'scripts/test_full_stack_validators.py'
+      - 'curriculum/03-Full-Stack-JS/**'
+      - '.github/workflows/audit-full-stack-resources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resource-audit:
+    name: Audit external resource URLs (informational)
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check live Full Stack learning resources
+        run: |
+          python3 scripts/audit_full_stack_links.py --check --timeout 5 --workers 12 --output full-stack-links.json
+      - name: Publish auditable URL results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-stack-url-audit
+          path: full-stack-links.json
+          if-no-files-found: warn
+          retention-days: 30

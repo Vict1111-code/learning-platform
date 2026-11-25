@@ -184,3 +184,29 @@ This project will help you learn about :
 
 - The Go file system(**fs**) API
 - Data manipulation
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and [audit](./audit/README.md) remain intact, with no replacement of assessment requirements.
+
+### Skills, Tech Stack & Concepts
+
+- **Difficulty:** Foundation capstone (editorial).
+- **Tech stack:** Go, source-permitted packages, Git and terminal.
+- **Prerequisites:** Go Piscine runes/strings, slices, reading plain files, loops, CLI arguments and errors.
+- **Concepts:** Parse banner glyph records, map printable ASCII characters to eight-row renderings, handle literal newline input and preserve whitespace.
+
+### Implementation milestones and validation
+
+Verify three original banner files and their row separators; build glyph lookup and an eight-row renderer; test multiline output.
+
+**Independent test cases:** Empty text, literal newline, multiple lines, spaces, punctuation and source `cat -e` examples. Compare against original examples and audit questions; avoid hardcoded example output.
+
+### Learning Resources
+
+- [Go strings, bytes and runes](https://go.dev/blog/strings)
+- [Go os package](https://pkg.go.dev/os)
+- [Go bufio](https://pkg.go.dev/bufio)
+- [Official good practices](../good-practices/README.md)

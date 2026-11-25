@@ -87,3 +87,48 @@ This project will help you learn about:
 - Developer Tools
   - [Firefox](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_are_browser_developer_tools)
   - [Chrome](https://developers.google.com/web/tools/chrome-devtools)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: the original instructions and [peer audit](./audit/README.md) above are retained without changes. This is learning guidance, not a reference solution.
+
+### Prerequisites
+
+JavaScript DOM manipulation, keyboard events, CSS transforms and positioning, timing and game-state modeling, arrays/objects, browser developer tools and performance profiling.
+
+### Skills, Tech Stack & Concepts
+
+- **Required stack:** Plain JavaScript, HTML, DOM and CSS. The base game explicitly forbids **Canvas and frontend frameworks**.
+- **Core concepts:** `requestAnimationFrame`, time-step normalization, keydown/keyup pressed-state tracking, game loops, collision/state transitions, browser paints/compositing, score/lives/timer, pause/resume/restart and measurement of dropped frames.
+- **Target:** Original objective specifies at least **60 FPS**; the original audit informally asks whether measured FPS is around 50–60 or higher. Preserve this source-versus-audit nuance rather than weakening the project requirement.
+
+### Suggested implementation milestones
+
+1. Choose one of the original preapproved game genres; identify a minimal level, rules, scoring, timer and life-loss model.
+2. Build a small explicit game state, keyboard pressed-key map, animation loop and DOM/CSS renderer. Use elapsed time so motion remains consistent across display refresh rates.
+3. Add continuous held-key movement and immediate release stopping, scoring, countdown or elapsed time, lives, and pause/continue/restart.
+4. Optimize repeated layout/paint work; prefer transform/opacity where appropriate and minimize unnecessary layers. Preserve a reproducible performance measurement protocol.
+5. Run the [original peer audit](./audit/README.md), record FPS and dropped-frame traces, and verify the game remains usable without mouse input.
+
+### Independent test matrix
+
+- [ ] Single player; approved genre; DOM and vanilla JS only; no Canvas or framework.
+- [ ] Input repeats smoothly on key hold, stops on key release and does not require key-spamming.
+- [ ] Pause holds simulation state; continue resumes coherently; restart resets timer, lives and score.
+- [ ] Clock, score and lives visibly change with correct events; game handles win/loss and restart without duplicate animation loops.
+- [ ] Measure performance with browser DevTools on a clearly identified device/viewport; record frame times, paint and layer activity under normal play and pause. The objective is >=60 FPS without dropped frames; audit's 50–60 wording is a distinct historical assessment observation.
+
+### Source and dependency caveats
+
+The original relative link `../good-practices/README.md#game-performance` is invalid after track reconstruction; keep original wording intact and consult [official 01edu Good Practices](https://public.01-edu.org/subjects/good-practices/) for historical background. The original image `resources/59fps.jpeg` must remain part of the project assets. `different-maps`, `history` and `score-handling` are **separate optional sibling extensions** to this base; the latter's Go API is not a JavaScript-only task.
+
+### Learning Resources
+
+- [MDN requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
+- [MDN animation performance and frame rate](https://developer.mozilla.org/en-US/docs/Web/Performance/Animation_performance_and_frame_rate)
+- [MDN keyboard events](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent)
+- [MDN CSS transform](https://developer.mozilla.org/en-US/docs/Web/CSS/transform)
+- [Chrome performance tooling](https://developer.chrome.com/docs/devtools/performance/)
+- [Original peer audit](./audit/README.md)

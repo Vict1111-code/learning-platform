@@ -1,0 +1,54 @@
+{
+  "source_repository": "01-edu/public",
+  "source_ref": "master",
+  "verified_date": "2026-11-05",
+  "subjects": {
+    "make-your-game": {
+      "readme": "b8924947ac9c181e6dbded522882022dd8c65a8f",
+      "audit": "086de7233d94da9b50bd70a5bdd5c4a33ae7ba1f"
+    },
+    "make-your-game/different-maps": {
+      "readme": "34dca583e963e3e40d4bb6dbbfc5f8a806639881",
+      "audit": "33ba3682a9f8558b2c6c40c3dc57187f67eec70d"
+    },
+    "make-your-game/history": {
+      "readme": "3e363f39f894fbbef82af9c131cf6a78d067cb82",
+      "audit": "638da37d512ba6530522348a6e7509fbc69d126d"
+    },
+    "make-your-game/score-handling": {
+      "readme": "3b4d407d8ca7110194aab6fc297c1509ed6495b2",
+      "audit": "84c4936a0e115d82049672cfb7aec64463ad39a5"
+    },
+    "real-time-forum": {
+      "readme": "33b7aa448c1fe506b45d3b6175ababd4b93d6bdc",
+      "audit": "27828cc698d6f35e363803989e9eaa9cc5b14448"
+    },
+    "real-time-forum/typing-in-progress": {
+      "readme": "ae15e3dbb6895893e7f4cd5ce4660f9dadac2798",
+      "audit": "9c2565eee06e9164d3dbcc7319bac289f05d342c"
+    },
+    "graphql": {
+      "readme": "90350923f408391de9f692416063d6c9ba7bffa3",
+      "audit": "2f013bd2f76a946caa1143fd9b612b879613e9aa"
+    },
+    "social-network": {
+      "readme": "ac1678faec5517c8fc872202b4dc1bd7b0497a11",
+      "audit": "c54712ebb99dab6f62f7012b13e4a987d4bd8cfb"
+    },
+    "social-network/cross-platform-appimage": {
+      "readme": "bc7bffbb07782fe7f2f4cb11d434026fd9d4470f",
+      "audit": "1b2ea8f4ee4d651908071be8c8480d123b551ec9"
+    },
+    "mini-framework": {
+      "readme": "e32819932501cdb93dd178f230e575a98d819104",
+      "audit": "4d5c5c288bcc927c5b237235b89a4fd6fea42aca"
+    },
+    "bomberman-dom": {
+      "readme": "28b6f037d9cb7d51e3a7db67e5e36cb7548bedcb",
+      "audit": "f823573ee5f7fe2a234c2fd6aaab951a2fc1af95"
+    }
+  },
+  "assets": {
+    "make-your-game/resources/59fps.jpeg": "345606144d96b3aad18de0c5b6c99b4c526eaf1d"
+  }
+}

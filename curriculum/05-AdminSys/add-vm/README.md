@@ -67,3 +67,45 @@ If you forgot to do so and want to make a fresh start, you can always delete the
 Since all VMs are based on this one, check that it is working properly by starting and stopping it gracefully.
 
 The username is `root` and the password is a single space.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: the original 01edu instructions above and [canonical peer audit](./audit/README.md) remain unchanged. This guide provides safe learning/testing context, not an official solution or replacement grading criteria.
+
+### Prerequisites
+
+[Linux](../linux/README.md) installation experience, basic hypervisor navigation, host and guest CPU architecture and enough disk space for a provided VM image.
+
+### Skills, Tech Stack & Concepts
+
+- **Hypervisors:** VirtualBox on x86-64; UTM on Apple Silicon as specified. Importing a prebuilt guest image and preserving its supplied state.
+- **Snapshots:** Creating a safe rollback point before making changes; distinction between snapshots and independent backups.
+- **Original deliverable:** Imported VM named `01_add-vm`, successful boot and graceful shutdown, with a snapshot demonstrated to an auditor.
+
+### Suggested implementation milestones
+
+1. Confirm architecture and fetch the corresponding official VirtualBox `.tar.gz` or UTM `.utm.zip` archive; inspect archive size and expected extracted filenames.
+2. Import `01_add-vm` through the appropriate hypervisor, ensuring the host filesystem paths match the source instructions.
+3. Before experimenting with guest settings, create and name a snapshot and verify that the snapshot appears in the hypervisor interface.
+4. Start the imported VM, log into the isolated training guest using its source-provided credentials and shut it down gracefully.
+5. Reproduce the [original audit](./audit/README.md) with a clean guest boot and visible snapshot.
+
+### Independent test matrix
+
+- [ ] Correct architecture-specific archive imported; guest is listed as exactly `01_add-vm`.
+- [ ] A snapshot exists before modifications and can be identified in the hypervisor.
+- [ ] VM boots, accepts its training account and shuts down without forced power-off.
+- [ ] Snapshot and VM operations do not alter any production machine.
+
+### Source and dependency caveats
+
+The source ships a **root account whose password is a single space**. This is a historical training credential; run such guests only on an isolated lab network, never bridged directly to sensitive LANs or exposed to the Internet as remotely accessible servers. The UTM archive **display name** differs from its linked filename (`01_add-vm.utm.zip` versus `01_add_vm.utm.zip`); verify the actual archive before import. A VM snapshot is not a complete substitute for an independent backup.
+
+### Learning Resources
+
+- [VirtualBox documentation](https://www.virtualbox.org/manual/)
+- [UTM documentation](https://docs.getutm.app/)
+- [Debian virtualization reference](https://wiki.debian.org/Virtualization)
+- [Original peer audit](./audit/README.md)

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "source_repository": "01-edu/public",
+  "source_commit": "cf255dd85e85da3dfd55aee4873c89b25c14b04c",
+  "explanation": "All root subject directories verified at pinned official subjects/ tree, each original README preserved as prefix before editorial divider; seven source main.go files restored; none of the ten official directories has audit/ at pinned source.",
+  "recovered": [
+    {
+      "slug": "alphacount",
+      "quest": "quest-03-runes-and-strings",
+      "official_statement_sha": "036477426d3a347223dd8373a8dce0b9e569ed55",
+      "official_main_go_sha": null,
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "checknumber",
+      "quest": "quest-03-runes-and-strings",
+      "official_statement_sha": "573cb6833a631b642cfa0be94aca587a668c87d3",
+      "official_main_go_sha": "237869637712297dd3974ae2e4b6784b05a5d210",
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "countalpha",
+      "quest": "quest-03-runes-and-strings",
+      "official_statement_sha": "84e6006071fd400c25e90888dd4a6f2c1f716bb2",
+      "official_main_go_sha": "c3681baace0ec5740307039a662c222594c7860c",
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "countcharacter",
+      "quest": "quest-03-runes-and-strings",
+      "official_statement_sha": "24f5c6c9d9039a7a5f7638122b9aca5df317c03d",
+      "official_main_go_sha": "020de9bb70d8eacf338bec0871e6d476503f16d1",
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "cameltosnakecase",
+      "quest": "quest-03-runes-and-strings",
+      "official_statement_sha": "a89d85d15172c3e3973b56eed04102ef359011f1",
+      "official_main_go_sha": "92b0c4eca16028783aacfcd805ae67b5c80df883",
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "addfront",
+      "quest": "quest-04-slices-and-higher-order-operations",
+      "official_statement_sha": "93bccde814fa0be7343e24ee733ca9ca9251d054",
+      "official_main_go_sha": null,
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "countnegative",
+      "quest": "quest-04-slices-and-higher-order-operations",
+      "official_statement_sha": "ceefe0d0e458ead7170e096d9541fb48492cf172",
+      "official_main_go_sha": null,
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "chunk",
+      "quest": "quest-04-slices-and-higher-order-operations",
+      "official_statement_sha": "7a05a106c13d454b1181bf6aa5591be38a318f84",
+      "official_main_go_sha": "0001718d87d5f3d0de586727db2bd19ec5c46fb4",
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "digitlen",
+      "quest": "quest-06-algorithms-and-problem-solving",
+      "official_statement_sha": "f8d3acaa1dfdef8ff2901838645f58ccd43149c9",
+      "official_main_go_sha": "0f4d88d2b9989c16e90759f0a8be1a5813ab501c",
+      "original_public_audit_dir_present": false
+    },
+    {
+      "slug": "canjump",
+      "quest": "quest-06-algorithms-and-problem-solving",
+      "official_statement_sha": "604d584acb738bfb938e5ac7f8c2079494e9357d",
+      "official_main_go_sha": "144f46f763732135b705e5b02a0b23a289bef4a4",
+      "original_public_audit_dir_present": false
+    }
+  ]
+}

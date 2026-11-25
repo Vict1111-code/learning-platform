@@ -1,0 +1,42 @@
+name: Restore verified original Stock Exchange Sim large fixture
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - '.github/workflows/restore-stock-exchange-fixture.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore-official-log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/piscine-progressive-quests
+          persist-credentials: true
+      - name: Copy original fertilizer log without executing it
+        shell: bash
+        run: |
+          set -euo pipefail
+          path="curriculum/08-Full-Stack-Side-Branch/stock-exchange-sim/examples/fertilizer/fertilizer.log"
+          mkdir -p "$(dirname "$path")"
+          curl --fail --location --retry 3 --max-time 90 \
+            --output "$path" \
+            'https://raw.githubusercontent.com/01-edu/public/master/subjects/stock-exchange-sim/examples/fertilizer/fertilizer.log'
+          test "$(wc -c < "$path")" -eq 2164755
+          test "$(git hash-object "$path")" = "825dd3ffa82bb3e91d3cd9e1517eedfdf68b71bc"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$path"
+          if ! git diff --cached --quiet; then
+            git commit -m "restore(full-stack-side): preserve official 2.16MB fertilizer audit log"
+            git push origin HEAD:feat/piscine-progressive-quests
+          fi
+      - name: Confirm restored fixture SHA and path
+        run: |
+          git hash-object curriculum/08-Full-Stack-Side-Branch/stock-exchange-sim/examples/fertilizer/fertilizer.log

@@ -1,0 +1,197 @@
+{
+  "upstream": "01-edu/Branch-AI",
+  "upstream_commit": "97c1d1b7030d2e7057d938d4e6ecc8e40fd764fa",
+  "prefix_boundary": "---\n\n## Reconstruction learning guide",
+  "subjects": {
+    "backtesting-on-the-sp500": {
+      "upstream_directory": "backtesting-on-the-sp500",
+      "local_directory": "backtesting-on-the-sp500",
+      "upstream_exact_match": true,
+      "local_original_readme": "dd7c13d0565e27bcef5aa85cdda6294ea35f823e",
+      "local_original_audit": "9b6b64c782520f00eb9946154fe453c67610ef17",
+      "official_upstream_readme": "dd7c13d0565e27bcef5aa85cdda6294ea35f823e",
+      "official_upstream_audit": "9b6b64c782520f00eb9946154fe453c67610ef17",
+      "assets": {
+        "data/fundamentals.csv": "cb72a73e7a184374c0342d9d87800a615bd65f17",
+        "data/sp500.csv": "6a17f3d697fdd7b7a62c544239a8417b6a3d6474",
+        "data/stock_prices.csv": "2407d17174f323e24d435836a22039748261a2bc",
+        "images/w1_weekend_plot_pnl.png": "61be6a93201aaab01d96bac1c9321226137820b1"
+      }
+    },
+    "classification-with-scikit-learn": {
+      "upstream_directory": "classification-with-scikit-learn ",
+      "local_directory": "classification-with-scikit-learn",
+      "upstream_exact_match": true,
+      "local_original_readme": "f8b5493bf531a1ce39f8d0ab26f89756841c7ffc",
+      "local_original_audit": "314a68a811ff924cd3f5a0f82565736fdb7c8e05",
+      "official_upstream_readme": "f8b5493bf531a1ce39f8d0ab26f89756841c7ffc",
+      "official_upstream_audit": "314a68a811ff924cd3f5a0f82565736fdb7c8e05",
+      "assets": {
+        "data/breast-cancer-wisconsin.data": "a50b76f8b7549a820a1cc68b710f7ff1e668808d",
+        "data/breast-cancer-wisconsin.names": "54b59a121c71dfa1e4e3c67ec7d0c8688d7251eb",
+        "w2_day2_ex2_q1.png": "374855241f815521d2a945d152e966ad9185ba18",
+        "w2_day2_ex3_q1.png": "3edb915eccf950c5ff81a52343779e431dcdeef1",
+        "w2_day2_ex3_q3.png": "a3c0ca6eff9026f8910ad9a896a04c634d1a1c29",
+        "w2_day2_ex3_q5.png": "7303c7ebe357aefbfe68ce4cc76aae4174f14456",
+        "w2_day2_ex3_q6.png": "63397e76bcbd66e58b2279815a5a1ae38fc823e9"
+      }
+    },
+    "forest-cover-type-prediction": {
+      "upstream_directory": "forest-cover-type-prediction",
+      "local_directory": "forest-cover-type-prediction",
+      "upstream_exact_match": true,
+      "local_original_readme": "e68997a2bc4100c54bd0841c1997d4830411cc24",
+      "local_original_audit": "b031648f1fba50b20259c0559288f59db4bf9fbd",
+      "official_upstream_readme": "e68997a2bc4100c54bd0841c1997d4830411cc24",
+      "official_upstream_audit": "b031648f1fba50b20259c0559288f59db4bf9fbd",
+      "assets": {
+        "images/w2_weekend_confusion_matrix.png": "f96b37e9acf0a9a746485a249a5094a2e23e80a4",
+        "images/w2_weekend_learning_curve.png": "e25120eb31ba54ec2025fa34d0e19bd0389f1dc3"
+      }
+    },
+    "keras-2": {
+      "upstream_directory": "keras-2",
+      "local_directory": "keras-2",
+      "upstream_exact_match": true,
+      "local_original_readme": "1fe11c675e049ead767a27af4df0e40dc8b9f53a",
+      "local_original_audit": "38fcedcd0c24ff47b8afeda968be6ed1401afc5c",
+      "official_upstream_readme": "1fe11c675e049ead767a27af4df0e40dc8b9f53a",
+      "official_upstream_audit": "38fcedcd0c24ff47b8afeda968be6ed1401afc5c",
+      "assets": {
+        "auto-mpg.csv": "ff10b92401533c324dc532c5317433bf908ceefc"
+      }
+    },
+    "keras": {
+      "upstream_directory": "keras",
+      "local_directory": "keras",
+      "upstream_exact_match": true,
+      "local_original_readme": "67e5acc090fd92887c9ed73671ab1b6afd455b47",
+      "local_original_audit": "ad983272882a2648ea7755d57c3f54f92151240b",
+      "official_upstream_readme": "67e5acc090fd92887c9ed73671ab1b6afd455b47",
+      "official_upstream_audit": "ad983272882a2648ea7755d57c3f54f92151240b",
+      "assets": {}
+    },
+    "linear-regression-with-scikit-learn": {
+      "upstream_directory": "linear-regression-with-scikit-learn",
+      "local_directory": "linear-regression-with-scikit-learn",
+      "upstream_exact_match": true,
+      "local_original_readme": "3ec890927f4f56d2f88ae30c0b53827d013d888f",
+      "local_original_audit": "b31b6366eb5bd6b5e0d5d704a9c8fdd7d943931d",
+      "official_upstream_readme": "3ec890927f4f56d2f88ae30c0b53827d013d888f",
+      "official_upstream_audit": "b31b6366eb5bd6b5e0d5d704a9c8fdd7d943931d",
+      "assets": {
+        "w2_day01_linear_regression_video.gif": "bb8b27a7dae6a9316e69ea6675ea20d42b956a4c",
+        "w2_day1_ex2_q1.png": "d0fb2099d21d4aba09fe86ee7366a2e1c59692b1",
+        "w2_day1_ex2_q3.png": "f14c1c81178448cc2dcc9d7332f0e368b5ec402b",
+        "w2_day1_ex5_q1.png": "9e18af5a54d30aa8d51500c240f67cf4e0239604",
+        "w2_day1_ex5_q5.png": "9ee308e1c51cde9efb46d2b8b5f40f88e34f8ecf",
+        "w2_day1_ex5_q6.png": "52e2984434bd650357720a996dfee827712f080e",
+        "w2_day1_ex5_q8.png": "8e3d40e065ba890dc9f85f8165ffe9b625365a13"
+      }
+    },
+    "machine-learning-pipeline": {
+      "upstream_directory": "machine-learning-pipeline",
+      "local_directory": "machine-learning-pipeline",
+      "upstream_exact_match": true,
+      "local_original_readme": "ed746f4f8081c6bdcc4263d105ce5263bf532e6b",
+      "local_original_audit": "5c9f3539b813c3e43ecc6f7d82e7301edf4a8146",
+      "official_upstream_readme": "ed746f4f8081c6bdcc4263d105ce5263bf532e6b",
+      "official_upstream_audit": "5c9f3539b813c3e43ecc6f7d82e7301edf4a8146",
+      "assets": {
+        "data/breast-cancer.csv": "0efb95a21c80360be71646b9e49e9e00f4b9d4cb",
+        "data/breast_cancer_readme.txt": "ce7417c57437821247e9c7bf1cf16a7145fb7918"
+      }
+    },
+    "model-selection-methodology": {
+      "upstream_directory": "model-selection-methodology",
+      "local_directory": "model-selection-methodology",
+      "upstream_exact_match": true,
+      "local_original_readme": "bfb72fb99211876255b4cbdfdc4f3a736f73a893",
+      "local_original_audit": "f4d92f60e0c8ea1a3187c5dc9d336b89ef780626",
+      "official_upstream_readme": "bfb72fb99211876255b4cbdfdc4f3a736f73a893",
+      "official_upstream_audit": "f4d92f60e0c8ea1a3187c5dc9d336b89ef780626",
+      "assets": {
+        "w2_day5_ex5_q1.png": "54e9f3cc3675ae883c3aee430edaf6d12548969d",
+        "w2_day5_ex5_q2.png": "133663c9beb75202e0b6e7fa9677bd03b19c68cf"
+      }
+    },
+    "natural-language-processing-with-spacy": {
+      "upstream_directory": "natural-language-processing-with-spacy",
+      "local_directory": "natural-language-processing-with-spacy",
+      "upstream_exact_match": true,
+      "local_original_readme": "087a1956ec81c505ea343ba43f854d9327951712",
+      "local_original_audit": "9f510dffa5ce9f7714e81af7501dfa10f16e31ab",
+      "official_upstream_readme": "087a1956ec81c505ea343ba43f854d9327951712",
+      "official_upstream_audit": "9f510dffa5ce9f7714e81af7501dfa10f16e31ab",
+      "assets": {
+        "resources/news_amazon.txt": "3465db9a0db02b5569c631494d23fa40e48e59bb",
+        "w3day05ex1_plot.png": "24610a0c069889d2ff690fe7f184329feaab33a9"
+      }
+    },
+    "natural-language-processing": {
+      "upstream_directory": "natural-language-processing",
+      "local_directory": "natural-language-processing",
+      "upstream_exact_match": true,
+      "local_original_readme": "6fffd684dfdeae6eb4bb6763fd3b1709bfef687e",
+      "local_original_audit": "2e3948e8d49f0bf0847e9fb222c9d0e3fe9e0b61",
+      "official_upstream_readme": "6fffd684dfdeae6eb4bb6763fd3b1709bfef687e",
+      "official_upstream_audit": "2e3948e8d49f0bf0847e9fb222c9d0e3fe9e0b61",
+      "assets": {}
+    },
+    "neural-networks": {
+      "upstream_directory": "neural-networks",
+      "local_directory": "neural-networks",
+      "upstream_exact_match": true,
+      "local_original_readme": "5430904e5e4856dfe39218cecca375b83604722c",
+      "local_original_audit": "45e08a097f6cffb1de77df46988a2587874558ae",
+      "official_upstream_readme": "5430904e5e4856dfe39218cecca375b83604722c",
+      "official_upstream_audit": "45e08a097f6cffb1de77df46988a2587874558ae",
+      "assets": {
+        "w3_day1_neural_network.png": "a16a35eec0439387b4e366cfa0c66f7f94d5696a",
+        "w3_day1_neuron.png": "11d7b374ed5efb753480fbdaa84bed113a79e2da"
+      }
+    },
+    "time-series-with-pandas": {
+      "upstream_directory": "time-series-with-pandas",
+      "local_directory": "time-series-with-pandas",
+      "upstream_exact_match": true,
+      "local_original_readme": "ff82cfe883f9eb069135236cde9789c6bd6c6d36",
+      "local_original_audit": "6304dad89bf90740f33bdccbfe23e45e82b74c1d",
+      "official_upstream_readme": "ff82cfe883f9eb069135236cde9789c6bd6c6d36",
+      "official_upstream_audit": "6304dad89bf90740f33bdccbfe23e45e82b74c1d",
+      "assets": {
+        "data/AAPL.csv": "270613f496215f05b05cdab7d0135581edd57d4e"
+      }
+    },
+    "train-and-evalute-machine-learning-models": {
+      "upstream_directory": "train-and-evalute-machine-learning-models",
+      "local_directory": "train-and-evalute-machine-learning-models",
+      "upstream_exact_match": true,
+      "local_original_readme": "7e3a90bf0c7cec585e67570a9a3509548e63dc90",
+      "local_original_audit": "618d5e222c50af7eccae9275e0a3f7ce3a40ece0",
+      "official_upstream_readme": "7e3a90bf0c7cec585e67570a9a3509548e63dc90",
+      "official_upstream_audit": "618d5e222c50af7eccae9275e0a3f7ce3a40ece0",
+      "assets": {
+        "w2_day4_ex4_q3.png": "1f79eb7b02fb1ba078daa874b762447c1c9f9cd1"
+      }
+    },
+    "visualizations": {
+      "upstream_directory": "visualizations",
+      "local_directory": "visualizations",
+      "upstream_exact_match": true,
+      "local_original_readme": "7ebeee830f60e469b4fb18d11e880087be78f370",
+      "local_original_audit": "b1d8ea0dbf7b26b265a367273e323978b9e348b2",
+      "official_upstream_readme": "7ebeee830f60e469b4fb18d11e880087be78f370",
+      "official_upstream_audit": "b1d8ea0dbf7b26b265a367273e323978b9e348b2",
+      "assets": {
+        "w1day03_ex1_plot1.png": "3f99cfda2d1740bc90c7ba34c186232843d9dfa2",
+        "w1day03_ex2_plot1.png": "aacc52814058c48a5f3ba4ff297bba7a94fed71c",
+        "w1day03_ex3_plot1.png": "b482eaed70deb70a7118a6f5ec154f5eadeb9442",
+        "w1day03_ex4_plot1.png": "f23c408ab27f74cb9586846d99a09b1afeef8827",
+        "w1day03_ex5_plot1.png": "d65d4fcf9d36aeaa0be9ea842e1383639ed77f8e",
+        "w1day03_ex6_plot1.png": "b10faf5baf0490c606b0f3e8ef36b2ec85e56992",
+        "w1day03_ex7_plot1.png": "7d871c056c97d8b1ae61ffd743ccefb48b4adb43"
+      }
+    }
+  }
+}

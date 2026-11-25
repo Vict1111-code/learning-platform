@@ -110,3 +110,51 @@ Once you have XAMPP and these three tools up and running, you can head over to [
 > [Here](https://assets.01-edu.org/mister-quiz/questions_and_answers.sql) is a sql file in which you can run in phpMyAdmin in order to have some data (questions and answers) for you to work with. You can also come up with your own questions and answers.
 
 When first trying to run the project you will notice that you can in fact run it and go to the web page, but you will not be able to do much more. This is where you come in and save the day (or week depending on how much time you will take to solve this project).
+
+---
+
+## Reconstruction learning guide
+
+> Editorial learning supplement only. The original official 01edu statement above and [canonical peer audit](./audit/README.md) remain untouched; this guide is not an implementation or substitute grading contract.
+
+### Prerequisites
+
+Fundamentals of HTTP, HTML forms, relational databases, session-based authentication and the PHP language. Familiarity with Laravel routing, Blade templates, Eloquent models, migrations and controllers is needed to finish the **provided application**, not replace it with a new stack.
+
+### Skills, Tech Stack & Concepts
+
+- **Original stack:** PHP and Laravel, with an existing [starter archive](https://assets.01-edu.org/mister-quiz/mister_quiz.zip); the source documents Laravel 8 installation and MySQL/XAMPP setup. An optional [question-and-answer SQL seed](https://assets.01-edu.org/mister-quiz/questions_and_answers.sql) supplies quiz data.
+- **Core workflow:** Register/login with password confirmation and errors; authenticated quiz access; persisted quiz questions after refresh or navigation; five required question categories; answer validation; results and score/XP recording.
+- **Profile/leaderboard:** Each user sees only their own profile, correct/total category counts and percentages, XP-dependent rank, and a top-ten leaderboard sorted by XP.
+- **Security:** Password hashing and session authentication, database-level uniqueness, server-side validation, authorization on private profiles and idempotent quiz submission.
+
+### Suggested implementation milestones
+
+1. Inspect the supplied Laravel version, database migrations, routes, controllers and Blade views; install dependencies in an isolated development environment and import seed questions.
+2. Build user registration/login, persistent authentication, navigation differences for guests and logged-in users, and protected private profiles.
+3. Persist a *specific quiz attempt* on the server so refresh or returning to Start Quiz reproduces the same unanswered questions; enforce at least one question in Art, History, Geography, Science and Sports.
+4. Require a complete set of answers before a single score submission. Calculate XP only for correct answers; update `correct/total` statistics for each category.
+5. Implement the profile's category percentages and rank boundaries; build leaderboard top ten ordered by XP, with total correct answers.
+6. Run the [original peer audit](./audit/README.md) with guests and two distinct users; retest refresh/attempt persistence and repeated-submit behavior.
+
+### Independent test matrix
+
+- [ ] Registration asks for username, email, password and confirmation; login by email/password handles incorrect credentials.
+- [ ] Guest homepage has Login, Leaderboard and Start Quiz; authenticated homepage shows Profile, Leaderboard, Start Quiz and Logout.
+- [ ] Unauthenticated Start Quiz redirects to login; all five question categories appear and unanswered quizzes cannot be submitted.
+- [ ] Refresh/restart preserves an ongoing attempt's questions; submitting shows overall and per-category correct/total results.
+- [ ] Correct answers increase XP exactly once; profile shows username, email, total XP, per-category figures and correct rank.
+- [ ] Rank boundaries at 1500, 5000 and 10000 XP are tested explicitly; no user can view another user's private profile.
+- [ ] Leaderboard includes up to ten players sorted by XP with usernames and correct-answer totals.
+
+### Source and dependency caveats
+
+The original rank descriptions overlap at **5000 XP** (`1500–5000` and `5000–10000`); specify a deterministic boundary and confirm it with an assessor rather than silently altering the source. Laravel installation links point to older major-version docs; dependency upgrades may break the provided starter. `localhost/phpmyadmin` is a development-only example, not a publicly reachable requirement.
+
+### Learning Resources
+
+- [Laravel documentation](https://laravel.com/docs)
+- [PHP manual](https://www.php.net/manual/en/)
+- [Laravel validation](https://laravel.com/docs/8.x/validation)
+- [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+- [Original peer audit](./audit/README.md)

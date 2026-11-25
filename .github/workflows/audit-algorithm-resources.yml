@@ -1,0 +1,36 @@
+name: Audit Algorithm learning resources
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - 'curriculum/04-Algorithm/**'
+      - 'scripts/audit_algorithm_resources.py'
+      - 'scripts/test_algorithm_resources.py'
+      - '.github/workflows/audit-algorithm-resources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resource-audit:
+    name: Verify Algorithm resources and inspect ZIP metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify online learning URLs and inspect official tester archive structure
+        run: |
+          python3 scripts/audit_algorithm_resources.py --check --inspect-testers --timeout 8 --workers 8 --max-zip-mb 40 --output algorithm-resource-audit.json
+      - name: Retain machine-readable URL and tester evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: algorithm-resource-audit
+          path: algorithm-resource-audit.json
+          retention-days: 30
+          if-no-files-found: warn

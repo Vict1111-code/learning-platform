@@ -1,0 +1,81 @@
+{
+  "verified_utc": "2026-11-06",
+  "source": "GitHub Actions hosted runner",
+  "run": "https://github.com/Vict1111-code/learning-platform/actions/runs/42213769953",
+  "validation": "Original starter URLs checked; ZIP downloads were bounded and only inspected as data (SHA-256, central directory, ZIP CRC, unsafe-path/symlink and entry-count checks). Mister Quiz and Netfix by 40 MiB in-memory audit; Shop by a separately bounded 135 MiB temporary disk stream and 900 MiB expanded-size/50k-entry cap. No extraction, build, database import or execution.",
+  "external_urls": {
+    "unique_total": 31,
+    "public_reachable": 30,
+    "local_development_only": 1,
+    "public_failures": 0
+  },
+  "assets": [
+    {
+      "project": "mister-quiz",
+      "url": "https://assets.01-edu.org/mister-quiz/mister_quiz.zip",
+      "outcome": "downloaded",
+      "bytes": 12240429,
+      "sha256": "7d97339008e620e329d0ba3a6fb49f950097279f33625aff329797fe22f68489",
+      "zip_valid": true,
+      "entries": 8172,
+      "uncompressed_bytes": 42552408,
+      "unsafe_paths_or_symlinks": [],
+      "example_files": [
+        "mister_quiz/README.md",
+        "mister_quiz/public/index.php",
+        "mister_quiz/app/Models/Question.php",
+        "mister_quiz/app/Models/Quiz.php"
+      ]
+    },
+    {
+      "project": "netfix",
+      "url": "https://assets.01-edu.org/netfix/netfix.zip",
+      "outcome": "downloaded",
+      "bytes": 66244,
+      "sha256": "34a45bf3eec9bc03ad320bff5f483426bb244a6adc45662077ae3f293fbf9e23",
+      "zip_valid": true,
+      "entries": 89,
+      "uncompressed_bytes": 76805,
+      "unsafe_paths_or_symlinks": [],
+      "example_files": [
+        "netfix/netfix/settings.py",
+        "netfix/services/forms.py",
+        "netfix/services/templates/services/single_service.html"
+      ]
+    },
+    {
+      "project": "shop",
+      "url": "https://assets.01-edu.org/shop/shop.zip",
+      "outcome": "downloaded",
+      "bytes": 117981060,
+      "sha256": "f538f6581a8922cf0c90523ca8b162edb6ad19c31c238c6b2f2d3b6b1e2e653b",
+      "zip_central_directory_valid": true,
+      "zip_crc_valid": true,
+      "entries": 38168,
+      "uncompressed_bytes": 284317310,
+      "unsafe_paths_or_symlinks": [],
+      "encrypted_entries": [],
+      "rails_app_files_present": {
+        "gemfile": true,
+        "config_routes": true,
+        "products_helper": true,
+        "registrations_controller": true
+      },
+      "run": "https://github.com/Vict1111-code/learning-platform/actions/runs/42213769953",
+      "no_extraction_or_execution": true
+    },
+    {
+      "project": "mister-quiz",
+      "url": "https://assets.01-edu.org/mister-quiz/questions_and_answers.sql",
+      "outcome": "downloaded_text_only",
+      "bytes": 10425,
+      "sha256": "c2fdb40f66d6b43bae07674edeb4776041b4cb9db7364bacd50066347c812440",
+      "utf8_valid": true,
+      "line_count": 303,
+      "contains_insert_into": true,
+      "contains_create_table": false,
+      "comment": "SQL has been inspected as inert text, not imported or executed; requires application schema/migrations."
+    }
+  ],
+  "limits": "Archive CRC and source-byte hashes do not establish runtime compatibility, safety of running bundled executables, signed upstream release integrity, or learner assessment success. HTTP status is time-sensitive."
+}

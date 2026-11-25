@@ -52,3 +52,36 @@ This project will help you learn about:
 
 - Moderation System
 - User access levels
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and the [unaltered peer audit](./audit/README.md) remain authoritative. This guide records prerequisites, engineering implications and independent verification, not a reference implementation.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated level:** Intermediate authorization and governance (editorial).
+- **Tech stack:** Go and source-allowed packages, SQLite, HTML/CSS, HTTP, Git and tools explicitly required by this source extension.
+- **Prerequisites:** Forum users/posts/comments, persisted sessions, authenticated permissions and basic database transactions.
+- **Core concepts:** Guest, user, moderator and administrator roles, privileged actions, moderator application/approval and demotion, content classification, reporting and auditable workflow.
+
+### Suggested implementation milestones
+
+Represent the four source-required roles in the data model; enforce permissions on the server; implement moderator request and administrator approval; allow permitted moderation/report actions and promotion/demotion.
+
+### Independent tests and audit cases
+
+Guests can only view; users can post, comment and react; admin receives moderator requests; approval grants moderator rights; moderator deletion/report reaches admin; admin can respond and revoke privileges; unauthorized direct HTTP requests fail.
+
+### Requirement and security interpretation
+
+The distinction between hiding/removing content and reporting illegal/obscene content is audit-specific. Record enough state to demonstrate admin review rather than equating 'reported' with 'deleted'.
+
+### Learning Resources
+
+- [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [OWASP Access Control](https://owasp.org/www-community/Access_Control)
+- [Go net/http](https://pkg.go.dev/net/http)
+- [SQLite transactions](https://www.sqlite.org/lang_transaction.html)
+- [Original good-practices requirements](../../good-practices/README.md)

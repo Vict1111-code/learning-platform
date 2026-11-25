@@ -34,3 +34,36 @@ This project will help you learn about:
 
 - Image manipulation
 - Image types
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement only: the original 01edu instructions above and the [unaltered peer audit](./audit/README.md) remain authoritative. This guide records prerequisites, engineering implications and independent verification, not a reference implementation.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated level:** Intermediate upload security (editorial).
+- **Tech stack:** Go and source-allowed packages, SQLite, HTML/CSS, HTTP, Git and tools explicitly required by this source extension.
+- **Prerequisites:** Working Forum posts and access control, HTTP multipart forms, filesystem I/O and file-serving routes.
+- **Core concepts:** Multipart uploads, JPEG/PNG/GIF validation, maximum 20 MB payloads, authorized attachment ownership, safe filenames/storage paths, serving images and post persistence.
+
+### Suggested implementation milestones
+
+Introduce image attachments without changing text-only posting; bound upload size before fully reading data; validate the content type; store and associate file metadata with a post; serve the image only through intended paths.
+
+### Independent tests and audit cases
+
+Create PNG, JPEG and GIF posts; reject oversize uploads with a visible message; revisit posts to verify image persistence; reject malformed content and unsafe filenames; check logged-out users cannot upload.
+
+### Requirement and security interpretation
+
+The 20 MB size and JPEG, PNG, GIF formats are required by the official extension, not merely suggestions. Detection by filename extension alone is insufficient as a security practice.
+
+### Learning Resources
+
+- [Go ParseMultipartForm](https://pkg.go.dev/net/http#Request.ParseMultipartForm)
+- [Go http.MaxBytesReader](https://pkg.go.dev/net/http#MaxBytesReader)
+- [Go DetectContentType](https://pkg.go.dev/net/http#DetectContentType)
+- [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
+- [Original good-practices requirements](../../good-practices/README.md)

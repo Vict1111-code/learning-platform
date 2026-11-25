@@ -1,0 +1,40 @@
+{
+  "verified_date_utc": "2026-11-05",
+  "verification_method": "GitHub Actions network-enabled runner; HTTP HEAD/GET plus bounded in-memory ZIP read, CRC test and path inspection; no extraction or execution",
+  "workflow_run": "https://github.com/Vict1111-code/learning-platform/actions/runs/41978090211",
+  "testers": [
+    {
+      "url": "https://assets.01-edu.org/stats-projects/stat-bin-dockerized.zip",
+      "sha256": "2b0c6191422a42b958afeb39188c0fd14c2242d3cde170d42798566d17768c90",
+      "downloaded_bytes": 2265728,
+      "zip_valid": true,
+      "entries": 7,
+      "uncompressed_bytes": 4357242,
+      "unsafe_paths_or_symlinks": [],
+      "relevant_files": [
+        "stat-bin/README.md",
+        "stat-bin/run.sh",
+        "stat-bin/bin/math-skills",
+        "stat-bin/bin/linear-stats"
+      ]
+    },
+    {
+      "url": "https://assets.01-edu.org/guess-it/guess-it-dockerized.zip",
+      "sha256": "fb4225bea8f1923e83149bd17f6fcd4eb6063081949d00f196d3389671aa85d0",
+      "downloaded_bytes": 9704358,
+      "zip_valid": true,
+      "entries": 75,
+      "uncompressed_bytes": 19529724,
+      "unsafe_paths_or_symlinks": [],
+      "relevant_files": [
+        "guess-it-dockerized/README.md",
+        "guess-it-dockerized/docker-compose.yml",
+        "guess-it-dockerized/data_sets/2/",
+        "guess-it-dockerized/data_sets/3/",
+        "guess-it-dockerized/data_sets/4/",
+        "guess-it-dockerized/data_sets/5/"
+      ]
+    }
+  ],
+  "limits": "SHA-256 is a snapshot of the downloaded archive, not an upstream signed release. ZIP validity does not establish binary safety, official dataset semantics or test-passing student solutions."
+}

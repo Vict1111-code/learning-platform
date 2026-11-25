@@ -235,3 +235,49 @@ python scraper_news.py
 
 - [Web Scraping](https://www.youtube.com/watch?v=XVv6mJpFOb0)
 - [Sentiment analysis](https://en.wikipedia.org/wiki/Sentiment_analysis)
+
+---
+
+## Reconstruction learning guide
+
+> This is a separate educational supplement. The *pre-existing local statement* above and its audit are byte-preserved. The original upstream `01-edu/Branch-AI` versions differ; see [track provenance](../PROVENANCE.md). This guide does not replace an official evaluator or prove model performance.
+
+### Prerequisites
+
+Python HTTP requests, HTML parsing, robots/site access policies, persistence, text preprocessing, supervised classification, basic word embeddings and descriptive statistics. Be comfortable with train/test splits before handling news topic classification.
+
+### Skills, Tech Stack & Concepts
+
+- **Data collection:** Gather **at least 300** recent news articles, storing unique ID, URL, date, headline and body in files or SQL while respecting source terms, robots rules, copyright and rate limits.
+- **NLP pipeline:** spaCy ORG entities from headline/body, five-topic classifier (Tech, Sport, Business, Entertainment, Politics) with **test accuracy above 95%**, pretrained sentiment predictions and environmental-incident similarity detection.
+- **Outputs:** Saved `topic_classifier.pkl`, reproducible training script and `learning_curves.png`; `enhanced_news.csv` or source-equivalent enriched records with topics, organizations, sentiment, scandal score and top-ten flag.
+- **Separation:** Scraper persists records; later independent NLP execution processes saved data. Optional multi-day source analytics are not mandatory.
+
+### Suggested implementation milestones
+
+1. Choose an authorized, stable news source and verify its scraping rules and licensing. Build bounded requests, retry/backoff and normalized ID-based deduplication.
+2. Collect and store at least 300 distinct articles with complete metadata and audit the date window, null rates and duplicates.
+3. Create deterministic text normalization and spaCy ORG extraction. Evaluate its entity accuracy on a small manually annotated sample.
+4. Train a topic classifier on the provided BBC train/test data (or document inability to locate the original files), generating held-out metrics and learning curves with no test contamination.
+5. Add pretrained sentiment model and environmental keyword-embedding similarity; report ambiguity and false-positive examples.
+6. Save enriched structured CSV, console traces and top ten ranked cases; compare filenames and acceptance conditions with [the local audit](./audit/README.md).
+
+### Independent test matrix
+
+- [ ] At least 300 recent distinct articles exist; ID/URL/time/headline/body are preserved.
+- [ ] Scraper is limited to permitted sites and bounded network requests; duplicate/article errors are accounted for.
+- [ ] Entity extraction records ORG names, and the topic classifier achieves the original >95% held-out criterion.
+- [ ] Topic model and learning curves can be regenerated from scripts.
+- [ ] Sentiment and scandal scoring yield a ranked top-ten list with manually inspected false positives.
+- [ ] Output uses consistent field names; original source has inconsistent `nlp_eneriched_news.py`/`nlp_enriched_news.py` and `enhancend_news.csv`/`enhanced_news.csv` spellings.
+
+### Source and dependency caveats
+
+The original references `bbc_news_train.csv` and `bbc_news_tests.csv`, which should be verified against upstream retained assets before declaring the exercise runnable. Detecting environmental incident *mentions* is not evidence that a named company caused an incident; label inferred associations carefully and avoid publishing unsupported allegations. Source-specific role-play describes tweet bag-of-words preprocessing while core assessment is news classification; both requirements are preserved rather than conflated. [PROVENANCE.md](../PROVENANCE.md) documents upstream text divergence.
+
+### Learning Resources
+
+- [spaCy named entities](https://spacy.io/usage/linguistic-features#named-entities)
+- [Scikit-learn text feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction)
+- [Scrapy documentation](https://docs.scrapy.org/en/latest/)
+- [Original local audit](./audit/README.md)

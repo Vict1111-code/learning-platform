@@ -1,0 +1,40 @@
+name: Restore original AI pandas large dataset
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - '.github/workflows/restore-ai-pandas-dataset.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore-dataset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/piscine-progressive-quests
+          persist-credentials: true
+      - name: Retrieve and SHA-check official e-commerce exercise fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          path="curriculum/09-Artificial-Intelligence/pandas/data/Ecommerce_purchases.txt"
+          mkdir -p "$(dirname "$path")"
+          curl --fail --location --retry 3 --max-time 120 --output "$path"             'https://raw.githubusercontent.com/01-edu/Branch-AI/master/subjects/ai/pandas/data/Ecommerce_purchases.txt'
+          test "$(wc -c < "$path")" -eq 2745852
+          test "$(git hash-object "$path")" = "15fa2909bf0e4f0b8760f2dc1b929a564d70f7e4"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$path"
+          if ! git diff --cached --quiet; then
+            git commit -m "restore(ai): preserve original 2.7MB pandas e-commerce dataset"
+            git push origin HEAD:feat/piscine-progressive-quests
+          fi
+      - name: Verify official asset hash
+        run: |
+          git hash-object curriculum/09-Artificial-Intelligence/pandas/data/Ecommerce_purchases.txt

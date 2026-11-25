@@ -1,0 +1,47 @@
+{
+  "source_repository": "01-edu/public",
+  "source_ref": "master",
+  "source_tree_sha": "cf255dd85e85da3dfd55aee4873c89b25c14b04c",
+  "verified_date": "2026-11-05",
+  "subjects": {
+    "0-shell": {
+      "readme": "d74c37aa99cd19ad78fed651e8a5d545a3905309",
+      "audit": "5b63338893ad908ac99e497751c37bba5694cc05"
+    },
+    "0-shell/scripting": {
+      "readme": "49c88808ae36954eedfedde699cc4a2446a94a6b",
+      "audit": "dfcc4f26daf90c26d744e073eb60a3ebec77ebc9"
+    },
+    "0-shell/job-control": {
+      "readme": "0f1f40bbc24079467dcfde7f3d35c31d7b12cf0d",
+      "audit": "cef148bb71b7ef85ce0ded6973cf8cf1aec0f369"
+    },
+    "localhost": {
+      "readme": "a2f05eefbdafc73ca07722b5e3d3db1badf1730b",
+      "audit": "c08a6cc3de0d4a340b5f803aa6a54a7b2a156425"
+    },
+    "filler": {
+      "readme": "450585581a208636785ce64213256dd02b0e19ac",
+      "audit": "1a0a57ce7c7338767f9977202c432ffb6c75aeee"
+    },
+    "smart-road": {
+      "readme": "1972d4f6cbb542d00604750e160360e0f8dfe952",
+      "audit": "d271a01d8e0b085f75e346d45cf422019751a4d4"
+    },
+    "rt": {
+      "readme": "7e8e75c9b937871c3c751b5d161a83323be4c960",
+      "audit": "5c661c50042bb7d04ac734115955b3a23fcdec0c"
+    },
+    "multiplayer-fps": {
+      "readme": "3a871b197e422ac049d722237907b414d54de582",
+      "audit": "c326cff31435df36150dd13f5d8f7c7ef76398cf"
+    }
+  },
+  "assets": {
+    "rt/raytrace.png": "891bdfe56a2586a7156ffd80f415d5de75a22b71"
+  },
+  "legacy_audits": {
+    "0-shell/scripting/audit.md": "dfcc4f26daf90c26d744e073eb60a3ebec77ebc9",
+    "0-shell/job-control/audit.md": "781b3766e9b800e5dc8ea70cf32f2d0d5a5846ac"
+  }
+}

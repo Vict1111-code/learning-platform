@@ -167,3 +167,46 @@ This project will help you learn about:
 - Linux filesystem
   - proc
   - sysfs
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+C++ fundamentals, Linux processes and `/proc`, basic makefiles, SDL2 and immediate-mode GUIs. This project explicitly **extends a provided C++ application**, rather than requesting an unrelated implementation.
+
+### Skills, Tech Stack & Concepts
+
+Use C++, [source-provided system-monitor starter ZIP](https://assets.01-edu.org/system-monitor/system-monitor.zip), Dear ImGui, SDL2 and host Linux virtual filesystem data. The required application has three monitoring areas: system (OS/user/host/task counts/CPU/fan/thermal charts), memory and process table (RAM/SWAP/disk, PID/state/CPU/memory/filter/multiselection), and network interfaces/status/traffic.
+
+### Suggested implementation milestones
+
+1. Download and inspect the provided starter as inert data; pin dependency versions and understand `main.cpp`, `system.cpp`, `mem.cpp`, `network.cpp` and `header.h`.
+2. Implement robust Linux `/proc` parsing for OS, user, hostname, task counts and CPU model; compare with `who`, `hostname`, `top` and `/proc/cpuinfo`.
+3. Add CPU/fan/thermal data adapters with absent-sensor fallback; implement graph start/stop, FPS and vertical-scale sliders.
+4. Implement RAM/SWAP/disk widgets, process table with filtering and multiple row selection; verify against `free -h` and available `/proc/PID` values.
+5. Read network interfaces and traffic counters, produce the required network view and update rates over a measured interval.
+6. Check accessibility, responsiveness, stale data, zero/negative deltas and parse errors; follow all [original peer-audit](./audit/README.md) comparisons.
+
+### Independent test matrix
+
+- [ ] System properties align with actual commands in the same container/host context.
+- [ ] CPU, fan and thermal charts have functioning pause/FPS/y-scale controls.
+- [ ] Missing `/proc/acpi/ibm/thermal` or fan sensors do not crash the app; explain host differences.
+- [ ] RAM/SWAP/disk and process statistics are sensible and update at configured intervals.
+- [ ] Process rows support filtering and multiple selection; network widgets show actual interfaces and counters.
+- [ ] No unbounded memory growth or GUI freezes after prolonged refresh.
+
+### Source and dependency caveats
+
+Original audit references a specific IBM thermal sensor path which is absent on many modern laptops and VMs. Distinguish unavailable hardware from broken code, without editing original acceptance text. SDL and OpenGL support depend on the machine. Preserve the three supplied demonstration GIFs as original assets. The required starter download is not itself a tested student implementation.
+
+### Learning Resources
+
+- [Dear ImGui](https://github.com/ocornut/imgui)
+- [Linux proc manual](https://man7.org/linux/man-pages/man5/proc.5.html)
+- [SDL2 documentation](https://wiki.libsdl.org/SDL2/FrontPage)
+- [Original audit](./audit/README.md)

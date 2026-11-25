@@ -1,0 +1,38 @@
+name: Audit Architecture Outer Branch links and C++ starter
+
+on:
+  push:
+    branches: [feat/piscine-progressive-quests]
+    paths:
+      - 'curriculum/07-Architecture-Outer-Branch/**'
+      - 'scripts/audit_architecture_outer_resources.py'
+      - 'scripts/test_architecture_outer_resources.py'
+      - '.github/workflows/audit-architecture-outer-resources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-resources:
+    name: Inspect System Monitor starter and check public links
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run resource inspector safety regressions
+        run: python3 -m unittest scripts.test_architecture_outer_resources -v
+      - name: Verify real public URLs and ZIP data without execution
+        run: |
+          python3 scripts/audit_architecture_outer_resources.py --check --inspect-starters --timeout 12 --workers 8 --max-zip-mb 45 --output architecture-outer-resource-audit.json
+      - name: Retain actual URL and archive evidence for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-outer-resource-audit
+          path: architecture-outer-resource-audit.json
+          retention-days: 30
+          if-no-files-found: warn

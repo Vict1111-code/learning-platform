@@ -44,3 +44,31 @@ This project will help you learn about:
 - Event creation and display
 - JSON files and format
 - Go routines
+
+---
+
+## Reconstruction learning guide
+
+> Editorial supplement: the original 01edu task above and its [peer audit](./audit/README.md) remain unchanged. This guide does not replace the official specification or assume a working external API.
+
+### Skills, Tech Stack & Concepts
+
+- **Estimated difficulty:** Intermediate query/filter design (editorial).
+- **Tech stack:** Go, source-permitted Go libraries, HTML/CSS and browser facilities as required; optional third-party map/geocoding service only where the original subject allows it.
+- **Prerequisites:** Base Groupie Tracker, structured date/artist fields, form submission and comparison operators.
+- **Core concepts:** Range and checkbox controls, creation-date and first-album periods, member counts, location membership, combining filter predicates and repeatable results.
+
+### Implementation milestones
+
+Normalize source dates/locations; implement distinct range and checkbox filters; combine multiple selected conditions consistently; keep input state after filtering.
+
+### Independent tests and audit considerations
+
+Recheck the source audit's creation-year, first-album, member-size and place scenarios; include inclusive boundaries, unset filters, reversed range and multiple selections. Compare the original `audit/README.md` requirements without copying its example output as a hard-coded answer.
+
+### Learning Resources
+
+- [Go time](https://pkg.go.dev/time)
+- [Go sort](https://pkg.go.dev/sort)
+- [MDN checkbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox)
+- [Original 01edu good practices](../../good-practices/README.md)
