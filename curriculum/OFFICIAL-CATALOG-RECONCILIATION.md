@@ -167,6 +167,21 @@ User decision: shell subjects to Go Quest 01; `git` to the Go Piscine. Recorded 
 - `subjects/cl` turned out to be an **older `cl-camp1` statement** (title `cl-camp1`; creation-date order and `/` in front instead of access-time order and `/` at the end). It is kept as a source variant in `piscine-go/source-variants/cl`, not as a new exercise.
 - Go Piscine: 134 quest exercises, all with guides. Only the 13 out-of-scope placeholders/overview remain absent from the official catalog.
 
+### Inventory re-run after all recovery batches (2026-11-25, `master` 509e472)
+
+[`OFFICIAL-SUBJECT-INVENTORY-2026-11-25.json`](./OFFICIAL-SUBJECT-INVENTORY-2026-11-25.json) regenerated against `learning-platform@master` `509e472` (same pinned official commit and tree; all official Markdown re-verified by blob SHA). This replaces the arithmetic residuals above with a measured result.
+
+| Status | Roots |
+| --- | ---: |
+| present-exact | 1,211 |
+| present-adapted | 9 |
+| name-collision | 0 |
+| absent | 13 |
+
+The 13 absent roots are the recorded out-of-scope stubs and overview pages (`cloning-vs-copying`, `firebase-demo`, `frozen-more-about-mutability`, `functions`, `if-methods`, `nested-loops`, `nested-loops-2`, `nested-loops-3`, `recursion`, `repeated`, `sys`, `unavailable`, `your-own`), all `unresolved`, none with an official audit.
+
+Script fix in this run: `git ls-tree` C-quotes non-ASCII paths, so `subjects/何` (present in Legacy Beginner Quest 05) was silently skipped and reported absent. The script now reads `ls-tree -z` output.
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.
