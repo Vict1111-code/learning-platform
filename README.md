@@ -1,8 +1,38 @@
-# 01 Edu galaxy: project instructions and audits
+# 01Edu Galaxy — reconstructed learning curriculum
 
-Source: `01edu_public` repo (subjects folder), organised by Galaxy categories. All curriculum categories reside under [`curriculum/`](./curriculum/); the Piscines have separate [ordered quest learning paths](./curriculum/00-Piscines/README.md). AI projects also carry the older copy from the `Branch-AI` repo where its text differs.
+A source-backed reconstruction of the 01Edu Galaxy into navigable, progressive learning paths. This independent learning repository preserves original subject contracts and public peer audits where available, while adding editorial prerequisites, skills, learning resources and quest sequencing.
 
-Each project folder holds `README.md` (instructions/requirements) and `audit/README.md` (audit questions). Sub-projects sit inside their parent folder.
+**Status (2026-11-25): development baseline integrated into master via PR #1; not a completed curriculum release.**
+
+## Start learning
+
+1. Explore the [eight Piscines](./curriculum/00-Piscines/README.md).
+2. Follow Go → Imperative, Rust → Architecture, or JavaScript → Full Stack using the numbered quest guides and corresponding project indexes below.
+3. Progress through supporting branches and specializations according to verified prerequisites; editorial sequencing is not official Galaxy unlock metadata.
+4. Read the original subject requirements, implement the exercise, and use its original audit where one is available.
+
+## Reconstruction status
+
+| Metric | Last documented value |
+|---|---:|
+| Official upstream subject directories (pinned snapshot) | 801 |
+| Indexed Piscine exercises | 435 |
+| Recovered original exercises (Go / Rust / JS) | 13 / 13 / 5 |
+| Optional JS DOM source variants | 4 |
+| Unmatched-name candidates (derived residual, not fresh diff) | 420 |
+
+The upstream snapshot is [01-edu/public at cf255dd8](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects). The 420 candidates are not confirmed missing exercises. Historical variants, aliases, fixtures and non-Galaxy content require classification. Counts above are inherited from the documented November 6 recovery batches, not a fresh tree inventory.
+
+## Maintainer workflow
+
+- Read the [agent handoff](./curriculum/AGENT.md), [catalog reconciliation](./curriculum/OFFICIAL-CATALOG-RECONCILIATION.md) and [pinned diff](./curriculum/OFFICIAL-SUBJECT-DIFF-REFRESH-2026-11-06.json).
+- Work on a fresh branch from master; preserve original README/audit/asset bytes and clearly separate editorial guidance.
+- Update indexes, source manifests, validators and the agent handoff in each batch. Verify actual CI results before merging via pull request.
+- Remaining gates: fresh tree reconciliation, source/audit semantic review, original assets and external links, authoritative Galaxy placement, and current CI.
+
+## Historical category inventory
+
+The following table is retained for provenance; project and file counts are not current independent exercise totals.
 
 | Category | Projects | Files |
 |---|---|---|
