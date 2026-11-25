@@ -154,3 +154,49 @@ Some useful resources:
 - [Cryptology Resources](https://0x00sec.org/c/cryptology/): Explore cryptographic techniques.
 - [Executable File Formats](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format): Learn about ELF, PE, and other formats.
 - [Netcat for Reverse Shells](https://en.wikipedia.org/wiki/Netcat): Understand reverse shells and their applications.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+Systems programming, Windows internals, and an isolated analysis VM. Builds on [`evasion`](../evasion/README.md) and [`obfuscator`](../obfuscator/README.md).
+
+### Skills, Tech Stack & Concepts
+
+**Binary obfuscation and polymorphism**, combined: an evasion program that encrypts/modifies binaries with stealth gates, and a polymorphic program that self-modifies while keeping function. The benign payload is a basic reverse shell for a controlled lab. The study goal is detection of these techniques.
+
+### Lab setup & safety
+
+Run only inside an isolated VM; the reverse shell connects only between hosts you own in that lab. No component is to be used anywhere real.
+
+### Suggested learning milestones
+
+1. Explain evasion gates (size inflation, delayed/conditional decryption) and polymorphism.
+2. Build the two programs in the lab and demonstrate the benign payload between owned hosts.
+3. Compare binaries before/after and describe what changed.
+4. Write the detection/mitigation section (EDR, sandboxing, egress monitoring).
+
+### Detection & mitigation (defender's view)
+
+Emphasise that behavioural detection and sandbox time-acceleration defeat these tricks; name the controls a defender deploys.
+
+### Independent checklist
+
+- [ ] All work in an isolated VM between owned hosts.
+- [ ] Both programs demonstrated; before/after documented.
+- [ ] Detection and mitigation are the report's focus.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Polymorphic code — Wikipedia](https://en.wikipedia.org/wiki/Polymorphic_code)
+- [MITRE ATT&CK — Defense Evasion](https://attack.mitre.org/tactics/TA0005/)
+- [Endpoint detection and response — Wikipedia](https://en.wikipedia.org/wiki/Endpoint_detection_and_response)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

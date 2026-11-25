@@ -79,3 +79,48 @@ Files that must be inside your repository:
 Don’t hesitate to double check the names of your folders and files to ensure they are correct!
 
 > ⚠️ These methods and tools are for educational purposes only, so that you have a better understanding of how to protect against similar vulnerabilities. You must ensure that you do not attempt any exploit-type activity without the explicit permission of the owner of the machine, system or application. Failure to obtain permission risks breaking the law.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+An interpreted language (Python recommended), image libraries, and basic familiarity with image file formats. This is the older, shorter statement of the image-forensics project; the fuller version is [`image-inspector`](../image-inspector/README.md).
+
+### Skills, Tech Stack & Concepts
+
+**Image forensics**: reading EXIF metadata (including geolocation), and detecting data hidden by **steganography** (here, a PGP key inside an image). Passive analysis — you only read the provided file.
+
+### Lab setup & safety
+
+Analyse only the bundled `image.jpeg`. No network or third-party systems are involved.
+
+### Suggested learning milestones
+
+1. Load the image and extract EXIF metadata; print the GPS latitude/longitude.
+2. Detect and extract the hidden PGP key block via the expected steganography method.
+3. Match the `-map`/`-steg` output format in the usage block.
+
+### Detection & mitigation (defender's view)
+
+Defensive angle: metadata leakage is a privacy risk — note how stripping EXIF before publishing images prevents location disclosure.
+
+### Independent checklist
+
+- [ ] `-map` prints the latitude/longitude the audit expects.
+- [ ] `-steg` prints the PGP key block in the shown format.
+- [ ] The README explains EXIF and steganography and the privacy lesson.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Exif — Wikipedia](https://en.wikipedia.org/wiki/Exif)
+- [Steganography — Wikipedia](https://en.wikipedia.org/wiki/Steganography)
+- [Pillow (Python imaging library) docs](https://pillow.readthedocs.io/en/stable/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

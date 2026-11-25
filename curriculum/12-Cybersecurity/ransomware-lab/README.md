@@ -101,3 +101,49 @@ Some useful resources:
 - [File Management Functions](https://docs.microsoft.com/en-us/windows/win32/fileio/file-management-functions): Understand file manipulation in Windows.
 - [VirusTotal](https://www.virustotal.com/): Check your ransomware against antivirus detections.
 - [Microsoft Security Basics](https://docs.microsoft.com/en-us/windows/security/): Learn about Windows security features.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+Cryptography basics, Windows file APIs, and a fully isolated Windows VM. Advanced; closely related to [`malware`](../malware/README.md).
+
+### Skills, Tech Stack & Concepts
+
+**Ransomware mechanics and recovery**: file encryption/decryption design, per-victim keying, and ransom-note behaviour — studied to build detection, backup and recovery capability.
+
+### Lab setup & safety
+
+Run **only** inside an isolated VM with disposable snapshots, no shared folders and no network bridge. Encrypt only dummy files you created there. Never run on a host or distribute any artefact.
+
+### Suggested learning milestones
+
+1. Describe ransomware operation and impact (e.g. WannaCry) at a high level.
+2. In the lab VM, encrypt dummy files and drop the specified note with a unique code.
+3. Build the matching decryptor and demonstrate reliable, per-code recovery.
+4. Write the defence section: immutable backups, least privilege, EDR, segmentation.
+
+### Detection & mitigation (defender's view)
+
+The deliverable's value is defensive: centre it on detection, 3-2-1 immutable backups and tested recovery. Discuss why robust backups beat paying.
+
+### Independent checklist
+
+- [ ] All work confined to an isolated VM on dummy data.
+- [ ] Decryption restores files from the generated code.
+- [ ] Report focuses on detection, backup and recovery.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Ransomware — Wikipedia](https://en.wikipedia.org/wiki/Ransomware)
+- [CISA #StopRansomware guide](https://www.cisa.gov/stopransomware)
+- [MITRE ATT&CK — Data Encrypted for Impact (T1486)](https://attack.mitre.org/techniques/T1486/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

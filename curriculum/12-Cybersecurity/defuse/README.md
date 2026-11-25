@@ -131,3 +131,49 @@ Some useful resources:
 - [Microsoft Malware Encyclopedia](https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Win32%2fFynloski): Detailed analysis of malware behaviors.
 - [Process Monitor](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon): A tool for real-time file system, registry, and process/thread activity monitoring.
 - [Registry Analysis Basics](https://docs.microsoft.com/en-us/windows/security/threat-protection/windows-security-baselines): Understanding the Windows registry.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+Windows process/registry model, a programming language for tooling, and an isolated Windows analysis VM. The live sample is **not stored here**. Similar to [`mal-track`](../mal-track/README.md).
+
+### Skills, Tech Stack & Concepts
+
+**Malware analysis and eradication as incident response**: dynamic analysis in a sandbox, identifying persistence and C2 behaviour, building a removal tool, and extracting indicators (attacker IP). You also practise clear stakeholder reporting (the role-play email).
+
+### Lab setup & safety
+
+The Fynloski sample is a **live virus** deliberately excluded from this repository (see `OFFICIAL-FILE-EXCEPTIONS.json`). Obtain it only from the official subject, only inside a disposable, network-isolated VM. Never store it in the repo or run it on a real host.
+
+### Suggested learning milestones
+
+1. Set up and snapshot an isolated Windows VM; describe your lab controls.
+2. Analyse the sample's behaviour (process, persistence, network callback) with monitoring tools.
+3. Build a tool that terminates the process, removes persistence, and deletes the artefact.
+4. Extract the attacker IP; write the mitigation report email and ethics section.
+
+### Detection & mitigation (defender's view)
+
+Map your work to the incident-response lifecycle (prepare, identify, contain, eradicate, recover, lessons-learned) and list the IOCs. Recommend preventive controls for similar threats.
+
+### Independent checklist
+
+- [ ] The sample was never committed and ran only in an isolated VM.
+- [ ] The tool kills the process, clears persistence, and removes the file.
+- [ ] The report email and ethical-hacking section are complete.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Microsoft — Win32/Fynloski description](https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Win32%2fFynloski)
+- [Sysinternals Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
+- [SANS incident handling process (overview)](https://www.sans.org/white-papers/incident-handlers-handbook/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

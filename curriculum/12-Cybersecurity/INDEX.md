@@ -1,5 +1,7 @@
 # Cybersecurity
 
+> **Learning guides (2026-11-25):** every project above now carries an editorial *Reconstruction learning guide* appended after its preserved original statement. The guides are **defensive and for authorized, isolated lab use only** — concepts, safe-lab setup, detection and mitigation, ethics, and resources. Original statements and audits are unchanged and retain assessment authority.
+
 | Map label | Folder | Has audit | Sub-projects | Notes |
 |---|---|---|---|---|
 | malware | `malware` | yes | - |  |

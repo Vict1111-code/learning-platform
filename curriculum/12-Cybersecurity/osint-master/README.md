@@ -180,3 +180,49 @@ Upon completing this project, you should submit the following:
 - Your documentation in the `README.md` file.
 - The Source code of your tool.
 - Any required files to run your tool.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+HTTP/REST, JSON, API keys and rate limits, and DNS basics (for subdomain concepts). An extension of [`passive`](../passive/README.md).
+
+### Skills, Tech Stack & Concepts
+
+**Advanced OSINT and attack-surface awareness**: passive reconnaissance across names, IPs, usernames and domains, plus understanding subdomain takeover risk. The defensive point is helping an organisation see and reduce its own exposure.
+
+### Lab setup & safety
+
+Query only public sources within their terms, and only about assets/identities you are authorised to assess (your own domains, fictional data). Do not profile real individuals.
+
+### Suggested learning milestones
+
+1. Handle the four input types and route each to the right lookups.
+2. For a domain, enumerate public DNS/subdomain data and explain subdomain takeover.
+3. Produce structured output and clear usage/ethics documentation.
+4. Write the stakeholder role-play: how to protect information against OSINT.
+
+### Detection & mitigation (defender's view)
+
+Frame deliverables around exposure reduction: dangling DNS cleanup, WHOIS privacy, credential hygiene, and monitoring for leaked data.
+
+### Independent checklist
+
+- [ ] Only authorised, public sources are used.
+- [ ] Subdomain-takeover risk is explained with mitigation.
+- [ ] README includes prerequisites, usage and ethical guidance.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Open-source intelligence — Wikipedia](https://en.wikipedia.org/wiki/Open-source_intelligence)
+- [Subdomain takeover (OWASP guidance)](https://owasp.org/www-community/attacks/Subdomain_takeover)
+- [OSINT tools topic on GitHub](https://github.com/topics/osint-tools)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

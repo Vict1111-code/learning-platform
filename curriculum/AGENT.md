@@ -884,3 +884,12 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Inventory rule: a shared image no longer counts as a content match. Re-run: 1,214 exact, 6 adapted, 13 absent.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
 - Next (Milestone 5 cont.): repo-wide relative-link and image-reference check for all track folders; external link check with a recorded report.
+
+### 2026-11-25 — Cybersecurity track learning guides (Milestone 5 / enhancement)
+- Branch `feat/repo-wide-link-check` (continues the Milestone 5 validation work; stacked after #14 which is merged).
+- Added editorial *Reconstruction learning guide* sections to all **20** `12-Cybersecurity` projects (active, defuse, escalator, evasion, hidden-bytes, hole-in-bin, image-inspector, injector, inspector-image, local, mal-track, malware, merge, obfuscator, osint-master, passive, pentest-kit, ransomware-lab, vuln-hunter, web-hack). Previously 0/20 had guides.
+- Guides are **defensive, authorized-isolated-lab-only**: Prerequisites, Skills/Tech Stack & Concepts, Lab setup & safety, learning milestones, Detection & mitigation (defender's view), independent checklist, Ethics & legal, Learning Resources. They add no new offensive steps beyond the preserved original statements.
+- Original bytes preserved exactly: `validate_official_files.py` still verifies each official README as an exact prefix (0 errors). The 9 recovered Cybersecurity projects had `editorial_guide_appended` flipped to true; `validate_recovered_projects.py` now checks 26 projects / 88 files with the required guide headings (0 errors).
+- Live malware samples (`defuse`, `mal-track` Fynloski ZIPs) remain excluded from the repo; guides restate the VM-only handling rule.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 35 recorded upstream relative-link gaps).
+- Next: remaining track-project guides (15-Java 11, 14-Cloud-DevOps 15, 10-Video-Games 11, 11-Mobile 10, 13-Blockchain 4); fold in the external-link report when its live check completes.

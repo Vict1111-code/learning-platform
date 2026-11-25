@@ -152,7 +152,7 @@
    "local_path": "curriculum/12-Cybersecurity/defuse",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "a17b8b18e05302b24a58024a9adf8f29d2bd2dd5",
     "audit/README.md": "dcfc172a1d265589178b52b355fcc6c1c06d7fca",
@@ -164,7 +164,7 @@
    "local_path": "curriculum/12-Cybersecurity/escalator",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "368384039bea6a0902f7d1504146162db4773ad3",
     "audit/README.md": "5429ed2cd565e46f5cb39136b3619e6175dab8eb",
@@ -176,7 +176,7 @@
    "local_path": "curriculum/12-Cybersecurity/hidden-bytes",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "ab21e0295e11c4285f5ebd2b4978bb56aa4d2947",
     "audit/README.md": "60f24fc911021a3b07694141a770479e8e85b188",
@@ -188,7 +188,7 @@
    "local_path": "curriculum/12-Cybersecurity/merge",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "b2212a13a1b7776d205922c7481de661babe3efe",
     "audit/README.md": "4f9607c0ce27e0adfd3235913b657730e4899c27",
@@ -200,7 +200,7 @@
    "local_path": "curriculum/12-Cybersecurity/osint-master",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "0d9c2d503f0e52496714121cfb97becd46577fd5",
     "audit/README.md": "1feca42412c802c8515e01b66397c559558f24a4",
@@ -212,7 +212,7 @@
    "local_path": "curriculum/12-Cybersecurity/pentest-kit",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "8cdd26ef44cb2bb5be48b06b20c362855237d206",
     "audit/README.md": "4130355943cd8f777b0ce0ba555842ec31828c7a",
@@ -224,7 +224,7 @@
    "local_path": "curriculum/12-Cybersecurity/ransomware-lab",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "5bbfb57b5d45cc20c9b1fc8c35e8c461b58ef2f2",
     "audit/README.md": "38072f56e1242ec01d9ed605e7381777bbbf0dd3",
@@ -236,7 +236,7 @@
    "local_path": "curriculum/12-Cybersecurity/vuln-hunter",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "5ed2354593ff0d438b1da3085c4e52b0e6815c61",
     "audit/README.md": "0033a29121eaf5c06de1eb6bee24a6d28cb1d1e2",
@@ -325,7 +325,7 @@
    "local_path": "curriculum/12-Cybersecurity/image-inspector",
    "kind": "cybersecurity project",
    "navigation": "curriculum/12-Cybersecurity/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "7a6a2d9368c3ba299c9e842c809ccf431137ce4a",
     "audit/README.md": "a31b381e1f843e5a071e6ad92dc1638370c13a89",

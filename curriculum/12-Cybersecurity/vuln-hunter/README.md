@@ -123,3 +123,49 @@ Some useful resources:
 - [OWASP Juice Shop Docker Image](https://hub.docker.com/r/bkimminich/juice-shop)
 
 Before asking for help, explore these resources to gain a better understanding of the Juice Shop project and web vulnerabilities.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+HTTP, web app basics, and Docker or Node to run OWASP Juice Shop locally. Pairs with [`web-hack`](../web-hack/README.md).
+
+### Skills, Tech Stack & Concepts
+
+**OWASP Top 10 in a safe target (Juice Shop)**: identifying, understanding and documenting injection, XSS, broken authentication and more — then explaining the fixes. Professional reporting and responsible disclosure are assessed.
+
+### Lab setup & safety
+
+Run OWASP Juice Shop **only** locally/containerised on an isolated environment you control. It is purpose-built for this; do not point techniques at any other site.
+
+### Suggested learning milestones
+
+1. Run Juice Shop locally and confirm it is isolated.
+2. Find and understand several OWASP Top 10 issues.
+3. For each, explain impact and the remediation (parameterised queries, output encoding, strong auth).
+4. Write the security-consultant role-play and responsible-disclosure notes.
+
+### Detection & mitigation (defender's view)
+
+Remediation is the deliverable. For each finding, give the secure-coding fix and a detection/monitoring control; frame it as advice to a development team.
+
+### Independent checklist
+
+- [ ] Juice Shop ran only in an isolated local environment.
+- [ ] Findings include impact and a concrete fix each.
+- [ ] The report covers ethics and responsible disclosure.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [OWASP Juice Shop project](https://owasp.org/www-project-juice-shop/)
+- [OWASP Top Ten](https://owasp.org/www-project-top-ten/)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
