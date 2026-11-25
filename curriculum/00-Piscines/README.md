@@ -1,6 +1,6 @@
 # 01edu Piscines — Structured Quest Learning Paths
 
-The eight Piscines now live in **named quest directories**. Exercise sequence is explicitly numbered in each quest README rather than inherited from alphabetical filenames.
+The eleven Piscines now live in **named quest directories**. Exercise sequence is explicitly numbered in each quest README rather than inherited from alphabetical filenames.
 
 | Piscine | Ordered quest roadmap |
 |---|---|
@@ -12,6 +12,13 @@ The eight Piscines now live in **named quest directories**. Exercise sequence is
 | Blockchain | [Open roadmap](./piscine-blockchain/QUESTS.md) |
 | UI | [Open roadmap](./piscine-ui/QUESTS.md) |
 | UX | [Open roadmap](./piscine-ux/QUESTS.md) |
+| Java | [Open roadmap](./piscine-java/QUESTS.md) |
+| DevOps (shell + Python) | [Open roadmap](./piscine-devops/QUESTS.md) |
+| AI.GO (beginner web) | [Open roadmap](./piscine-ai-go/QUESTS.md) |
+
+## Piscine structure
+
+The Go, JavaScript, Rust, Java, DevOps and AI.GO Piscines each have three parts: numbered **quests**, an **exam bank** (`exams/`, also called checkpoints) and **raids** (`raids/`, group projects). Java, DevOps and AI.GO were added on 2026-11-25 from the official `01-edu/public@cf255dd8` tree; their per-exercise learning guides are still to be written.
 
 ## Curated learning resources
 

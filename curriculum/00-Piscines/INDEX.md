@@ -10,3 +10,6 @@
 | `piscine-ui` | Piscine UI | Repo `subjects/user-experience/piscine-ui` | 5 |
 | `piscine-flutter` | Piscine Flutter | Repo `subjects/mobile-dev` (all except the 6 map projects). Matched by location, not by an official list | 22 |
 | `piscine-blockchain` | Piscine Blockchain | Repo `subjects/blockchain` (all except the 4 map projects), quests and raids | 44 |
+| `piscine-java` | Piscine Java | Repo `subjects/java/piscine` (quests), `java/checkpoints` (exam bank), `java/raids` (raids); added 2026-11-25 | 64 |
+| `piscine-devops` | Piscine DevOps | Repo `subjects/devops` shell + Python exercises, `-checkpoint` exam bank, `backup_manager` raid; added 2026-11-25 | 65 |
+| `piscine-ai-go` | Piscine AI.GO | Repo `subjects/AI.GO`; added 2026-11-25 | 22 |

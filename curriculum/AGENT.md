@@ -816,3 +816,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Validation: every `validate-curriculum.yml` command run locally, 0 failures, 0 broken links.
 - Next: step 3 — Java, DevOps and AI.GO Piscines (quests + exam bank + raids each), plus deferred `carbon-copy`, `ephemeris`, `free-project`, `robots-harmony`, `backup_manager`, `git`; then decide on a JS Node.js quest.
 
+### 2026-11-25 — Java, DevOps and AI.GO Piscines; 15-Java track
+- Branch `feat/new-piscines`, stacked on PR #5. Source: hash-verified official archive `cf255dd8`.
+- Added `piscine-java` (6 quests / 64, exam bank 45, raids `Jaikin`/`Jart`/`jraffic`, variant `Jaikin-piscine-raids`), `piscine-devops` (6 quests / 65, exam bank 6 checkpoints, raid `backup_manager`, variants `hello_python`/`skip_secrets`, 14 identical underscore aliases not copied, `cl-camp3/6/8` linked to Go Quest 01), `piscine-ai-go` (3 quests / 22, raid `robots-harmony`, no upstream checkpoints). New track `curriculum/15-Java` (11 projects). Cloud DevOps + `serverless`, `road-to-ccp`, `technical-file`. 224 subjects / 299 files in `RECOVERED-NEW-PISCINES-2026-11-25.json`; nothing left over under `java/`, `devops/`, `AI.GO/`.
+- Validators: `validate_curriculum.py` TRACKS now include `java`, `devops`, `ai-go` (586 exercises, 58 quests); new CI gate `validate_new_piscines.py` (hashes, navigation, no unrecorded folders); `KNOWN-UPSTREAM-LINK-GAPS.json` read by both link checkers (one upstream-broken link).
+- Not done: per-exercise guides for the 151 new quest exercises (302 missing-section warnings), Java project guides, Galaxy placement.
+- Validation: every `validate-curriculum.yml` command locally: 0 failures, 0 broken links.
+- Next (needs user decision): legacy beginner web/JS family (+ `carbon-copy`, `ephemeris`, `free-project`), JS Node.js quest (12 `.mjs` subjects), `git`, shell `explain`/`teacher`/`cl`; then guides for the new Piscines.
+

@@ -13,6 +13,8 @@ LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 REFERENCE = re.compile(r"^\[[^\]]+\]:\s*(\S+)", re.M)
 
 
+KNOWN_GAPS = {(g["source"], g["target"]) for g in json.loads(
+    (ROOT / "KNOWN-UPSTREAM-LINK-GAPS.json").read_text(encoding="utf-8"))["gaps"]}
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.M | re.S)
 INLINE_CODE = re.compile(r"`[^`\n]+`")
 
@@ -35,6 +37,8 @@ def local_link_errors(file: Path) -> list[dict[str, str]]:
             continue
         dest = (file.parent / path).resolve()
         if not dest.exists():
+            if (str(file.relative_to(ROOT.parent.parent)), raw) in KNOWN_GAPS:
+                continue
             problems.append({"source": str(file.relative_to(ROOT.parent.parent)), "target": raw})
     return problems
 

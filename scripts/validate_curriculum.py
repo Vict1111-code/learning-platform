@@ -7,9 +7,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "curriculum" / "00-Piscines"
-TRACKS = ("go", "js", "rust", "ai", "flutter", "blockchain", "ui", "ux")
+TRACKS = ("go", "js", "rust", "ai", "flutter", "blockchain", "ui", "ux", "java", "devops", "ai-go")
 LINK = re.compile(r"\]\((\.\.?/[^)#?]+)(?:#[^)]*)?\)")
 EXERCISE = re.compile(r"^\d+\. \[`([^`]+)`\]\((\./[^)]+/README\.md)\)", re.M)
+
+
+KNOWN_GAPS = {(g["source"], g["target"]) for g in __import__("json").loads(
+    (BASE / "KNOWN-UPSTREAM-LINK-GAPS.json").read_text(encoding="utf-8"))["gaps"]}
 
 
 def main():
@@ -45,6 +49,8 @@ def main():
                     if heading not in body:
                         warnings.append(f"{md}: missing {heading}")
                 for href in LINK.findall(body):
+                    if (str(md.relative_to(BASE.parent.parent)), href) in KNOWN_GAPS:
+                        continue
                     if not (md.parent / href).resolve().exists():
                         issues.append(f"{md}: broken exercise-local link {href}")
             for md in (guide,):
