@@ -839,3 +839,10 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises).
 - Next: per-exercise guides for Java (64), DevOps (65), AI.GO (22), Legacy Beginner (98), one Piscine per batch; refresh `OFFICIAL-SUBJECT-INVENTORY` after the stacked PRs merge.
 
+### 2026-11-25 — Stack merged; AI.GO learning guides and quest order corrected
+- User authorised merging: PRs #3–#8 merged in order into master (merge commits); master CI run 45589895974 success; local suite 0 failures.
+- Branch `feat/aigo-learning-guides`: read all 22 AI.GO statements in full and corrected the order using their own cues (`select-then-style` needs the ids from `call-it`; `class-it` styles elements first created in `embedded-organs`; `star-forge` ends by sending learners to `declare-everything`; `first-function` recalls built-in calls from `good-recipe`). Now 4 quests: shape (6), values and data (9), methods and functions (3), DOM and events (4). Folders moved with `git mv`; manifest local paths updated.
+- Added editorial guides (JS boundary format) to all 22 exercises; AI.GO is 22/22 enriched. All 56 MDN links in the guides returned HTTP 200 on 2026-11-25.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
+- Next: Java Piscine guides (64), then DevOps (65), then Legacy Beginner (98).
+

@@ -80,3 +80,41 @@ This is what you should see in the browser: ![screenshot][8]
 [6]: https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics#different_types_of_selectors
 [7]: https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics
 [8]: https://github.com/01-edu/public/blob/master/subjects/select-and-style/select-and-style.png?raw=true
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`call-it`](../call-it/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Link a stylesheet and use selectors. Linking a CSS file with `<link>`, rulesets, and the universal, type and `id` selectors; `vh` units and `calc()`.
+
+### Implementation milestones
+
+1. Create `select-then-style.css` and link it in the `head`.
+2. Style `*`, `body` and `section` exactly as listed.
+3. Colour `#face`, `#upper-body` and `#lower-body`.
+4. Compare with the expected screenshot.
+
+### Independent test matrix
+
+- [ ] Each property and value matches the statement.
+- [ ] The three sections fill the viewport in thirds.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file; AI.GO exercises are checked by the platform's code editor. Use the exact variable, function, `id`, class and file names from the statement. Use AI tools to understand concepts, not to produce the answer.
+
+## Learning Resources
+
+- [MDN — CSS basics](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics)
+- [MDN — CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/AI.GO/select-then-style); original Git blob `d7c8db2dde95d67edaebd8fce5817d611498bb16`. Content before the divider is original and unchanged.
