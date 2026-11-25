@@ -1,0 +1,1899 @@
+{
+ "schema": 1,
+ "recovered_date": "2026-11-25",
+ "official": {
+  "repo": "01-edu/public",
+  "commit": "cf255dd85e85da3dfd55aee4873c89b25c14b04c"
+ },
+ "rule": "All files are byte-identical to the official Git blobs.",
+ "subjects": [
+  {
+   "official_path": "subjects/java/piscine/HelloWorld",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/HelloWorld",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "7869961953b30f102b7259f9e849de0224589afa"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StringLength",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/StringLength",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "c2551be4347231ad4b70cbc30e7e01330d608056"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StringConcat",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/StringConcat",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "bd2f76039ec956f93da7b6b2d1da988ae7a589ad"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StringContains",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/StringContains",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "8ea45df91d573ca43dc02e20ced3ee53b9412901"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StringReplace",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/StringReplace",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "4db4001ec465d70bcf57584086894ce208b38347"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/IntOperations",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/IntOperations",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "b42bb75932169e0ce14aba30884943fac267484e"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/FloatOperations",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/FloatOperations",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "24b3ef968cc6605b466d65a0271b8c586434278c"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/IsEven",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/IsEven",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "4a5d6bb4773afdff233f3ff4ca51c45ddd13d01d"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Palindrome",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/Palindrome",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "d9356b33b69dfad41246d4d6c11b5becba2b1c1d"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/ComputeArray",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/ComputeArray",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "7be653832e12e0ca0f4a380e188e6060343c1146"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/DoOp",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/DoOp",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "40b57111bbe2adadda82e3ee771046c8f1616e64"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/SortArgs",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/SortArgs",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "d1d64a97b3d78735e2d0d0128f79bae84c9a0f84"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/CleanExtract",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/CleanExtract",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "6bab19860b7da3164d9a84f74b9e3c4b27fc14ef"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarProperties",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarProperties",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "294a1f467cf133f53d03914abc8242f6a3b1d162"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarGetters",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarGetters",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "ac328381613e6064a71d6e35845c2d6e88cf734d"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarConstructors",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarConstructors",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "b589d86925ac9f7c5fe598e1bdb2ae80ff5a66d6"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarUtils",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarUtils",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "523895a9eae4eb3f3a4ff48aa681c87d2948e7cf"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarStatic",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarStatic",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "0ce32f09ff86b72e0a675fc30c604631209bf48d"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarInheritance",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarInheritance",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "09f289f0904882a8a06df5001d093b4246d3636c"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarOverride",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarOverride",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "696cc4af5f2f973160000ad3c017b9969ab87d0a"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarPlanet",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarPlanet",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "16b731144d940f446d461491277d106eb80e9d77"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarGalaxy",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarGalaxy",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "60e14c8b11ab59e825fc424e49c36d704f61084f"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StarMass",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarMass",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "b26aaea68c300a665a2da4ff1169f6667a521f7e"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureCharacter",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureCharacter",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "8d5449ce5a1f141cc2be7d6d1bdccb1591540a46"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureUtils",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureUtils",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "643e06e2d06281aef6d1c173bb8d8b8b0905c981"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureMonster",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureMonster",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "66e1db7d875e7e56d0a08b2ca1c52d244cf83a6a"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureInterface",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureInterface",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "465ab1659a440fb4a6563e8999d6b8d7615b4e02"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureSorcerer",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureSorcerer",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "8592b0eb9db96c032e085416b05e440aa5042cde"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureTemplar",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureTemplar",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "abf7cf041241b77e50fb8fdcf54cd087711a2b3b"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureAbstract",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureAbstract",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "0f661ab91bd65699c62d31b96afbeaceb6d290d4"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureWeapon",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureWeapon",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "4d0f9bb482c25f28939e6f2b6535113c02b050cf"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureException",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureException",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "f91920d5387903b607bcc6fdd2b2c58704ded37f"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/AdventureCatch",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureCatch",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "5cbb870cf238643a2ccc44fddc70642864d35c24"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/ListContains",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/ListContains",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "8cacc88f5b112467efa42fcd2288506e293ed194"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/ListEquals",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/ListEquals",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "39765556edcc4e94e7008643898c50ad3f895b78"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/ListSearchIndex",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/ListSearchIndex",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "07d339b0ac88f10246bcc6642728522d5109fd1e"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/SortList",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/SortList",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "4ded5712b2324e49840b1be1a71f93c67da528dc"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/SetEquals",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/SetEquals",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "6980aa3b1c05fe7f06f3b626f0d0d37e91ad92e8"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/SetOperations",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/SetOperations",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "2a6ac3a76af824c25fe6e95f88dae212c4da60a0"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/MapEquals",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/MapEquals",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "1e759fb2cbb1f187193716d92a6232d46b8678f9"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/MapInventory",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/MapInventory",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "da82002a50b91e98f0adbaacbba86cbc2b53546c"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StreamMap",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/StreamMap",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "2eab6d2de25c2f1dfbef5c88afa6b41844b82c37"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StreamReduce",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/StreamReduce",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "26390e94858141b81a7d4d387c609c86507a6dc1"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/StreamCollect",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/StreamCollect",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "423cb7d841e6c14f293f07704398e7c3b92a9cf9"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/KeepTheChange",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/KeepTheChange",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "edc2319462efa8bb14829619c13d0d00656ae47f"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Chifoumi",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/Chifoumi",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "8679a9a2e2aa67919893c624a9eaa39a9bfce95f"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Wedding",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/Wedding",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "142350c0dc4c7455d7dff22391e1fdfacc6691a7"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/WeddingComplex",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/WeddingComplex",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "c1a9b71ec306dafe213ef2e293721ad028820e06"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Cat",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/Cat",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "3b0a24a976a336265a5a91bb7037a92860101fa5"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/CatInFile",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/CatInFile",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "c042d566e0e3966b153ba033bbce667fe38d2b8c"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Capitalize",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/Capitalize",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "afe081e4e4831720270bf0c13c7901db20a13b2a",
+    "input.txt": "d60f7cd250bef358412e430e3c4f5d466144d1a5",
+    "result.txt": "c57eff55ebc0c54973903af5f72bac72762cf4f4"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/FileManager",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/FileManager",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "8488c88f593151c5ead15cb648584534b42d7108"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/FileSearch",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/FileSearch",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "b4643e5bf2e20f3aa71607fa0d8e561c35973010"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/RegexMatch",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/RegexMatch",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "38274c37f15a5d8ceb62d9cbe7a35d03768534e3"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/RegexReplace",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/RegexReplace",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "64378881c9b9e9826352c2650a7ce5989f4ae76c"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/ParseDate",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/ParseDate",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "84183e4a113cf9a8c9c55dca499ccdd7a8766fce"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/FormatDate",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/FormatDate",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "be1a599a8298ee22c6b065d4c6c7f227e123aa55"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/DifferenceBetweenDate",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/DifferenceBetweenDate",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "1f39ccd15b070e763054993adf4f15216b27e1bc"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Singleton",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Singleton",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "3d21f34ccc30e4948eab8c9f94b7073050ca25f9"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Factory",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Factory",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "98218959cd3c37cb67ccf78bd376ed34ae8532ec"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Builder",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Builder",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "3afe4cc7d763391662918116d66caaf83cd12d1d"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Decorator",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Decorator",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "87fc754330b02d86c0437f9007734359e4c6e556"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Observer",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Observer",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "2d30bc6750072fe1e19ac43dee11cd7da750d9c1"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/Strategy",
+   "local_path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Strategy",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "e7e84cff3dc51a472b3fe57a45319dd76e694308"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/age-finder",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/age-finder",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "6862bbd0e8806d0cc3dc131c1fddd97cbf22c7fe",
+    "README.md": "876473e4983e82f03131f3967e15945be4a94b49"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/almost-palindrom",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/almost-palindrom",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "dd15ab1181129872dbb2e0a2fdbf103121583eb0",
+    "README.md": "61e468b14f73229bf4d28291731ce83fae38de8a"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/area-calculator",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/area-calculator",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "f339c23e3410b88c8d867db20fd8573733b8ba2f",
+    "README.md": "6b6e7960136df555b264b4b31449b6346401ae68"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/armstrong-number",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/armstrong-number",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "02839189137862fb74f434948c063602a679b641",
+    "README.md": "24cfe87438f5d323dc80df39c27abb311b110811"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/average-calc",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/average-calc",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "d2e505b7e0ca4567d2a63d9dae1f79e816b1343b",
+    "README.md": "304095657dc3abe55cd782618f311e709d893d83"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/breakdown-url",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/breakdown-url",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "4bc1f2ce7ec4f38a475c32a9c3e94c47111bcc20",
+    "README.md": "4d4223770ddb3208e7893e16e2d1b9f542bcc240"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/builder-blueprint",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/builder-blueprint",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "580ef9715b4f5b82b0a9ee4d304c22b0de1cba3b",
+    "README.md": "b462ad2c34889c3f6fd0074779758078d48cfe3a"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/circular-linked-list",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/circular-linked-list",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "95b95576839cac761fa3ca9e49a2e3f18b0ce17e",
+    "README.md": "522ac835a3c5977ffdc700cf91176450bdf0ea44"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/config-protector",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/config-protector",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "fa3b841235d57b5a054a400e7909b1aecd781c0d",
+    "README.md": "b4e7b0c85445cf6aa86c6ea0fe3e333070491aef"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/count-char",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/count-char",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "6424dd0430aab3f687a766baf928528089467677",
+    "README.md": "0b9366108bbe73543edd4fac3d9478d4361fb55d"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/date-formatter",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/date-formatter",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "f2b78369518c5aee6d2d4113bd5e20cfa1187f59",
+    "README.md": "01f5aa728df180470d6b0bf36b53f8536dd7a240"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/day-of-week",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/day-of-week",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "d79e083510efda70a5c5000a13876883da0ee56d",
+    "README.md": "96d7bd5befa459e5178be17e012eb1f4589b04c7"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/digitlen",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/digitlen",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "11932c5015e1cc462bfd12238cc4ba63b5b56234",
+    "README.md": "b4aab6fa98cc3653907dd0fc4329dec85d457313"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/distinct-substring-length",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/distinct-substring-length",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "711394ffeab04d9da0469fcf8a85562043bac6b8",
+    "README.md": "92d8c92881c8ec12086209caf3d24902b55eda75"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/double-linked-list",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/double-linked-list",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "807c90abf28bd3587984311d6460501a66fee0d0",
+    "README.md": "1e60f00748baf2e040fb1d314eb984832fa22dfd"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/factorial",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/factorial",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "f62c3c29a41c3cafe005edf5643b249b5cc5a54e",
+    "README.md": "349d7f5c34d5154d029dcafb0808eeb003da8801"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/factorial-master",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/factorial-master",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "44388c498a2250b9886b30024ec8f8c0864c310c",
+    "README.md": "d961599829f67257ae014ba6db1810a17ad2cf02"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/factory-blueprint",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/factory-blueprint",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "f34f4d1304b9b8e978e8a6a4f8d9d55c04d56d26",
+    "README.md": "fbdd70e9486186c3cbf3fa1292f5d8d8d55bd893"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/first-unique",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/first-unique",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "83a65a0f3f9f417a983151f895c176bf99e5bcf5",
+    "README.md": "d56dbecad966805fbcd6d79bad99f5e31641377e"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/flexisort",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/flexisort",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "2eb3a227081d623aaf0aa5f440ebbd5b4c88a604",
+    "README.md": "16cfb9d17b9f172b200dd8934568bc480bea9fe1"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/goodbye-mars",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/goodbye-mars",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "7a6fe40155bbbd09b7f5fdbd21f5441a8c351b3b",
+    "README.md": "8b69f3645b1178dde43a6740d55f92de8614fcfd"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/harmonious-fusion",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/harmonious-fusion",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "4bc8ea4ae05bb1d1b8cbf50b02a56a6743bd78ff",
+    "README.md": "2c07a0ec3b0be005f79f2d4370928f72acce1ed5"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/html-validator",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/html-validator",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "1e01c215cd3b75ac3e69afd182f3bc390a3a4a6e",
+    "README.md": "c30aa39bf9fd23f98f77b68d7bd4692b7c49a0a8"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/is-anagram",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/is-anagram",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "72cf0f51794cfbf52b13e05d351560f7deb6fb57",
+    "README.md": "77062d406599d3c7b99c506d437c22d6acf4d562"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/longest-common-prefix",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/longest-common-prefix",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "19f9f2eb74fed01dbcbc9ddd57f51b33bfb40cd2",
+    "README.md": "5d85917a70d727aad2a44543c68b67a245cf5d2b"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/maximal-square",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/maximal-square",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "821bad8d5a2acd1c7f855a0030f9fbf94b42af3d",
+    "README.md": "336c0ab719cee13e69dce23e090ebfa9df0f007c"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/monthly-period",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/monthly-period",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "7f25828e6f337191d4e315591dca0c9ee9b7e198",
+    "README.md": "cdfde47ea183ca42d32cf5033cc2f3ac2b199aab"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/multiplication-table",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/multiplication-table",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "8961909b570709251e77256ace90fb2f3868a3ba",
+    "README.md": "2581d193ab387cf94e441bedb4ced3fdf0ec48d5"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/next-prime",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/next-prime",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "d4ed23a8f08b55c4574e4e4114845e2b8ac4ddd5",
+    "README.md": "5a46ab016c6ca1e17227d05530e9c3f8a93e1fca"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/perfect-number",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/perfect-number",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "5feeb0901b9c3e8c096a1cfb7fbf6468c41c4654",
+    "README.md": "9655fcef26ac847b350817f23a6dd00af8b58871"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/reverse-array",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/reverse-array",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "32aac0a498f42ad91d8e0ae489c2bccc3e34087b",
+    "README.md": "6ee6106529adea0a57dbe793cffbc76a3f2d0f6d"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/rotate-array",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/rotate-array",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "06395e579bdd901fc9c9b5b02d8ca48921505025",
+    "README.md": "09e44bcc6ce89cea9b36547a96ce230945a66c1c"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/single-linked-list",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/single-linked-list",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "700af72df696730f1cc25caf81b9d09a156d8c85",
+    "README.md": "aa2a851c1570050dc1e703c1c09151ce49d49d31"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/singleton-blueprint",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/singleton-blueprint",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "f058cccfab7651a1474c0b581666eed6542c2735",
+    "README.md": "65493ad33152ebeea0dced61478cffe86e79d0fd"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/sort-array",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/sort-array",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "39bc4a70b9226b72d17edd98ca51ea124acdafcb",
+    "README.md": "9711c018254582518a4837170eb7b78c06b3f2ad"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/spiral-matrix",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/spiral-matrix",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "df970107db2ea9ccebf8f06ac38d8ae73660f422",
+    "README.md": "ff7e71fcdd06c69bdbde3f2e88ca6e3df264e1cb"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/steady-sequence",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/steady-sequence",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "0a3ef508c2f182f974ddff60742c6fc5cf59a69d",
+    "README.md": "ab278ade7a408c0a57d331ae9d5337ac6523469e"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/strlen",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/strlen",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "2a621dfed66ca4e431939f1913bc7a2f0d5345a9",
+    "README.md": "125e86ea067132f1af181c26be89f7cc09106aff"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/system-logger",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/system-logger",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "117310b50ff496278fc9312714e3cc984b04d382",
+    "README.md": "b67f44bfab5de09e24ea3693160a40810a5072f0"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/time-tracker",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/time-tracker",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "6dff911117c4bb205d64ebf5e06fe4625ebd3139",
+    "README.md": "53bb1ce3750ffd7b9bbf976e9bed5cae90e84885"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/todo-list",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/todo-list",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "a5db773c47a879b6c53e86a117936ba7d69e4fe8",
+    "README.md": "001b6851e6053e1a6afda58b0dec71b1b6149dbf"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/top-frequents",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/top-frequents",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "682cb02779a533a809afbe58288bec852c2b2a66",
+    "README.md": "39952086a2ba095b2542358157d0020af05974b9"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/unit-converter",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/unit-converter",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "9e0758fa0c61ddf8fe06655d0bc01e48cf817e0d",
+    "README.md": "7233dbbe115733223f0e80f33338dc1b74c561cf"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/universal-greeting",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/universal-greeting",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "5b8b14f5fe6e0455c6664ad44aa125cf71c81fb8",
+    "README.md": "13cd2e94b23e4573866808e6d94a59033e38103f"
+   }
+  },
+  {
+   "official_path": "subjects/java/checkpoints/valid-sudoku",
+   "local_path": "curriculum/00-Piscines/piscine-java/exams/valid-sudoku",
+   "role": "exam",
+   "files": {
+    "ExerciseRunner.java": "480118bc0d36c375bd1d8710d777b2351bf66734",
+    "README.md": "caf0b9061ec60ef1dfd8b130bdd2f09e669c3a6e"
+   }
+  },
+  {
+   "official_path": "subjects/java/raids/Jaikin",
+   "local_path": "curriculum/00-Piscines/piscine-java/raids/Jaikin",
+   "role": "raid",
+   "files": {
+    "README.md": "2aac57177bd4632b79a85d9cf08d23f1516aa426",
+    "audit/README.md": "e47ca8f47c5211e7324419b6352886c4c2186632"
+   }
+  },
+  {
+   "official_path": "subjects/java/raids/Jart",
+   "local_path": "curriculum/00-Piscines/piscine-java/raids/Jart",
+   "role": "raid",
+   "files": {
+    "README.md": "b93c0b106329d5715e915a4a0a390287b07faf83",
+    "audit/README.md": "0be34ea6c5337ff904b2f54feac95f926bd533bb",
+    "example.png": "242f9fd87bfbe10d1e8c3d46f7b459a9b9992be2"
+   }
+  },
+  {
+   "official_path": "subjects/java/raids/jraffic",
+   "local_path": "curriculum/00-Piscines/piscine-java/raids/jraffic",
+   "role": "raid",
+   "files": {
+    "README.md": "c13ce8b4f5575aaa0982cbc8fc43a27041bc83bd",
+    "audit/README.md": "42a54c7f63e3754efd76ab2cdc747b11cabbadc0"
+   }
+  },
+  {
+   "official_path": "subjects/java/piscine/raids/Jaikin",
+   "local_path": "curriculum/00-Piscines/piscine-java/source-variants/Jaikin-piscine-raids",
+   "role": "source-variant",
+   "files": {
+    "README.md": "a3a56c4b32d1cad35f2d3a8a6b710efa88358853",
+    "audit/README.md": "cc7b0836592eccacf1a865d386bd8304367b8096"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/angul-it",
+   "local_path": "curriculum/15-Java/angul-it",
+   "role": "track-project",
+   "files": {
+    "README.md": "c2ca8f88fb4eb50746a681890c3537a67be4b0f0",
+    "audit/README.md": "f8b3643426c00fc178eb331b0bb02ad8aab0f890"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/buy-01",
+   "local_path": "curriculum/15-Java/buy-01",
+   "role": "track-project",
+   "files": {
+    "Database-Design.png": "9c4532fd23e3ef2d3162a1c4de6f0169bf064ed1",
+    "README.md": "c301aad926f6a3950d50d3411406c19118111371",
+    "audit/README.md": "e02c792b9533e9ae80e569b7994da8a8a7c3845a"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/buy-02",
+   "local_path": "curriculum/15-Java/buy-02",
+   "role": "track-project",
+   "files": {
+    "README.md": "eaad476ae0188670fabf669e73c82639b901e9ab",
+    "audit/README.md": "9b28eaee5fab43ed24eaed055084e68c9fffaf60"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/lets-play",
+   "local_path": "curriculum/15-Java/lets-play",
+   "role": "track-project",
+   "files": {
+    "README.md": "ddc5fddc0c101b4ac60c84be22421027453ee198",
+    "audit/README.md": "2c1950908dc8c1b634201d4612c6a579140b1911"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/lets-travel",
+   "local_path": "curriculum/15-Java/lets-travel",
+   "role": "track-project",
+   "files": {
+    "README.md": "bb637ab8ff9054ac14acff8ff7991f7a2e5e33c6",
+    "audit/README.md": "564a3564b5a9735570903aedc1533d5000ac4be8"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/mr-jenk",
+   "local_path": "curriculum/15-Java/mr-jenk",
+   "role": "track-project",
+   "files": {
+    "README.md": "ca1ed5524d960119b12feaf6299029ad1247922a",
+    "audit/README.md": "d4289d187a3fab6901f1d016a80f172e6bff68e5"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/neo4flix",
+   "local_path": "curriculum/15-Java/neo4flix",
+   "role": "track-project",
+   "files": {
+    "README.md": "56b994bc937a9428f4846960c50b74af85991219",
+    "audit/README.md": "a5ec84b3bd8ab7be7effd6c82e745de94f4e1307"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/nexus",
+   "local_path": "curriculum/15-Java/nexus",
+   "role": "track-project",
+   "files": {
+    "README.md": "6f1e0b263f07529ee27a2c8c0f61cf90e6daca8f",
+    "audit/README.md": "51dfe81dfbc091d1e066fee307adafc398b763bf"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/safe-zone",
+   "local_path": "curriculum/15-Java/safe-zone",
+   "role": "track-project",
+   "files": {
+    "README.md": "abbe0ca32bc4c74856633d56749adb19f19719f2",
+    "audit/README.md": "78c3e44a230683393ca350d7e836fbd68e9bee9e"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/sharpen-it",
+   "local_path": "curriculum/15-Java/sharpen-it",
+   "role": "track-project",
+   "files": {
+    "README.md": "852740ad7fd026cebf0ddbd3e66ec785b111a148",
+    "audit/README.md": "e3e97d350448489dc34014b987170f91cc49a29f",
+    "env.zip": "f9c3ed133133c2be98b05a0eaf0ce54daeb330c7"
+   }
+  },
+  {
+   "official_path": "subjects/java/projects/travel-plan",
+   "local_path": "curriculum/15-Java/travel-plan",
+   "role": "track-project",
+   "files": {
+    "README.md": "ee2338f328224a0ad72fb32f1165df5636bfed08",
+    "audit/README.md": "43ddef72ade477eb961dea0546a7c70413016dba"
+   }
+  },
+  {
+   "official_path": "subjects/devops/hello-devops",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/hello-devops",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "89a51696ccaa8e9d575747b613908e62f283a033"
+   }
+  },
+  {
+   "official_path": "subjects/devops/file-struct",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/file-struct",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "84383ecca58eec62c6b085adfc667d8ddd95efc0"
+   }
+  },
+  {
+   "official_path": "subjects/devops/strange-files",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/strange-files",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "593fdd07f17c5253b4798895f27833268efb984e"
+   }
+  },
+  {
+   "official_path": "subjects/devops/change-struct",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/change-struct",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "556dbd34fb2f41e8960dca7589d651219793acb5"
+   }
+  },
+  {
+   "official_path": "subjects/devops/find-files",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/find-files",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "01e8047f892f0cb02b59f586d9fd98566b86043d"
+   }
+  },
+  {
+   "official_path": "subjects/devops/find-files-extension",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/find-files-extension",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "2cc5b280c587a88f956f3602cbba214152f44ba5"
+   }
+  },
+  {
+   "official_path": "subjects/devops/count-files",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/count-files",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "bbc1e635afaaa8e9a5d2f657f625bbb5362669bb"
+   }
+  },
+  {
+   "official_path": "subjects/devops/right",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/right",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "337930b54b5d034c0f590371f7e5a0522ae98be9"
+   }
+  },
+  {
+   "official_path": "subjects/devops/left",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/left",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "614b3ccd621dabd5d19e9b5d274d73f18e5f8ba1"
+   }
+  },
+  {
+   "official_path": "subjects/devops/skip-lines",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/skip-lines",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "fb01fbff686af04e6fef95fe02a6adbdafb41da4"
+   }
+  },
+  {
+   "official_path": "subjects/devops/head-and-tail",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/head-and-tail",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "57ebca884224ee31b8e0d5ce7865de326093d15a"
+   }
+  },
+  {
+   "official_path": "subjects/devops/better-cat",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/better-cat",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "93112bef6a9b6026efee683b5665f51de62475a2"
+   }
+  },
+  {
+   "official_path": "subjects/devops/custom-ls",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/custom-ls",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "d1d62ac075924c8583ba1b394b663138cd44e678"
+   }
+  },
+  {
+   "official_path": "subjects/devops/master-the-ls",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/master-the-ls",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "29d34c79b603a0c9027e0e963643fe26c0640797"
+   }
+  },
+  {
+   "official_path": "subjects/devops/file-details",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/file-details",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "89ee288d201fe61a9aaa6f3429ede803a068819e"
+   }
+  },
+  {
+   "official_path": "subjects/devops/file-researcher",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/file-researcher",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "20496957cb0f800094c06727ad283bfb4a3a17d8"
+   }
+  },
+  {
+   "official_path": "subjects/devops/largest",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/largest",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "fd32dfc686eb0afa0b9d9df7125b97e3ab00419a"
+   }
+  },
+  {
+   "official_path": "subjects/devops/json-researcher",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/json-researcher",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "1022cff19462ee111db52211f6b41a0300efef0d"
+   }
+  },
+  {
+   "official_path": "subjects/devops/remake",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/remake",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "7e4bba3c572295f13b365f3cb9d29a1484f8e5d7"
+   }
+  },
+  {
+   "official_path": "subjects/devops/append-output",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/append-output",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "664a57eae20f62466c6f85e522c89253e3c91b35",
+    "resources/results.txt": "6a235b6139c2a50a4a1e55267757a09105e00927",
+    "resources/songs.txt": "c35291b29e3f7aba08776870b24bd17c7e7f4e76"
+   }
+  },
+  {
+   "official_path": "subjects/devops/input-redirection",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/input-redirection",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "a564f37d2a7b18ea51c39bc87d87e9c29234e28c"
+   }
+  },
+  {
+   "official_path": "subjects/devops/easy-perm",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/easy-perm",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "29b1d3e763fa0d1626b2ef59f441fb3087c018ae"
+   }
+  },
+  {
+   "official_path": "subjects/devops/hard-perm",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/hard-perm",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "fc2a112c6db84a7a1488ca1a66f2ef3f4789e3fe"
+   }
+  },
+  {
+   "official_path": "subjects/devops/auto-exec-bin",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/auto-exec-bin",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "a2b6cf6e87d32b2d443ec870dae2f70a8a7be5d6",
+    "resources/auto-exec-diagram.png": "cb176e4f2d0ef2d6e57ae4800403d09d0efb8e5a"
+   }
+  },
+  {
+   "official_path": "subjects/devops/env-format",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/env-format",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "4fb31ab80d80cf94ee85d1184c9f507592749cf2"
+   }
+  },
+  {
+   "official_path": "subjects/devops/set-env-vars",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/set-env-vars",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "81d5187239666712e2fa58eb82507e67abb9d1a8"
+   }
+  },
+  {
+   "official_path": "subjects/devops/set-internal-vars",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/set-internal-vars",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "1c65fc05121323860fb10969bfd9383c724ce843"
+   }
+  },
+  {
+   "official_path": "subjects/devops/details",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/details",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "b59fc847c05f6dcaebfc1bf1656e65286cb85d9e"
+   }
+  },
+  {
+   "official_path": "subjects/devops/check-user",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/check-user",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "be61417fe3cb3ced626154ea8f302a5ebfafeb40"
+   }
+  },
+  {
+   "official_path": "subjects/devops/dir-info",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/dir-info",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "882a30785bab812c7d1c267f61ca09db0af95b65"
+   }
+  },
+  {
+   "official_path": "subjects/devops/easy-conditions",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/easy-conditions",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "4f04145e4e000afa2114de65b56711558cf6393c"
+   }
+  },
+  {
+   "official_path": "subjects/devops/hard-conditions",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/hard-conditions",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "fff250e1884d19922e4b6c967c60ed0dfa5ea6a7"
+   }
+  },
+  {
+   "official_path": "subjects/devops/comparator",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/comparator",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "aa13a2c87ce8f309a8063410303bd7983e5f9d81"
+   }
+  },
+  {
+   "official_path": "subjects/devops/plus",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/plus",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "4d61e70545911ff73a16eaa372e4c6b462426346"
+   }
+  },
+  {
+   "official_path": "subjects/devops/division",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/division",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "699f31ee31fea67da77f43d02346841b5f00d14f"
+   }
+  },
+  {
+   "official_path": "subjects/devops/calculator",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/calculator",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "f8bebab9fcc4d3a5889ed13afc83bcf12a3dc628"
+   }
+  },
+  {
+   "official_path": "subjects/devops/grades",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/grades",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "db6489ec4bed6ea6b07bf3e32f52006b0444a358"
+   }
+  },
+  {
+   "official_path": "subjects/devops/greatest-of-all",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/greatest-of-all",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "14c9bb2d934a0744105384f4829a6b0b1178d18d"
+   }
+  },
+  {
+   "official_path": "subjects/devops/file-checker",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/file-checker",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "1682c6cf0466411dc973e6e249efde50180751e9"
+   }
+  },
+  {
+   "official_path": "subjects/devops/array-selector",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/array-selector",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "ba403b181277e858a564eaa740d3a279809e6fb3"
+   }
+  },
+  {
+   "official_path": "subjects/devops/joker-num",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/joker-num",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "89b4c12e38b8a5b1eba76aa9fa9e26475ef87984"
+   }
+  },
+  {
+   "official_path": "subjects/devops/bin-status",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/bin-status",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "0e76a37af890606e4ea2bde3a138c4c91b577523"
+   }
+  },
+  {
+   "official_path": "subjects/devops/burial",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/burial",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "72d9a6f672348d8a0f0cffb8f353aad7f0a79e55"
+   }
+  },
+  {
+   "official_path": "subjects/devops/in-back-ground",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/in-back-ground",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "017770e894a15bcde533557a39608a3c874b19b5"
+   }
+  },
+  {
+   "official_path": "subjects/devops/in-the-dark",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/in-the-dark",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "f56a5233d2623e7e41e90f62d05e19ba22209d3e"
+   }
+  },
+  {
+   "official_path": "subjects/devops/auto-jobs",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/auto-jobs",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "515a1d0c04278c20ca2555f3e85f5e795416b39a"
+   }
+  },
+  {
+   "official_path": "subjects/devops/job-regist",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/job-regist",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "b390effe95d35de3d819a5fc485c0316ad5ffa4a"
+   }
+  },
+  {
+   "official_path": "subjects/devops/hello-python",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/hello-python",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "1446869a4fc4e639a27ca25346a122a73dc47e0b"
+   }
+  },
+  {
+   "official_path": "subjects/devops/concat-string",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/concat-string",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "da5f101e64f9524e71fe9e678efcb7090c10cb29"
+   }
+  },
+  {
+   "official_path": "subjects/devops/numerical-operations",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/numerical-operations",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "7abd6a18fbf74e407a9f54f40b66767edef8a58b"
+   }
+  },
+  {
+   "official_path": "subjects/devops/numerical-operations-the-return",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/numerical-operations-the-return",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "24e3777150339e8b3298a3efc7dbcfc1f7759fca"
+   }
+  },
+  {
+   "official_path": "subjects/devops/clean-the-list",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/clean-the-list",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "a2738000273028c37d40a26f821a9f2b9aad38b8"
+   }
+  },
+  {
+   "official_path": "subjects/devops/merge-two",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/merge-two",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "0ee9bd49c86cf6f305846f44f01f7bcf58e8d9a2"
+   }
+  },
+  {
+   "official_path": "subjects/devops/shopping",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/shopping",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "94becd0c8b49a565b5d71288ba87c3362e7d38cf"
+   }
+  },
+  {
+   "official_path": "subjects/devops/punishment",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/punishment",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "03a582350962930005e9df70b7ad34b57d2bd6a3"
+   }
+  },
+  {
+   "official_path": "subjects/devops/flex-function",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/flex-function",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "6ad5c59809ec47d31ea74aadf513c0be88384ffd"
+   }
+  },
+  {
+   "official_path": "subjects/devops/custom-calendar",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/custom-calendar",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "a835425728712cef24b21cbb6f91fc1d8cc69756"
+   }
+  },
+  {
+   "official_path": "subjects/devops/candidates-checker",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/candidates-checker",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "f6cbfff0bf04a69c0e4bce2615f7662f2d153aa6"
+   }
+  },
+  {
+   "official_path": "subjects/devops/string-processing",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/string-processing",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "fdc1ccd7d58a02af9fa881fc7a7b023843102247"
+   }
+  },
+  {
+   "official_path": "subjects/devops/string-tokenizer-count",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/string-tokenizer-count",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "2fa78b6d61735e98753621e839105d675126714b"
+   }
+  },
+  {
+   "official_path": "subjects/devops/object-to-json",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/object-to-json",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "ca91c278ffdf193514140a30a32c5b2b4df0d349"
+   }
+  },
+  {
+   "official_path": "subjects/devops/read-file",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/read-file",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "6992604fc963db18121d9161acf95a50040b83a3"
+   }
+  },
+  {
+   "official_path": "subjects/devops/write-file",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/write-file",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "1315436691dedc6f439ce4b8e729561566a0788e"
+   }
+  },
+  {
+   "official_path": "subjects/devops/credentials-searches",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/credentials-searches",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "956a52f03f461cabd9bbb48a3247f5fb70a22f81"
+   }
+  },
+  {
+   "official_path": "subjects/devops/skip-secrets",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/skip-secrets",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "f186a061c8fade84697274bdf7ced18850d7b2b2"
+   }
+  },
+  {
+   "official_path": "subjects/devops/cl-camp3-checkpoint",
+   "local_path": "curriculum/00-Piscines/piscine-devops/exams/cl-camp3-checkpoint",
+   "role": "exam",
+   "files": {
+    "README.md": "c21a8b9d3343be9bd5710f9b428cfde55d4244ac"
+   }
+  },
+  {
+   "official_path": "subjects/devops/cl-camp6-checkpoint",
+   "local_path": "curriculum/00-Piscines/piscine-devops/exams/cl-camp6-checkpoint",
+   "role": "exam",
+   "files": {
+    "README.md": "7f82154d95d1c2a7ecc0518bef06ec3c654ccb6b"
+   }
+  },
+  {
+   "official_path": "subjects/devops/cl-camp8-checkpoint",
+   "local_path": "curriculum/00-Piscines/piscine-devops/exams/cl-camp8-checkpoint",
+   "role": "exam",
+   "files": {
+    "README.md": "aea481c67c6752ebf96d7368e89ad132d23801db"
+   }
+  },
+  {
+   "official_path": "subjects/devops/easy-perm-checkpoint",
+   "local_path": "curriculum/00-Piscines/piscine-devops/exams/easy-perm-checkpoint",
+   "role": "exam",
+   "files": {
+    "README.md": "5368d55e4055a1f6847252711d3a2f05cbed8a82"
+   }
+  },
+  {
+   "official_path": "subjects/devops/env-format-checkpoint",
+   "local_path": "curriculum/00-Piscines/piscine-devops/exams/env-format-checkpoint",
+   "role": "exam",
+   "files": {
+    "README.md": "366884cebc72f45aa31d46bd014f68b2d58a44c3"
+   }
+  },
+  {
+   "official_path": "subjects/devops/plus-checkpoint",
+   "local_path": "curriculum/00-Piscines/piscine-devops/exams/plus-checkpoint",
+   "role": "exam",
+   "files": {
+    "README.md": "d16b74b87eea43c01c76ba163a809bda938416e6"
+   }
+  },
+  {
+   "official_path": "subjects/devops/backup_manager",
+   "local_path": "curriculum/00-Piscines/piscine-devops/raids/backup_manager",
+   "role": "raid",
+   "files": {
+    "README.md": "9c2b64f41ae8600a425e8dcd137e6ddba2d7f4eb",
+    "audit/README.md": "354721a3c48d51395acf2c130650176db8eb2ad2"
+   }
+  },
+  {
+   "official_path": "subjects/devops/hello_python",
+   "local_path": "curriculum/00-Piscines/piscine-devops/source-variants/hello_python",
+   "role": "source-variant",
+   "files": {
+    "README.md": "fcc661759994b76746112dd7444c3ab59d53169d"
+   }
+  },
+  {
+   "official_path": "subjects/devops/skip_secrets",
+   "local_path": "curriculum/00-Piscines/piscine-devops/source-variants/skip_secrets",
+   "role": "source-variant",
+   "files": {
+    "README.md": "d47190ae5fb8ba8bcb5f82bea8a152b8db997080"
+   }
+  },
+  {
+   "official_path": "subjects/devops/serverless",
+   "local_path": "curriculum/14-Cloud-DevOps/serverless",
+   "role": "track-project",
+   "files": {
+    "README.md": "e7f06408e7ab606642d1e379e6198855c6922ce9",
+    "backend.tf": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "cloudformation/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "main.tf": "45f3691d28268471ab8a7509fc29ff869060d4e0",
+    "modules/aws_slack_bot/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "modules/aws_slack_bot/bot/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+   }
+  },
+  {
+   "official_path": "subjects/devops/road-to-ccp",
+   "local_path": "curriculum/14-Cloud-DevOps/road-to-ccp",
+   "role": "track-project",
+   "files": {
+    "README.md": "657f5bcaf2e5100bbb1e0eb2dee4c0dde72571b4"
+   }
+  },
+  {
+   "official_path": "subjects/devops/technical-file",
+   "local_path": "curriculum/14-Cloud-DevOps/technical-file",
+   "role": "track-project",
+   "files": {
+    "README.md": "3f5c7162afeae67cd9dae97d6cfac8fae92f2ebc"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/star-forge",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/star-forge",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "ce7455d4be2d776f24adedf36de56d77e5fb5aa5"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/the-skeleton",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/the-skeleton",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "47dcfa1c12403bd24f279f687c6105916014042f"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/select-then-style",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/select-then-style",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "d7c8db2dde95d67edaebd8fce5817d611498bb16"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/call-it",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/call-it",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "d08b7454b7739c2d99fce3cec8b0894745bdf179"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/class-it",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/class-it",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "22bd052489636fba56a340ea965c9293ac6765e5"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/embedded-organs",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/embedded-organs",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "4e6ec9e155670f156aa66652a2d9598749d1e351"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/first-move",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/first-move",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "efd76973bab7ddea7c62d7e492f2aa7c9d00eb4e"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/glance-on-power",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/glance-on-power",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "d322183b60c286656fe653842536f6de16ed5b17"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/declare-everything",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/declare-everything",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "c44abef71c6bcb3f0f17efa9284e4c93cf815249"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/play-with-variables",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/play-with-variables",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "b7dec513bed4d925cfa983f3d8f2faebb35747ee"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/objects-around",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/objects-around",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "263eaa80b1d0cedec6f8799c454d28d9e25ede93"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/listed",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/listed",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "d3319847e484f683950ff2136e0d137ebc3b5205"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/transform-objects",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/transform-objects",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "c9da92e9646c3e8400b2f4fc1b22a03320ae02a4"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/the-smooth-operator",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/the-smooth-operator",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "8bb5066ecd172cc43d6a3fd665bd4e6a42ec693e"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/only-if",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/only-if",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "ce97a494cb27bfc0d3519b3151ff91e9a5e8d1e7"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/first-function",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/first-function",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "a45187a6d6570410cd0a942773cb54767024b5ad"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/i-win-arguments",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/i-win-arguments",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "7c16cba8bf106a58e94381055de505782e6d48e5"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/good-recipe",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/good-recipe",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "54f757bf351762db4317573d0c0a6a356e7a44ce"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/first-wink",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/first-wink",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "f32bfc0b765230403e80a6ba4f91617197951a26"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/first-hello",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/first-hello",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "35c9d896f1940415d937ce4dd15993849fff64ec"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/colorful-arms",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/colorful-arms",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "8ecdea509532d6a4bcd6ccb3eeaf39937d5e27cc"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/colorful-legs",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/colorful-legs",
+   "role": "quest-exercise",
+   "files": {
+    "README.md": "39ef5d8e6d25cb1ebf3ef1c325efa94db7b2570e"
+   }
+  },
+  {
+   "official_path": "subjects/AI.GO/robots-harmony",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/raids/robots-harmony",
+   "role": "raid",
+   "files": {
+    "README.md": "2cb408bf0a2fbf4b8d543d0ac2511a2d84679fac",
+    "audit/README.md": "df6f21445e42e4e02c4c1ccc3787b63b9ece4c43"
+   }
+  }
+ ],
+ "aliases": {
+  "subjects/devops/merge_two": "byte-identical to subjects/devops/merge-two; not copied",
+  "subjects/devops/flex_function": "byte-identical to subjects/devops/flex-function; not copied",
+  "subjects/devops/clean_the_list": "byte-identical to subjects/devops/clean-the-list; not copied",
+  "subjects/devops/candidates_checker": "byte-identical to subjects/devops/candidates-checker; not copied",
+  "subjects/devops/string_tokenizer_count": "byte-identical to subjects/devops/string-tokenizer-count; not copied",
+  "subjects/devops/numerical_operations_the_return": "byte-identical to subjects/devops/numerical-operations-the-return; not copied",
+  "subjects/devops/concat_string": "byte-identical to subjects/devops/concat-string; not copied",
+  "subjects/devops/credentials_searches": "byte-identical to subjects/devops/credentials-searches; not copied",
+  "subjects/devops/custom_calendar": "byte-identical to subjects/devops/custom-calendar; not copied",
+  "subjects/devops/write_file": "byte-identical to subjects/devops/write-file; not copied",
+  "subjects/devops/numerical_operations": "byte-identical to subjects/devops/numerical-operations; not copied",
+  "subjects/devops/read_file": "byte-identical to subjects/devops/read-file; not copied",
+  "subjects/devops/object_to_json": "byte-identical to subjects/devops/object-to-json; not copied",
+  "subjects/devops/string_processing": "byte-identical to subjects/devops/string-processing; not copied"
+ },
+ "linked_not_copied": {
+  "subjects/devops/cl-camp3": "identical to subjects/cl-camp3; linked from piscine-go Quest 01",
+  "subjects/devops/cl-camp6": "identical to subjects/cl-camp6; linked from piscine-go Quest 01",
+  "subjects/devops/cl-camp8": "identical to subjects/cl-camp8; linked from piscine-go Quest 01"
+ }
+}

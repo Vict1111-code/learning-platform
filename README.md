@@ -6,7 +6,7 @@ A source-backed reconstruction of the 01Edu Galaxy into navigable, progressive l
 
 ## Start learning
 
-1. Explore the [eight Piscines](./curriculum/00-Piscines/README.md).
+1. Explore the [eleven Piscines](./curriculum/00-Piscines/README.md). Go, JavaScript, Rust, Java, DevOps and AI.GO each have quests, an exam bank (checkpoints) and raids.
 2. Follow Go → Imperative, Rust → Architecture, or JavaScript → Full Stack using the numbered quest guides and corresponding project indexes below.
 3. Progress through supporting branches and specializations according to verified prerequisites; editorial sequencing is not official Galaxy unlock metadata.
 4. Read the original subject requirements, implement the exercise, and use its original audit where one is available.
@@ -22,6 +22,8 @@ A source-backed reconstruction of the 01Edu Galaxy into navigable, progressive l
 | Recovered audited projects and Piscine raids (2026-11-25) | 25 |
 | Official subject roots (content inventory, 2026-11-25) | 1,233 |
 | Exam bank exercises Go / Rust / JS (2026-11-25) | 184 / 44 / 28 |
+| New Piscines Java / DevOps / AI.GO quest exercises (2026-11-25) | 64 / 65 / 22 |
+| Java track projects (`curriculum/15-Java`) | 11 |
 | Unmatched-name candidates (derived residual, not fresh diff) | 420 |
 
 The upstream snapshot is [01-edu/public at cf255dd8](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects). The 420 candidates are not confirmed missing exercises. Historical variants, aliases, fixtures and non-Galaxy content require classification. Counts above are inherited from the documented November 6 recovery batches, not a fresh tree inventory.
@@ -54,6 +56,7 @@ The following table is retained for provenance; project and file counts are not 
 | [Cybersecurity](curriculum/12-Cybersecurity/INDEX.md) | 11 | 24 |
 | [Blockchain & Crypto](curriculum/13-Blockchain-and-Crypto/INDEX.md) | 4 | 9 |
 | [Cloud DevOps](curriculum/14-Cloud-DevOps/INDEX.md) | 7 | 46 |
+| [Java projects](curriculum/15-Java/INDEX.md) (added 2026-11-25) | 11 | |
 
 ## Count clarification — 2026-11-05
 

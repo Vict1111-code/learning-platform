@@ -1,0 +1,11 @@
+{
+ "purpose": "Relative links that are already broken in the official 01-edu/public statements. Original text is preserved byte-for-byte, so these links cannot be fixed in place. Link checkers skip exactly these (source, target) pairs; any other broken link still fails.",
+ "gaps": [
+  {
+   "source": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/in-back-ground/README.md",
+   "target": "./facts",
+   "official_path": "subjects/devops/in-back-ground/README.md",
+   "reason": "Official subject folder at cf255dd8 contains only README.md; the statement tells learners to create their own `facts` file and not submit it."
+  }
+ ]
+}

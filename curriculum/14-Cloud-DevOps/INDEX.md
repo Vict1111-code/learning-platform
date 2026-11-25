@@ -14,3 +14,6 @@
 | easy-cloud | `easy-cloud` | yes | resources | Recovered 2026-11-25 from official `subjects/devops/easy-cloud` |
 | crud-master-py | `crud-master-py` | yes | resources | Recovered 2026-11-25 from official `subjects/devops/crud-master-py` |
 | road-to-dofd | `road-to-dofd` | yes | - | Recovered 2026-11-25 from official `subjects/devops/road-to-dofd` |
+| serverless | `serverless` | no | backend.tf, main.tf, modules, cloudformation | Recovered 2026-11-25 from official `subjects/devops/serverless` (Terraform starter; no official audit) |
+| road-to-ccp | `road-to-ccp` | no | - | Recovered 2026-11-25 from official `subjects/devops/road-to-ccp` (AWS Cloud Practitioner preparation; no official audit) |
+| technical-file | `technical-file` | no | - | Recovered 2026-11-25 from official `subjects/devops/technical-file`; programme requirement (RNCP technical file), not an exercise |

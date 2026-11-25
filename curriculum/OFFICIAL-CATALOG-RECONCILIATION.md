@@ -132,6 +132,22 @@ Each Piscine now has three parts: numbered quests, an **exam bank** (`exams/`, a
 
 **Absent JS subjects deliberately NOT banked:** Node.js `.mjs` scripts (`verydisco`, `verydisco-forever`, `verydisco-reverso`, `tell-me-how-many`, `tell-me-who`, `tell-me-vip`, `tell-it-cypher`, `friend-support`, `gatecrashers`, `happiness-manager`, `personal-shopper`, `uninvited`) look like a missing JS Piscine **Node.js quest**; beginner story lessons (`hello-there`, `a-new-purpose`, 🌟 exercises…) and video DOM lessons (`skeleton`, `select-and-style`, `the-calling`…) belong to the beginner/AI.GO family for the new-Piscine batch. Shell tasks `explain`, `teacher`, `cl` look like Go Quest 01 material. Stubs (`recursion`, `nested-loops*`, `functions`, `if-methods`, `repeated`, `your-own`, `unavailable`, `firebase-demo`) are out of scope.
 
+### New Piscines — Java, DevOps and AI.GO; Java projects track (2026-11-25)
+
+Built from the hash-verified official archive at `cf255dd8`; every file recorded in [`RECOVERED-NEW-PISCINES-2026-11-25.json`](./RECOVERED-NEW-PISCINES-2026-11-25.json) and checked by `scripts/validate_new_piscines.py` (in CI). All subjects under `subjects/java/`, `subjects/devops/` and `subjects/AI.GO/` are now placed, aliased or linked; none are left over.
+
+| Location | Quests (exercises) | Exam bank | Raids | Other |
+| --- | --- | ---: | --- | --- |
+| `00-Piscines/piscine-java/` | 6 quests (64): fundamentals, Star OOP series, Adventure inheritance series, collections/streams, files/regex/dates, design patterns | 45 (`java/checkpoints`) | `Jaikin`, `Jart`, `jraffic` | `java/piscine/raids/Jaikin` kept as source variant (differs) |
+| `00-Piscines/piscine-devops/` | 6 quests (65): shell/files, permissions/environment, shell logic, jobs, Python fundamentals, Python text/JSON/files | 6 (`*-checkpoint`) | `backup_manager` | `hello_python`, `skip_secrets` source variants; 14 underscore names byte-identical to hyphen names recorded as aliases; `cl-camp3/6/8` identical to Go Quest 01 and linked, not duplicated |
+| `00-Piscines/piscine-ai-go/` | 3 quests (22): robot shape (HTML/CSS), robot power (JS basics), robot life (methods/DOM) | none published upstream | `robots-harmony` | — |
+| `15-Java/` (new track) | 11 projects from `java/projects` | — | — | — |
+| `14-Cloud-DevOps/` | + `serverless`, `road-to-ccp`, `technical-file` | — | — | no official audits |
+
+Quest order is editorial (narrative and dependency cues such as "keep your files from the previous exercise"). **Per-exercise learning guides are not yet written** for these 151 quest exercises; `scripts/validate_curriculum.py` reports them as missing-section warnings. `KNOWN-UPSTREAM-LINK-GAPS.json` records one link already broken in the official statement (`devops/in-back-ground` → `./facts`).
+
+**Still unplaced (needs a decision):** the legacy beginner web/JS family — video DOM lessons (`skeleton`, `select-and-style`, `the-calling`, `class-that`, …, plus `-dom` versions), story JS lessons (`hello-there`, `a-new-purpose`, 🌟 exercises, …) and their raids `carbon-copy`, `ephemeris`, `free-project`; 12 Node.js `.mjs` JS subjects; `git`; shell `explain`, `teacher`, `cl`.
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.

@@ -164,6 +164,9 @@ jobs:
       - name: Verify Piscine exam banks (checkpoints) against official blobs
         run: python3 scripts/validate_exam_banks.py
 
+      - name: Verify Java, DevOps and AI.GO Piscines and Java projects against official blobs
+        run: python3 scripts/validate_new_piscines.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
