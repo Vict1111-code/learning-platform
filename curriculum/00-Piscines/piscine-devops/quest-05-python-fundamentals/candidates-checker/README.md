@@ -55,3 +55,42 @@ $
 - [Function strip()](https://docs.python.org/3.11/library/stdtypes.html?highlight=strip#str.strip)
 - [String multiplication](https://www.geeksforgeeks.org/create-multiple-copies-of-a-string-in-python-by-using-multiplication-operator/)
 - [Entrypoint for a Python script](https://realpython.com/if-name-main-python/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`custom-calendar`](../custom-calendar/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** `sys.argv`, `input()`, dictionaries and exit codes.
+
+### Implementation milestones
+
+1. Check the argument count; print the error and exit 1 if wrong.
+2. Collect name and age per candidate into dicts.
+3. Print the eligibility message for each.
+
+### Independent test matrix
+
+- [ ] Ages 17, 18, 60, 61.
+
+### Original audit and source boundaries
+
+**Note:** Submit `candidates_checker.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — sys module](https://docs.python.org/3/library/sys.html)
+- [Python — input()](https://docs.python.org/3/library/functions.html#input)
+- [Python — Data structures (lists, dicts)](https://docs.python.org/3/tutorial/datastructures.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/candidates-checker); original Git blob `f6cbfff0bf04a69c0e4bce2615f7662f2d153aa6`. Content before the divider is original and unchanged.

@@ -57,3 +57,37 @@ This will run the `touch` command, which will create a new file called "newfile.
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`in-back-ground`](../in-back-ground/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Running a recursive listing as one background job.
+
+### Implementation milestones
+
+1. Run the recursive `ls` as one background job and show it in `jobs`.
+
+### Independent test matrix
+
+- [ ] Exactly one job is started.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Job control basics](https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html)
+- [coreutils — ls](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/in-the-dark); original Git blob `f56a5233d2623e7e41e90f62d05e19ba22209d3e`. Content before the divider is original and unchanged.

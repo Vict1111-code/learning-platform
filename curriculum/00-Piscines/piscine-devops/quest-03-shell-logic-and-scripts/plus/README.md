@@ -41,3 +41,37 @@ $
 - [expr](https://www.gnu.org/software/coreutils/manual/html_node/expr-invocation.html#expr-invocation).
 
 - [command substitution](https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Command-Substitution).
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`comparator`](../comparator/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Arithmetic with `expr` or `$(( ))`.
+
+### Implementation milestones
+
+1. Add the two arguments and print the result.
+
+### Independent test matrix
+
+- [ ] Negative numbers.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — expr](https://www.gnu.org/software/coreutils/manual/html_node/expr-invocation.html)
+- [Bash — Shell arithmetic](https://www.gnu.org/software/bash/manual/html_node/Shell-Arithmetic.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/plus); original Git blob `4d61e70545911ff73a16eaa372e4c6b462426346`. Content before the divider is original and unchanged.

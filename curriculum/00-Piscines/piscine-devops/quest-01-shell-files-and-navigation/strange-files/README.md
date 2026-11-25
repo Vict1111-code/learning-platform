@@ -64,3 +64,40 @@ $ touch foo\!\\.txt
 
 - [ls](https://www.gnu.org/software/coreutils/ls).
 - [touch](https://www.gnu.org/software/coreutils/touch).
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`file-struct`](../file-struct/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Quoting and escaping special characters in file names.
+
+### Implementation milestones
+
+1. Create `firstFile`.
+2. Create `"medium_File!"` with the quotes as part of the name.
+3. Create the hard file name with backslash, `?`, `$`, `*` and quotes escaped.
+4. Each file contains `Random text inside!` and nothing else.
+
+### Independent test matrix
+
+- [ ] `ls | cat -e` matches the statement.
+- [ ] No trailing newline unless the statement shows one.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Quoting](https://www.gnu.org/software/bash/manual/html_node/Quoting.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/strange-files); original Git blob `593fdd07f17c5253b4798895f27833268efb984e`. Content before the divider is original and unchanged.

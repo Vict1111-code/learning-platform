@@ -85,3 +85,37 @@ $
 
 [alias command in linux with examples.](https://www.geeksforgeeks.org/alias-command-in-linux-with-examples/)
 [man ls.](https://man7.org/linux/man-pages/man1/ls.1.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`better-cat`](../better-cat/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Aliases and `ls` options; why the script is `source`d.
+
+### Implementation milestones
+
+1. Define `alias custom-ls=...` with long format, no group, all entries, block sizes, sorted by size.
+
+### Independent test matrix
+
+- [ ] After `source ./custom-ls.sh`, `custom-ls .` lists hidden files, largest first.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Aliases](https://www.gnu.org/software/bash/manual/html_node/Aliases.html)
+- [coreutils — ls](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/custom-ls); original Git blob `d1d62ac075924c8583ba1b394b663138cd44e678`. Content before the divider is original and unchanged.

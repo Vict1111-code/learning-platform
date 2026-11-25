@@ -42,3 +42,36 @@ $
 ### References
 
 - [Chmod](https://www.linode.com/docs/guides/modify-file-permissions-with-chmod/#modify-file-permissions-with-chmod)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 1.
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Symbolic and octal `chmod`.
+
+### Implementation milestones
+
+1. Set each file's permissions exactly as shown.
+
+### Independent test matrix
+
+- [ ] `ls -l easy-perm` matches the statement.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — chmod](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/easy-perm); original Git blob `29b1d3e763fa0d1626b2ef59f441fb3087c018ae`. Content before the divider is original and unchanged.

@@ -48,3 +48,38 @@ $
 - [tr](https://www.gnu.org/software/coreutils/tr).
 - [ls](https://www.gnu.org/software/coreutils/ls).
 - [sed](https://www.gnu.org/software/sed/manual/sed.html).
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`custom-ls`](../custom-ls/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Combining `ls` options with `tr` to format output.
+
+### Implementation milestones
+
+1. List without hidden entries, sorted by access time (newest first), directories ending in `/`.
+2. Join with commas only.
+
+### Independent test matrix
+
+- [ ] Compare your output with the statement using `| cat -e` so stray spaces and missing newlines show up.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — ls](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
+- [coreutils — tr](https://www.gnu.org/software/coreutils/manual/html_node/tr-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/master-the-ls); original Git blob `29d34c79b603a0c9027e0e963643fe26c0640797`. Content before the divider is original and unchanged.

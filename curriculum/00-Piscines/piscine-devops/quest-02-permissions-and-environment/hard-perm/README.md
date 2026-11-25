@@ -110,3 +110,38 @@ $
 
 - [Chmod](https://www.linode.com/docs/guides/modify-file-permissions-with-chmod/#modify-file-permissions-with-chmod)
 - [Symbolic notation](https://www.linode.com/docs/guides/modify-file-permissions-with-chmod/#using-symbolic-notation-syntax-with-chmod)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`easy-perm`](../easy-perm/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Permissions on files and directories, including unusual combinations.
+
+### Implementation milestones
+
+1. Translate each target permission string to octal.
+2. Apply them to every entry in `hard-perm`.
+
+### Independent test matrix
+
+- [ ] `ls -l hard-perm` matches the target listing.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — chmod](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
+- [coreutils — ls](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/hard-perm); original Git blob `fc2a112c6db84a7a1488ca1a66f2ef3f4789e3fe`. Content before the divider is original and unchanged.

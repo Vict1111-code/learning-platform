@@ -42,3 +42,39 @@ $
 ### References
 
 - [conditions](https://www.w3schools.com/python/python_conditions.asp)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`numerical-operations`](../numerical-operations/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** `%`, `/`, `//` and guarding division by zero.
+
+### Implementation milestones
+
+1. Implement `modulo`, `divide`, `integer_division`, returning `0` when dividing by zero.
+
+### Independent test matrix
+
+- [ ] Division by zero returns 0.
+- [ ] Negative operands follow Python's rules.
+
+### Original audit and source boundaries
+
+**Note:** Submit `numerical_operations_the_return.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — Numeric types and operators](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/numerical-operations-the-return); original Git blob `24e3777150339e8b3298a3efc7dbcfc1f7759fca`. Content before the divider is original and unchanged.

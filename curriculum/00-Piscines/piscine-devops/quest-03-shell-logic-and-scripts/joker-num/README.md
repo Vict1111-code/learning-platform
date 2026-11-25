@@ -80,3 +80,39 @@ $ read guess
 After running that line, you would type your guess, press `Enter`, and it would be stored in the `$guess` variable for later use.
 
 - `if [[ -z "$var" ]]`: could be helpful to check if a string is empty.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`array-selector`](../array-selector/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** A `for` loop game with prompts and validation.
+
+### Implementation milestones
+
+1. Validate the secret argument (1–100).
+2. Loop over the allowed tries with the exact prompts and hints.
+3. Print win or loss messages.
+
+### Independent test matrix
+
+- [ ] Winning on the first and last try; losing; invalid guesses.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Looping constructs](https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html)
+- [Bash — Builtins (`read`, `declare`, `export`…)](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/joker-num); original Git blob `89b4c12e38b8a5b1eba76aa9fa9e26475ef87984`. Content before the divider is original and unchanged.

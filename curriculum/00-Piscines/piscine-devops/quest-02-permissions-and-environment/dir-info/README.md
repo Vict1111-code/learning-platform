@@ -27,3 +27,40 @@ Files smaller than average size (1279 bytes):
 ```
 
 > The output should be formatted as in the example above.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`check-user`](../check-user/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Reading input with `read`, file sizes with `stat`/`find`, and integer statistics.
+
+### Implementation milestones
+
+1. Prompt for a directory.
+2. Collect sizes recursively; compute largest, smallest and average.
+3. Print files at or above and below the average in the statement's format.
+
+### Independent test matrix
+
+- [ ] Average rounding matches the example.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Builtins (`read`, `declare`, `export`…)](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)
+- [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
+- [Bash — Shell arithmetic](https://www.gnu.org/software/bash/manual/html_node/Shell-Arithmetic.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/dir-info); original Git blob `882a30785bab812c7d1c267f61ca09db0af95b65`. Content before the divider is original and unchanged.

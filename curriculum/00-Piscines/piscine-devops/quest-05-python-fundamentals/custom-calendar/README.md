@@ -97,3 +97,39 @@ Phone number of Jill is 947662781
 - [None type](https://www.w3schools.com/python/ref_keyword_none.asp)
 - [Dictionaries](https://docs.python.org/3/tutorial/datastructures.html#dictionaries)
 - [Access an item in dictionary](https://www.w3schools.com/python/python_dictionaries_access.asp)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`flex-function`](../flex-function/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Lookups between numbers and day names; invalid input.
+
+### Implementation milestones
+
+1. Implement `day_from_number` and `day_to_number` with the 1 = Monday … 7 = Sunday mapping.
+2. Return `None` for invalid numbers or day names.
+
+### Independent test matrix
+
+- [ ] 1 ↔ Monday … 7 ↔ Sunday; out-of-range values.
+
+### Original audit and source boundaries
+
+**Note:** Submit `custom_calendar.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — Data structures (lists, dicts)](https://docs.python.org/3/tutorial/datastructures.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/custom-calendar); original Git blob `a835425728712cef24b21cbb6f91fc1d8cc69756`. Content before the divider is original and unchanged.

@@ -111,3 +111,38 @@ $
 - [printenv](https://www.gnu.org/software/coreutils/manual/html_node/printenv-invocation.html#printenv-invocation).
 - [grep](https://www.gnu.org/software/grep/manual/grep.html).
 - [awk](https://www.ibm.com/docs/en/zos/2.4.0?topic=descriptions-awk-process-programs-written-in-awk-language)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`auto-exec-bin`](../auto-exec-bin/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Reading environment variables and filtering names.
+
+### Implementation milestones
+
+1. Print `PWD`.
+2. Print names (not values) of variables containing `H`.
+
+### Independent test matrix
+
+- [ ] Only names are printed for the `H` variables.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — printenv](https://www.gnu.org/software/coreutils/manual/html_node/printenv-invocation.html)
+- [GNU grep manual](https://www.gnu.org/software/grep/manual/grep.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/env-format); original Git blob `4fb31ab80d80cf94ee85d1184c9f507592749cf2`. Content before the divider is original and unchanged.

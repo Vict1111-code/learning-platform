@@ -71,3 +71,41 @@ $ echo $?  # check the status code
 ### Reference
 
 [Python sys.argv](https://docs.python.org/3/library/sys.html#sys.argv)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`credentials-searches`](../credentials-searches/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Command-line scripts, readability checks and line filtering.
+
+### Implementation milestones
+
+1. Check one argument and that the file is readable, else exit 1.
+2. Skip the lines the statement excludes and print the rest.
+
+### Independent test matrix
+
+- [ ] Unreadable file and wrong argument count exit with status 1.
+
+### Original audit and source boundaries
+
+**Note:** Submit `skip_secrets.py`. A slightly different official version exists in [`source-variants/skip_secrets`](../../source-variants/skip_secrets/README.md).
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — sys module](https://docs.python.org/3/library/sys.html)
+- [Python — os module](https://docs.python.org/3/library/os.html)
+- [Python — Reading and writing files](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/skip-secrets); original Git blob `f186a061c8fade84697274bdf7ced18850d7b2b2`. Content before the divider is original and unchanged.

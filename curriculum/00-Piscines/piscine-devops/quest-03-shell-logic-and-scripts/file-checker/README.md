@@ -56,3 +56,37 @@ $ ./script.sh file.txt
 File size greater than 0
 $
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`greatest-of-all`](../greatest-of-all/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** File permission tests without the `test` command.
+
+### Implementation milestones
+
+1. Check exists, readable, writable, executable with `[[ ]]`.
+2. Handle a missing argument.
+
+### Independent test matrix
+
+- [ ] Output lines match the usage for each permission set.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/file-checker); original Git blob `1682c6cf0466411dc973e6e249efde50180751e9`. Content before the divider is original and unchanged.

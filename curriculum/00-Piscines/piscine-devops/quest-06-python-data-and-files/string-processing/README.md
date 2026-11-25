@@ -89,3 +89,39 @@ and the output:
 - [String punctuations](https://docs.python.org/3/library/string.html#string.punctuation)
 - [Tokenization in text analysis](https://en.wikipedia.org/wiki/Lexical_analysis#Tokenization)
 - [Word segmentation](https://en.wikipedia.org/wiki/Text_segmentation#Word_segmentation)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 5.
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Tokenisation: removing punctuation, lowercasing, splitting.
+
+### Implementation milestones
+
+1. Replace punctuation with spaces, lowercase, split.
+
+### Independent test matrix
+
+- [ ] `"it's not 3"` → `['it', 's', 'not', '3']`.
+
+### Original audit and source boundaries
+
+**Note:** Submit `string_processing.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — string module (punctuation)](https://docs.python.org/3/library/string.html)
+- [Python — re module](https://docs.python.org/3/library/re.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/string-processing); original Git blob `fdc1ccd7d58a02af9fa881fc7a7b023843102247`. Content before the divider is original and unchanged.

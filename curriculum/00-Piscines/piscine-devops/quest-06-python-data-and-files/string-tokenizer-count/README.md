@@ -57,3 +57,39 @@ $
 - [`collections` module](https://docs.python.org/3/library/collections.html)
 
 - [`operator` module](https://docs.python.org/3/library/operator.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`string-processing`](../string-processing/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Counting words in a dictionary sorted by key.
+
+### Implementation milestones
+
+1. Normalise the text, count words, return a dict sorted alphabetically.
+
+### Independent test matrix
+
+- [ ] Output dict matches the usage.
+
+### Original audit and source boundaries
+
+**Note:** Submit `string_tokenizer_count.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — Data structures (lists, dicts)](https://docs.python.org/3/tutorial/datastructures.html)
+- [Python — string module (punctuation)](https://docs.python.org/3/library/string.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/string-tokenizer-count); original Git blob `2fa78b6d61735e98753621e839105d675126714b`. Content before the divider is original and unchanged.

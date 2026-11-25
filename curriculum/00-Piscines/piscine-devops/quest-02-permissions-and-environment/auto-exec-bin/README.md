@@ -33,3 +33,38 @@ When you put a command the shell will search for binary in `PATH` folders
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`hard-perm`](../hard-perm/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** `PATH`, executable bits and why the script is `source`d.
+
+### Implementation milestones
+
+1. Make `~/myBins/01exec` executable.
+2. Prepend `~/myBins` to `PATH` in the script.
+
+### Independent test matrix
+
+- [ ] After `source`, `01exec` runs from any directory.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Environment](https://www.gnu.org/software/bash/manual/html_node/Environment.html)
+- [coreutils — chmod](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/auto-exec-bin); original Git blob `a2b6cf6e87d32b2d443ec870dae2f70a8a7be5d6`. Content before the divider is original and unchanged.

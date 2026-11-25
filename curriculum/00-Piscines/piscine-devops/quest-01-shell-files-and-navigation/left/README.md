@@ -27,3 +27,37 @@ This will print the line count for `file.txt`.
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`right`](../right/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Input redirection with `<`.
+
+### Implementation milestones
+
+1. Pass `facts` to `wc -l` using `<` so only the number prints.
+
+### Independent test matrix
+
+- [ ] Output is just the number (no file name).
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)
+- [coreutils — wc](https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/left); original Git blob `614b3ccd621dabd5d19e9b5d274d73f18e5f8ba1`. Content before the divider is original and unchanged.

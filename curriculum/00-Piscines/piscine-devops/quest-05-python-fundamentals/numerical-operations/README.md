@@ -70,3 +70,39 @@ Python 3.10.4
 
 - [Square root in Python](https://www.geeksforgeeks.org/python-math-function-sqrt/)
 - [Operations in Python](https://www.geeksforgeeks.org/python-arithmetic-operators/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`concat-string`](../concat-string/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Arithmetic operators, `**` and `math.sqrt`.
+
+### Implementation milestones
+
+1. Implement `add`, `subtract`, `multiply`, `power`, `square_root`.
+
+### Independent test matrix
+
+- [ ] Int and float inputs.
+
+### Original audit and source boundaries
+
+**Note:** Submit `numerical_operations.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — Numeric types and operators](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)
+- [Python — math module](https://docs.python.org/3/library/math.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/numerical-operations); original Git blob `7abd6a18fbf74e407a9f54f40b66767edef8a58b`. Content before the divider is original and unchanged.

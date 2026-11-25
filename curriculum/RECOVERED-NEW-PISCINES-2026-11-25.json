@@ -1134,7 +1134,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "89a51696ccaa8e9d575747b613908e62f283a033"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/file-struct",
@@ -1142,7 +1143,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "84383ecca58eec62c6b085adfc667d8ddd95efc0"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/strange-files",
@@ -1150,7 +1152,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "593fdd07f17c5253b4798895f27833268efb984e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/change-struct",
@@ -1158,7 +1161,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "556dbd34fb2f41e8960dca7589d651219793acb5"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/find-files",
@@ -1166,7 +1170,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "01e8047f892f0cb02b59f586d9fd98566b86043d"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/find-files-extension",
@@ -1174,7 +1179,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "2cc5b280c587a88f956f3602cbba214152f44ba5"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/count-files",
@@ -1182,7 +1188,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "bbc1e635afaaa8e9a5d2f657f625bbb5362669bb"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/right",
@@ -1190,7 +1197,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "337930b54b5d034c0f590371f7e5a0522ae98be9"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/left",
@@ -1198,7 +1206,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "614b3ccd621dabd5d19e9b5d274d73f18e5f8ba1"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/skip-lines",
@@ -1206,7 +1215,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "fb01fbff686af04e6fef95fe02a6adbdafb41da4"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/head-and-tail",
@@ -1214,7 +1224,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "57ebca884224ee31b8e0d5ce7865de326093d15a"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/better-cat",
@@ -1222,7 +1233,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "93112bef6a9b6026efee683b5665f51de62475a2"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/custom-ls",
@@ -1230,7 +1242,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "d1d62ac075924c8583ba1b394b663138cd44e678"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/master-the-ls",
@@ -1238,15 +1251,17 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "29d34c79b603a0c9027e0e963643fe26c0640797"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/file-details",
-   "local_path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/file-details",
+   "local_path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/file-details",
    "role": "quest-exercise",
    "files": {
     "README.md": "89ee288d201fe61a9aaa6f3429ede803a068819e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/file-researcher",
@@ -1254,7 +1269,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "20496957cb0f800094c06727ad283bfb4a3a17d8"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/largest",
@@ -1262,7 +1278,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "fd32dfc686eb0afa0b9d9df7125b97e3ab00419a"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/json-researcher",
@@ -1270,7 +1287,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "1022cff19462ee111db52211f6b41a0300efef0d"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/remake",
@@ -1278,7 +1296,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "7e4bba3c572295f13b365f3cb9d29a1484f8e5d7"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/append-output",
@@ -1288,7 +1307,8 @@
     "README.md": "664a57eae20f62466c6f85e522c89253e3c91b35",
     "resources/results.txt": "6a235b6139c2a50a4a1e55267757a09105e00927",
     "resources/songs.txt": "c35291b29e3f7aba08776870b24bd17c7e7f4e76"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/input-redirection",
@@ -1296,7 +1316,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "a564f37d2a7b18ea51c39bc87d87e9c29234e28c"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/easy-perm",
@@ -1304,7 +1325,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "29b1d3e763fa0d1626b2ef59f441fb3087c018ae"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/hard-perm",
@@ -1312,7 +1334,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "fc2a112c6db84a7a1488ca1a66f2ef3f4789e3fe"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/auto-exec-bin",
@@ -1321,7 +1344,8 @@
    "files": {
     "README.md": "a2b6cf6e87d32b2d443ec870dae2f70a8a7be5d6",
     "resources/auto-exec-diagram.png": "cb176e4f2d0ef2d6e57ae4800403d09d0efb8e5a"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/env-format",
@@ -1329,7 +1353,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "4fb31ab80d80cf94ee85d1184c9f507592749cf2"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/set-env-vars",
@@ -1337,7 +1362,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "81d5187239666712e2fa58eb82507e67abb9d1a8"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/set-internal-vars",
@@ -1345,7 +1371,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "1c65fc05121323860fb10969bfd9383c724ce843"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/details",
@@ -1353,7 +1380,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "b59fc847c05f6dcaebfc1bf1656e65286cb85d9e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/check-user",
@@ -1361,7 +1389,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "be61417fe3cb3ced626154ea8f302a5ebfafeb40"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/dir-info",
@@ -1369,7 +1398,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "882a30785bab812c7d1c267f61ca09db0af95b65"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/easy-conditions",
@@ -1377,7 +1407,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "4f04145e4e000afa2114de65b56711558cf6393c"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/hard-conditions",
@@ -1385,7 +1416,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "fff250e1884d19922e4b6c967c60ed0dfa5ea6a7"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/comparator",
@@ -1393,7 +1425,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "aa13a2c87ce8f309a8063410303bd7983e5f9d81"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/plus",
@@ -1401,7 +1434,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "4d61e70545911ff73a16eaa372e4c6b462426346"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/division",
@@ -1409,7 +1443,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "699f31ee31fea67da77f43d02346841b5f00d14f"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/calculator",
@@ -1417,7 +1452,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "f8bebab9fcc4d3a5889ed13afc83bcf12a3dc628"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/grades",
@@ -1425,7 +1461,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "db6489ec4bed6ea6b07bf3e32f52006b0444a358"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/greatest-of-all",
@@ -1433,7 +1470,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "14c9bb2d934a0744105384f4829a6b0b1178d18d"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/file-checker",
@@ -1441,7 +1479,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "1682c6cf0466411dc973e6e249efde50180751e9"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/array-selector",
@@ -1449,7 +1488,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "ba403b181277e858a564eaa740d3a279809e6fb3"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/joker-num",
@@ -1457,7 +1497,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "89b4c12e38b8a5b1eba76aa9fa9e26475ef87984"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/bin-status",
@@ -1465,7 +1506,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "0e76a37af890606e4ea2bde3a138c4c91b577523"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/burial",
@@ -1473,7 +1515,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "72d9a6f672348d8a0f0cffb8f353aad7f0a79e55"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/in-back-ground",
@@ -1481,7 +1524,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "017770e894a15bcde533557a39608a3c874b19b5"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/in-the-dark",
@@ -1489,7 +1533,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "f56a5233d2623e7e41e90f62d05e19ba22209d3e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/auto-jobs",
@@ -1497,7 +1542,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "515a1d0c04278c20ca2555f3e85f5e795416b39a"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/job-regist",
@@ -1505,7 +1551,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "b390effe95d35de3d819a5fc485c0316ad5ffa4a"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/hello-python",
@@ -1513,7 +1560,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "1446869a4fc4e639a27ca25346a122a73dc47e0b"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/concat-string",
@@ -1521,7 +1569,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "da5f101e64f9524e71fe9e678efcb7090c10cb29"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/numerical-operations",
@@ -1529,7 +1578,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "7abd6a18fbf74e407a9f54f40b66767edef8a58b"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/numerical-operations-the-return",
@@ -1537,7 +1587,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "24e3777150339e8b3298a3efc7dbcfc1f7759fca"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/clean-the-list",
@@ -1545,7 +1596,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "a2738000273028c37d40a26f821a9f2b9aad38b8"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/merge-two",
@@ -1553,7 +1605,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "0ee9bd49c86cf6f305846f44f01f7bcf58e8d9a2"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/shopping",
@@ -1561,7 +1614,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "94becd0c8b49a565b5d71288ba87c3362e7d38cf"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/punishment",
@@ -1569,7 +1623,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "03a582350962930005e9df70b7ad34b57d2bd6a3"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/flex-function",
@@ -1577,7 +1632,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "6ad5c59809ec47d31ea74aadf513c0be88384ffd"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/custom-calendar",
@@ -1585,7 +1641,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "a835425728712cef24b21cbb6f91fc1d8cc69756"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/candidates-checker",
@@ -1593,7 +1650,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "f6cbfff0bf04a69c0e4bce2615f7662f2d153aa6"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/string-processing",
@@ -1601,7 +1659,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "fdc1ccd7d58a02af9fa881fc7a7b023843102247"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/string-tokenizer-count",
@@ -1609,7 +1668,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "2fa78b6d61735e98753621e839105d675126714b"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/object-to-json",
@@ -1617,7 +1677,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "ca91c278ffdf193514140a30a32c5b2b4df0d349"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/read-file",
@@ -1625,7 +1686,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "6992604fc963db18121d9161acf95a50040b83a3"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/write-file",
@@ -1633,7 +1695,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "1315436691dedc6f439ce4b8e729561566a0788e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/credentials-searches",
@@ -1641,7 +1704,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "956a52f03f461cabd9bbb48a3247f5fb70a22f81"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/skip-secrets",
@@ -1649,7 +1713,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "f186a061c8fade84697274bdf7ced18850d7b2b2"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/cl-camp3-checkpoint",

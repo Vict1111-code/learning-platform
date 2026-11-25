@@ -55,3 +55,36 @@ The first half and the second.
 
 - [Function strip()](https://docs.python.org/3.11/library/stdtypes.html?highlight=strip#str.strip)
 - [String multiplication](https://www.geeksforgeeks.org/create-multiple-copies-of-a-string-in-python-by-using-multiplication-operator/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`shopping`](../shopping/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** String repetition and formatting.
+
+### Implementation milestones
+
+1. Build `first second.` and repeat it `nb_lines` times as specified; return one string.
+
+### Independent test matrix
+
+- [ ] Spacing and line breaks match the usage.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — String methods](https://docs.python.org/3/library/stdtypes.html#string-methods)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/punishment); original Git blob `03a582350962930005e9df70b7ad34b57d2bd6a3`. Content before the divider is original and unchanged.

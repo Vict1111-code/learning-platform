@@ -31,3 +31,36 @@ The `source` command is used in Unix-like operating systems to execute commands 
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`joker-num`](../joker-num/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** `$?` and why the script must be `source`d to see the caller's last status.
+
+### Implementation milestones
+
+1. Print `$?`.
+
+### Independent test matrix
+
+- [ ] `true; source` → 0, `false; source` → 1.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Special parameters (`$?`, `$#`…)](https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/bin-status); original Git blob `0e76a37af890606e4ea2bde3a138c4c91b577523`. Content before the divider is original and unchanged.

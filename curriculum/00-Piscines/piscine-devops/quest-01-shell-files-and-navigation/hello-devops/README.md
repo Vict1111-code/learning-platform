@@ -64,3 +64,41 @@ This action will run the tests on your submitted `hello-devops.sh` file.
 Videos designed to give **hints** are assigned. It is strongly suggested to watch them as you go.
 
 There are subtitles available in French and English.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+None.
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Terminal basics, Git setup and a first submitted script.
+
+### Implementation milestones
+
+1. Create the repository and clone it.
+2. Configure Git and make your first commit and push.
+3. Write the requested script, make it executable and run it.
+
+### Independent test matrix
+
+- [ ] The repository contains the expected file and history.
+
+### Original audit and source boundaries
+
+**Note:** The statement uses a campus Gitea host (`((DOMAIN))`) and `((ROOT))` repository name; use any Git host and name your repository as your programme requires.
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Pro Git book](https://git-scm.com/book/en/v2)
+- [GNU Bash manual](https://www.gnu.org/software/bash/manual/bash.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/hello-devops); original Git blob `89a51696ccaa8e9d575747b613908e62f283a033`. Content before the divider is original and unchanged.

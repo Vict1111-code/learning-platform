@@ -79,3 +79,39 @@ $ rm -r `repo to remove`
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`file-struct`](../file-struct/README.md) (it reuses `struct/`).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Copying, moving, renaming and removing directories.
+
+### Implementation milestones
+
+1. Copy `struct` to `new_struct` with `cp -r`.
+2. Create `0_to_3` and `6_to_9` and move the numbered folders in.
+3. Remove `5`, rename `A`, copy `1` into `8`.
+
+### Independent test matrix
+
+- [ ] `tree new_struct/` matches the statement.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — cp](https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html)
+- [coreutils — mv](https://www.gnu.org/software/coreutils/manual/html_node/mv-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/change-struct); original Git blob `556dbd34fb2f41e8960dca7589d651219793acb5`. Content before the divider is original and unchanged.

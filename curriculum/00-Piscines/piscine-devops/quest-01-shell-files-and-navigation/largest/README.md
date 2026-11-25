@@ -44,3 +44,39 @@ $
 ### Hints
 
 - `awk` might be handy.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`file-researcher`](../file-researcher/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Finding the biggest files including hidden ones.
+
+### Implementation milestones
+
+1. Use `find` with sizes (or `du`) recursively, sort descending, keep seven.
+
+### Independent test matrix
+
+- [ ] Hidden files are included.
+- [ ] Output format matches the example.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
+- [coreutils — sort](https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html)
+- [coreutils — du](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/largest); original Git blob `fd32dfc686eb0afa0b9d9df7125b97e3ab00419a`. Content before the divider is original and unchanged.

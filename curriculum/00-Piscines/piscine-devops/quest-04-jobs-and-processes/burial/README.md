@@ -47,3 +47,36 @@ Once a job is in the foreground, you can use the `Ctrl + Z` keyboard shortcut to
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 3.
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Background jobs with `&` and `jobs`.
+
+### Implementation milestones
+
+1. Start `sleep 2 &` and print `jobs` in the given format.
+
+### Independent test matrix
+
+- [ ] Output matches `[1]+ Running sleep 2 &`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Job control basics](https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/burial); original Git blob `72d9a6f672348d8a0f0cffb8f353aad7f0a79e55`. Content before the divider is original and unchanged.

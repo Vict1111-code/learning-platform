@@ -47,3 +47,39 @@ You will need to mix more than one redirection tool:
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`append-output`](../append-output/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Here-documents and generating scripts.
+
+### Implementation milestones
+
+1. Write `show-info.sh` from a heredoc that runs `cat -e` on text using `PWD`, `PATH` and `USERNAME`.
+2. Decide whether the variables expand when generating or when running (quoting the delimiter changes this).
+
+### Independent test matrix
+
+- [ ] `show-info.sh` is created and executable.
+- [ ] Its output matches the statement.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)
+- [Bash — Quoting](https://www.gnu.org/software/bash/manual/html_node/Quoting.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/input-redirection); original Git blob `a564f37d2a7b18ea51c39bc87d87e9c29234e28c`. Content before the divider is original and unchanged.

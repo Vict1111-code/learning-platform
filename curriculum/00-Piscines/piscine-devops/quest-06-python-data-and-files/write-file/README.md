@@ -84,3 +84,39 @@ The `write()` method is used to write the string "Hello World!" to the file.
 
 - [open a file](https://docs.python.org/3/tutorial/inputoutput.html#tut-files)
 - [write in a file](https://www.pythontutorial.net/python-basics/python-write-text-file/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`read-file`](../read-file/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Formatting dates and writing a text file.
+
+### Implementation milestones
+
+1. Write each tuple as `Weekday DD Month YYYY: task` to `output.txt`.
+
+### Independent test matrix
+
+- [ ] `output.txt` matches the example exactly.
+
+### Original audit and source boundaries
+
+**Note:** Submit `write_file.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — datetime module](https://docs.python.org/3/library/datetime.html)
+- [Python — Reading and writing files](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/write-file); original Git blob `1315436691dedc6f439ce4b8e729561566a0788e`. Content before the divider is original and unchanged.

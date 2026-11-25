@@ -62,3 +62,41 @@ In a Unix-like shell, stdin, stdout, and stderr are three standard streams that 
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`burial`](../burial/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** `nohup`, pipelines and conditional output in a single background job.
+
+### Implementation milestones
+
+1. Run one `nohup` job that greps `facts` for `moon`.
+2. On success append the message to `output.txt` and print the match.
+3. Create no file when nothing matches.
+
+### Independent test matrix
+
+- [ ] With and without a moon line in your own `facts` file.
+
+### Original audit and source boundaries
+
+**Note:** The statement links `./facts`, but the official subject provides no such file; create your own test file and do not submit it (recorded in `KNOWN-UPSTREAM-LINK-GAPS.json`).
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — nohup](https://www.gnu.org/software/coreutils/manual/html_node/nohup-invocation.html)
+- [Bash — Job control basics](https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/in-back-ground); original Git blob `017770e894a15bcde533557a39608a3c874b19b5`. Content before the divider is original and unchanged.
