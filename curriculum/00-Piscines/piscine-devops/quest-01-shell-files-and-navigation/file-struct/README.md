@@ -53,3 +53,39 @@ You will also need to use the `tar` command which helps to create, extract, and 
 ### References
 
 - [Tar](https://www.gnu.org/software/tar)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`hello-devops`](../hello-devops/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Creating directories and files to match a `tree` listing.
+
+### Implementation milestones
+
+1. Read the target tree carefully.
+2. Create folders with `mkdir -p` and files with `touch` or redirection.
+3. Check with `tree struct/`.
+
+### Independent test matrix
+
+- [ ] `tree` output matches exactly, including empty folders.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — mkdir](https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html)
+- [coreutils — touch](https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/file-struct); original Git blob `84383ecca58eec62c6b085adfc667d8ddd95efc0`. Content before the divider is original and unchanged.

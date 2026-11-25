@@ -98,3 +98,41 @@ $ ls -l
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`set-internal-vars`](../set-internal-vars/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** `truncate`, `chmod` and `touch -d`.
+
+### Implementation milestones
+
+1. Resize `file1.txt` to 1000 bytes.
+2. Set permissions to `-rw-------`.
+3. Set access and modification times to 2022-01-01.
+
+### Independent test matrix
+
+- [ ] `stat file1.txt` shows the expected size, mode and dates.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — truncate](https://www.gnu.org/software/coreutils/manual/html_node/truncate-invocation.html)
+- [coreutils — chmod](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
+- [coreutils — touch](https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html)
+- [coreutils — stat](https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/details); original Git blob `b59fc847c05f6dcaebfc1bf1656e65286cb85d9e`. Content before the divider is original and unchanged.

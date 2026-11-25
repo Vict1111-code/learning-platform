@@ -47,3 +47,40 @@ All errors will print a specific message on **stderr** (ending with a newline) a
 ### Resources
 
 > [List Linux users](https://linuxize.com/post/how-to-list-users-in-linux/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`details`](../details/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Arguments as flags, and looking users up in `/etc/passwd`.
+
+### Implementation milestones
+
+1. `-e user` prints `yes` or `no`.
+2. `-i user` prints the `/etc/passwd` line.
+3. Handle wrong flags and argument counts.
+
+### Independent test matrix
+
+- [ ] `root` exists on any Linux system; a random name does not.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [passwd(5) man page](https://man7.org/linux/man-pages/man5/passwd.5.html)
+- [getent(1) man page](https://man7.org/linux/man-pages/man1/getent.1.html)
+- [GNU grep manual](https://www.gnu.org/software/grep/manual/grep.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/check-user); original Git blob `be61417fe3cb3ced626154ea8f302a5ebfafeb40`. Content before the divider is original and unchanged.

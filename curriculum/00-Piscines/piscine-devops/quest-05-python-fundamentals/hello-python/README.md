@@ -54,3 +54,40 @@ Take a breath. No file permissions to debug. No mysterious shell variables to tr
 
 - [Indentation in Python](https://www.w3schools.com/python/gloss_python_indentation.asp)
 - [Python print function](https://www.w3schools.com/python/ref_func_print.asp)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 1–4. Python 3.10+.
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Python functions, modules and running a test file.
+
+### Implementation milestones
+
+1. Create `hello_python.py` with `say_hello_python()` returning `Hello Python!`.
+2. Import it from `test.py` and run `python3 test.py`.
+
+### Independent test matrix
+
+- [ ] Returns (does not print) the string.
+
+### Original audit and source boundaries
+
+**Note:** The exercise folder is `hello-python`, but the file to submit is `hello_python.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — Defining functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions)
+- [Python — Modules](https://docs.python.org/3/tutorial/modules.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/hello-python); original Git blob `1446869a4fc4e639a27ca25346a122a73dc47e0b`. Content before the divider is original and unchanged.

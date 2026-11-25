@@ -98,3 +98,39 @@ print_full_name "Gene" "Mallamar"
 - [Test if a variable is a number](https://stackoverflow.com/questions/806906/how-do-i-test-if-a-variable-is-a-number-in-bash)
 - [Print on standard error](https://stackoverflow.com/questions/2990414/echo-that-outputs-to-stderr)
 - [Case statement](https://linuxize.com/post/bash-case-statement/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`division`](../division/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Shell functions and `case`.
+
+### Implementation milestones
+
+1. Validate the three arguments before calling any function.
+2. Write `do_add`, `do_sub`, `do_mult`, `do_divide`.
+3. Dispatch with `case` on the operator.
+
+### Independent test matrix
+
+- [ ] Every operator; invalid operator and division by zero handled as specified.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Shell functions](https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html)
+- [Bash — Conditional constructs](https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/calculator); original Git blob `f8bebab9fcc4d3a5889ed13afc83bcf12a3dc628`. Content before the divider is original and unchanged.

@@ -854,3 +854,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
 - Next: DevOps Piscine guides (65), then Legacy Beginner (98).
 
+### 2026-11-25 — DevOps Piscine learning guides
+- PR #10 (Java guides) merged on user instruction. Branch `feat/devops-learning-guides` from master `3d18070`.
+- Read all 65 DevOps statements; added editorial guides (JS boundary format) to every exercise; DevOps is 65/65 enriched; manifest entries `guide: true`.
+- Order fix: `file-details` lists the `hard-perm` folder, so it moved (`git mv`) from Quest 1 to Quest 2 right after `hard-perm` (Quest 1 now 20, Quest 2 10).
+- Flagged in guides: `((DOMAIN))`/`((ROOT))` campus placeholders (hello-devops, head-and-tail, json-researcher); `division` usage runs `./divide.sh`; `job-regist` usage shows `exp.log` vs instructed `job.log`; `in-back-ground` missing `facts`; Python exercises submit underscore file names inside hyphenated folders.
+- Links: 60 distinct; 28 returned HTTP 200; the 32 gnu.org manual links (Bash, coreutils, findutils, grep, sed, gawk) could not be checked because gnu.org did not respond from this network (also a 60 s single test). Re-check from another network.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
+

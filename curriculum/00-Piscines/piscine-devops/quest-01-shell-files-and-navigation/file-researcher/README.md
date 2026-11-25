@@ -43,3 +43,38 @@ Indonesia consists only of islands - 13,667 total
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`master-the-ls`](../master-the-ls/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Searching text with `grep` (line numbers, partial and whole matches) without `echo`.
+
+### Implementation milestones
+
+1. Print the full sentence starting with `It takes 12 honey`.
+2. Print every line containing `year` with its line number.
+
+### Independent test matrix
+
+- [ ] Output matches the statement exactly.
+- [ ] No `echo` in the script.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [GNU grep manual](https://www.gnu.org/software/grep/manual/grep.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/file-researcher); original Git blob `20496957cb0f800094c06727ad283bfb4a3a17d8`. Content before the divider is original and unchanged.

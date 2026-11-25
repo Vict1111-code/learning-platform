@@ -49,3 +49,37 @@ AIX
 ### References
 
 - [Sed](https://www.gnu.org/software/sed/manual/sed.html).
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`left`](../left/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Selecting alternate lines with `sed` or `awk`.
+
+### Implementation milestones
+
+1. Pipe `ls -l` into a filter that keeps lines 1, 3, 5…
+
+### Independent test matrix
+
+- [ ] Works for any listing length.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [GNU sed manual](https://www.gnu.org/software/sed/manual/sed.html)
+- [GNU awk manual](https://www.gnu.org/software/gawk/manual/gawk.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/skip-lines); original Git blob `fb01fbff686af04e6fef95fe02a6adbdafb41da4`. Content before the divider is original and unchanged.

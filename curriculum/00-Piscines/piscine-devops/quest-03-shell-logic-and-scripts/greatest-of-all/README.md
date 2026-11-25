@@ -106,3 +106,39 @@ The `exit 1` command is used to indicate that the script has exited with an erro
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`grades`](../grades/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Input validation in a fixed loop and tracking a maximum.
+
+### Implementation milestones
+
+1. Prompt 10 times with `Enter a number: `.
+2. Reject numbers over 10000 or invalid input with the exact errors.
+3. Print the largest.
+
+### Independent test matrix
+
+- [ ] Errors trigger as specified.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Looping constructs](https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html)
+- [Bash — Conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/greatest-of-all); original Git blob `14c9bb2d934a0744105384f4829a6b0b1178d18d`. Content before the divider is original and unchanged.

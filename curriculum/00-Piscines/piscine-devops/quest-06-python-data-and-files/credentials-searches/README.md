@@ -62,3 +62,41 @@ Your function should generate this file `credentials.json`:
 - [os module](https://docs.python.org/3/library/os.html)
 
 - [isinstance function](https://www.w3schools.com/python/ref_func_isinstance.asp)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`write-file`](../write-file/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Recursive search in nested JSON and defensive file handling.
+
+### Implementation milestones
+
+1. Load `logs.json` safely (missing, empty, invalid).
+2. Search nested objects for `password` and `secret` keys.
+3. Write `credentials.json` only when at least one is found.
+
+### Independent test matrix
+
+- [ ] Each case in the statement's list.
+
+### Original audit and source boundaries
+
+**Note:** Submit `credentials_searches.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — json module](https://docs.python.org/3/library/json.html)
+- [Python — Errors and exceptions](https://docs.python.org/3/tutorial/errors.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/credentials-searches); original Git blob `956a52f03f461cabd9bbb48a3247f5fb70a22f81`. Content before the divider is original and unchanged.

@@ -91,3 +91,40 @@ $ python test.py
 ### References
 
 - [Python and json basics](https://www.w3schools.com/python/python_json.asp)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`object-to-json`](../object-to-json/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Reading a JSON file and extracting fields.
+
+### Implementation milestones
+
+1. Create `recipes_data.json` with the given content.
+2. `get_recipes(file_name)` returns the recipes in the structure shown in the usage output (titles with their ingredients).
+
+### Independent test matrix
+
+- [ ] Output matches the usage.
+
+### Original audit and source boundaries
+
+**Note:** Submit `read_file.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — Reading and writing files](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files)
+- [Python — json module](https://docs.python.org/3/library/json.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/read-file); original Git blob `6992604fc963db18121d9161acf95a50040b83a3`. Content before the divider is original and unchanged.

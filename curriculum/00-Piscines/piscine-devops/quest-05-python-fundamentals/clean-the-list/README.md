@@ -36,3 +36,40 @@ $
 
 [String strip method](https://www.w3schools.com/python/ref_string_strip.asp)
 [String capitalize method](https://www.w3schools.com/python/ref_string_capitalize.asp)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`numerical-operations-the-return`](../numerical-operations-the-return/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** List processing: `strip`, `capitalize`, `enumerate`.
+
+### Implementation milestones
+
+1. Strip, capitalise, number items `1/ …`.
+2. Add `Milk` if missing; empty list stays empty.
+
+### Independent test matrix
+
+- [ ] Output matches the usage, including the milk rule.
+
+### Original audit and source boundaries
+
+**Note:** Submit `clean_the_list.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — String methods](https://docs.python.org/3/library/stdtypes.html#string-methods)
+- [Python — Data structures (lists, dicts)](https://docs.python.org/3/tutorial/datastructures.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/clean-the-list); original Git blob `a2738000273028c37d40a26f821a9f2b9aad38b8`. Content before the divider is original and unchanged.

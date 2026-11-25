@@ -93,3 +93,39 @@ And its output:
 true
 false
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`file-checker`](../file-checker/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Arrays and 1-based input versus 0-based indexes.
+
+### Implementation milestones
+
+1. Declare the five colours.
+2. Validate one numeric argument in range, else `Error`.
+3. Print the element at position N (1-based).
+
+### Independent test matrix
+
+- [ ] `2` prints `blue`; `0`, `6`, text and two arguments print `Error`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html)
+- [Bash — Conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/array-selector); original Git blob `ba403b181277e858a564eaa740d3a279809e6fb3`. Content before the divider is original and unchanged.

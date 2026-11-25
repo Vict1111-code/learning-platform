@@ -78,3 +78,41 @@ $ echo "2 + 2" | bc
 4
 $
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`plus`](../plus/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Integer division, input validation with regex, very large integers, no `test` command.
+
+### Implementation milestones
+
+1. Check argument count, integer format and zero divisor with `[[ ]]` and `=~`.
+2. Use a tool that handles big integers (e.g. `bc` or `expr`).
+
+### Independent test matrix
+
+- [ ] Each error message matches exactly.
+- [ ] Very large integers still divide correctly.
+
+### Original audit and source boundaries
+
+**Note:** The statement asks for `division.sh` but its usage example runs `./divide.sh`; submit the file name your checker expects (the statement's instruction names `division.sh`).
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html)
+- [Bash — Shell arithmetic](https://www.gnu.org/software/bash/manual/html_node/Shell-Arithmetic.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/division); original Git blob `699f31ee31fea67da77f43d02346841b5f00d14f`. Content before the divider is original and unchanged.

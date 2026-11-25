@@ -44,3 +44,37 @@ $
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`set-env-vars`](../set-env-vars/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Shell variables versus environment variables; arrays.
+
+### Implementation milestones
+
+1. Declare the variables and array without exporting.
+2. Print the array joined with `, `.
+
+### Independent test matrix
+
+- [ ] Output lines match exactly.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/set-internal-vars); original Git blob `1c65fc05121323860fb10969bfd9383c724ce843`. Content before the divider is original and unchanged.

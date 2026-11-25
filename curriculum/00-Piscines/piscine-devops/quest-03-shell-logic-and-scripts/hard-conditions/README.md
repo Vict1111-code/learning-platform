@@ -50,3 +50,37 @@ $
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`easy-conditions`](../easy-conditions/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** File tests: existence and executability.
+
+### Implementation milestones
+
+1. Check the argument with `-f`/`-e` and `-x`.
+2. Print the exact message for each case.
+
+### Independent test matrix
+
+- [ ] Missing file and non-executable file both give the negative message.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/hard-conditions); original Git blob `fff250e1884d19922e4b6c967c60ed0dfa5ea6a7`. Content before the divider is original and unchanged.

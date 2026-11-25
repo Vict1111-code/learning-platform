@@ -25,3 +25,43 @@ $ cat exp.log
 2023-02-28 09:02:10 - [1]+  Running                 ...
 $
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`auto-jobs`](../auto-jobs/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Launching and monitoring jobs from a script.
+
+### Implementation milestones
+
+1. Check for exactly one argument, else print `Error: wrong number of arguments!` and exit 1.
+2. Launch the given job in the background.
+3. Every second append `YYYY-MM-DD hh:mm:ss - <jobs output>` to `job.log` without overwriting.
+4. Stop when the job ends.
+
+### Independent test matrix
+
+- [ ] Earlier log lines are kept (append, not overwrite).
+- [ ] Wrong argument count exits with status 1.
+
+### Original audit and source boundaries
+
+**Note:** The usage example shows `cat exp.log` although the instructions name the file `job.log`; follow the instructions.
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Job control basics](https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html)
+- [Bash — Builtins (`read`, `declare`, `export`…)](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/job-regist); original Git blob `b390effe95d35de3d819a5fc485c0316ad5ffa4a`. Content before the divider is original and unchanged.

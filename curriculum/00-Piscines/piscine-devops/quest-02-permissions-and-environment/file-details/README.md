@@ -66,3 +66,38 @@ awk {print $1, $6, $7, $8, $9}'
 - [Time conversion specifiers](https://www.gnu.org/software/coreutils/manual/html_node/Time-conversion-specifiers.html).
 - [Date conversion specifiers](https://www.gnu.org/software/coreutils/manual/html_node/Date-conversion-specifiers.html).
 - [awk](https://www.gnu.org/software/gawk/manual/html_node/Print-Examples.html).
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`hard-perm`](../hard-perm/README.md) — it lists the folder you configured there.
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Formatting `ls` output: permissions, date and name only.
+
+### Implementation milestones
+
+1. List `hard-perm` with a long ISO date format.
+2. Keep only permissions, date, time and name (`awk` or `cut`).
+
+### Independent test matrix
+
+- [ ] Output columns match the statement.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [coreutils — ls](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
+- [GNU awk manual](https://www.gnu.org/software/gawk/manual/gawk.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/file-details); original Git blob `89ee288d201fe61a9aaa6f3429ede803a068819e`. Content before the divider is original and unchanged.

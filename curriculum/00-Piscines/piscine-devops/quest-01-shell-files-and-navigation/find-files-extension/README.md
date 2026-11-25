@@ -61,3 +61,38 @@ You may need to use pipes `(|)` and the logical operator `&&`.
 ### References
 
 [Regex](https://www.computerhope.com/jargon/r/regex.htm)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`find-files`](../find-files/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** `find -name '*.txt'` and printing names without extension.
+
+### Implementation milestones
+
+1. Find `.txt` files recursively.
+2. Print only the base name without `.txt` (e.g. `-printf`, `basename` or `sed`).
+
+### Independent test matrix
+
+- [ ] Output equals the statement example for the provided archive.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
+- [GNU sed manual](https://www.gnu.org/software/sed/manual/sed.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/find-files-extension); original Git blob `2cc5b280c587a88f956f3602cbba214152f44ba5`. Content before the divider is original and unchanged.

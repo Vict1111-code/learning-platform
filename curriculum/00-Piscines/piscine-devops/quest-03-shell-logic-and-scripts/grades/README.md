@@ -116,3 +116,39 @@ To add elements to the array, you can use the `+=` operator:
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`calculator`](../calculator/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Loops with `read` prompts and range checks.
+
+### Implementation milestones
+
+1. Loop for the given number of students.
+2. Read name and grade with the exact prompts.
+3. Validate 0–100 and print the matching message.
+
+### Independent test matrix
+
+- [ ] Boundary grades (90, 70, 50, 0, 100) give the right message.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [Bash — Looping constructs](https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html)
+- [Bash — Builtins (`read`, `declare`, `export`…)](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/grades); original Git blob `db6489ec4bed6ea6b07bf3e32f52006b0444a358`. Content before the divider is original and unchanged.

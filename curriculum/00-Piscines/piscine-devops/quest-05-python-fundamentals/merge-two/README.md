@@ -72,3 +72,42 @@ $
 - [Merging dictionaries in Python](https://www.geeksforgeeks.org/python-merging-two-dictionaries/)
 - [JSON library in Python](https://docs.python.org/3/library/json.html)
 - [Function input() in Python](https://www.w3schools.com/python/ref_func_input.asp)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`clean-the-list`](../clean-the-list/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Dictionaries, `input()` loops and `json.dumps`.
+
+### Implementation milestones
+
+1. Prompt for key/value pairs until `exit`.
+2. Convert values to `int`.
+3. Merge and return a JSON string.
+
+### Independent test matrix
+
+- [ ] Typing `exit` first returns the original dict as JSON.
+
+### Original audit and source boundaries
+
+**Note:** Submit `merge_two.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — Data structures (lists, dicts)](https://docs.python.org/3/tutorial/datastructures.html)
+- [Python — input()](https://docs.python.org/3/library/functions.html#input)
+- [Python — json module](https://docs.python.org/3/library/json.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/merge-two); original Git blob `0ee9bd49c86cf6f305846f44f01f7bcf58e8d9a2`. Content before the divider is original and unchanged.

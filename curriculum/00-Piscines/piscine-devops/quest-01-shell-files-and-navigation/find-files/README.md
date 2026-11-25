@@ -45,3 +45,38 @@ You may need to use pipes `(|)` and the logical operator `&&`.
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`change-struct`](../change-struct/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** `find` with name patterns, file types and `-o` (or).
+
+### Implementation milestones
+
+1. Match entries starting with `a` (any type).
+2. Match regular files ending with `z`.
+3. Combine with `\(` … `-o` … `\)` and format as in the example.
+
+### Independent test matrix
+
+- [ ] Run inside the example archive; output lines match.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/find-files); original Git blob `01e8047f892f0cb02b59f586d9fd98566b86043d`. Content before the divider is original and unchanged.

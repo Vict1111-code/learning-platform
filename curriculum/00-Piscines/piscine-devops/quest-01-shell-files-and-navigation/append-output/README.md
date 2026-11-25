@@ -66,3 +66,37 @@ Here, `command1` is the command that generates the output you want to parse, and
 
 > You have to use Man or Google to know more about commands flags, in order to solve this exercise!
 > Google and Man will be your friends!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`remake`](../remake/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Filtering with `grep` and appending with `>>` in a single command.
+
+### Implementation milestones
+
+1. Filter `songs.txt` as specified and append to the result file.
+
+### Independent test matrix
+
+- [ ] Running twice appends twice.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [GNU grep manual](https://www.gnu.org/software/grep/manual/grep.html)
+- [Bash — Redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/append-output); original Git blob `664a57eae20f62466c6f85e522c89253e3c91b35`. Content before the divider is original and unchanged.

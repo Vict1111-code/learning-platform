@@ -70,3 +70,40 @@ my_obj_dict = my_obj.__dict__ # my_obj_dict will be a dictionary with the object
 - [Class and Object](https://docs.python.org/3/tutorial/classes.html#a-first-look-at-classes)
 - [json.loads()](https://www.geeksforgeeks.org/json-loads-in-python/)
 - [json.dumps()](https://www.geeksforgeeks.org/json-dumps-in-python/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`string-tokenizer-count`](../string-tokenizer-count/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Classes, validation and JSON serialisation.
+
+### Implementation milestones
+
+1. `create_new_user(dict)` returns a `User` when the dict has `username` and `email` keys (see the statement for the invalid case).
+2. `user_to_json(user)` serialises the attributes.
+
+### Independent test matrix
+
+- [ ] Missing keys handled as specified.
+
+### Original audit and source boundaries
+
+**Note:** Submit `object_to_json.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — Classes](https://docs.python.org/3/tutorial/classes.html)
+- [Python — json module](https://docs.python.org/3/library/json.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/object-to-json); original Git blob `ca91c278ffdf193514140a30a32c5b2b4df0d349`. Content before the divider is original and unchanged.

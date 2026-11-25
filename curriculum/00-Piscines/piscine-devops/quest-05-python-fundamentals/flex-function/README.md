@@ -49,3 +49,38 @@ print("Hello", end=" World")
 ```
 
 In this example, the value " World" is passed as the value of the end keyword parameter.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`punishment`](../punishment/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Python 3.10+. **Focus:** Required, default and keyword arguments (`**kwargs`).
+
+### Implementation milestones
+
+1. `create_person(first, last, ...)` returns a dict with the given fields.
+
+### Independent test matrix
+
+- [ ] Optional arguments omitted and provided.
+
+### Original audit and source boundaries
+
+**Note:** Submit `flex_function.py`.
+
+The official subject has no public peer-audit file. Test with your own `test.py` as in the usage.
+
+## Learning Resources
+
+- [Python — More on defining functions (default and keyword arguments)](https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/flex-function); original Git blob `6ad5c59809ec47d31ea74aadf513c0be88384ffd`. Content before the divider is original and unchanged.

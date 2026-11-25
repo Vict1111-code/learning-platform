@@ -51,3 +51,38 @@ $ wc -lwc example.md
 
 - [Find](https://manned.org/find).
 - [wc](https://www.gnu.org/software/coreutils/wc).
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`find-files`](../find-files/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Counting files and folders with `find` and `wc -l`.
+
+### Implementation milestones
+
+1. Count regular files and directories recursively, including the current directory itself, as the statement requires.
+2. Print only the number.
+
+### Independent test matrix
+
+- [ ] Compare your output with the statement using `| cat -e` so stray spaces and missing newlines show up.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
+- [coreutils — wc](https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/count-files); original Git blob `bbc1e635afaaa8e9a5d2f657f625bbb5362669bb`. Content before the divider is original and unchanged.

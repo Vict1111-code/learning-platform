@@ -79,3 +79,37 @@ You can use the `crontab` command to manage your jobs. This command can be calle
 ### References
 
 - [an editor for cron schedule expressions](https://crontab.guru/).
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`in-the-dark`](../in-the-dark/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Bash on Linux. **Focus:** Cron syntax for scheduled jobs.
+
+### Implementation milestones
+
+1. Write one cron line per task file with the right five time fields and command.
+
+### Independent test matrix
+
+- [ ] Check each expression with crontab.guru.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Make scripts executable (`chmod +x`) and check output with `| cat -e`.
+
+## Learning Resources
+
+- [crontab(5) man page](https://man7.org/linux/man-pages/man5/crontab.5.html)
+- [crontab.guru (cron expression checker)](https://crontab.guru/)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/auto-jobs); original Git blob `515a1d0c04278c20ca2555f3e85f5e795416b39a`. Content before the divider is original and unchanged.
