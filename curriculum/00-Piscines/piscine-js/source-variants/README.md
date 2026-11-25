@@ -23,3 +23,5 @@ Exact official files with no editorial guide; the required exercise remains the 
 | [`keycodes-symphony-dom`](./keycodes-symphony-dom/README.md) | [`keycodes-symphony`](../quest-06-browser-dom-and-interaction/keycodes-symphony/README.md) |
 | [`mouse-trap-dom`](./mouse-trap-dom/README.md) | [`mouse-trap`](../quest-06-browser-dom-and-interaction/mouse-trap/README.md) |
 | [`pick-and-click-dom`](./pick-and-click-dom/README.md) | [`pick-and-click`](../quest-06-browser-dom-and-interaction/pick-and-click/README.md) |
+| [`pimp-my-style-dom`](./pimp-my-style-dom/README.md) | [`pimp-my-style`](../quest-06-browser-dom-and-interaction/pimp-my-style/README.md) |
+| [`where-do-we-go-dom`](./where-do-we-go-dom/README.md) | [`where-do-we-go`](../quest-06-browser-dom-and-interaction/where-do-we-go/README.md) |

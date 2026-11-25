@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "description": "Recorded, reviewed exceptions to the rule that every official file of every subject is present byte-identically. Checked by scripts/validate_official_files.py; anything not listed here is an error.",
+ "out_of_scope_roots": {
+  "cloning-vs-copying": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "firebase-demo": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "frozen-more-about-mutability": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "functions": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "if-methods": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "nested-loops": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "nested-loops-2": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "nested-loops-3": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "recursion": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "repeated": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "sys": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "unavailable": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
+  "your-own": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md"
+ },
+ "adapted_readmes": {
+  "cl-camp4": "Go Quest 01 Gitea-to-GitHub adaptation (documented in piscine-go).",
+  "introduction": "Go Quest 01 Gitea-to-GitHub adaptation (documented in piscine-go).",
+  "to-git-or-not-to-git": "Go Quest 01 Gitea-to-GitHub adaptation (documented in piscine-go).",
+  "who-are-you": "Go Quest 01 Gitea-to-GitHub adaptation (documented in piscine-go).",
+  "ai/backtesting-sp500": "Local statement follows the 01-edu/Branch-AI version (09-Artificial-Intelligence/SOURCE-MANIFEST.json); the 01-edu/public audit is byte-identical.",
+  "mobile-dev/package": "Local statement is an earlier adapted version; the official audit is byte-identical."
+ },
+ "excluded_files": {
+  "cybersecurity/defuse/resources/Fynloski(ON VM ONLY).zip": "Live malware sample; deliberately not stored. Fetch from the official subject only inside an isolated VM.",
+  "cybersecurity/mal-track/resources/mal-track(Fynloski sample, ON VM ONLY).zip": "Live malware sample (same bytes as the defuse sample); deliberately not stored. Fetch from the official subject only inside an isolated VM."
+ },
+ "alternate_official_source_files": {
+  "ai/numpy/data/model_forecasts.txt": {
+   "source": "01-edu/Branch-AI (pinned in 09-Artificial-Intelligence/SOURCE-MANIFEST.json)",
+   "local_blobs": {
+    "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/numpy/data/model_forecasts.txt": "fc8bc14c18bc7e00ec536f900e20ad03fbe619d8",
+    "curriculum/09-Artificial-Intelligence/numpy/data/model_forecasts.txt": "fc8bc14c18bc7e00ec536f900e20ad03fbe619d8"
+   }
+  },
+  "ai/numpy/data/winequality.names": {
+   "source": "01-edu/Branch-AI (pinned in 09-Artificial-Intelligence/SOURCE-MANIFEST.json)",
+   "local_blobs": {
+    "curriculum/09-Artificial-Intelligence/numpy/data/winequality.names": "4e1de1f26d714b5212811eaea96e4564dc2ca0fb"
+   }
+  },
+  "ai/pandas/data/iris.csv": {
+   "source": "01-edu/Branch-AI (pinned in 09-Artificial-Intelligence/SOURCE-MANIFEST.json)",
+   "local_blobs": {
+    "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/pandas/data/iris.csv": "0a1b2563c703c81f92ce0f78671cc051d798a6f8",
+    "curriculum/09-Artificial-Intelligence/pandas/data/iris.csv": "0a1b2563c703c81f92ce0f78671cc051d798a6f8"
+   }
+  }
+ },
+ "upstream_infrastructure_files": {
+  "README.md": "Upstream repository tooling for subject authors (Prettier formatting guide, its images, container/package config); not curriculum content.",
+  "install-prettier.png": "Upstream repository tooling for subject authors (Prettier formatting guide, its images, container/package config); not curriculum content.",
+  "format-document-prettier.png": "Upstream repository tooling for subject authors (Prettier formatting guide, its images, container/package config); not curriculum content.",
+  "double-tick-prettier.png": "Upstream repository tooling for subject authors (Prettier formatting guide, its images, container/package config); not curriculum content.",
+  "Dockerfile": "Upstream repository tooling for subject authors (Prettier formatting guide, its images, container/package config); not curriculum content.",
+  "package.json": "Upstream repository tooling for subject authors (Prettier formatting guide, its images, container/package config); not curriculum content."
+ },
+ "out_of_scope_root_files": {
+  "sys/sys.jpg": "Image of the out-of-scope sys stub."
+ }
+}

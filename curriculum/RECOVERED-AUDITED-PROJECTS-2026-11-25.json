@@ -7,7 +7,8 @@
  },
  "rule": "Every listed file is byte-identical to the official Git blob, except README.md files with editorial_guide_appended=true, whose bytes before \"\\n---\\n\\n## Reconstruction learning guide\" are the official blob.",
  "excluded_official_files": {
-  "cybersecurity/defuse/resources/Fynloski(ON VM ONLY).zip": "Live malware sample; deliberately not stored. Fetch from the official subject only inside an isolated VM."
+  "cybersecurity/defuse/resources/Fynloski(ON VM ONLY).zip": "Live malware sample; deliberately not stored. Fetch from the official subject only inside an isolated VM.",
+  "cybersecurity/mal-track/resources/mal-track(Fynloski sample, ON VM ONLY).zip": "Live malware sample (same bytes as the defuse sample); deliberately not stored. Fetch from the official subject only inside an isolated VM."
  },
  "shared_resources": {
   "curriculum/00-Piscines/piscine-js/raids/good-practices/README.md": "8305db7e08db6eb06747489901afe58195a1f958"
@@ -317,6 +318,22 @@
     "resources/hud.gif": "904d0cdfcf59a2e460409af4b2939964c4b4657c",
     "resources/locomotion.gif": "b8de0e00701d6ad00681cafba6c2c8dd9b78a007",
     "resources/platformer.jpg": "52c4ff8e97e75c468eb714be790f82b2022fdc39"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/image-inspector",
+   "local_path": "curriculum/12-Cybersecurity/image-inspector",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "7a6a2d9368c3ba299c9e842c809ccf431137ce4a",
+    "audit/README.md": "a31b381e1f843e5a071e6ad92dc1638370c13a89",
+    "resources/image-example1.jpeg": "456d5bc32b42b447abfd7db2fb8970a7f42a7bd8",
+    "resources/image-example2.jpeg": "65c8dc8eab04699652c889fa9cbdeb964a43b7ca",
+    "resources/image-example3.jpeg": "dfb518ae3a479b95dc785ec342a0ee2ecd21ffea",
+    "resources/image-example4.jpeg": "5f830664b80ad6318476080de49b960019834aec",
+    "resources/steganography-meme.png": "c2818315e4a36bfc5f658fd31ce3dd8a4bae26b0"
    }
   }
  ]
