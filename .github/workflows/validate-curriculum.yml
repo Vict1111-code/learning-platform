@@ -158,6 +158,9 @@ jobs:
       - name: Validate recovered official Rust subjects, runner and quest navigation
         run: python3 scripts/validate_recovered_rust_exercises.py
 
+      - name: Verify recovered audited projects and raids (2026-11-25) against official blobs
+        run: python3 scripts/validate_recovered_projects.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail

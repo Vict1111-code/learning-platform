@@ -799,3 +799,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - No curriculum subjects changed; no Galaxy membership inferred. Inventory script needs network inputs and is not wired into CI.
 - Next: user decides scope for Java / DevOps / AI.GO Piscines and Go/Rust exam banks; then recover audited track projects first (Rust `chaikin`, `road_intersection`, `drawing`; JS `clonernews`, `sortable`, `tron`, `crossword`; Go raids `quad`, `quadchecker`, `sudoku`; Cybersecurity 8; DevOps 6), each with original README/audit/assets and hashes, indexes, validator and handoff update.
 
+### 2026-11-25 — Recovered 25 audited projects and Piscine raids
+- User decision: (1) recover audited projects into tracks, (2) Go/Rust/JS exams/checkpoints go into a **separate exam bank** per Piscine, never into quests, (3) add Java, DevOps and AI.GO Piscines. Each Piscine = quests + exam bank (checkpoints) + raids (group projects).
+- Branch `feat/recover-audited-projects`, stacked on PR #3 (`audit/official-catalog-classification`). 81 official files fetched by Git blob API and SHA-verified; recorded in `curriculum/RECOVERED-AUDITED-PROJECTS-2026-11-25.json`; new CI gate `scripts/validate_recovered_projects.py` (tamper-tested: fails on a modified audit).
+- Placement: Go raids `quad`, `quadchecker`, `sudoku`; JS raids `sortable`, `clonernews`, `crossword`, `tron`; Rust raids `drawing`, `chaikin`, `road_intersection` (new `raids/README.md` per Piscine, linked from QUESTS.md as bullets so quest counts stay 435); Imperative `my-ls` (manifest/validators 23 → 24); Cybersecurity 8; Cloud DevOps 5; Video Games `2-5-d-adventure` (INDEX only, not yet in its QUESTS.md).
+- Editorial guides added to 10 raids + `my-ls`. Defuse malware ZIP intentionally excluded. Deferred: `carbon-copy`, `ephemeris`, `free-project`, `AI.GO/robots-harmony`, `devops/backup_manager`, `git`.
+- Validation: every command in `validate-curriculum.yml` run locally: 0 failures, 0 broken links. Check the PR's CI before merging.
+- Next: step 2 — exam banks (`piscine-go/exams/`, `piscine-rust/exams/`, `piscine-js/exams/`) from the inventory's Go/Rust/JS absent queues, reviewing each subject before placement.
+

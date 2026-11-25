@@ -100,6 +100,24 @@ Name collisions: official `reverse` (Go linked-list exercise) ≠ local `ascii-a
 
 **Scope decisions still needed:** whether Java (124 roots), DevOps scripting (96) and AI.GO (23) are separate Piscines to add, and whether Go/Rust exam and checkpoint pools belong in quests or a separate exam bank. Each item still needs individual source review before recovery; do not infer Galaxy membership from this inventory.
 
+### Recovery batch — 25 audited projects and Piscine raids (2026-11-25)
+
+Recovered from pinned `01-edu/public@cf255dd8` with all original files (81 files, each verified against its Git blob SHA): see [`RECOVERED-AUDITED-PROJECTS-2026-11-25.json`](./RECOVERED-AUDITED-PROJECTS-2026-11-25.json) and `scripts/validate_recovered_projects.py` (in CI).
+
+| Placement | Projects |
+| --- | --- |
+| Go Piscine raids (`00-Piscines/piscine-go/raids/`) | `quad`, `quadchecker`, `sudoku` |
+| JS Piscine raids (`00-Piscines/piscine-js/raids/`) | `sortable`, `clonernews`, `crossword`, `tron` (+ exact official `good-practices` for the crossword audit link) |
+| Rust Piscine raids (`00-Piscines/piscine-rust/raids/`) | `drawing`, `chaikin`, `road_intersection` |
+| Imperative Go | `my-ls` (Quest 01; track now 24 subjects) |
+| Cybersecurity | `defuse`, `escalator`, `hidden-bytes`, `merge`, `osint-master`, `pentest-kit`, `ransomware-lab`, `vuln-hunter` |
+| Cloud DevOps | `cloud-kube`, `cloud-press`, `easy-cloud`, `crud-master-py`, `road-to-dofd` |
+| Video Games | `2-5-d-adventure` |
+
+Raids are group projects kept outside the numbered quests, so required quest counts stay **435**. Editorial guides were added to the 10 raids and `my-ls`; Cybersecurity, Cloud DevOps and Video Games recoveries follow their tracks' current source-only state. `defuse/resources/Fynloski(ON VM ONLY).zip` is a live malware sample and is deliberately **not** stored; the index links the official location.
+
+Deferred to the new-Piscine batch: `carbon-copy`, `ephemeris`, `free-project` (intro web raids with videos, same family as AI.GO), `AI.GO/robots-harmony`, `devops/backup_manager`, `git` (placement unresolved). The inventory's absent queue falls from 656 to **631** by arithmetic (not re-run on a new commit).
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.

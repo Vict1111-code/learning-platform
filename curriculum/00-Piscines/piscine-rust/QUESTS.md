@@ -118,3 +118,11 @@ Follow the numbered exercise sequence; it reflects proposed concept progression 
 16. [`cipher`](./quest-05-applied-systems-challenges/cipher/README.md)
 17. [`scytale_cipher`](./quest-05-applied-systems-challenges/scytale_cipher/README.md)
 18. [`commits_stats`](./quest-05-applied-systems-challenges/commits_stats/README.md)
+
+## [Raids — group projects](./raids/README.md)
+
+Separate from the quests above; see the [raids index](./raids/README.md).
+
+- [`drawing`](./raids/drawing/README.md)
+- [`chaikin`](./raids/chaikin/README.md)
+- [`road_intersection`](./raids/road_intersection/README.md)

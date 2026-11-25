@@ -38,7 +38,7 @@ def main() -> int:
         print(f"{url} | {', '.join(sorted(sources))}")
     for error in errors:
         print("ERROR:", error)
-    return 1 if errors or len(listing) != 23 else 0
+    return 1 if errors or len(listing) != 24 else 0
 
 
 if __name__ == "__main__":

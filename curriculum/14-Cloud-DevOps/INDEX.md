@@ -9,3 +9,8 @@
 | crud-master | `crud-master` | yes | - |  |
 | deep-in-system | `deep-in-system` | yes | pictures |  |
 | deep-in-net | `deep-in-net` | yes | pictures |  |
+| cloud-kube | `cloud-kube` | yes | resources | Recovered 2026-11-25 from official `subjects/devops/cloud-kube` |
+| cloud-press | `cloud-press` | yes | resources | Recovered 2026-11-25 from official `subjects/devops/cloud-press` |
+| easy-cloud | `easy-cloud` | yes | resources | Recovered 2026-11-25 from official `subjects/devops/easy-cloud` |
+| crud-master-py | `crud-master-py` | yes | resources | Recovered 2026-11-25 from official `subjects/devops/crud-master-py` |
+| road-to-dofd | `road-to-dofd` | yes | - | Recovered 2026-11-25 from official `subjects/devops/road-to-dofd` |

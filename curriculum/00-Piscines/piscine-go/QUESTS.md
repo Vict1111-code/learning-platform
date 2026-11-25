@@ -156,3 +156,11 @@ This is the recommended learning order, **not alphabetical**; grouping and diffi
 2. [`sortwordarr`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/sortwordarr/README.md)
 3. [`advancedsortwordarr`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/advancedsortwordarr/README.md)
 4. [`abort`](./quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/abort/README.md)
+
+## [Raids — group projects](./raids/README.md)
+
+Separate from the quests above; see the [raids index](./raids/README.md).
+
+- [`quad`](./raids/quad/README.md)
+- [`quadchecker`](./raids/quadchecker/README.md)
+- [`sudoku`](./raids/sudoku/README.md)
