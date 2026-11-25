@@ -26,7 +26,7 @@ from urllib.request import Request, urlopen
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CUR = ROOT / "curriculum"
-URL = re.compile(r"https?://[^\s)\"'<>`\]]+")
+URL = re.compile(r"https?://[^\s\"'<>`\]]+")
 UA = "Mozilla/5.0 (compatible; curriculum-link-audit/1.0)"
 
 
@@ -42,6 +42,26 @@ def official_prefix_length(data, shas, sizes):
     return 0
 
 
+def _trim(u):
+    u = u.rstrip()
+    # strip trailing markdown emphasis / punctuation that is not part of the URL
+    while u and u[-1] in "_*.,;:!\u2019'\"":
+        u = u[:-1]
+    # a trailing ")" only belongs to the URL if the path itself opened a "("
+    while u.endswith(")") and u.count(")") > u.count("("):
+        u = u[:-1]
+    return u
+
+
+def classify_url(u):
+    """Expected-failure classes that are not repository defects."""
+    if "Vict1111-code/learning-platform" in u or u.rstrip("/") == "https://github.com/Vict1111-code":
+        return "expected-private-repo"
+    if "YOUR-USERNAME" in u or "your-username" in u or "<" in u or "example.com" in u:
+        return "expected-placeholder"
+    return None
+
+
 def inventory():
     manifest = json.loads((CUR / "OFFICIAL-FILE-MANIFEST-cf255dd8.json").read_text(encoding="utf-8"))["files"]
     shas = {sha for sha, _ in manifest.values()}
@@ -55,7 +75,7 @@ def inventory():
         cut = len(data[:cut].decode("utf-8", errors="replace"))
         text = data.decode("utf-8", errors="replace")
         for m in URL.finditer(text):
-            u = m.group(0).rstrip(".,;:!*")
+            u = _trim(m.group(0))
             urls[u]["original" if m.start() < cut else "editorial"].add(rel)
     return urls
 
@@ -103,6 +123,12 @@ def main():
     with ThreadPoolExecutor(48) as ex:
         list(ex.map(run, sorted(urls)))
 
+    def bucket_for(u, r):
+        c = classify_url(u)
+        if c:
+            return c
+        return bucket(r)
+
     def bucket(r):
         s = r.get("status")
         if s is not None and 200 <= s < 400:
@@ -115,12 +141,12 @@ def main():
             return "unreachable"
         return "other-http-error"
 
-    counts = collections.Counter(bucket(r) for r in results.values())
+    counts = collections.Counter(bucket_for(u, r) for u, r in results.items())
     problems = []
     for u in sorted(results):
         r = results[u]
-        b = bucket(r)
-        if b == "ok":
+        b = bucket_for(u, r)
+        if b in ("ok", "expected-private-repo", "expected-placeholder"):
             continue
         problems.append({"url": u, "result": b, **r,
                          "original_sources": sorted(urls[u]["original"])[:5],

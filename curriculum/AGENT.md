@@ -893,3 +893,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Live malware samples (`defuse`, `mal-track` Fynloski ZIPs) remain excluded from the repo; guides restate the VM-only handling rule.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 35 recorded upstream relative-link gaps).
 - Next: remaining track-project guides (15-Java 11, 14-Cloud-DevOps 15, 10-Video-Games 11, 11-Mobile 10, 13-Blockchain 4); fold in the external-link report when its live check completes.
+
+### 2026-11-25 — External link validation report (Milestone 5)
+- Branch `feat/external-link-report` from master.
+- Ran `scripts/audit_external_links.py --check` over all curriculum Markdown: 2,536 distinct external URLs / 505 hosts; 2,148 OK. Full classification in `curriculum/EXTERNAL-LINK-REPORT-2026-11-25.md`.
+- Only **1** dead link was in reconstruction-authored guide text (a removed Node.js learn page in `piscine-js/quest-09 uninvited`); repaired to the canonical `nodejs.org/api/http.html`. The other 53 dead links are inside preserved original statements or historical logs (not edited); the rest are anti-bot blocking (130), network-unreachable incl. gnu.org (104), the private repo's own 404-to-anonymous self-links (78), parser artifacts (16, now fixed in the tool) and instructional placeholders (6).
+- Hardened `audit_external_links.py`: balanced-paren URL extraction, trailing-markdown trimming, and `expected-private-repo`/`expected-placeholder` classes so expected failures are not reported as defects.
+- Validation: `validate_official_files.py` still verifies every official README prefix (the Node.js fix was in editorial text, after the guide boundary): 0 errors.
+- Milestone 5 status: automated validation (official files, relative links, external links) in place. Remaining enhancement work: track-project guides for 14-Cloud-DevOps (15), 10-Video-Games (11), 11-Mobile (10), 13-Blockchain (4).

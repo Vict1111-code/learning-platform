@@ -72,7 +72,7 @@ The pinned official subject has no public peer-audit file. Follow the statement'
 
 ## Learning Resources
 
-- [Node.js — Anatomy of an HTTP transaction](https://nodejs.org/en/learn/modules/anatomy-of-an-http-transaction)
+- [Node.js — HTTP API documentation](https://nodejs.org/api/http.html)
 
 ### Official provenance
 
