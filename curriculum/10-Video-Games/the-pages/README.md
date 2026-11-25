@@ -49,3 +49,43 @@ If you want you could try to play the real game [Slender: The Eight Pages](https
 
 > Do not forget to zip up the project compile and save everything for peer correction.
 > If it is not possible to upload files to Gitea due to their size, use GitHub instead and have a look at [Git LSF](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+UE5 landscape/foliage and AI basics. Provided creature/asset packs.
+
+### Skills, Tech Stack & Concepts
+
+UE5 **environment and AI-chase** design (Slender-style): a large landscaped forest (Foliage tool, multiple floor surfaces), BSP buildings, 8 randomly-placed collectible pages, and a creature that only moves when off-screen (visibility-gated AI).
+
+### Suggested implementation milestones
+
+1. Build a 10×10 landscape forest with foliage and BSP structures.
+2. Place 8 pages at randomised spots each playthrough.
+3. Add a creature that moves only when outside the player's view.
+4. Add the collection/escape goal and lose condition.
+5. Add start-prompt and level load flow.
+
+### Independent test matrix
+
+- [ ] 8 pages appear in varied locations each game.
+- [ ] The creature freezes when seen and advances when unseen.
+- [ ] At least three floor surfaces and foliage variety exist.
+- [ ] Collecting all pages / being caught resolves the game.
+
+### Source and dependency caveats
+
+Pin the UE5 version; some documentation links are legacy UE paths. Provided asset packs carry their own licences.
+
+### Learning Resources
+
+- [Foliage mode](https://dev.epicgames.com/documentation/en-us/unreal-engine/foliage-mode-in-unreal-engine)
+- [Geometry (BSP) brushes](https://dev.epicgames.com/documentation/en-us/unreal-engine/geometry-brush-actors-in-unreal-engine)
+- [AI Perception](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

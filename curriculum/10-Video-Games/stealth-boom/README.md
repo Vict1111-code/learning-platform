@@ -99,3 +99,43 @@ Here are some resources to help you tackle potential project challenges:
 
 > Do not forget to zip up the project compile and save everything for peer correction.
 > If it is not possible to upload files to Gitea due to their size, use GitHub instead and have a look at [Git LSF](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+Solid UE5 AI and gameplay experience — one of the fuller projects.
+
+### Skills, Tech Stack & Concepts
+
+A complete UE5 **stealth game loop**: AI **Behavior Trees** with perception (sight/hearing), player animations and gun mechanics, a full menu (sound, graphics with a 10s revert-confirm, sensitivity, invert-Y), and mission flow from menu to completion.
+
+### Suggested implementation milestones
+
+1. Build the main menu with sound, graphics (10s confirm) and input options.
+2. Create the player character with movement, animations and gun mechanics.
+3. Build guard AI with a Behavior Tree and perception.
+4. Implement detection/alert states and stealth objectives.
+5. Wire the full loop from menu to mission completion.
+
+### Independent test matrix
+
+- [ ] Graphics changes prompt a 10s keep/revert confirmation.
+- [ ] AI reacts to sight/sound and returns to patrol.
+- [ ] Stealth objectives and alert states work end to end.
+- [ ] The game is playable from menu to completion.
+
+### Source and dependency caveats
+
+Large scope — pin the UE5 version and use GitHub/Git LFS for the build. Asset licences are the learner's responsibility.
+
+### Learning Resources
+
+- [Behavior Trees](https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine)
+- [AI Perception](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine)
+- [Enhanced Input](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

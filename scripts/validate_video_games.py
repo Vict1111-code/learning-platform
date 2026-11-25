@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TRACK = ROOT / "curriculum" / "10-Video-Games"
 MANIFEST = TRACK / "LOCAL-SNAPSHOT-MANIFEST.json"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+# Editorial guides are appended after this boundary; the pinned statement SHA
+# verifies the ORIGINAL statement bytes before it (the audit is pinned whole).
+GUIDE_BOUNDARY = b"\n---\n\n## Reconstruction learning guide"
 LINK_RE = re.compile(r'''!?\[[^\]]*\]\(([^)]+)\)|(?:src|href)=['"]([^'"]+)['"]''')
 
 
@@ -54,9 +57,12 @@ def validate(base=TRACK, manifest_path=MANIFEST):
                 problems.append(f"Missing {relative}")
                 continue
             expected = record.get(key, "")
+            raw = path.read_bytes()
+            if key == "statement_git_blob_sha" and GUIDE_BOUNDARY in raw:
+                raw = raw.split(GUIDE_BOUNDARY, 1)[0]  # verify original statement prefix only
             if not SHA_RE.fullmatch(expected):
                 problems.append(f"Invalid recorded SHA: {relative}")
-            elif blob_sha(path.read_bytes()) != expected:
+            elif blob_sha(raw) != expected:
                 problems.append(f"Changed local snapshot: {relative} (review and repin intentionally)")
         readme = base / name / "README.md"
         if not readme.is_file():

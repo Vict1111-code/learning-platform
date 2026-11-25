@@ -84,3 +84,43 @@ If you want a good example of how a 2D game is created you can try the [Tappy Ch
 
 > Do not forget to zip up the project compile and save everything for peer correction.
 > If it is not possible to upload files to Gitea due to their size, use GitHub instead and have a look at [Git LSF](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+UE5 **Paper2D** and the **Android SDK** toolchain for UE. Provided Jumpo asset pack.
+
+### Skills, Tech Stack & Concepts
+
+UE5 **2D (Paper2D) + Android packaging**: sprites and flipbooks, an endless-runner loop (jump/duck), on-screen touch buttons, a main menu with stats/leaderboard/credits/character-select, and building a playable **.apk**.
+
+### Suggested implementation milestones
+
+1. Import sprites and create flipbooks for animation.
+2. Build a landscape 2D runner map with jump/duck obstacles.
+3. Add on-screen touch controls bound to actions.
+4. Build the menu (start/stats/leaderboard/credits/characters/quit).
+5. Configure the Android SDK toolchain and package an .apk.
+
+### Independent test matrix
+
+- [ ] Gameplay is 2D only (no 3D objects) in landscape.
+- [ ] Flipbooks animate the character.
+- [ ] On-screen buttons drive jump/duck.
+- [ ] A working .apk is produced.
+
+### Source and dependency caveats
+
+Android packaging needs a matching SDK/NDK for your UE5 version — pin both. The Jumpo asset pack carries its own licence.
+
+### Learning Resources
+
+- [Paper2D overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-in-unreal-engine)
+- [Flipbooks](https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-flipbooks-in-unreal-engine)
+- [Packaging Android projects](https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-unreal-engine-projects-for-android-development)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

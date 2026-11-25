@@ -1,5 +1,7 @@
 # Video Games
 
+> **Learning guides (2026-11-25):** every project now carries an editorial *Reconstruction learning guide* appended after its preserved statement (Unreal Engine 5 concepts, prerequisites, milestones, a test matrix, caveats and resources). The ten local-snapshot projects remain upstream-unverified (per `LOCAL-SNAPSHOT-MANIFEST.json`); `2-5-d-adventure` is the official recovered subject. Originals and audits are unchanged.
+
 | Map label | Folder | Has audit | Sub-projects | Notes |
 |---|---|---|---|---|
 | firing-range | `firing-range` | yes | - |  |

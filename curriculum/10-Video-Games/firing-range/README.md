@@ -123,3 +123,43 @@ You must design a firing range that includes:
 - [Mixamo for character animations and models](https://www.mixamo.com/)
 - [SketchFab for 3D models](https://sketchfab.com/)
 - [itch.io for additional assets](https://itch.io/)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+Basic UE5 familiarity (see [`2-5-d-adventure`](../2-5-d-adventure/README.md)). Blueprints or C++.
+
+### Skills, Tech Stack & Concepts
+
+A first-person **shooting system** in UE5: aim-down-sights, projectile physics and hit detection, a weapon with recoil and reload, basic target **AI** (moving/stationary, respawn), a HUD (crosshair, accuracy, ammo), and menu/pause flow.
+
+### Suggested implementation milestones
+
+1. Set up a player character with aim/shoot/reload input.
+2. Implement projectile physics and hit detection with impact feedback.
+3. Add a weapon with recoil and reload animation.
+4. Add stationary and AI-driven moving targets that respawn.
+5. Build the HUD, main menu and pause menu; design the range level.
+
+### Independent test matrix
+
+- [ ] Shooting hits are detected with visual/sound feedback.
+- [ ] Accuracy and ammo update correctly on the HUD.
+- [ ] Moving targets follow AI and respawn after a set interval.
+- [ ] Main menu, settings (sensitivity) and pause work.
+
+### Source and dependency caveats
+
+Pin the UE5 version. Use Git LFS/GitHub for the build zip. The AI docs link is version-specific (UE 5.5).
+
+### Learning Resources
+
+- [UE5 AI system documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-system-settings-in-the-unreal-engine-project-settings?application_version=5.5)
+- [Projectile Movement Component](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Game/Components/ProjectileMovement?application_version=5.5)
+- [Mixamo (animations/models)](https://www.mixamo.com/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
