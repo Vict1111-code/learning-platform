@@ -86,11 +86,15 @@ def main():
 
     # Local curriculum at HEAD.
     head = subprocess.check_output(["git", "-C", REPO, "rev-parse", "HEAD"], text=True).strip()
-    ls = subprocess.check_output(["git", "-C", REPO, "ls-tree", "-r", "HEAD", "curriculum"], text=True)
+    # -z: NUL-separated, unquoted paths (non-ASCII names such as subjects/何 are
+    # otherwise C-quoted by git and silently missed).
+    ls = subprocess.check_output(["git", "-C", REPO, "ls-tree", "-r", "-z", "HEAD", "curriculum"], text=True)
     lblob_paths = collections.defaultdict(list)
     seg_dirs = collections.defaultdict(set)
     local_readmes = {}
-    for line in ls.splitlines():
+    for line in ls.split("\0"):
+        if not line:
+            continue
         meta, path = line.split("\t", 1)
         _, typ, sha = meta.split()
         if typ != "blob":

@@ -870,3 +870,8 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Links: 72 distinct (mostly MDN), all reachable on 2026-11-25.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links; all 699 Piscine exercises enriched.
 - Next: merge PRs #11 and this one; refresh `OFFICIAL-SUBJECT-INVENTORY`; next phase (Milestone 5 validation, track-project guides for recovered projects).
+
+### 2026-11-25 — Official inventory re-run on master
+- PRs #11 and #12 merged on user instruction (master `509e472`).
+- Branch `chore/refresh-official-inventory`: re-ran `inventory_official_catalog.py`; 1,211 present-exact + 9 present-adapted = 1,220 of 1,233, 0 name collisions, 13 absent (out-of-scope stubs). Fixed non-ASCII path skipping (`git ls-tree -z`), which had wrongly listed `subjects/何` as absent.
+- Next: Milestone 5 validation (external links, referenced assets, audit completeness), then guides for recovered track projects.
