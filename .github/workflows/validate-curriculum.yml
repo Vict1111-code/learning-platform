@@ -161,6 +161,9 @@ jobs:
       - name: Verify recovered audited projects and raids (2026-11-25) against official blobs
         run: python3 scripts/validate_recovered_projects.py
 
+      - name: Verify Piscine exam banks (checkpoints) against official blobs
+        run: python3 scripts/validate_exam_banks.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail

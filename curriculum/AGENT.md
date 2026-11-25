@@ -807,3 +807,12 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Validation: every command in `validate-curriculum.yml` run locally: 0 failures, 0 broken links. Check the PR's CI before merging.
 - Next: step 2 — exam banks (`piscine-go/exams/`, `piscine-rust/exams/`, `piscine-js/exams/`) from the inventory's Go/Rust/JS absent queues, reviewing each subject before placement.
 
+### 2026-11-25 — Go, Rust and JS Piscine exam banks (checkpoints)
+- Branch `feat/piscine-exam-banks`, stacked on PR #4. Full official archive at `cf255dd8` extracted and all 1,968 `subjects/` files hash-verified before copying.
+- Added `piscine-go/exams/` (184 exercises + official exam-rules note `disclaimer`, 225 files), `piscine-rust/exams/` (44, 75 files), `piscine-js/exams/` (28 `js-*`, 28 files). Originals only, no guides; each bank has a `README.md` index and is linked from its `QUESTS.md`. Quest counts unchanged (435).
+- Manifest `curriculum/RECOVERED-EXAM-BANKS-2026-11-25.json`; CI gate `scripts/validate_exam_banks.py` (hashes, index links, no quest-name clashes).
+- `tools/validate_piscines.py` now ignores link-like text inside fenced/inline code (official `brackets` examples contain `[...](3*(-1))`); verified it still reports real broken links.
+- Membership is by elimination (no official exam list). Not banked: 12 Node.js `.mjs` JS subjects (probable missing Node.js quest), beginner/video JS lessons (new-Piscine batch), shell `explain`/`teacher`/`cl`, stubs.
+- Validation: every `validate-curriculum.yml` command run locally, 0 failures, 0 broken links.
+- Next: step 3 — Java, DevOps and AI.GO Piscines (quests + exam bank + raids each), plus deferred `carbon-copy`, `ephemeris`, `free-project`, `robots-harmony`, `backup_manager`, `git`; then decide on a JS Node.js quest.
+

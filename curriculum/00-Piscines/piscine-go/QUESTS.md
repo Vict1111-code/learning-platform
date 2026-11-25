@@ -164,3 +164,7 @@ Separate from the quests above; see the [raids index](./raids/README.md).
 - [`quad`](./raids/quad/README.md)
 - [`quadchecker`](./raids/quadchecker/README.md)
 - [`sudoku`](./raids/sudoku/README.md)
+
+## [Exam bank — checkpoints](./exams/README.md)
+
+Timed individual practice, separate from the quests and raids: 184 official exercises in the [exam bank](./exams/README.md).

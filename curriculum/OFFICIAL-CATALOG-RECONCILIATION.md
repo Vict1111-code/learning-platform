@@ -118,6 +118,20 @@ Raids are group projects kept outside the numbered quests, so required quest cou
 
 Deferred to the new-Piscine batch: `carbon-copy`, `ephemeris`, `free-project` (intro web raids with videos, same family as AI.GO), `AI.GO/robots-harmony`, `devops/backup_manager`, `git` (placement unresolved). The inventory's absent queue falls from 656 to **631** by arithmetic (not re-run on a new commit).
 
+### Exam banks (checkpoints) — Go, Rust and JS Piscines (2026-11-25)
+
+Each Piscine now has three parts: numbered quests, an **exam bank** (`exams/`, also called checkpoints) and **raids** (`raids/`). Exam subjects are copied byte-for-byte from `01-edu/public@cf255dd8` with no editorial guide; see [`RECOVERED-EXAM-BANKS-2026-11-25.json`](./RECOVERED-EXAM-BANKS-2026-11-25.json) and `scripts/validate_exam_banks.py` (in CI).
+
+| Bank | Exercises | Files | Membership evidence |
+| --- | ---: | ---: | --- |
+| `piscine-go/exams/` | 184 + exam rules note `disclaimer` | 225 | Official Go subjects absent from all quests/tracks (by elimination); `disclaimer` is the official exam-rules note |
+| `piscine-rust/exams/` | 44 | 75 | Official Rust subjects absent from all quests/tracks (by elimination) |
+| `piscine-js/exams/` | 28 | 28 | Official `js-*` subjects in checkpoint format |
+
+`01-edu/public` publishes no exam pool list, so membership is by elimination and not verified Galaxy metadata. `btreeprintroot` (contract inconsistency noted earlier) is in the Go bank as published.
+
+**Absent JS subjects deliberately NOT banked:** Node.js `.mjs` scripts (`verydisco`, `verydisco-forever`, `verydisco-reverso`, `tell-me-how-many`, `tell-me-who`, `tell-me-vip`, `tell-it-cypher`, `friend-support`, `gatecrashers`, `happiness-manager`, `personal-shopper`, `uninvited`) look like a missing JS Piscine **Node.js quest**; beginner story lessons (`hello-there`, `a-new-purpose`, 🌟 exercises…) and video DOM lessons (`skeleton`, `select-and-style`, `the-calling`…) belong to the beginner/AI.GO family for the new-Piscine batch. Shell tasks `explain`, `teacher`, `cl` look like Go Quest 01 material. Stubs (`recursion`, `nested-loops*`, `functions`, `if-methods`, `repeated`, `your-own`, `unavailable`, `firebase-demo`) are out of scope.
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.

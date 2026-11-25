@@ -139,3 +139,7 @@ Separate from the quests above; see the [raids index](./raids/README.md).
 - [`clonernews`](./raids/clonernews/README.md)
 - [`crossword`](./raids/crossword/README.md)
 - [`tron`](./raids/tron/README.md)
+
+## [Exam bank — checkpoints](./exams/README.md)
+
+Timed individual practice, separate from the quests and raids: 28 official exercises in the [exam bank](./exams/README.md).

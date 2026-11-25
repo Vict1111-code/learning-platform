@@ -126,3 +126,7 @@ Separate from the quests above; see the [raids index](./raids/README.md).
 - [`drawing`](./raids/drawing/README.md)
 - [`chaikin`](./raids/chaikin/README.md)
 - [`road_intersection`](./raids/road_intersection/README.md)
+
+## [Exam bank — checkpoints](./exams/README.md)
+
+Timed individual practice, separate from the quests and raids: 44 official exercises in the [exam bank](./exams/README.md).
