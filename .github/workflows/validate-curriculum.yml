@@ -1,7 +1,7 @@
 name: Validate curriculum
 on:
   push:
-    branches: [feat/piscine-progressive-quests]
+    branches: [master, feat/piscine-progressive-quests]
   pull_request:
     paths:
       - 'curriculum/**'

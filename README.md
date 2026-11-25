@@ -16,11 +16,11 @@ Each project folder holds `README.md` (instructions/requirements) and `audit/REA
 | [Architecture outer branch](curriculum/07-Architecture-Outer-Branch/INDEX.md) | 5 | 13 |
 | [Full-Stack side branch](curriculum/08-Full-Stack-Side-Branch/INDEX.md) | 4 | 8 |
 | [Artificial Intelligence](curriculum/09-Artificial-Intelligence/INDEX.md) | 5 | 16 |
-| [Video Games](10-Video-Games/INDEX.md) | 10 | 24 |
-| [Mobile & Applications](11-Mobile-and-Applications/INDEX.md) | 10 | 27 |
-| [Cybersecurity](12-Cybersecurity/INDEX.md) | 11 | 24 |
-| [Blockchain & Crypto](13-Blockchain-and-Crypto/INDEX.md) | 4 | 9 |
-| [Cloud DevOps](14-Cloud-DevOps/INDEX.md) | 7 | 46 |
+| [Video Games](curriculum/10-Video-Games/INDEX.md) | 10 | 24 |
+| [Mobile & Applications](curriculum/11-Mobile-and-Applications/INDEX.md) | 10 | 27 |
+| [Cybersecurity](curriculum/12-Cybersecurity/INDEX.md) | 11 | 24 |
+| [Blockchain & Crypto](curriculum/13-Blockchain-and-Crypto/INDEX.md) | 4 | 9 |
+| [Cloud DevOps](curriculum/14-Cloud-DevOps/INDEX.md) | 7 | 46 |
 
 ## Count clarification — 2026-11-05
 
@@ -36,4 +36,4 @@ The `Projects` and `Files` columns in the historical table above use **different
 
 [Explore the eight Piscines and their numbered quest sequences](./curriculum/00-Piscines/README.md).
 
-> **Note:** Relative paths in historical source material may still need updating following the quest-folder moves; the working branch is not ready to merge.
+> **Development baseline:** Relative paths in historical source material may still need updating following quest-folder moves. This curriculum is not a completed v1.0 release; see [the handover](./curriculum/AGENT.md) for outstanding quality gates.
