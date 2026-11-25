@@ -824,3 +824,12 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Validation: every `validate-curriculum.yml` command locally: 0 failures, 0 broken links.
 - Next (needs user decision): legacy beginner web/JS family (+ `carbon-copy`, `ephemeris`, `free-project`), JS Node.js quest (12 `.mjs` subjects), `git`, shell `explain`/`teacher`/`cl`; then guides for the new Piscines.
 
+### 2026-11-25 — JS Quest 09 Node.js and Legacy Beginner Piscine
+- User decision: separate Legacy Beginner Piscine; add a Node.js quest to the JS Piscine. Branch `feat/js-node-quest-and-legacy-piscine`, stacked on PR #6.
+- JS Quest 09: 12 `.mjs` subjects with editorial guides (JS boundary format); JS Piscine now 115 exercises, all enriched. Four more `-dom` source-only variants in `piscine-js/source-variants/`.
+- `piscine-legacy-beginner`: 9 quests / 98 exercises, raids `carbon-copy`/`ephemeris`/`free-project`, empty exam bank (none upstream), 3 differing `-dom` variants, 3 identical aliases. No per-exercise guides yet.
+- Manifest `RECOVERED-JS-NODE-AND-LEGACY-2026-11-25.json` (143 files; out-of-scope and held lists). `validate_new_piscines.py` now reads both manifests and checks guided README prefixes (tamper-tested). `validate_curriculum.py` covers 12 Piscines (696 exercises).
+- Every remaining absent subject from the content inventory is now placed, aliased, out of scope or held.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
+- Next: decide `cl`/`explain`/`teacher` (Go Quest 01?) and `git`; then write per-exercise guides for Java, DevOps, AI.GO and Legacy Beginner (~249 exercises), and re-run the inventory after merge to refresh `OFFICIAL-SUBJECT-INVENTORY`.
+

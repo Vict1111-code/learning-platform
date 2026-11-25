@@ -131,6 +131,21 @@ Follow the numbered exercise sequence in each quest; it is **intentional, not al
 3. [`neuron`](./quest-08-applied-algorithms-and-capstones/neuron/README.md)
 4. [`filler`](./quest-08-applied-algorithms-and-capstones/filler/README.md)
 
+## [Quest 09 — Node.js scripts, files and HTTP](./quest-09-nodejs-scripts-files-and-http/README.md)
+
+1. [`verydisco`](./quest-09-nodejs-scripts-files-and-http/verydisco/README.md)
+2. [`verydisco-forever`](./quest-09-nodejs-scripts-files-and-http/verydisco-forever/README.md)
+3. [`verydisco-reverso`](./quest-09-nodejs-scripts-files-and-http/verydisco-reverso/README.md)
+4. [`tell-me-how-many`](./quest-09-nodejs-scripts-files-and-http/tell-me-how-many/README.md)
+5. [`tell-me-who`](./quest-09-nodejs-scripts-files-and-http/tell-me-who/README.md)
+6. [`tell-me-vip`](./quest-09-nodejs-scripts-files-and-http/tell-me-vip/README.md)
+7. [`tell-it-cypher`](./quest-09-nodejs-scripts-files-and-http/tell-it-cypher/README.md)
+8. [`personal-shopper`](./quest-09-nodejs-scripts-files-and-http/personal-shopper/README.md)
+9. [`happiness-manager`](./quest-09-nodejs-scripts-files-and-http/happiness-manager/README.md)
+10. [`friend-support`](./quest-09-nodejs-scripts-files-and-http/friend-support/README.md)
+11. [`uninvited`](./quest-09-nodejs-scripts-files-and-http/uninvited/README.md)
+12. [`gatecrashers`](./quest-09-nodejs-scripts-files-and-http/gatecrashers/README.md)
+
 ## [Raids — group projects](./raids/README.md)
 
 Separate from the quests above; see the [raids index](./raids/README.md).
