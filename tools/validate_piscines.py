@@ -13,8 +13,13 @@ LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 REFERENCE = re.compile(r"^\[[^\]]+\]:\s*(\S+)", re.M)
 
 
+FENCE = re.compile(r"^(```|~~~).*?^\1", re.M | re.S)
+INLINE_CODE = re.compile(r"`[^`\n]+`")
+
+
 def local_link_errors(file: Path) -> list[dict[str, str]]:
-    markdown = file.read_text(encoding="utf-8")
+    # Text inside fenced or inline code is not a Markdown link (e.g. `[...](3*(-1))`).
+    markdown = INLINE_CODE.sub("", FENCE.sub("", file.read_text(encoding="utf-8")))
     targets = [m.group(1) for m in LINK.finditer(markdown)]
     targets += REFERENCE.findall(markdown)
     problems = []
