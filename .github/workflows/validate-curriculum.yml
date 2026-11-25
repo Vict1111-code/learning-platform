@@ -170,6 +170,9 @@ jobs:
       - name: Validate official file completeness (all 1,968 pinned official files)
         run: python3 scripts/validate_official_files.py
 
+      - name: Validate relative links and images in all curriculum Markdown
+        run: python3 scripts/validate_relative_links.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
