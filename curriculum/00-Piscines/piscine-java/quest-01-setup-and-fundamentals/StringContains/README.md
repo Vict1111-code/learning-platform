@@ -45,3 +45,37 @@ $
 
 [String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)  
 [Conditional statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/if.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StringConcat`](../StringConcat/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** `String.contains` and case sensitivity.
+
+### Implementation milestones
+
+1. Return whether `s` contains `subString` (note the parameter order).
+
+### Independent test matrix
+
+- [ ] `Hell` is found in `Hello World !`.
+- [ ] Matching is case-sensitive (`Bonjour` vs `hello`).
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StringContains); original Git blob `8ea45df91d573ca43dc02e20ced3ee53b9412901`. Content before the divider is original and unchanged.

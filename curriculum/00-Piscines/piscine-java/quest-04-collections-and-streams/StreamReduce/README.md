@@ -53,3 +53,37 @@ $
 ### Notions
 [Stream](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html)  
 [Reduce](https://www.baeldung.com/java-stream-reduce)  
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StreamMap`](../StreamMap/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** `reduce` and integer division inside streams.
+
+### Implementation milestones
+
+1. `sumAll` with `reduce(0, Integer::sum)`.
+2. `divideAndAddElements`: divide each element first, then sum.
+
+### Independent test matrix
+
+- [ ] Integer division truncates per element.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — Stream](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StreamReduce); original Git blob `26390e94858141b81a7d4d387c609c86507a6dc1`. Content before the divider is original and unchanged.

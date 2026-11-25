@@ -67,3 +67,37 @@ $
 [LocalDateTime](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDateTime.html)  
 [DateTimeFormatter](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)  
 [Locale](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html)
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`ParseDate`](../ParseDate/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Formatting dates in different locales and patterns.
+
+### Implementation milestones
+
+1. French full-text format.
+2. Italian `MMMM dd yy`-style format.
+3. ISO time format.
+
+### Independent test matrix
+
+- [ ] Output equals the statement's examples exactly, including accents.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — DateTimeFormatter](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/FormatDate); original Git blob `be1a599a8298ee22c6b065d4c6c7f227e123aa55`. Content before the divider is original and unchanged.

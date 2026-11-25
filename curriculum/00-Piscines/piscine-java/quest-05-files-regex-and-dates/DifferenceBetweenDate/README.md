@@ -71,3 +71,37 @@ $
 [LocalDateTime](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDateTime.html)  
 [DateTimeFormatter](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)  
 [Locale](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html)
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`FormatDate`](../FormatDate/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** `Duration`, `Period` and `ChronoUnit.HOURS.between`.
+
+### Implementation milestones
+
+1. Return absolute (positive) values whatever the argument order.
+
+### Independent test matrix
+
+- [ ] Swapping arguments gives the same result.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — Duration](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html)
+- [Java 17 API — Period](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Period.html)
+- [Java 17 API — ChronoUnit](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/temporal/ChronoUnit.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/DifferenceBetweenDate); original Git blob `1f39ccd15b070e763054993adf4f15216b27e1bc`. Content before the divider is original and unchanged.

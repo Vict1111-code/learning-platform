@@ -92,3 +92,39 @@ Now you'll need to "commit" your code using the following commands:
 Once these steps are applied, the file can now be submitted for grading on the platform by clicking on the "RUN HELLOWORLD TEST" button.
 
 This action will run the tests on your submitted `HelloWorld.java` file.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+None. Install the Java 17 JDK.
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Your first class, a `public static` method returning a `String`, and the compile/run workflow used by every Java exercise.
+
+### Implementation milestones
+
+1. Install JDK 17 and check `java -version` and `javac -version`.
+2. Create `HelloWorld/HelloWorld.java` with `helloWorld()` returning `Hello World !`.
+3. Copy the `ExerciseRunner` from the statement and run it.
+
+### Independent test matrix
+
+- [ ] Output is exactly `Hello World !` (with the space before `!`).
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [dev.java — Getting started](https://dev.java/learn/getting-started/)
+- [Java 17 API — String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/HelloWorld); original Git blob `7869961953b30f102b7259f9e849de0224589afa`. Content before the divider is original and unchanged.

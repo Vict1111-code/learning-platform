@@ -82,3 +82,40 @@ $
 ### Notions
 [Class diagram](https://fr.wikipedia.org/wiki/Diagramme_de_classes)  
 
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`Observer`](../Observer/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** The Strategy pattern.
+
+### Implementation milestones
+
+1. `Context` holds an `OperationStrategy` and can change it.
+2. Implement add, concat and max strategies.
+
+### Independent test matrix
+
+- [ ] Switching strategy changes `execute` results.
+
+### Original audit and source boundaries
+
+**Statement inconsistency:** The statement's first line says "Visitor Design Pattern", but the diagram and names describe the Strategy pattern. The original text above is left unchanged.
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Refactoring.Guru — Strategy](https://refactoring.guru/design-patterns/strategy)
+- [Mermaid — Class diagrams](https://mermaid.js.org/syntax/classDiagram.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/Strategy); original Git blob `e7e84cff3dc51a472b3fe57a45319dd76e694308`. Content before the divider is original and unchanged.

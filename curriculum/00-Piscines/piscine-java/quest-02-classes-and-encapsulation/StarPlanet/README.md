@@ -53,3 +53,39 @@ Soleil circles around Soleil at the 0.000 AU
 Betelgeuse shines at the 1289.300 magnitude
 $
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StarOverride`](../StarOverride/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Composition (a `Planet` has a `Star`), default objects, and reusing static helpers.
+
+### Implementation milestones
+
+1. Create `Planet extends CelestialObject` with private `centerStar`.
+2. Default constructor uses a default `Star`; full constructor takes `(name, x, y, z, centerStar)`.
+3. Override `equals`/`hashCode` with `centerStar`; `toString` uses the distance to the centre star.
+
+### Independent test matrix
+
+- [ ] `toString` matches the statement's format for both constructors.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html)
+- [Java 17 API — Object (equals, hashCode, toString)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarPlanet); original Git blob `16b731144d940f446d461491277d106eb80e9d77`. Content before the divider is original and unchanged.

@@ -60,3 +60,39 @@ $
 [Class](https://docs.oracle.com/javase/tutorial/java/javaOO/classdecl.html)  
 [Property](https://docs.oracle.com/javase/tutorial/java/javaOO/variables.html)  
 [Override](https://docs.oracle.com/javase/tutorial/java/IandI/override.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 2.
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** A class with `final` fields, read-only getters, and simple game logic; files are reused through the whole Adventure series.
+
+### Implementation milestones
+
+1. `Character` with final `maxHealth` and `name`, plus `currentHealth`.
+2. Constructor `(name, maxHealth)` sets `currentHealth = maxHealth`.
+3. `toString` shows `<name> : <current>/<max>` or `<name> : KO`.
+4. `takeDamage` never goes below 0; `attack` deals 9.
+
+### Independent test matrix
+
+- [ ] Damage larger than remaining health ends at 0 and shows `KO`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Classes and objects](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html)
+- [Java Tutorial — Controlling access](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/AdventureCharacter); original Git blob `8d5449ce5a1f141cc2be7d6d1bdccb1591540a46`. Content before the divider is original and unchanged.

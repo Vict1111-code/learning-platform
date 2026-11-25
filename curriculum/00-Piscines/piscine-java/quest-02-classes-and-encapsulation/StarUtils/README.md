@@ -50,3 +50,40 @@ $
 [Equals](<https://docs.oracle.com/javase/10/docs/api/java/lang/Object.html#equals(java.lang.Object)>)  
 [HashCode](<https://docs.oracle.com/javase/10/docs/api/java/lang/Object.html#hashCode()>)  
 [ToString](<https://docs.oracle.com/javase/10/docs/api/java/lang/Object.html#toString()>)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StarConstructors`](../StarConstructors/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Overriding `toString`, `equals` and `hashCode` consistently.
+
+### Implementation milestones
+
+1. `toString` → `<name> is positioned at (<x>, <y>, <z>)` with the statement's number formatting.
+2. `equals(Object)` compares all four fields and handles `null` and other types.
+3. `hashCode` with `Objects.hash` so equal objects share a hash.
+
+### Independent test matrix
+
+- [ ] Equal objects have equal hash codes.
+- [ ] `equals(null)` returns false.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — Object (equals, hashCode, toString)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
+- [Java 17 API — Objects](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Objects.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarUtils); original Git blob `523895a9eae4eb3f3a4ff48aa681c87d2948e7cf`. Content before the divider is original and unchanged.

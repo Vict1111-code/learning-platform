@@ -54,3 +54,36 @@ $
 
 [Class](https://docs.oracle.com/javase/tutorial/java/javaOO/classdecl.html)  
 [Property](https://docs.oracle.com/javase/tutorial/java/javaOO/variables.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StarGetters`](../StarGetters/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Default and parameterised constructors, constructor chaining with `this(...)`.
+
+### Implementation milestones
+
+1. Default constructor: `0.0, 0.0, 0.0, "Soleil"`.
+2. Second constructor: `(name, x, y, z)`.
+
+### Independent test matrix
+
+- [ ] Both constructors set every field.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Constructors](https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarConstructors); original Git blob `b589d86925ac9f7c5fe598e1bdb2ae80ff5a66d6`. Content before the divider is original and unchanged.

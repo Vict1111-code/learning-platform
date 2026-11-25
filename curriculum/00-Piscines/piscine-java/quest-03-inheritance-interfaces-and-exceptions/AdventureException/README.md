@@ -40,3 +40,36 @@ $
 
 ### Notions
 [Exception](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`AdventureWeapon`](../AdventureWeapon/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Custom checked exceptions.
+
+### Implementation milestones
+
+1. `DeadCharacterException extends Exception` with a `Character` constructor.
+2. `getMessage` → `The <sorcerer|monster|templar> <name> is dead.`
+
+### Independent test matrix
+
+- [ ] The type word is lower-case and matches the subclass.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/AdventureException); original Git blob `f91920d5387903b607bcc6fdd2b2c58704ded37f`. Content before the divider is original and unchanged.

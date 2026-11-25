@@ -49,3 +49,42 @@ $
 [Array](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html)
 [Conditional statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/if.html)
 [Loop statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StringReplace`](../StringReplace/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** `split` on `|` (a regex metacharacter), `indexOf`/`lastIndexOf`, `trim`, and joining pieces.
+
+### Implementation milestones
+
+1. Split with `\\|`.
+2. For each piece keep the text between the first and last `.`, then trim.
+3. Join the non-empty results with single spaces.
+
+### Independent test matrix
+
+- [ ] Both statement examples match exactly.
+- [ ] Pieces with one dot, no dot and only spaces.
+
+### Original audit and source boundaries
+
+**Statement inconsistency:** The text rule alone does not explain every example output (pieces with a single dot or no dot); use both examples to pin down those cases. The original text above is left unchanged.
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+- [Java 17 API — Pattern](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/CleanExtract); original Git blob `6bab19860b7da3164d9a84f74b9e3c4b27fc14ef`. Content before the divider is original and unchanged.

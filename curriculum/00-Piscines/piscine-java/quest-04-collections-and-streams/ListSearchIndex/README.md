@@ -53,3 +53,37 @@ $
 ### Notions
 [List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)  
 [ArrayList](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`ListEquals`](../ListEquals/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** `indexOf`, `lastIndexOf` and returning `null` versus an empty list.
+
+### Implementation milestones
+
+1. `findFirstIndex`/`findLastIndex` return `null` when absent.
+2. `findAllIndexes` loops and collects indexes.
+
+### Independent test matrix
+
+- [ ] Absent value: `null` and `[]`.
+- [ ] Repeated values.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/ListSearchIndex); original Git blob `07d339b0ac88f10246bcc6642728522d5109fd1e`. Content before the divider is original and unchanged.

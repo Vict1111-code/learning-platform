@@ -57,3 +57,38 @@ $
 
 [Method](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html)  
 [Property](https://docs.oracle.com/javase/tutorial/java/javaOO/variables.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StarProperties`](../StarProperties/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Encapsulation: private fields with getters and setters.
+
+### Implementation milestones
+
+1. Make the fields private.
+2. Add `getX`/`setX`, `getY`/`setY`, `getZ`/`setZ`, `getName`/`setName`.
+
+### Independent test matrix
+
+- [ ] Fields are no longer accessible directly.
+- [ ] Each setter changes the value its getter returns.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Controlling access](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarGetters); original Git blob `ac328381613e6064a71d6e35845c2d6e88cf734d`. Content before the divider is original and unchanged.

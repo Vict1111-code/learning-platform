@@ -61,3 +61,36 @@ $
 [LocalDateTime](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDateTime.html)  
 [DateTimeFormatter](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)  
 [Locale](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html)
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 1.
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Parsing ISO and localised (French) date/time text with `DateTimeFormatter`.
+
+### Implementation milestones
+
+1. Use `LocalDateTime.parse` for ISO input.
+2. Build formatters with `Locale.FRENCH` for the text formats.
+
+### Independent test matrix
+
+- [ ] Day and month names parse in French.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — DateTimeFormatter](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/ParseDate); original Git blob `84183e4a113cf9a8c9c55dca499ccdd7a8766fce`. Content before the divider is original and unchanged.

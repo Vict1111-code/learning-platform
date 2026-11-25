@@ -65,3 +65,38 @@ $
 
 [Implementation](https://docs.oracle.com/javase/tutorial/java/IandI/usinginterface.html)  
 [Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`AdventureSorcerer`](../AdventureSorcerer/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Implementing several interfaces and `final` fields.
+
+### Implementation milestones
+
+1. `Templar extends Character implements Healer, Tank` with final `healCapacity` and `shield`.
+2. Implement `heal`, `getHealCapacity`, `getShield`.
+3. `toString` alive and beaten formats.
+
+### Independent test matrix
+
+- [ ] Strings match the statement exactly.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Interfaces](https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/AdventureTemplar); original Git blob `abf7cf041241b77e50fb8fdcf54cd087711a2b3b`. Content before the divider is original and unchanged.

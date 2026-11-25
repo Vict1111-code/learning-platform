@@ -57,3 +57,40 @@ $
 ### Notions
 
 [InstanceOf](https://www.baeldung.com/java-instanceof)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StarGalaxy`](../StarGalaxy/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Adding a field across a hierarchy, `instanceof`, and building a `Map` summary.
+
+### Implementation milestones
+
+1. Add an integer `mass` with getter/setter in the base class and a mass argument to every constructor.
+2. `computeMassRepartition` returns a map with keys `Star`, `Planet` and `Other`.
+3. Check `Planet`/`Star` before falling back to `Other`.
+
+### Independent test matrix
+
+- [ ] The statement example prints `{Star=6159592, Planet=65703, Other=4144}`.
+- [ ] Stars and planets are not counted under `Other`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+- [Java Tutorial — Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarMass); original Git blob `b26aaea68c300a665a2da4ff1169f6667a521f7e`. Content before the divider is original and unchanged.
