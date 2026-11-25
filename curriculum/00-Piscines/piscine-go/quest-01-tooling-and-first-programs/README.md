@@ -14,26 +14,29 @@ Start with a GitHub-hosted repository and Bash basics, then progress through she
 2. [`to-git-or-not-to-git`](./to-git-or-not-to-git/README.md) — download a public superhero JSON dataset and use Bash with `jq` to retrieve the name, power and gender of record 170; the historical 01edu course-domain prompt is retained.
 3. [`who-are-you`](./who-are-you/README.md) — query superhero ID 70 (Batman) from public JSON; preserve the original quoted-output format.
 4. [`now-get-to-work`](./now-get-to-work/README.md) — clone and inspect the verified public `01-edu/the-final-cl-test` GitHub repository; use shell text tools.
-5. [`make-it-better`](./make-it-better/README.md) — construct the required Unix directory entries, permissions and timestamps and package only `done.tar`.
-6. [`cl-camp1`](./cl-camp1/README.md) — complete the original instructions; review any assessment materials provided with the task.
-7. [`cl-camp2`](./cl-camp2/README.md) — complete the original instructions; review any assessment materials provided with the task.
-8. [`cl-camp3`](./cl-camp3/README.md) — complete the original instructions; review any assessment materials provided with the task.
-9. [`cl-camp4`](./cl-camp4/README.md) — use `HERO_ID` to retrieve nested relatives data from the public superhero dataset.
-10. [`cl-camp5`](./cl-camp5/README.md) — complete the original instructions; review any assessment materials provided with the task.
-11. [`cl-camp6`](./cl-camp6/README.md) — complete the original instructions; review any assessment materials provided with the task.
-12. [`cl-camp7`](./cl-camp7/README.md) — complete the original instructions; review any assessment materials provided with the task.
-13. [`cl-camp8`](./cl-camp8/README.md) — complete the original instructions; review any assessment materials provided with the task.
-14. [`printalphabet`](./printalphabet/README.md) — print lowercase Latin letters and an exact newline.
-15. [`printreversealphabet`](./printreversealphabet/README.md) — reverse the alphabet without casting.
-16. [`printdigits`](./printdigits/README.md) — print decimal digits in sequence.
-17. [`printstr`](./printstr/README.md) — output a string through a Go function.
-18. [`printnbr`](./printnbr/README.md) — print all signed `int` values without converting to `int64`.
-19. [`printprogramname`](./printprogramname/README.md) — inspect the actual executable name across Go build variants.
+5. [`explain`](./explain/README.md) — write `explain.sh` that reproduces how you solved the `now-get-to-work` mystery (witness, interview, car, other suspects).
+6. [`teacher`](./teacher/README.md) — write `teacher.sh` that finds the key interview number in any `mystery` folder variant and prints the evidence.
+7. [`make-it-better`](./make-it-better/README.md) — construct the required Unix directory entries, permissions and timestamps and package only `done.tar`.
+8. [`cl-camp1`](./cl-camp1/README.md) — complete the original instructions; review any assessment materials provided with the task.
+9. [`cl-camp2`](./cl-camp2/README.md) — complete the original instructions; review any assessment materials provided with the task.
+10. [`cl-camp3`](./cl-camp3/README.md) — complete the original instructions; review any assessment materials provided with the task.
+11. [`cl-camp4`](./cl-camp4/README.md) — use `HERO_ID` to retrieve nested relatives data from the public superhero dataset.
+12. [`cl-camp5`](./cl-camp5/README.md) — complete the original instructions; review any assessment materials provided with the task.
+13. [`cl-camp6`](./cl-camp6/README.md) — complete the original instructions; review any assessment materials provided with the task.
+14. [`cl-camp7`](./cl-camp7/README.md) — complete the original instructions; review any assessment materials provided with the task.
+15. [`cl-camp8`](./cl-camp8/README.md) — complete the original instructions; review any assessment materials provided with the task.
+16. [`git`](./git/README.md) — **audited project (Git Ready):** commits, history, tags, undoing changes, branching, merge conflicts, rebasing, remotes and bare repositories.
+17. [`printalphabet`](./printalphabet/README.md) — print lowercase Latin letters and an exact newline.
+18. [`printreversealphabet`](./printreversealphabet/README.md) — reverse the alphabet without casting.
+19. [`printdigits`](./printdigits/README.md) — print decimal digits in sequence.
+20. [`printstr`](./printstr/README.md) — output a string through a Go function.
+21. [`printnbr`](./printnbr/README.md) — print all signed `int` values without converting to `int64`.
+22. [`printprogramname`](./printprogramname/README.md) — inspect the actual executable name across Go build variants.
 
 ## Quest 01 learning stages
 
 - **Stage A — GitHub and JSON:** `introduction`, `to-git-or-not-to-git`, `who-are-you`.
-- **Stage B — Shell and repository operations:** `now-get-to-work`, `make-it-better`, `cl-camp1`–`cl-camp8`.
+- **Stage B — Shell and repository operations:** `now-get-to-work`, `explain`, `teacher`, `make-it-better`, `cl-camp1`–`cl-camp8`, then the audited Git project `git`.
 - **Stage C — First Go programs:** `printalphabet`, `printreversealphabet`, `printdigits`, `printstr`, `printnbr`, `printprogramname`.
 
 ## Completion criteria

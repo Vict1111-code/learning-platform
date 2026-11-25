@@ -1131,10 +1131,11 @@
   "subjects/your-own": "placeholder/stub or programme overview, not an exercise",
   "subjects/sys": "placeholder/stub or programme overview, not an exercise"
  },
- "held_for_decision": {
-  "subjects/cl": "shell story continuing Go Quest 01 (cl/explain/teacher) or standalone Git project (git)",
-  "subjects/explain": "shell story continuing Go Quest 01 (cl/explain/teacher) or standalone Git project (git)",
-  "subjects/teacher": "shell story continuing Go Quest 01 (cl/explain/teacher) or standalone Git project (git)",
-  "subjects/git": "shell story continuing Go Quest 01 (cl/explain/teacher) or standalone Git project (git)"
+ "held_for_decision": {},
+ "resolved_later": {
+  "subjects/cl": "Go Piscine source variant of cl-camp1 (RECOVERED-GO-QUEST01-ADDITIONS-2026-11-25.json)",
+  "subjects/explain": "Go Quest 01",
+  "subjects/teacher": "Go Quest 01",
+  "subjects/git": "Go Quest 01 (audited project)"
  }
 }

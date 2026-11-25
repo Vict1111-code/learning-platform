@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "recovered_date": "2026-11-25",
+ "official": {
+  "repo": "01-edu/public",
+  "commit": "cf255dd85e85da3dfd55aee4873c89b25c14b04c"
+ },
+ "rule": "Byte-identical to official blobs, except README.md with guide=true (bytes before the guide boundary are the official blob).",
+ "subjects": [
+  {
+   "official_path": "subjects/explain",
+   "local_path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/explain",
+   "role": "quest-exercise",
+   "guide": true,
+   "files": {
+    "README.md": "d35dce509702e84711c9a89ffcd1b38b5eb7c96e"
+   }
+  },
+  {
+   "official_path": "subjects/teacher",
+   "local_path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/teacher",
+   "role": "quest-exercise",
+   "guide": true,
+   "files": {
+    "README.md": "6071b65a67d35ada37fb1bd97a565390dc67f0ec"
+   }
+  },
+  {
+   "official_path": "subjects/git",
+   "local_path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/git",
+   "role": "quest-exercise",
+   "guide": true,
+   "files": {
+    "README.md": "51287738a0bcba78bd510eccf31728339ea7b57c",
+    "audit/README.md": "28cceb1af324b5387bd241d80a0ce03c8ce20213"
+   }
+  },
+  {
+   "official_path": "subjects/cl",
+   "local_path": "curriculum/00-Piscines/piscine-go/source-variants/cl",
+   "role": "source-variant",
+   "guide": false,
+   "files": {
+    "README.md": "ef81d4901cdd5285e54ff3de75454dd4293eae65"
+   }
+  }
+ ]
+}

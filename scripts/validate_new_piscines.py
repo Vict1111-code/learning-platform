@@ -12,7 +12,8 @@ import hashlib, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CUR = ROOT / "curriculum"
-MANIFESTS = [CUR / "RECOVERED-NEW-PISCINES-2026-11-25.json", CUR / "RECOVERED-JS-NODE-AND-LEGACY-2026-11-25.json"]
+MANIFESTS = [CUR / "RECOVERED-NEW-PISCINES-2026-11-25.json", CUR / "RECOVERED-JS-NODE-AND-LEGACY-2026-11-25.json",
+             CUR / "RECOVERED-GO-QUEST01-ADDITIONS-2026-11-25.json"]
 PISCINES = ("java", "devops", "ai-go", "legacy-beginner")
 JS_BOUNDARY = b"\n\n---\n\n## Reconstruction learning guide"
 
