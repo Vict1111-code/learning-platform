@@ -789,3 +789,13 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Next: verify current baseline CI; recompute pinned official vs local complete non-truncated tree inventory; classify remaining names (unique, alias, variant, fixture, out of scope, unresolved); recover genuine omissions with original assets and hashes; update indexes, tests and this handoff. Keep editorial prerequisite ordering distinct from official Galaxy unlock edges.
 - Outstanding parallel gates: Shop ZIP only metadata-verified, authentic Stock Exchange Sim examples missing, Galaxy unlock metadata unavailable, Core War reference paths and Zappy ritual-rule contradiction unresolved. Do not invent official fixtures or claim unexecuted tests passed.
 - This documentation batch does not change curriculum subjects or validators, and does not establish a completed release.
+
+
+### 2026-11-25 — Content-based full-root official inventory (1,233 roots; supersedes 420 residual)
+- Branch `audit/official-catalog-classification` from master `b3719174`. Baseline CI on master: run 45573995772 success; locally `scripts/validate_curriculum.py` (435 exercises, 0 errors) and `tools/validate_piscines.py --strict` passed before changes.
+- Added `scripts/inventory_official_catalog.py` and its output `curriculum/OFFICIAL-SUBJECT-INVENTORY-2026-11-25.json`. Official `01-edu/public@cf255dd8` subjects tree fetched non-truncated (3,505 entries); 1,472 official Markdown files hash-verified against pinned blobs. Matching is by content (README prefix / normalised containment / identical original blobs), not by name.
+- Finding: the 801/420 figures covered only top-level directory names. There are **1,233** official subject roots: **564 present-exact, 9 present-adapted, 4 name-collision (different subjects sharing a slug), 656 absent**. Nine container directories (`java`, `devops`, `AI.GO`, `cybersecurity`, `gaming`, `ai`, `mobile-dev`, `samecase`, `user-experience`) were never compared before.
+- Absent queue by heuristic group: Go 182, JS 147, DevOps 96, Java 124, Rust 43, AI.GO 23, top-level audited projects 15, Cybersecurity 8, shell 4, Gaming 1, unresolved 17. Details and project-level gaps in `OFFICIAL-CATALOG-RECONCILIATION.md`.
+- No curriculum subjects changed; no Galaxy membership inferred. Inventory script needs network inputs and is not wired into CI.
+- Next: user decides scope for Java / DevOps / AI.GO Piscines and Go/Rust exam banks; then recover audited track projects first (Rust `chaikin`, `road_intersection`, `drawing`; JS `clonernews`, `sortable`, `tron`, `crossword`; Go raids `quad`, `quadchecker`, `sudoku`; Cybersecurity 8; DevOps 6), each with original README/audit/assets and hashes, indexes, validator and handoff update.
+
