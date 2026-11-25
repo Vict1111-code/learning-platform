@@ -8,21 +8,24 @@ This is the recommended learning order, **not alphabetical**; grouping and diffi
 2. [`to-git-or-not-to-git`](./quest-01-tooling-and-first-programs/to-git-or-not-to-git/README.md)
 3. [`who-are-you`](./quest-01-tooling-and-first-programs/who-are-you/README.md)
 4. [`now-get-to-work`](./quest-01-tooling-and-first-programs/now-get-to-work/README.md)
-5. [`make-it-better`](./quest-01-tooling-and-first-programs/make-it-better/README.md)
-6. [`cl-camp1`](./quest-01-tooling-and-first-programs/cl-camp1/README.md)
-7. [`cl-camp2`](./quest-01-tooling-and-first-programs/cl-camp2/README.md)
-8. [`cl-camp3`](./quest-01-tooling-and-first-programs/cl-camp3/README.md)
-9. [`cl-camp4`](./quest-01-tooling-and-first-programs/cl-camp4/README.md)
-10. [`cl-camp5`](./quest-01-tooling-and-first-programs/cl-camp5/README.md)
-11. [`cl-camp6`](./quest-01-tooling-and-first-programs/cl-camp6/README.md)
-12. [`cl-camp7`](./quest-01-tooling-and-first-programs/cl-camp7/README.md)
-13. [`cl-camp8`](./quest-01-tooling-and-first-programs/cl-camp8/README.md)
-14. [`printalphabet`](./quest-01-tooling-and-first-programs/printalphabet/README.md)
-15. [`printreversealphabet`](./quest-01-tooling-and-first-programs/printreversealphabet/README.md)
-16. [`printdigits`](./quest-01-tooling-and-first-programs/printdigits/README.md)
-17. [`printstr`](./quest-01-tooling-and-first-programs/printstr/README.md)
-18. [`printnbr`](./quest-01-tooling-and-first-programs/printnbr/README.md)
-19. [`printprogramname`](./quest-01-tooling-and-first-programs/printprogramname/README.md)
+5. [`explain`](./quest-01-tooling-and-first-programs/explain/README.md)
+6. [`teacher`](./quest-01-tooling-and-first-programs/teacher/README.md)
+7. [`make-it-better`](./quest-01-tooling-and-first-programs/make-it-better/README.md)
+8. [`cl-camp1`](./quest-01-tooling-and-first-programs/cl-camp1/README.md)
+9. [`cl-camp2`](./quest-01-tooling-and-first-programs/cl-camp2/README.md)
+10. [`cl-camp3`](./quest-01-tooling-and-first-programs/cl-camp3/README.md)
+11. [`cl-camp4`](./quest-01-tooling-and-first-programs/cl-camp4/README.md)
+12. [`cl-camp5`](./quest-01-tooling-and-first-programs/cl-camp5/README.md)
+13. [`cl-camp6`](./quest-01-tooling-and-first-programs/cl-camp6/README.md)
+14. [`cl-camp7`](./quest-01-tooling-and-first-programs/cl-camp7/README.md)
+15. [`cl-camp8`](./quest-01-tooling-and-first-programs/cl-camp8/README.md)
+16. [`git`](./quest-01-tooling-and-first-programs/git/README.md)
+17. [`printalphabet`](./quest-01-tooling-and-first-programs/printalphabet/README.md)
+18. [`printreversealphabet`](./quest-01-tooling-and-first-programs/printreversealphabet/README.md)
+19. [`printdigits`](./quest-01-tooling-and-first-programs/printdigits/README.md)
+20. [`printstr`](./quest-01-tooling-and-first-programs/printstr/README.md)
+21. [`printnbr`](./quest-01-tooling-and-first-programs/printnbr/README.md)
+22. [`printprogramname`](./quest-01-tooling-and-first-programs/printprogramname/README.md)
 
 ## [Quest 2 — Expressions, functions and control flow](./quest-02-expressions-functions-and-control-flow/README.md)
 
@@ -168,3 +171,7 @@ Separate from the quests above; see the [raids index](./raids/README.md).
 ## [Exam bank — checkpoints](./exams/README.md)
 
 Timed individual practice, separate from the quests and raids: 184 official exercises in the [exam bank](./exams/README.md).
+
+## [Official source variants](./source-variants/README.md)
+
+Alternate official versions; not required exercises.

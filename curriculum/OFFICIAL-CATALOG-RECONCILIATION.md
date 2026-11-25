@@ -158,6 +158,15 @@ User decision: a separate Legacy Beginner Piscine, and a Node.js quest in the JS
 - **Out of scope (13):** placeholder stubs `cloning-vs-copying`, `firebase-demo`, `frozen-more-about-mutability`, `functions`, `if-methods`, `nested-loops`, `nested-loops-2`, `nested-loops-3`, `recursion`, `repeated`, `unavailable`, `your-own`, and programme overview `sys`.
 - **Held for decision (4):** `cl`, `explain`, `teacher` (shell story continuing Go Quest 01) and `git` (Git Ready project).
 
+### Go Quest 01 additions (2026-11-25)
+
+User decision: shell subjects to Go Quest 01; `git` to the Go Piscine. Recorded in [`RECOVERED-GO-QUEST01-ADDITIONS-2026-11-25.json`](./RECOVERED-GO-QUEST01-ADDITIONS-2026-11-25.json).
+
+- `explain` and `teacher` continue the `now-get-to-work` detective story and are placed right after it (Quest 01 items 5–6), with editorial guides.
+- `git` (Git Ready, audited project with original audit) is Quest 01 item 16, after `cl-camp8` and before the first Go programs, with an editorial guide.
+- `subjects/cl` turned out to be an **older `cl-camp1` statement** (title `cl-camp1`; creation-date order and `/` in front instead of access-time order and `/` at the end). It is kept as a source variant in `piscine-go/source-variants/cl`, not as a new exercise.
+- Go Piscine: 134 quest exercises, all with guides. Only the 13 out-of-scope placeholders/overview remain absent from the official catalog.
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.

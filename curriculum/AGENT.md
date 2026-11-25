@@ -833,3 +833,9 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
 - Next: decide `cl`/`explain`/`teacher` (Go Quest 01?) and `git`; then write per-exercise guides for Java, DevOps, AI.GO and Legacy Beginner (~249 exercises), and re-run the inventory after merge to refresh `OFFICIAL-SUBJECT-INVENTORY`.
 
+### 2026-11-25 — Go Quest 01: explain, teacher, git; cl variant
+- Branch `feat/go-quest01-shell-and-git`, stacked on PR #7. `explain`, `teacher` after `now-get-to-work`; audited `git` (Git Ready) after `cl-camp8`; all three with guides. `subjects/cl` is an older `cl-camp1` statement → `piscine-go/source-variants/cl`. Manifest `RECOVERED-GO-QUEST01-ADDITIONS-2026-11-25.json` added to `validate_new_piscines.py`.
+- Content inventory after this batch: 1,220 of 1,233 official subject roots present; the 13 absent are the recorded out-of-scope stubs/overview.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises).
+- Next: per-exercise guides for Java (64), DevOps (65), AI.GO (22), Legacy Beginner (98), one Piscine per batch; refresh `OFFICIAL-SUBJECT-INVENTORY` after the stacked PRs merge.
+
