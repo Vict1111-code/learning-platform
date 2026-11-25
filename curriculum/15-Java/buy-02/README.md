@@ -75,3 +75,44 @@ Your project will be assessed based on the following criteria:
 - Proper documentation of the new features.
 - Thorough testing to ensure all features work as expected.
 - Adherence to best practices in software development, including unit testing, code quality checks, and code reviews.
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+[`buy-01`](../buy-01/README.md) (its services and auth are the foundation). Final part of the e-commerce build.
+
+### Skills, Tech Stack & Concepts
+
+Completing the platform: an **Orders** microservice with status tracking and search, user/seller profile analytics (top products, spend/earnings), product **search and filtering**, a **shopping cart** with a pay-on-delivery checkout, and a professional workflow (PRs, reviews, Jenkins CI/CD, **SonarQube** quality gates).
+
+### Suggested implementation milestones
+
+1. Add the Orders service: place, list (buyer+seller), search, cancel/redo/remove.
+2. Build profile sections with the required analytics for users and sellers.
+3. Implement keyword search and filtering over products.
+4. Implement the cart and pay-on-delivery checkout.
+5. Wire SonarQube into CI and document the issues you fixed.
+
+### Independent test matrix
+
+- [ ] Cart, profiles and search/filtering work end to end.
+- [ ] Orders can be listed, searched and managed by both roles.
+- [ ] SonarQube runs in CI and reported issues are addressed and documented.
+- [ ] The buy-01 security measures still hold.
+
+### Source and dependency caveats
+
+Reuses buy-01 security; re-verify nothing regressed. Record Spring Boot/Angular/SonarQube versions for reproducibility.
+
+### Learning Resources
+
+- [Spring Boot reference](https://docs.spring.io/spring-boot/index.html)
+- [SonarQube documentation](https://docs.sonarsource.com/sonarqube-server/latest/)
+- [Angular documentation](https://angular.dev/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

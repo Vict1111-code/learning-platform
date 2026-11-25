@@ -1,6 +1,6 @@
 # Java (projects)
 
-Projects from the official `subjects/java/projects/` tree, studied after the [Java Piscine](../00-Piscines/piscine-java/QUESTS.md). Statements and audits are exact copies from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/projects). Order and placement are editorial; Galaxy placement is unverified. Learning guides are not written yet.
+Projects from the official `subjects/java/projects/` tree, studied after the [Java Piscine](../00-Piscines/piscine-java/QUESTS.md). Statements and audits are exact copies from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/projects). Order and placement are editorial; Galaxy placement is unverified. Each project now has an editorial *Reconstruction learning guide* appended after its preserved original statement.
 
 | Project | Audit | Summary (official statement) |
 |---|---|---|

@@ -894,6 +894,14 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 35 recorded upstream relative-link gaps).
 - Next: remaining track-project guides (15-Java 11, 14-Cloud-DevOps 15, 10-Video-Games 11, 11-Mobile 10, 13-Blockchain 4); fold in the external-link report when its live check completes.
 
+### 2026-11-25 — Java track (15-Java) learning guides
+- Branch `feat/java-track-guides` from master (after PR #15 merged).
+- Added editorial *Reconstruction learning guide* sections to all **11** `15-Java` projects (angul-it, lets-play, buy-01, buy-02, mr-jenk, safe-zone, sharpen-it, neo4flix, travel-plan, lets-travel, nexus). Previously 0/11.
+- These are track projects recorded in `RECOVERED-NEW-PISCINES-2026-11-25.json`; used the JS-style boundary `\n\n---\n\n## Reconstruction learning guide` that `validate_new_piscines.py` enforces. Flipped `guide: true` on the 11 entries; the validator now hash-checks the official README prefix (0 errors). `validate_official_files.py` still verifies each official README as an exact prefix.
+- Guides cover Spring Boot/Angular/microservices, MongoDB/Neo4j/PostgreSQL/Elasticsearch, Jenkins CI/CD, SonarQube, Nexus, Docker/Ansible; each with prerequisites, concepts, milestones, test matrix, caveats, resources. Referenced assets `buy-01/Database-Design.png` and `sharpen-it/env.zip` confirmed present.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 38 recorded upstream relative-link gaps).
+- Next track-project guides (0 guides each): 14-Cloud-DevOps 15, 10-Video-Games 11, 11-Mobile 10, 13-Blockchain 4; then commit the external-link report.
+
 ### 2026-11-25 — External link validation report (Milestone 5)
 - Branch `feat/external-link-report` from master.
 - Ran `scripts/audit_external_links.py --check` over all curriculum Markdown: 2,536 distinct external URLs / 505 hosts; 2,148 OK. Full classification in `curriculum/EXTERNAL-LINK-REPORT-2026-11-25.md`.

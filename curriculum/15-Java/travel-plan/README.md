@@ -67,3 +67,44 @@ This is the first part of the last project and for this part, the students will 
 - Implement integration and/or E2E tests 
 - Any other bonus that adds real value to the project.
 
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The full microservices toolchain from the earlier Java projects (Spring Boot, Angular, Jenkins, SonarQube, Docker). First part of the final Travel Management System; continued in [`lets-travel`](../lets-travel/README.md).
+
+### Skills, Tech Stack & Concepts
+
+Building a **scalable microservices environment and an Admin Dashboard**: service replicas for load-balancing/failover, containerised **PostgreSQL + Neo4j**, a Jenkins+SonarQube CI/CD pipeline, **Docker + Ansible** provisioning, request-tracing logging, an Angular admin UI with cascading CRUD over users/travels/payments, payment-gateway integration (Stripe/PayPal), and a security baseline (SSL/TLS, internal-only data access, secret management via Vault, least privilege).
+
+### Suggested implementation milestones
+
+1. Stand up the containerised PostgreSQL and Neo4j databases.
+2. Configure the microservice topology with replicas and the CI/CD pipeline (Jenkins + SonarQube).
+3. Automate provisioning with Docker and Ansible; add request-tracing logs.
+4. Build the Admin Dashboard with cascading add/edit/delete and auth.
+5. Integrate Stripe/PayPal in test mode and apply the security measures.
+
+### Independent test matrix
+
+- [ ] Infrastructure is automated, containerised and scalable (replicas present).
+- [ ] Admin cascading create/update/delete works across related entities.
+- [ ] Payment gateways work in test/sandbox mode.
+- [ ] SSL/TLS, least privilege and secret management are in place; features have unit tests.
+
+### Source and dependency caveats
+
+Use Stripe/PayPal **sandbox** credentials only, stored in Vault or env secrets — never in the repo. Record all component versions; justify added packages at review.
+
+### Learning Resources
+
+- [Spring Boot reference](https://docs.spring.io/spring-boot/index.html)
+- [Ansible documentation](https://docs.ansible.com/)
+- [Stripe developer docs](https://stripe.com/docs/development)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
