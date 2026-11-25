@@ -12,6 +12,7 @@
 | the-pages | `the-pages` | yes | - |  |
 | stealth-boom | `stealth-boom` | yes | - |  |
 | jumpo | `jumpo` | yes | - |  |
+| 2.5D Adventure | `2-5-d-adventure` | yes | resources | Recovered 2026-11-25 from official `subjects/gaming/2-5-d-adventure` (Unreal Engine 5); not yet placed in QUESTS.md |
 
 ## Progressive learning roadmap
 

@@ -10,13 +10,16 @@ The current `curriculum/01-Imperative-Go` tree contains **six base project direc
 
 Complete the Go Piscine fundamentals (Go syntax and runes/strings, maps/slices, algorithms and filesystem/CLI work). Be able to use GitHub, Go modules, write functions and tests, inspect errors and explain complexity. Reuse earlier learning as a prerequisite, **not** as prewritten solutions unless the source permits it.
 
-## Progressive sequence (23 source projects)
+> **2026-11-25 update:** the official audited project `my-ls` (`01-edu/public@cf255dd8`, absent from the original snapshot) was recovered with its original statement and audit, bringing the verified total to **24 subject folders** (7 base + 17 extensions). See the [2026-11-25 recovery manifest](../RECOVERED-AUDITED-PROJECTS-2026-11-25.json).
+
+## Progressive sequence (24 source projects)
 
 ### Quest 01 — Text processing and file transformations
 
 Build on the Go Piscine: manipulate strings, tokens, punctuation, numeric representations, command-line arguments, files and table-driven tests.
 
 1. [`go-reloaded`](./go-reloaded/README.md) — File-based text rewriting, parsing, transformation rules and verification
+2. [`my-ls`](./my-ls/README.md) — Reimplement `ls` (`-l`, `-R`, `-a`, `-r`, `-t`): filesystem metadata, sorting and exact `ls -l` formatting
 
 ### Quest 02 — ASCII art renderer and extensions
 

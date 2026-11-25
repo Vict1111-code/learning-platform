@@ -8,6 +8,7 @@
 | groupie-tracker | `groupie-tracker` | yes | filters, geolocalization, search-bar, visualizations |  |
 | lem-in | `lem-in` | yes | - |  |
 | forum | `forum` | yes | advanced-features, authentication, image-upload, moderation, security |  |
+| my-ls | `my-ls` | yes | - | Recovered 2026-11-25 from official `01-edu/public@cf255dd8` |
 
 
 ## Progressive learning path (reconstruction)

@@ -22,8 +22,8 @@ def main() -> int:
         return 1
 
     listing = ENTRY.findall(INDEX.read_text(encoding="utf-8"))
-    if len(listing) != 23:
-        errors.append(f"{INDEX}: expected 23 indexed projects, found {len(listing)}")
+    if len(listing) != 24:
+        errors.append(f"{INDEX}: expected 24 indexed projects, found {len(listing)}")
     targets = [p for _, p in listing]
     if len(set(targets)) != len(targets):
         errors.append("QUESTS.md repeats a project README path")

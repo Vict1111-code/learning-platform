@@ -27,8 +27,8 @@ def main() -> int:
     subjects: dict[str, dict[str, str]] = manifest["subjects"]
     assets: dict[str, str] = manifest["assets"]
 
-    if len(subjects) != 23:
-        errors.append(f"Manifest expected 23 official project subjects, found {len(subjects)}")
+    if len(subjects) != 24:
+        errors.append(f"Manifest expected 24 official project subjects, found {len(subjects)}")
 
     for relative, source in subjects.items():
         readme = BASE / relative / "README.md"

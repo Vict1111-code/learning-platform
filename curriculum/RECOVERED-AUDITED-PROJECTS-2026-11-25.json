@@ -1,0 +1,323 @@
+{
+ "schema": 1,
+ "recovered_date": "2026-11-25",
+ "official": {
+  "repo": "01-edu/public",
+  "commit": "cf255dd85e85da3dfd55aee4873c89b25c14b04c"
+ },
+ "rule": "Every listed file is byte-identical to the official Git blob, except README.md files with editorial_guide_appended=true, whose bytes before \"\\n---\\n\\n## Reconstruction learning guide\" are the official blob.",
+ "excluded_official_files": {
+  "cybersecurity/defuse/resources/Fynloski(ON VM ONLY).zip": "Live malware sample; deliberately not stored. Fetch from the official subject only inside an isolated VM."
+ },
+ "shared_resources": {
+  "curriculum/00-Piscines/piscine-js/raids/good-practices/README.md": "8305db7e08db6eb06747489901afe58195a1f958"
+ },
+ "projects": [
+  {
+   "official_path": "subjects/quad",
+   "local_path": "curriculum/00-Piscines/piscine-go/raids/quad",
+   "kind": "piscine-go raid",
+   "navigation": "curriculum/00-Piscines/piscine-go/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "131c87f3027fd3c22d37772d76a1f4525b381b2f",
+    "audit/README.md": "22983a9167e50361e2ba3207db1b119e91a7e16a"
+   }
+  },
+  {
+   "official_path": "subjects/quadchecker",
+   "local_path": "curriculum/00-Piscines/piscine-go/raids/quadchecker",
+   "kind": "piscine-go raid",
+   "navigation": "curriculum/00-Piscines/piscine-go/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "eff106cfa14361c00a91e8f324da127a2fa9b25e",
+    "audit/README.md": "142da2ec1b443fb673c449840c81ef4e7d905110"
+   }
+  },
+  {
+   "official_path": "subjects/sudoku",
+   "local_path": "curriculum/00-Piscines/piscine-go/raids/sudoku",
+   "kind": "piscine-go raid",
+   "navigation": "curriculum/00-Piscines/piscine-go/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "e58d2d8ea470b206f81668ad3a41a438710271a4",
+    "audit/README.md": "ddf97841ca83df686bd6469faf255978c21304da"
+   }
+  },
+  {
+   "official_path": "subjects/sortable",
+   "local_path": "curriculum/00-Piscines/piscine-js/raids/sortable",
+   "kind": "piscine-js raid",
+   "navigation": "curriculum/00-Piscines/piscine-js/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "31dbbd70c770abc25dea09a0c000fe8d25e83f59",
+    "audit/README.md": "96f8fa256b3a76ace95e4c5764b9201b0fa15432"
+   }
+  },
+  {
+   "official_path": "subjects/clonernews",
+   "local_path": "curriculum/00-Piscines/piscine-js/raids/clonernews",
+   "kind": "piscine-js raid",
+   "navigation": "curriculum/00-Piscines/piscine-js/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "1718606b76fa36c26fc5721d666168404a97d98a",
+    "audit/README.md": "bac288673bebc644d200382eb61a6ab1976289f4"
+   }
+  },
+  {
+   "official_path": "subjects/crossword",
+   "local_path": "curriculum/00-Piscines/piscine-js/raids/crossword",
+   "kind": "piscine-js raid",
+   "navigation": "curriculum/00-Piscines/piscine-js/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "51f78c2404f97688ed59f931565d1d457a3133f8",
+    "audit/README.md": "2e392e5cc8988f42fc28ba4afcd2ba64769a2eb8"
+   }
+  },
+  {
+   "official_path": "subjects/tron",
+   "local_path": "curriculum/00-Piscines/piscine-js/raids/tron",
+   "kind": "piscine-js raid",
+   "navigation": "curriculum/00-Piscines/piscine-js/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "18801f08d7dd76ed69f887e6d887fa5f47749b8e",
+    "ai/hard.js": "4896f16cb68b9f05d70130c128fc52d12067a6fa",
+    "ai/license-to-kill.js": "676316f8b4d1bf4804b2051404f2d5828cb07491",
+    "ai/random.js": "6606806b9669759244d255a80d8c0399ffbe51d1",
+    "ai/right.js": "a49d2edb97795f40e7fab0e0d102edb48c433d34",
+    "ai/snail.js": "1e7460626ca517f7ba402c0b22c545f326ee071c",
+    "audit/README.md": "6c8ddd6a9b53db05351a1a6d0278bc0825177e30",
+    "game/index.html": "a581deb2767bb3d830c3f9c84be207eba288753a",
+    "game/lib/display-canvas.js": "ebd49ee25898dc0b239f958b5a6e85abf1af4a85",
+    "game/lib/display.js": "69934e6eab053e4126a532a2f74a61186be7367e",
+    "game/lib/state.js": "bbbd2298bbeb986a6f4ca1ad26f5f9635c9ca481",
+    "game/old_game/legacy.html": "927cb4a93a371049d3c896c000713a7ac941cf4f",
+    "game_students/index.html": "7ba1f74cba6ca2496fc693567bc4d1ca0f21f851"
+   }
+  },
+  {
+   "official_path": "subjects/drawing",
+   "local_path": "curriculum/00-Piscines/piscine-rust/raids/drawing",
+   "kind": "piscine-rust raid",
+   "navigation": "curriculum/00-Piscines/piscine-rust/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "61165942ac29634264852a3032ce92c1f3a4aded",
+    "audit/README.md": "8716fd1e1c101d12b294b16777c7c1424ccbd884",
+    "image.png": "242f9fd87bfbe10d1e8c3d46f7b459a9b9992be2"
+   }
+  },
+  {
+   "official_path": "subjects/chaikin",
+   "local_path": "curriculum/00-Piscines/piscine-rust/raids/chaikin",
+   "kind": "piscine-rust raid",
+   "navigation": "curriculum/00-Piscines/piscine-rust/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "1f5a92a812219ac032d4381851029bef14ff8aa8",
+    "audit/README.md": "a319a563de23cee7831f1e1e80da7243c20a2cc9"
+   }
+  },
+  {
+   "official_path": "subjects/road_intersection",
+   "local_path": "curriculum/00-Piscines/piscine-rust/raids/road_intersection",
+   "kind": "piscine-rust raid",
+   "navigation": "curriculum/00-Piscines/piscine-rust/raids/README.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "42732a0aab7978455409180b79bdfdd96ccab2b5",
+    "audit/README.md": "8948dd06e9f5050c1f0a1847830f0dc7baf6bbb8"
+   }
+  },
+  {
+   "official_path": "subjects/my-ls",
+   "local_path": "curriculum/01-Imperative-Go/my-ls",
+   "kind": "imperative-go project",
+   "navigation": "curriculum/01-Imperative-Go/QUESTS.md",
+   "editorial_guide_appended": true,
+   "files": {
+    "README.md": "51f66245977f05810f2861fa79c6f91d686242f7",
+    "audit/README.md": "5860c6105aeb0e8048a14947e165aa95f1d0b55b"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/defuse",
+   "local_path": "curriculum/12-Cybersecurity/defuse",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "a17b8b18e05302b24a58024a9adf8f29d2bd2dd5",
+    "audit/README.md": "dcfc172a1d265589178b52b355fcc6c1c06d7fca",
+    "pictures/defuse-meme.jpg": "c4242040665f5db7ab56e1530814f0ccb093637c"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/escalator",
+   "local_path": "curriculum/12-Cybersecurity/escalator",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "368384039bea6a0902f7d1504146162db4773ad3",
+    "audit/README.md": "5429ed2cd565e46f5cb39136b3619e6175dab8eb",
+    "resources/escalator.jpg": "3407b01f2f37ef7bdbcf4fe75152830dcb73aecf"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/hidden-bytes",
+   "local_path": "curriculum/12-Cybersecurity/hidden-bytes",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "ab21e0295e11c4285f5ebd2b4978bb56aa4d2947",
+    "audit/README.md": "60f24fc911021a3b07694141a770479e8e85b188",
+    "pictures/hiddenbytes.jpg": "36564a10a17979edeb85830204a85e7d95b0fe4f"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/merge",
+   "local_path": "curriculum/12-Cybersecurity/merge",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "b2212a13a1b7776d205922c7481de661babe3efe",
+    "audit/README.md": "4f9607c0ce27e0adfd3235913b657730e4899c27",
+    "pictures/merge-meme.jpg": "25648dda0393f68c95d4da94f421e7ce650ce30e"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/osint-master",
+   "local_path": "curriculum/12-Cybersecurity/osint-master",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "0d9c2d503f0e52496714121cfb97becd46577fd5",
+    "audit/README.md": "1feca42412c802c8515e01b66397c559558f24a4",
+    "resources/osint-meme.png": "894b072fa99d1b1bd04654a0f0a45bd3c23cf615"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/pentest-kit",
+   "local_path": "curriculum/12-Cybersecurity/pentest-kit",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "8cdd26ef44cb2bb5be48b06b20c362855237d206",
+    "audit/README.md": "4130355943cd8f777b0ce0ba555842ec31828c7a",
+    "resources/pentest-meme.jpg": "76c05ad62cd6ce9a34b256b25e30450c755c9f43"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/ransomware-lab",
+   "local_path": "curriculum/12-Cybersecurity/ransomware-lab",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "5bbfb57b5d45cc20c9b1fc8c35e8c461b58ef2f2",
+    "audit/README.md": "38072f56e1242ec01d9ed605e7381777bbbf0dd3",
+    "pictures/ransomware-lab.jpg": "a68a6e0fdeaf79c2cf121e9b5b1748a14e751d65"
+   }
+  },
+  {
+   "official_path": "subjects/cybersecurity/vuln-hunter",
+   "local_path": "curriculum/12-Cybersecurity/vuln-hunter",
+   "kind": "cybersecurity project",
+   "navigation": "curriculum/12-Cybersecurity/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "5ed2354593ff0d438b1da3085c4e52b0e6815c61",
+    "audit/README.md": "0033a29121eaf5c06de1eb6bee24a6d28cb1d1e2",
+    "resources/owasp-logo.png": "14df9567c800ebe56f657f74bdd9978e4f27dc42"
+   }
+  },
+  {
+   "official_path": "subjects/devops/cloud-kube",
+   "local_path": "curriculum/14-Cloud-DevOps/cloud-kube",
+   "kind": "cloud-devops project",
+   "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "5f4c01491c8ae787d01d2a759282437a84b9c6ba",
+    "audit/README.md": "406ab56012e46dfa2db8f83ceff84b866b9ef88d",
+    "resources/cloud-kube.png": "ad35a17620f5fe3f1ddf004bfbac3ab054b7362c"
+   }
+  },
+  {
+   "official_path": "subjects/devops/cloud-press",
+   "local_path": "curriculum/14-Cloud-DevOps/cloud-press",
+   "kind": "cloud-devops project",
+   "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "05d1e27cea96fb0f912c73e6f599d8a9844fadd7",
+    "audit/README.md": "55f331e858fc45c72dc6a338a1b064e5a0b13168",
+    "resources/architecture.png": "312dd41669f8abbc62823c84936e27568e6e3de6"
+   }
+  },
+  {
+   "official_path": "subjects/devops/easy-cloud",
+   "local_path": "curriculum/14-Cloud-DevOps/easy-cloud",
+   "kind": "cloud-devops project",
+   "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "d658bc79ad0290c3e7ac99989b1b52e7c3dcf33a",
+    "audit/README.md": "ebeb38c3cb4292797c01322e8ffddec9fe2d1d43",
+    "resources/easy-cloud.png": "618bde7eb22aeb9b777c34872eb22f16d126746e"
+   }
+  },
+  {
+   "official_path": "subjects/devops/crud-master-py",
+   "local_path": "curriculum/14-Cloud-DevOps/crud-master-py",
+   "kind": "cloud-devops project",
+   "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "5bed9a8316af36e3aa07c2be667ed8d69050a42d",
+    "audit/README.md": "1497f269e4f2425acaa75067d85ae2e51dd2ecbc",
+    "resources/crud-master-diagram.png": "86a5ff7b9b5e3830616ddeaada6453c6bc7d8baa"
+   }
+  },
+  {
+   "official_path": "subjects/devops/road-to-dofd",
+   "local_path": "curriculum/14-Cloud-DevOps/road-to-dofd",
+   "kind": "cloud-devops project",
+   "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "bc10b646ca475546a30a49e4d6aaaa8b8fbd481e",
+    "audit/README.md": "4227881436aff2eef77a87a569a7f152fd3246f7"
+   }
+  },
+  {
+   "official_path": "subjects/gaming/2-5-d-adventure",
+   "local_path": "curriculum/10-Video-Games/2-5-d-adventure",
+   "kind": "video-games project",
+   "navigation": "curriculum/10-Video-Games/INDEX.md",
+   "editorial_guide_appended": false,
+   "files": {
+    "README.md": "718af17173285118d7c0679e90d5f8f400eec4c8",
+    "audit/README.md": "c370d859d516ab05cb580d2ab171ad6a3ea620fb",
+    "resources/1.jpg": "4222cc2e3131999b9d5182243667150c10d33ff3",
+    "resources/collectible.gif": "dbf91d293819ac9af6ae7355c1e5dd87e7a0741f",
+    "resources/enemydie.gif": "62ec093dc3ce3e6a0865b3d29d3e7730a2f2cd85",
+    "resources/enemywalk.gif": "dedd1cb958f071ba9bd5cfac0429c610b4805a45",
+    "resources/hud.gif": "904d0cdfcf59a2e460409af4b2939964c4b4657c",
+    "resources/locomotion.gif": "b8de0e00701d6ad00681cafba6c2c8dd9b78a007",
+    "resources/platformer.jpg": "52c4ff8e97e75c468eb714be790f82b2022fdc39"
+   }
+  }
+ ]
+}

@@ -131,3 +131,11 @@ Follow the numbered exercise sequence in each quest; it is **intentional, not al
 3. [`neuron`](./quest-08-applied-algorithms-and-capstones/neuron/README.md)
 4. [`filler`](./quest-08-applied-algorithms-and-capstones/filler/README.md)
 
+## [Raids — group projects](./raids/README.md)
+
+Separate from the quests above; see the [raids index](./raids/README.md).
+
+- [`sortable`](./raids/sortable/README.md)
+- [`clonernews`](./raids/clonernews/README.md)
+- [`crossword`](./raids/crossword/README.md)
+- [`tron`](./raids/tron/README.md)

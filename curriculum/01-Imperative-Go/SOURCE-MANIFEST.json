@@ -95,6 +95,10 @@
     "forum/security": {
       "readme": "7dd39719ea973d6ddc1cce8e1a463b2eb57bf2ca",
       "audit": "6c3b67bc96c6db17452755eed3491f2acc332c31"
+    },
+    "my-ls": {
+      "readme": "51f66245977f05810f2861fa79c6f91d686242f7",
+      "audit": "5860c6105aeb0e8048a14947e165aa95f1d0b55b"
     }
   },
   "assets": {

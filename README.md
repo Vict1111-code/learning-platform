@@ -19,6 +19,8 @@ A source-backed reconstruction of the 01Edu Galaxy into navigable, progressive l
 | Indexed Piscine exercises | 435 |
 | Recovered original exercises (Go / Rust / JS) | 13 / 13 / 5 |
 | Optional JS DOM source variants | 4 |
+| Recovered audited projects and Piscine raids (2026-11-25) | 25 |
+| Official subject roots (content inventory, 2026-11-25) | 1,233 |
 | Unmatched-name candidates (derived residual, not fresh diff) | 420 |
 
 The upstream snapshot is [01-edu/public at cf255dd8](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects). The 420 candidates are not confirmed missing exercises. Historical variants, aliases, fixtures and non-Galaxy content require classification. Counts above are inherited from the documented November 6 recovery batches, not a fresh tree inventory.
