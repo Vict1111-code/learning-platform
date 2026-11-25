@@ -58,3 +58,37 @@ $
 
 ### Notions
 [Abstract](https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`AdventureTemplar`](../AdventureTemplar/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Abstract classes and abstract methods with per-subclass behaviour.
+
+### Implementation milestones
+
+1. Make `Character`, `attack` and `takeDamage` abstract.
+2. Implement them in `Monster` (7 dmg; takes 80% rounded down), `Sorcerer` (heal then 10), `Templar` (heal then 6; damage minus shield).
+
+### Independent test matrix
+
+- [ ] Health never drops below 0.
+- [ ] Templar with a shield larger than the damage takes 0.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Abstract classes](https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/AdventureAbstract); original Git blob `0f661ab91bd65699c62d31b96afbeaceb6d290d4`. Content before the divider is original and unchanged.

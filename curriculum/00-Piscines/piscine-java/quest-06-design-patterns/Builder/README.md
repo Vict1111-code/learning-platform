@@ -106,3 +106,39 @@ $
 ### Notions
 [Class diagram](https://fr.wikipedia.org/wiki/Diagramme_de_classes)  
 
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`Factory`](../Factory/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** The Builder pattern.
+
+### Implementation milestones
+
+1. Implement `Housing` in `House` and `Apartment` (empty constructors) as in the diagram.
+2. Write `HouseBuilder` and `ApartmentBuilder` whose setters return the builder and whose `build()` returns the object.
+3. Implement the exact `toString` formats.
+
+### Independent test matrix
+
+- [ ] The usage prints `House{size=80, price=100000, rooms=4, name='Maison'}` and the apartment equivalent.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Refactoring.Guru — Builder](https://refactoring.guru/design-patterns/builder)
+- [Mermaid — Class diagrams](https://mermaid.js.org/syntax/classDiagram.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/Builder); original Git blob `3afe4cc7d763391662918116d66caaf83cd12d1d`. Content before the divider is original and unchanged.

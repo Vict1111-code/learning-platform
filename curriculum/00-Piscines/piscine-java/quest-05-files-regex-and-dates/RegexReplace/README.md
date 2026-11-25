@@ -58,3 +58,38 @@ $
 
 ### Notions
 [Pattern](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html)  
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`RegexMatch`](../RegexMatch/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** `replaceAll` with groups and look-arounds.
+
+### Implementation milestones
+
+1. `removeUnits`: remove `cm`/`€` only right after a number and before a space.
+2. `obfuscateEmail`: apply the username and domain rules in order.
+
+### Independent test matrix
+
+- [ ] Every example in the statement matches exactly.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — Pattern](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html)
+- [Java Tutorial — Regular expressions](https://docs.oracle.com/javase/tutorial/essential/regex/index.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/RegexReplace); original Git blob `64378881c9b9e9826352c2650a7ce5989f4ae76c`. Content before the divider is original and unchanged.

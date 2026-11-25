@@ -52,3 +52,39 @@ $
 [List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)  
 [Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)  
 [Change computing algorithm](https://tryalgo.org/fr/2016/12/11/rendudemonnaie)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`SortList`](../SortList/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** The change-making problem: a minimum-coin solution, not just a greedy one.
+
+### Implementation milestones
+
+1. Try a greedy approach first and find a coin set where it fails.
+2. Implement dynamic programming or a search that guarantees the minimum.
+3. Return coins in the order shown in the examples.
+
+### Independent test matrix
+
+- [ ] Exact minimum number of coins.
+- [ ] Coin sets where greedy is not optimal.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Change-making problem (Wikipedia)](https://en.wikipedia.org/wiki/Change-making_problem)
+- [Java 17 API — List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/KeepTheChange); original Git blob `edc2319462efa8bb14829619c13d0d00656ae47f`. Content before the divider is original and unchanged.

@@ -55,3 +55,37 @@ $
 [Catch](https://docs.oracle.com/javase/tutorial/essential/exceptions/catch.html)  
 [Declaring thrown](https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html)  
 [Throwing](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`AdventureException`](../AdventureException/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Throwing and catching checked exceptions and `throws` clauses.
+
+### Implementation milestones
+
+1. Throw `DeadCharacterException` from `attack`, `takeDamage` and `heal` when the character is already dead.
+2. Add `throws` declarations where needed.
+3. Catch inside `fight` so it never throws.
+
+### Independent test matrix
+
+- [ ] Attacking a dead character throws; `fight` still returns a winner.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/AdventureCatch); original Git blob `5cbb870cf238643a2ccc44fddc70642864d35c24`. Content before the divider is original and unchanged.

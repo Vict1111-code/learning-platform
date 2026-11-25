@@ -47,3 +47,36 @@ $
 [Primitive Links](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)  
 [Logic operations](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html)  
 [Operations](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`IntOperations`](../IntOperations/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** The modulo operator and boolean return values.
+
+### Implementation milestones
+
+1. Return `a % 2 == 0`.
+
+### Independent test matrix
+
+- [ ] Even, odd, zero and negative numbers.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Operators](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/IsEven); original Git blob `4a5d6bb4773afdff233f3ff4ca51c45ddd13d01d`. Content before the divider is original and unchanged.

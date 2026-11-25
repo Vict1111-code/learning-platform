@@ -13,7 +13,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "7869961953b30f102b7259f9e849de0224589afa"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StringLength",
@@ -21,7 +22,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "c2551be4347231ad4b70cbc30e7e01330d608056"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StringConcat",
@@ -29,7 +31,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "bd2f76039ec956f93da7b6b2d1da988ae7a589ad"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StringContains",
@@ -37,7 +40,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "8ea45df91d573ca43dc02e20ced3ee53b9412901"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StringReplace",
@@ -45,7 +49,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "4db4001ec465d70bcf57584086894ce208b38347"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/IntOperations",
@@ -53,7 +58,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "b42bb75932169e0ce14aba30884943fac267484e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/FloatOperations",
@@ -61,7 +67,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "24b3ef968cc6605b466d65a0271b8c586434278c"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/IsEven",
@@ -69,7 +76,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "4a5d6bb4773afdff233f3ff4ca51c45ddd13d01d"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Palindrome",
@@ -77,7 +85,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "d9356b33b69dfad41246d4d6c11b5becba2b1c1d"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/ComputeArray",
@@ -85,7 +94,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "7be653832e12e0ca0f4a380e188e6060343c1146"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/DoOp",
@@ -93,7 +103,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "40b57111bbe2adadda82e3ee771046c8f1616e64"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/SortArgs",
@@ -101,7 +112,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "d1d64a97b3d78735e2d0d0128f79bae84c9a0f84"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/CleanExtract",
@@ -109,7 +121,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "6bab19860b7da3164d9a84f74b9e3c4b27fc14ef"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarProperties",
@@ -117,7 +130,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "294a1f467cf133f53d03914abc8242f6a3b1d162"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarGetters",
@@ -125,7 +139,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "ac328381613e6064a71d6e35845c2d6e88cf734d"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarConstructors",
@@ -133,7 +148,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "b589d86925ac9f7c5fe598e1bdb2ae80ff5a66d6"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarUtils",
@@ -141,7 +157,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "523895a9eae4eb3f3a4ff48aa681c87d2948e7cf"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarStatic",
@@ -149,7 +166,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "0ce32f09ff86b72e0a675fc30c604631209bf48d"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarInheritance",
@@ -157,7 +175,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "09f289f0904882a8a06df5001d093b4246d3636c"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarOverride",
@@ -165,7 +184,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "696cc4af5f2f973160000ad3c017b9969ab87d0a"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarPlanet",
@@ -173,7 +193,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "16b731144d940f446d461491277d106eb80e9d77"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarGalaxy",
@@ -181,7 +202,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "60e14c8b11ab59e825fc424e49c36d704f61084f"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StarMass",
@@ -189,7 +211,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "b26aaea68c300a665a2da4ff1169f6667a521f7e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureCharacter",
@@ -197,7 +220,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "8d5449ce5a1f141cc2be7d6d1bdccb1591540a46"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureUtils",
@@ -205,7 +229,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "643e06e2d06281aef6d1c173bb8d8b8b0905c981"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureMonster",
@@ -213,7 +238,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "66e1db7d875e7e56d0a08b2ca1c52d244cf83a6a"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureInterface",
@@ -221,7 +247,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "465ab1659a440fb4a6563e8999d6b8d7615b4e02"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureSorcerer",
@@ -229,7 +256,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "8592b0eb9db96c032e085416b05e440aa5042cde"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureTemplar",
@@ -237,7 +265,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "abf7cf041241b77e50fb8fdcf54cd087711a2b3b"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureAbstract",
@@ -245,7 +274,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "0f661ab91bd65699c62d31b96afbeaceb6d290d4"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureWeapon",
@@ -253,7 +283,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "4d0f9bb482c25f28939e6f2b6535113c02b050cf"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureException",
@@ -261,7 +292,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "f91920d5387903b607bcc6fdd2b2c58704ded37f"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/AdventureCatch",
@@ -269,7 +301,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "5cbb870cf238643a2ccc44fddc70642864d35c24"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/ListContains",
@@ -277,7 +310,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "8cacc88f5b112467efa42fcd2288506e293ed194"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/ListEquals",
@@ -285,7 +319,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "39765556edcc4e94e7008643898c50ad3f895b78"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/ListSearchIndex",
@@ -293,7 +328,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "07d339b0ac88f10246bcc6642728522d5109fd1e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/SortList",
@@ -301,7 +337,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "4ded5712b2324e49840b1be1a71f93c67da528dc"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/SetEquals",
@@ -309,7 +346,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "6980aa3b1c05fe7f06f3b626f0d0d37e91ad92e8"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/SetOperations",
@@ -317,7 +355,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "2a6ac3a76af824c25fe6e95f88dae212c4da60a0"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/MapEquals",
@@ -325,7 +364,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "1e759fb2cbb1f187193716d92a6232d46b8678f9"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/MapInventory",
@@ -333,7 +373,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "da82002a50b91e98f0adbaacbba86cbc2b53546c"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StreamMap",
@@ -341,7 +382,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "2eab6d2de25c2f1dfbef5c88afa6b41844b82c37"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StreamReduce",
@@ -349,7 +391,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "26390e94858141b81a7d4d387c609c86507a6dc1"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/StreamCollect",
@@ -357,7 +400,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "423cb7d841e6c14f293f07704398e7c3b92a9cf9"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/KeepTheChange",
@@ -365,7 +409,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "edc2319462efa8bb14829619c13d0d00656ae47f"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Chifoumi",
@@ -373,7 +418,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "8679a9a2e2aa67919893c624a9eaa39a9bfce95f"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Wedding",
@@ -381,7 +427,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "142350c0dc4c7455d7dff22391e1fdfacc6691a7"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/WeddingComplex",
@@ -389,7 +436,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "c1a9b71ec306dafe213ef2e293721ad028820e06"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Cat",
@@ -397,7 +445,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "3b0a24a976a336265a5a91bb7037a92860101fa5"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/CatInFile",
@@ -405,7 +454,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "c042d566e0e3966b153ba033bbce667fe38d2b8c"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Capitalize",
@@ -415,7 +465,8 @@
     "README.md": "afe081e4e4831720270bf0c13c7901db20a13b2a",
     "input.txt": "d60f7cd250bef358412e430e3c4f5d466144d1a5",
     "result.txt": "c57eff55ebc0c54973903af5f72bac72762cf4f4"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/FileManager",
@@ -423,7 +474,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "8488c88f593151c5ead15cb648584534b42d7108"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/FileSearch",
@@ -431,7 +483,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "b4643e5bf2e20f3aa71607fa0d8e561c35973010"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/RegexMatch",
@@ -439,7 +492,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "38274c37f15a5d8ceb62d9cbe7a35d03768534e3"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/RegexReplace",
@@ -447,7 +501,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "64378881c9b9e9826352c2650a7ce5989f4ae76c"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/ParseDate",
@@ -455,7 +510,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "84183e4a113cf9a8c9c55dca499ccdd7a8766fce"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/FormatDate",
@@ -463,7 +519,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "be1a599a8298ee22c6b065d4c6c7f227e123aa55"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/DifferenceBetweenDate",
@@ -471,7 +528,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "1f39ccd15b070e763054993adf4f15216b27e1bc"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Singleton",
@@ -479,7 +537,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "3d21f34ccc30e4948eab8c9f94b7073050ca25f9"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Factory",
@@ -487,7 +546,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "98218959cd3c37cb67ccf78bd376ed34ae8532ec"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Builder",
@@ -495,7 +555,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "3afe4cc7d763391662918116d66caaf83cd12d1d"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Decorator",
@@ -503,7 +564,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "87fc754330b02d86c0437f9007734359e4c6e556"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Observer",
@@ -511,7 +573,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "2d30bc6750072fe1e19ac43dee11cd7da750d9c1"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/piscine/Strategy",
@@ -519,7 +582,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "e7e84cff3dc51a472b3fe57a45319dd76e694308"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/checkpoints/age-finder",

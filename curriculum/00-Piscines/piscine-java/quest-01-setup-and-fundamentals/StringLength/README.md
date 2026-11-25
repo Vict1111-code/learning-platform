@@ -42,3 +42,37 @@ $
 ### Notions
 
 [String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`HelloWorld`](../HelloWorld/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** `String.length()` and method parameters.
+
+### Implementation milestones
+
+1. Return `s.length()`.
+
+### Independent test matrix
+
+- [ ] Empty string returns 0.
+- [ ] Accented characters count as one each.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StringLength); original Git blob `c2551be4347231ad4b70cbc30e7e01330d608056`. Content before the divider is original and unchanged.

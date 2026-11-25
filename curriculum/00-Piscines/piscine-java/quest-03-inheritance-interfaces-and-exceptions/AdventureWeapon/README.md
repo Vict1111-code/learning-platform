@@ -52,3 +52,39 @@ Characters currently fighting :
 ------------------------------------------
 $ 
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`AdventureAbstract`](../AdventureAbstract/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Composition: characters hold an optional `Weapon`.
+
+### Implementation milestones
+
+1. `Weapon(name, damage)` with getters and `toString`.
+2. Add a weapon to every constructor.
+3. Use the weapon's damage when present, else the previous default.
+4. Append `He has the weapon <weapon>` to each `toString`.
+
+### Independent test matrix
+
+- [ ] Characters without a weapon still behave as before.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Classes and objects](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/AdventureWeapon); original Git blob `4d0f9bb482c25f28939e6f2b6535113c02b050cf`. Content before the divider is original and unchanged.

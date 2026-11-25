@@ -49,3 +49,38 @@ $
 ### Notions
 
 [Override](https://docs.oracle.com/javase/tutorial/java/IandI/override.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StarInheritance`](../StarInheritance/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Calling `super(...)` and overriding `equals`, `hashCode` and `toString` in a subclass.
+
+### Implementation milestones
+
+1. Add the five-argument constructor calling the superclass constructor.
+2. Include `magnitude` in `equals` and `hashCode`.
+3. `toString` → `<name> shines at the <magnitude> magnitude`.
+
+### Independent test matrix
+
+- [ ] Two stars differing only in magnitude are not equal.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Overriding methods](https://docs.oracle.com/javase/tutorial/java/IandI/override.html)
+- [Java 17 API — Object (equals, hashCode, toString)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarOverride); original Git blob `696cc4af5f2f973160000ad3c017b9969ab87d0a`. Content before the divider is original and unchanged.

@@ -100,3 +100,38 @@ $
 ### Notions
 [Class diagram](https://fr.wikipedia.org/wiki/Diagramme_de_classes)  
 
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`Decorator`](../Decorator/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** The Observer pattern.
+
+### Implementation milestones
+
+1. `ValuePublisher` keeps observers and notifies them on `updateState`.
+2. Binary, decimal and hexadecimal observers record events.
+
+### Independent test matrix
+
+- [ ] Unsubscribed observers stop receiving events.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Refactoring.Guru — Observer](https://refactoring.guru/design-patterns/observer)
+- [Mermaid — Class diagrams](https://mermaid.js.org/syntax/classDiagram.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/Observer); original Git blob `2d30bc6750072fe1e19ac43dee11cd7da750d9c1`. Content before the divider is original and unchanged.

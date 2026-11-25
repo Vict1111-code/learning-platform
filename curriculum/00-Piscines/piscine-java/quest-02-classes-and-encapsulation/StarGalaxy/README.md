@@ -55,3 +55,38 @@ $
 
 [Polymorphism](https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html)
 
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StarPlanet`](../StarPlanet/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** A class holding a `List` of a base type (polymorphism).
+
+### Implementation milestones
+
+1. `Galaxy` with private `List<CelestialObject>` initialised empty.
+2. `getCelestialObjects` and `addCelestialObject`.
+
+### Independent test matrix
+
+- [ ] Stars, planets and plain objects can all be added.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- [Java Tutorial — Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarGalaxy); original Git blob `60e14c8b11ab59e825fc424e49c36d704f61084f`. Content before the divider is original and unchanged.

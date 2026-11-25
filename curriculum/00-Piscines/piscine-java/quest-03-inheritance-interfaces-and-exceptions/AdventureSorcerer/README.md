@@ -55,3 +55,38 @@ $
 ### Notions
 [Implementation](https://docs.oracle.com/javase/tutorial/java/IandI/usinginterface.html)  
 [Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`AdventureInterface`](../AdventureInterface/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Extending a class and implementing an interface; changing visibility so subclasses can update health.
+
+### Implementation milestones
+
+1. `Sorcerer extends Character implements Healer` with `healCapacity`.
+2. `heal` caps the target's health at `maxHealth` (you may need a protected setter).
+3. `toString` alive and dead formats.
+
+### Independent test matrix
+
+- [ ] Healing never exceeds max health.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Interfaces](https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html)
+- [Java Tutorial — Controlling access](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/AdventureSorcerer); original Git blob `8592b0eb9db96c032e085416b05e440aa5042cde`. Content before the divider is original and unchanged.

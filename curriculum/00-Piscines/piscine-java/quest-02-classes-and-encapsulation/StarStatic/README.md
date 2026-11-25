@@ -46,3 +46,41 @@ $
 
 [Class Member / Static](https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html)  
 [Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`StarUtils`](../StarUtils/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** `static` methods and constants, and 3D Euclidean distance.
+
+### Implementation milestones
+
+1. Add `public static final double KM_IN_ONE_AU = 150_000_000`.
+2. `getDistanceBetween` uses `Math.sqrt` of squared differences.
+3. `getDistanceBetweenInKm` multiplies by the constant.
+
+### Independent test matrix
+
+- [ ] Distance between an object and itself is 0.
+- [ ] Distance is symmetric.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java Tutorial — Class members (static)](https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html)
+- [Java 17 API — Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+- [Euclidean distance (Wikipedia)](https://en.wikipedia.org/wiki/Euclidean_distance)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarStatic); original Git blob `0ce32f09ff86b72e0a675fc30c604631209bf48d`. Content before the divider is original and unchanged.

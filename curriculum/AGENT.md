@@ -846,3 +846,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
 - Next: Java Piscine guides (64), then DevOps (65), then Legacy Beginner (98).
 
+### 2026-11-25 — Java Piscine learning guides
+- PR #9 (AI.GO guides) merged on user instruction. Branch `feat/java-learning-guides` from master `0ebaf9c`.
+- Read all 64 Java quest statements and added editorial guides (JS boundary format; prerequisites, focus, milestones, test matrix, source notes, resources, provenance). Java is 64/64 enriched; manifest entries marked `guide: true`, so `validate_new_piscines.py` checks the unchanged original prefix.
+- Statement issues flagged in guides (originals untouched): `IntOperations` text says `substractTwoIntegers` but code uses `subtractTwoIntegers`; `StringReplace` signature lacks parameter types while usage passes `char` and `String`; `CleanExtract` text rule does not explain every example; `FileSearch` does not define the not-found result; `Strategy` statement says "Visitor".
+- All 45 distinct links in the guides returned HTTP 200 on 2026-11-25.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
+- Next: DevOps Piscine guides (65), then Legacy Beginner (98).
+

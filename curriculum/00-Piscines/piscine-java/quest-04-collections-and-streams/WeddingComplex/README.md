@@ -70,3 +70,39 @@ $
 ### Notions
 [Wedding Algorithm](https://fr.wikipedia.org/wiki/Algorithme_de_Gale_et_Shapley#Pseudo-code)  
 [Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)  
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`Wedding`](../Wedding/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Stable matching (the Gale–Shapley algorithm).
+
+### Implementation milestones
+
+1. Model free members and their next proposal.
+2. Each member proposes in preference order; the other side keeps the best offer so far.
+3. Return the stable pairs.
+
+### Independent test matrix
+
+- [ ] The statement's example yields a stable result.
+- [ ] No pair would both prefer each other over their partners.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Stable marriage problem (Wikipedia)](https://en.wikipedia.org/wiki/Stable_marriage_problem)
+- [Java 17 API — Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/WeddingComplex); original Git blob `c1a9b71ec306dafe213ef2e293721ad028820e06`. Content before the divider is original and unchanged.

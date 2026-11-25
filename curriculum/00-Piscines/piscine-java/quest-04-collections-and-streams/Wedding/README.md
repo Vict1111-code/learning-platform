@@ -48,3 +48,38 @@ $
 
 [Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)  
 [Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`SetOperations`](../SetOperations/README.md).
+
+## Skills, Tech Stack & Concepts
+
+Java 17. **Focus:** Random pairing and different-sized collections.
+
+### Implementation milestones
+
+1. Shuffle one side, then pair element by element up to the smaller size.
+
+### Independent test matrix
+
+- [ ] Result size equals the smaller set.
+- [ ] Every name appears at most once.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Compile and run with `javac *.java -d build` then `java -cp build ExerciseRunner`, using the statement's `ExerciseRunner` as a starting test.
+
+## Learning Resources
+
+- [Java 17 API — Collections](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collections.html)
+- [Java 17 API — Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/Wedding); original Git blob `142350c0dc4c7455d7dff22391e1fdfacc6691a7`. Content before the divider is original and unchanged.
