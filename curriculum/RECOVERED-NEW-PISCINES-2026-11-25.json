@@ -1034,7 +1034,8 @@
    "files": {
     "README.md": "c2ca8f88fb4eb50746a681890c3537a67be4b0f0",
     "audit/README.md": "f8b3643426c00fc178eb331b0bb02ad8aab0f890"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/buy-01",
@@ -1044,7 +1045,8 @@
     "Database-Design.png": "9c4532fd23e3ef2d3162a1c4de6f0169bf064ed1",
     "README.md": "c301aad926f6a3950d50d3411406c19118111371",
     "audit/README.md": "e02c792b9533e9ae80e569b7994da8a8a7c3845a"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/buy-02",
@@ -1053,7 +1055,8 @@
    "files": {
     "README.md": "eaad476ae0188670fabf669e73c82639b901e9ab",
     "audit/README.md": "9b28eaee5fab43ed24eaed055084e68c9fffaf60"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/lets-play",
@@ -1062,7 +1065,8 @@
    "files": {
     "README.md": "ddc5fddc0c101b4ac60c84be22421027453ee198",
     "audit/README.md": "2c1950908dc8c1b634201d4612c6a579140b1911"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/lets-travel",
@@ -1071,7 +1075,8 @@
    "files": {
     "README.md": "bb637ab8ff9054ac14acff8ff7991f7a2e5e33c6",
     "audit/README.md": "564a3564b5a9735570903aedc1533d5000ac4be8"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/mr-jenk",
@@ -1080,7 +1085,8 @@
    "files": {
     "README.md": "ca1ed5524d960119b12feaf6299029ad1247922a",
     "audit/README.md": "d4289d187a3fab6901f1d016a80f172e6bff68e5"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/neo4flix",
@@ -1089,7 +1095,8 @@
    "files": {
     "README.md": "56b994bc937a9428f4846960c50b74af85991219",
     "audit/README.md": "a5ec84b3bd8ab7be7effd6c82e745de94f4e1307"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/nexus",
@@ -1098,7 +1105,8 @@
    "files": {
     "README.md": "6f1e0b263f07529ee27a2c8c0f61cf90e6daca8f",
     "audit/README.md": "51dfe81dfbc091d1e066fee307adafc398b763bf"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/safe-zone",
@@ -1107,7 +1115,8 @@
    "files": {
     "README.md": "abbe0ca32bc4c74856633d56749adb19f19719f2",
     "audit/README.md": "78c3e44a230683393ca350d7e836fbd68e9bee9e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/sharpen-it",
@@ -1117,7 +1126,8 @@
     "README.md": "852740ad7fd026cebf0ddbd3e66ec785b111a148",
     "audit/README.md": "e3e97d350448489dc34014b987170f91cc49a29f",
     "env.zip": "f9c3ed133133c2be98b05a0eaf0ce54daeb330c7"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/java/projects/travel-plan",
@@ -1126,7 +1136,8 @@
    "files": {
     "README.md": "ee2338f328224a0ad72fb32f1165df5636bfed08",
     "audit/README.md": "43ddef72ade477eb961dea0546a7c70413016dba"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/hello-devops",

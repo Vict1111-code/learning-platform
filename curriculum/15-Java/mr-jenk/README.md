@@ -51,3 +51,44 @@ Your CI/CD setup will be assessed on:
 [Jenkins Official Documentation](https://www.jenkins.io/doc/)
 [JUnit Documentation](https://junit.org/junit5/docs/current/user-guide/)
 [Jasmine/Karma Testing for Angular](https://angular.io/guide/testing)
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+A working e-commerce project to deploy (the buy-01/buy-02 line). Basic Docker and Git.
+
+### Skills, Tech Stack & Concepts
+
+**CI/CD with Jenkins**: pipelines (declarative `Jenkinsfile`), SCM polling/webhook build triggers, automated backend (JUnit) and Angular (Jasmine/Karma) tests that fail the build on failure, automated deployment with a **rollback** strategy, and build-status notifications (email/Slack). Bonus: parameterised and distributed builds.
+
+### Suggested implementation milestones
+
+1. Install Jenkins (Docker is simplest) and add agents if needed.
+2. Create a pipeline that fetches the repo and builds on each new commit.
+3. Run JUnit and Jasmine/Karma tests; fail the pipeline when any test fails.
+4. Deploy on success to a target you control, with a rollback path.
+5. Send build-status notifications.
+
+### Independent test matrix
+
+- [ ] A new commit triggers an automated build.
+- [ ] A failing test fails the pipeline.
+- [ ] Deployment works and can roll back.
+- [ ] Notifications report success/failure.
+
+### Source and dependency caveats
+
+Keep deployment targets and credentials to environments you own; store secrets in Jenkins credentials, never in the repo. 'Platform of your choice' — document what you used.
+
+### Learning Resources
+
+- [Jenkins documentation](https://www.jenkins.io/doc/)
+- [JUnit 5 user guide](https://junit.org/junit5/docs/current/user-guide/)
+- [Angular testing guide](https://angular.dev/guide/testing)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

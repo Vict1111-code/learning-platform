@@ -58,3 +58,44 @@ Ensure seamless user experience from search to booking, with efficient navigatio
 - Explore Progressive Web App (PWA) technologies for an improved mobile user experience.
 - Introduce multilingual support to accommodate a global user base.
 - Develop any innovative feature that significantly boosts user engagement, platform functionality, or overall value.
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+[`travel-plan`](../travel-plan/README.md) — this builds the traveler/manager features on top of that environment. Final part of the Travel Management System.
+
+### Skills, Tech Stack & Concepts
+
+Role-tailored features for **Admin / Travel Manager / Traveler**: analytics and performance ranking, report handling, **Elasticsearch** search with autocomplete, **Neo4j** personalised recommendations, subscription/payment flows with cutoff rules, feedback and reporting, a responsive Angular UI, comprehensive unit/integration/E2E tests, and data-protection/compliance (auth, payments, SSL/TLS).
+
+### Suggested implementation milestones
+
+1. Implement the Admin views (rankings, income reports, report review).
+2. Implement Travel Manager features (offerings, dashboards, subscriber management).
+3. Implement Traveler features: Elasticsearch search+autocomplete, Neo4j suggestions, subscribe/unsubscribe with the 3-day cutoff, payments, feedback, reporting.
+4. Build the responsive UI and the full test suite (unit/integration/E2E).
+5. Apply security and compliance measures across the flows.
+
+### Independent test matrix
+
+- [ ] Each role sees only its permitted functionality, with the stated privileges.
+- [ ] Search (Elasticsearch) and recommendations (Neo4j) work as specified.
+- [ ] Subscription cutoff, payments, feedback and reporting behave correctly.
+- [ ] Unit, integration and E2E tests pass; data in transit uses SSL/TLS.
+
+### Source and dependency caveats
+
+Reuses the travel-plan infrastructure and sandbox payment credentials. Record Elasticsearch/Neo4j versions; keep secrets out of the repo.
+
+### Learning Resources
+
+- [Elasticsearch guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html)
+- [Neo4j documentation](https://neo4j.com/docs/)
+- [Angular documentation](https://angular.dev/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

@@ -59,3 +59,43 @@ The web app should be tested to ensure that it is working properly. The followin
 [Build a Cypher recommendation engine](https://neo4j.com/developer/cypher/guide-build-a-recommendation-engine/)
 [Neo4j Documentation](https://neo4j.com/docs/)
 [Neo4j auroradb cloud console](https://neo4j.com/cloud/platform/aura-graph-database/?ref=neo4j-home-hero)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The Spring Boot + Angular + microservices line (buy-01/buy-02) and basic graph-data thinking. Install **Neo4j** (a container is easiest) and Docker.
+
+### Skills, Tech Stack & Concepts
+
+A **graph-based recommendation engine**: data modelling in **Neo4j** (movie/user/rating nodes and relationships), four microservices (movie, user, rating, recommendation), Cypher queries for related-movie recommendations, OAuth2/JWT auth, an Angular front end, and Docker deployment.
+
+### Suggested implementation milestones
+
+1. Design the Neo4j graph model (nodes and relationships).
+2. Build the movie, user, rating and recommendation microservices with CRUD.
+3. Implement recommendations from rated movies via graph relationships (Cypher).
+4. Add OAuth2/JWT auth and the Angular UI (login, register, home, search, movie page).
+5. Containerise the services with Docker.
+
+### Independent test matrix
+
+- [ ] The graph model represents movies, users and ratings.
+- [ ] All four services expose CRUD and are secured.
+- [ ] Recommendations derive from ratings and movie relationships.
+- [ ] The services run in Docker.
+
+### Source and dependency caveats
+
+Record Neo4j, Spring Boot and Angular versions. Keep any seed movie datasets and credentials in your own environment.
+
+### Learning Resources
+
+- [Neo4j documentation](https://neo4j.com/docs/)
+- [Spring Data Neo4j reference](https://docs.spring.io/spring-data/neo4j/reference/)
+- [Angular documentation](https://angular.dev/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
