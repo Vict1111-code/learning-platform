@@ -901,3 +901,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Guides cover Spring Boot/Angular/microservices, MongoDB/Neo4j/PostgreSQL/Elasticsearch, Jenkins CI/CD, SonarQube, Nexus, Docker/Ansible; each with prerequisites, concepts, milestones, test matrix, caveats, resources. Referenced assets `buy-01/Database-Design.png` and `sharpen-it/env.zip` confirmed present.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 38 recorded upstream relative-link gaps).
 - Next track-project guides (0 guides each): 14-Cloud-DevOps 15, 10-Video-Games 11, 11-Mobile 10, 13-Blockchain 4; then commit the external-link report.
+
+### 2026-11-25 — External link validation report (Milestone 5)
+- Branch `feat/external-link-report` from master.
+- Ran `scripts/audit_external_links.py --check` over all curriculum Markdown: 2,536 distinct external URLs / 505 hosts; 2,148 OK. Full classification in `curriculum/EXTERNAL-LINK-REPORT-2026-11-25.md`.
+- Only **1** dead link was in reconstruction-authored guide text (a removed Node.js learn page in `piscine-js/quest-09 uninvited`); repaired to the canonical `nodejs.org/api/http.html`. The other 53 dead links are inside preserved original statements or historical logs (not edited); the rest are anti-bot blocking (130), network-unreachable incl. gnu.org (104), the private repo's own 404-to-anonymous self-links (78), parser artifacts (16, now fixed in the tool) and instructional placeholders (6).
+- Hardened `audit_external_links.py`: balanced-paren URL extraction, trailing-markdown trimming, and `expected-private-repo`/`expected-placeholder` classes so expected failures are not reported as defects.
+- Validation: `validate_official_files.py` still verifies every official README prefix (the Node.js fix was in editorial text, after the guide boundary): 0 errors.
+- Milestone 5 status: automated validation (official files, relative links, external links) in place. Remaining enhancement work: track-project guides for 14-Cloud-DevOps (15), 10-Video-Games (11), 11-Mobile (10), 13-Blockchain (4).
