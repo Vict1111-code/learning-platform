@@ -55,3 +55,36 @@ Using the magical power of functions, execute the following conversions:
   `boolean`
 - Declare a `booleanFromNumber` variable of the converted value of `num` to a
   `boolean`
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`redeclaration-of-love`](../redeclaration-of-love/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Type conversion with `String()`, `Number()` and `Boolean()`.
+
+### Implementation milestones
+
+1. Declare each converted variable from `num`, `bool` and `str`.
+
+### Independent test matrix
+
+- [ ] Types are correct for each converted value.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Type conversion](https://developer.mozilla.org/en-US/docs/Glossary/Type_Conversion)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/wololo); original Git blob `1aa854d2e294888bb02ccc9bd646649af25427d0`. Content before the divider is original and unchanged.

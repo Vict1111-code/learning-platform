@@ -77,3 +77,36 @@ This is what you should see in the browser:
 - [Anatomy of an HTML element](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Getting_started#anatomy_of_an_html_element)
 - [Nesting HTML elements](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Getting_started#nesting_elements)
 - [Flexbox layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox), you can train on [Flexbox froggy](https://flexboxfroggy.com/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`select-and-style`](../select-and-style/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Nesting elements and flexbox.
+
+### Implementation milestones
+
+1. Build the nested structure and apply the given CSS.
+
+### Independent test matrix
+
+- [ ] Every id at the right level.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/nesting-organs); original Git blob `776feeb6536188767a1bc728d5a7bd3b0eb5b205`. Content before the divider is original and unchanged.

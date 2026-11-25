@@ -51,3 +51,36 @@ This is what you should see in the browser:
 - [`getElementById`](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById)
 - [`classList` / `add()`](https://css-tricks.com/snippets/javascript/the-classlist-api/)
 - [Setting style with JS](https://developer.mozilla.org/en-US/docs/Web/API/ElementCSSInlineStyle/style#setting_styles)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`class-that`](../class-that/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Linking JavaScript and changing classes.
+
+### Implementation milestones
+
+1. Link the script, select `eye-left`, add `eye-closed`.
+
+### Independent test matrix
+
+- [ ] The eye is closed on load.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Element.classList](https://developer.mozilla.org/en-US/docs/Web/API/Element/classList)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/bring-it-to-life); original Git blob `dbce45c0b9711f81641eedef2cfed98bf99c2605`. Content before the divider is original and unchanged.

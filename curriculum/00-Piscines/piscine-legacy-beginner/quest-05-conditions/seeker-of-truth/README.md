@@ -49,3 +49,36 @@ Seek the truth and claim your verdict !
 - Log `'The truth was spoken.'` if the value of the provided variable `truth` is
   truthy
 - Log `'Lies !!!!'` if the value of the provided variable `truth` is falsy
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`griswold-the-blacksmith`](../griswold-the-blacksmith/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Truthy and falsy values.
+
+### Implementation milestones
+
+1. Log the right message for `truth`.
+
+### Independent test matrix
+
+- [ ] `0`, `''`, `null`, `NaN` are falsy; `'0'` is truthy.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/seeker-of-truth); original Git blob `8e9be254af6e496dfa391fbbbbbc8a32895fc50d`. Content before the divider is original and unchanged.

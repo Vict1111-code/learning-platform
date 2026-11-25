@@ -67,3 +67,37 @@ Create a `div` tag with `hello` as text content inside the `body`:
 - [`title` tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title)
 - [`body` tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body)
 - [`section` tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quests 1–8 (or none, if starting the web part first).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** HTML document structure.
+
+### Implementation milestones
+
+1. Set `<head>` and `<title>`.
+2. Create the three body sections.
+
+### Independent test matrix
+
+- [ ] Valid HTML; three sections in order.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Getting started with HTML](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Getting_started)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/skeleton); original Git blob `0893d0d733ed8c38f1db5ae977d23338438a1773`. Content before the divider is original and unchanged.

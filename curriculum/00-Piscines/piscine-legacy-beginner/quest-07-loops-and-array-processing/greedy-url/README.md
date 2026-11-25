@@ -19,3 +19,36 @@ qqq http:// qqqq q qqqqq https://something.com/hello qqqqqqq qhttp://example.com
 ### Notions
 
 - [Learn RegEx](https://github.com/ziishaned/learn-regex)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`about-time`](../about-time/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Regular expressions with quantifiers.
+
+### Implementation milestones
+
+1. `getURL`, `greedyQuery`, `notSoGreedy` using regex.
+
+### Independent test matrix
+
+- [ ] Only http/https; query-parameter counts at the limits.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/greedy-url); original Git blob `17188a5773201e5cfec4a213781e93e43ab3ab1f`. Content before the divider is original and unchanged.

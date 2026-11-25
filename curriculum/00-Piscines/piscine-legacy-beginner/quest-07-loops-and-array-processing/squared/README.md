@@ -46,3 +46,36 @@ const result = toSquares([1, 2, 3, 4])
 
 console.log(result) // [1, 4, 9, 16]
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`extremes`](../extremes/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Transforming arrays (`map`).
+
+### Implementation milestones
+
+1. `toSquares` returns a new array.
+
+### Independent test matrix
+
+- [ ] Input unchanged.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Array.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/squared); original Git blob `0b5052dfd619f01a61c943156c4ef505da1b8c52`. Content before the divider is original and unchanged.

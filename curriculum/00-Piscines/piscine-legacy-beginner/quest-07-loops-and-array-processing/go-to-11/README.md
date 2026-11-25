@@ -43,3 +43,36 @@ Write a function `goTo11` that takes a `start` number argument and call
 If the `start` is higher than `11` your function must do nothing.
 
 [These go to Eleven... — "This is Spinal Tap" (1984)](https://www.youtube.com/watch?v=hW008FcKr3Q)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 6.
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** `while` loops.
+
+### Implementation milestones
+
+1. Log from `start` to 11 inclusive; do nothing above 11.
+
+### Independent test matrix
+
+- [ ] Start 11 and 12.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — while](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/while)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/go-to-11); original Git blob `dd90a445b5295fc3ada8c2d6e3297a2e1fe1fe8a`. Content before the divider is original and unchanged.

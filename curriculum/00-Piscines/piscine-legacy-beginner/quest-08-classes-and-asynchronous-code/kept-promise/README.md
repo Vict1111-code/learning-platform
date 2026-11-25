@@ -72,3 +72,36 @@ promise1.then(value => {
 - [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
 - [async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
 - [then](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`animals`](../animals/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** `async`/`await`.
+
+### Implementation milestones
+
+1. `processInfo` awaits the given async function and returns as specified.
+
+### Independent test matrix
+
+- [ ] Statement example with `main.js`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/kept-promise); original Git blob `104590c5e2c2e6945f60c25d00300a7035fa50eb`. Content before the divider is original and unchanged.

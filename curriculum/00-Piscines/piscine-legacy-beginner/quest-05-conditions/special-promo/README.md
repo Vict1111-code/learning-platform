@@ -25,3 +25,36 @@ Write the `if` condition that will check if the user can benefit the promotion:
 
 If all of those conditions are true, `console.log` the message
 `You can benefit from our special promotion`
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`what-else`](../what-else/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Combining conditions with `&&`.
+
+### Implementation milestones
+
+1. Log the message only when all three conditions hold.
+
+### Independent test matrix
+
+- [ ] Ages 17, 18, 25, 26; inactive membership.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Logical AND](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/special-promo); original Git blob `b2d83b4be517a559e26e13d46ae7d6f1cd1d8d43`. Content before the divider is original and unchanged.

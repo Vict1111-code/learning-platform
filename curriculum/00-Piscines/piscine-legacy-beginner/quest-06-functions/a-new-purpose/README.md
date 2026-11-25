@@ -49,3 +49,36 @@ Define the functions :
 
 - `add2` which adds two arguments and returns the result.
 - `sub2` which substract two arguments and returns the result.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`you-pass-butter`](../you-pass-butter/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Parameters and returning computed values.
+
+### Implementation milestones
+
+1. Define each calculator function from the statement (`add2`, `sub2`, …).
+
+### Independent test matrix
+
+- [ ] Negative and decimal inputs.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/a-new-purpose); original Git blob `0d0667f61d819efa8e0baedc7bd8f51695ad22e9`. Content before the divider is original and unchanged.

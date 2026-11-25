@@ -103,3 +103,36 @@ exercise.
 ### Notions
 
 - [Math](https://devdocs.io/javascript/global_objects/math)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 5.
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Calling built-in functions: the `Math` object.
+
+### Implementation milestones
+
+1. Use `Math.round`, `Math.trunc` and the other functions the statement asks for.
+
+### Independent test matrix
+
+- [ ] Negative numbers round and truncate differently.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/you-spin-me-round); original Git blob `a944e16227eb31b1a749fde5a306dbfcdfa5f694`. Content before the divider is original and unchanged.

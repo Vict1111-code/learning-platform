@@ -69,3 +69,37 @@ power.
 
 > Another way. Always another way. \
 > ― The Keymaker
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`alter-ego`](../alter-ego/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** String keys and bracket notation.
+
+### Implementation milestones
+
+1. Use 🐰 as a key in `whiteRabbit`.
+2. Read `'Mr. Reagan'` from `secretData`.
+
+### Independent test matrix
+
+- [ ] Bracket notation for keys with spaces or emoji.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Property accessors](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/keymaker); original Git blob `11a2f200eb7dba31e50ef959977c9793c05bdfcf`. Content before the divider is original and unchanged.

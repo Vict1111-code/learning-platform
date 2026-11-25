@@ -62,3 +62,38 @@ We will declare the same `mainHouse` seen in the lesson above.
 
 > Not in my house! \
 > ― Dikembe Mutombo
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`half-a-million`](../half-a-million/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Shallow versus deep copies.
+
+### Implementation milestones
+
+1. `acidHouse` as a shallow copy (spread).
+2. `deepHouse` as a deep copy (e.g. `structuredClone`).
+
+### Independent test matrix
+
+- [ ] Changing a nested value in `mainHouse` affects only the shallow copy.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — structuredClone()](https://developer.mozilla.org/en-US/docs/Web/API/structuredClone)
+- [MDN — Spread syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/my-house); original Git blob `590e51526228377e04292daa67800b92a19b63e0`. Content before the divider is original and unchanged.

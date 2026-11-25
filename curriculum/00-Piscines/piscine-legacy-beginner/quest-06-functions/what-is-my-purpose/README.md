@@ -97,3 +97,36 @@ purpose.
 - Declare a function named `reply` that log `'You pass butter.'` in the console
 
 Then first call the `ask` then the `reply` once, in that order.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`maximus`](../maximus/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Declaring and calling your own functions.
+
+### Implementation milestones
+
+1. Declare `ask` and `reply`, then call them once each in order.
+
+### Independent test matrix
+
+- [ ] Exact logged strings.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/what-is-my-purpose); original Git blob `1d5d8d16f47dc65e6919165701375f7da11f2425`. Content before the divider is original and unchanged.

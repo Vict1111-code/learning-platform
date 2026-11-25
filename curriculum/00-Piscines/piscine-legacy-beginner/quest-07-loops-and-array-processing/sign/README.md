@@ -20,3 +20,37 @@ Create a function named `sameSign` that takes 2 numbers as arguments and returns
 ```js
 Math.sign = undefined
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`get`](../get/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Sign logic without `Math.sign`.
+
+### Implementation milestones
+
+1. `sign` returns 1, -1 or 0.
+2. `sameSign` compares two numbers.
+
+### Independent test matrix
+
+- [ ] Zero with zero; zero with positive.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Comparison operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/sign); original Git blob `d4ba02211303ca110ee28f8b67d8bbd3e056bb68`. Content before the divider is original and unchanged.

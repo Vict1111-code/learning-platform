@@ -45,3 +45,36 @@ Starting with Spring, like the work of the Maestro Vivaldi.
 
 > BGM:
 > [Antonio Vivaldi - Le Quattro Stagioni](https://www.youtube.com/watch?v=b4YNYf39mcg)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Objects in this quest.
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Array literals.
+
+### Implementation milestones
+
+1. Declare `seasons` starting with spring.
+
+### Independent test matrix
+
+- [ ] Four strings in order.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/the-four-seasons); original Git blob `fa027d5f80dae29fef9dcaf3cfee4448c37fcacb`. Content before the divider is original and unchanged.

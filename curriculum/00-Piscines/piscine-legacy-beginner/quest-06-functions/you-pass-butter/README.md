@@ -57,3 +57,36 @@ As Rick's robot, you now know your purpose. (Remember ? `'You pass butter.'`)
 Define the function `passButter` that returns the string `'The butter'`.
 
 ![robot](https://media.discordapp.net/attachments/489466992286498816/828181031991377930/butter-disapointed.png?width=717&height=241)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`what-is-my-purpose`](../what-is-my-purpose/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** `return` values.
+
+### Implementation milestones
+
+1. `passButter` returns `'The butter'`.
+
+### Independent test matrix
+
+- [ ] Returns, not logs.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — return](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/you-pass-butter); original Git blob `56f73d037cac0ceb5fa3493db7bbf6c0a4846dc1`. Content before the divider is original and unchanged.

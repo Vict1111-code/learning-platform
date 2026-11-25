@@ -31,3 +31,37 @@ mins to fight this virus on two fronts:
 
 > Our Business Is Life Itself \
 > ― Umbrella Corporation's slogan
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`my-house`](../my-house/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** `Object.freeze` and secure (deep) copies.
+
+### Implementation milestones
+
+1. Freeze `virus19`.
+2. Declare `vaccine` as a secure copy of `antivirus`.
+
+### Independent test matrix
+
+- [ ] Mutating `virus19` has no effect; changing `antivirus` does not change `vaccine`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Object.freeze()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/virus19); original Git blob `f56c698f1b03e20b87b8db2e28a005fdaeabcb9e`. Content before the divider is original and unchanged.

@@ -1,6 +1,6 @@
 # Quest 8 — Classes, `this` and asynchronous code
 
-> Recommended editorial sequence, **not** official unlock order. Exact official statements from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects); per-exercise learning guides are not written yet.
+> Recommended editorial sequence, **not** official unlock order. Exact official statements from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects); each followed by an editorial learning guide.
 
 Object methods, classes and Promises.
 
@@ -14,10 +14,10 @@ Quest 7.
 
 ## Exercise sequence
 
-1. [`veterinary`](./veterinary/README.md) — There is a new veterinary in town! To help him get introduced to your neighborhood, create an object…
-2. [`animals`](./animals/README.md) — Modern JavaScript implements high level tools for creating and managing classes, nevertheless most of…
-3. [`kept-promise`](./kept-promise/README.md) — Things in your code do not always happen as fast as you would like.
-4. [`broken-promise`](./broken-promise/README.md) — Sometimes, even with the best of intentions, some promises are not kept.
+1. [`veterinary`](./veterinary/README.md) — Objects with methods and `this`.
+2. [`animals`](./animals/README.md) — Prototypal inheritance without `class`.
+3. [`kept-promise`](./kept-promise/README.md) — `async`/`await`.
+4. [`broken-promise`](./broken-promise/README.md) — Handling rejection with `try`/`catch`.
 
 ## Completion criteria
 

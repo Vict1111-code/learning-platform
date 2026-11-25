@@ -160,7 +160,7 @@
    "official_path": "subjects/commandments",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-01-getting-started/commandments",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "e2fe4082c087cad06aa872dfe4ec9cfe93b2dcaf"
    }
@@ -169,7 +169,7 @@
    "official_path": "subjects/hello-there",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-01-getting-started/hello-there",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "9764bfbfd3a3a7953e0165124007058abbc55330"
    }
@@ -178,7 +178,7 @@
    "official_path": "subjects/hello-there-editor",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-01-getting-started/hello-there-editor",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "393282846ee4ed882ad896cdc29a3c341737bd72"
    }
@@ -187,7 +187,7 @@
    "official_path": "subjects/anything-to-declare",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/anything-to-declare",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "89ef1e21416048b2e381dbea41a82b218f7e4e11"
    }
@@ -196,7 +196,7 @@
    "official_path": "subjects/an-undefined-future",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/an-undefined-future",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "a405365c2df4c7a6f1ed5d6b8314a7e05c09eb86"
    }
@@ -205,7 +205,7 @@
    "official_path": "subjects/a-string-of-number",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/a-string-of-number",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "121bbb152c56c2bf3da6a68c5c6c206a270d2a01"
    }
@@ -214,7 +214,7 @@
    "official_path": "subjects/notorious",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/notorious",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "bce699a6c24cdb5444df86eb26ee5508e6ac9b2f"
    }
@@ -223,7 +223,7 @@
    "official_path": "subjects/placeholders",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/placeholders",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "507fd59cea8eb6311aa1c4d113e46b163695ce4c"
    }
@@ -232,7 +232,7 @@
    "official_path": "subjects/the-great-escape",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/the-great-escape",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "96bc4e4e234598d9c51aa06af79beeaf252d5b64"
    }
@@ -241,7 +241,7 @@
    "official_path": "subjects/unchanging",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/unchanging",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "44a1de3c0aa14776f10840dd1b606c33dc11a1b7"
    }
@@ -250,7 +250,7 @@
    "official_path": "subjects/redeclaration-of-love",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/redeclaration-of-love",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "d1aaa4b64735e9e462f9afc79b5f7f538be24954"
    }
@@ -259,7 +259,7 @@
    "official_path": "subjects/wololo",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/wololo",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "1aa854d2e294888bb02ccc9bd646649af25427d0"
    }
@@ -268,16 +268,16 @@
    "official_path": "subjects/smooth-operator",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/smooth-operator",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "8fc6ab1ab14214e6dafc5e4318f09adca1fbcc68"
    }
   },
   {
    "official_path": "subjects/what-9000",
-   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/what-9000",
+   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/what-9000",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "5bec1d209a10ab656d81d62bfc4495d1ddc8fe27"
    }
@@ -286,7 +286,7 @@
    "official_path": "subjects/object",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/object",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "2aca794c436fd8cebca972ba06d7facba950ab3c"
    }
@@ -295,7 +295,7 @@
    "official_path": "subjects/nested-objects",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/nested-objects",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "e4e5adf831038ddb9b80667a4385631e733b98fd"
    }
@@ -304,7 +304,7 @@
    "official_path": "subjects/access",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/access",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "5cc51c3d64fd1c844bd2e6008199453252cc941c"
    }
@@ -313,7 +313,7 @@
    "official_path": "subjects/alter-ego",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/alter-ego",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "06f10736888c46d461aacc293f44b05e65814171"
    }
@@ -322,7 +322,7 @@
    "official_path": "subjects/keymaker",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/keymaker",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "11a2f200eb7dba31e50ef959977c9793c05bdfcf"
    }
@@ -331,7 +331,7 @@
    "official_path": "subjects/half-a-million",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/half-a-million",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "760b3db9bbd5cbd811c0d194ab26e528882b4f3b"
    }
@@ -340,7 +340,7 @@
    "official_path": "subjects/my-house",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/my-house",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "590e51526228377e04292daa67800b92a19b63e0"
    }
@@ -349,7 +349,7 @@
    "official_path": "subjects/virus19",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/virus19",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "f56c698f1b03e20b87b8db2e28a005fdaeabcb9e"
    }
@@ -358,7 +358,7 @@
    "official_path": "subjects/parenting",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/parenting",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "a9aad9718d8e5cd52711a969e04d0b25907641b6"
    }
@@ -367,7 +367,7 @@
    "official_path": "subjects/the-four-seasons",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/the-four-seasons",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "fa027d5f80dae29fef9dcaf3cfee4448c37fcacb"
    }
@@ -376,7 +376,7 @@
    "official_path": "subjects/mixed-feelings",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/mixed-feelings",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "7200f303ee66bb77ece72c4bb1f0a069565470a7"
    }
@@ -385,7 +385,7 @@
    "official_path": "subjects/3-directions",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/3-directions",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "4c130e7c9d9a2d1921d3a24c4f4b875060d12603"
    }
@@ -394,7 +394,7 @@
    "official_path": "subjects/cultural-shift",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/cultural-shift",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "0d92f8aac7318fe703299a2440a2000933ce9522"
    }
@@ -403,7 +403,7 @@
    "official_path": "subjects/pop-art",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/pop-art",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "e57b4610710e833599e6c138674ffa0c0085dd15"
    }
@@ -412,7 +412,7 @@
    "official_path": "subjects/swapy",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/swapy",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "8d4082ab7906b909a38fa0fce5d2bd9ade51b0c5"
    }
@@ -421,7 +421,7 @@
    "official_path": "subjects/all-caps",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/all-caps",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "36ef3b9d2cd03479b3f4b272fb5d91acd024fd14"
    }
@@ -430,7 +430,7 @@
    "official_path": "subjects/cut",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/cut",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "467b8024c393b5c012d35e439e537b5884c9b416"
    }
@@ -439,7 +439,7 @@
    "official_path": "subjects/keep",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/keep",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "e75fa2823fd5755fbe8c88929bc42b2171ad0110"
    }
@@ -448,7 +448,7 @@
    "official_path": "subjects/words",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/words",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "64bed9034fbd927f54e8e77d2a0385e9a0c69500"
    }
@@ -457,7 +457,7 @@
    "official_path": "subjects/ratchet-clap",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/ratchet-clap",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "2edb429b277ed440e21c02cef8b1963223fe6203"
    }
@@ -466,7 +466,7 @@
    "official_path": "subjects/duplicate",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/duplicate",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "5c3973b846cf1ab1eb1897b909399a5b4799ba84"
    }
@@ -475,7 +475,7 @@
    "official_path": "subjects/capitalized",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/capitalized",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "438bb023813660cc887fd3668c0d93e0afad76eb"
    }
@@ -484,25 +484,25 @@
    "official_path": "subjects/mirror",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/mirror",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "3cb20ed0dbbc44558e1bc11fc89658020de11310"
    }
   },
   {
    "official_path": "subjects/names-plz",
-   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/names-plz",
+   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/names-plz",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "749d92ee7d5ec8648d303e25987b86b47e5b38af"
    }
   },
   {
    "official_path": "subjects/phant0m-writ3r",
-   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/phant0m-writ3r",
+   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/phant0m-writ3r",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "8b806dbe505691975416124560a11e80df9af454"
    }
@@ -511,16 +511,16 @@
    "official_path": "subjects/lines",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/lines",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "8ad682e1c4bafbe7d182bee4b37aef3a39bf783b"
    }
   },
   {
    "official_path": "subjects/jaden-case",
-   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/jaden-case",
+   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/jaden-case",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "c3df48eac2345eeef6357da12f2920b9ea69d1c2"
    }
@@ -529,7 +529,7 @@
    "official_path": "subjects/the-true-king",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/the-true-king",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "5e920522ee40cc3ccd7a8362a451fa353d1f32b1"
    }
@@ -538,7 +538,7 @@
    "official_path": "subjects/griswold-the-blacksmith",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/griswold-the-blacksmith",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "76e24dce3ba7870daecf233d7cd8263ec80d4dc2"
    }
@@ -547,7 +547,7 @@
    "official_path": "subjects/seeker-of-truth",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/seeker-of-truth",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "8e9be254af6e496dfa391fbbbbbc8a32895fc50d"
    }
@@ -556,7 +556,7 @@
    "official_path": "subjects/to-infinity-and-beyond",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/to-infinity-and-beyond",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "65e12635ee424e018c079debbdd34ca1d607f479"
    }
@@ -565,7 +565,7 @@
    "official_path": "subjects/what-else",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/what-else",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "d15cbb286b7038074c5b870a1f33cd642034aeea"
    }
@@ -574,7 +574,7 @@
    "official_path": "subjects/special-promo",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/special-promo",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "b2d83b4be517a559e26e13d46ae7d6f1cd1d8d43"
    }
@@ -583,7 +583,7 @@
    "official_path": "subjects/time-to-pay",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/time-to-pay",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "574db505dedef8fce75ea4271480d98f185c2a2c"
    }
@@ -592,7 +592,7 @@
    "official_path": "subjects/inequality",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/inequality",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "1c20d3ce75f8abf4cc91d167deb92c1ba63d78d2"
    }
@@ -601,7 +601,7 @@
    "official_path": "subjects/何",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/何",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "21df774c2f2d59068e5f64eb82f4020cf8f615bb"
    }
@@ -610,16 +610,16 @@
    "official_path": "subjects/security",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/security",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "f3b88edf683387a116ba30984fe71dc69d233246"
    }
   },
   {
    "official_path": "subjects/happy",
-   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/happy",
+   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/happy",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "c306b1e5173699006acae4283071de14e9364360"
    }
@@ -628,7 +628,7 @@
    "official_path": "subjects/what-is-my-purpose",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/what-is-my-purpose",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "1d5d8d16f47dc65e6919165701375f7da11f2425"
    }
@@ -637,7 +637,7 @@
    "official_path": "subjects/you-pass-butter",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/you-pass-butter",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "56f73d037cac0ceb5fa3493db7bbf6c0a4846dc1"
    }
@@ -646,7 +646,7 @@
    "official_path": "subjects/a-new-purpose",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/a-new-purpose",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "0d0667f61d819efa8e0baedc7bd8f51695ad22e9"
    }
@@ -655,7 +655,7 @@
    "official_path": "subjects/you-spin-me-round",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/you-spin-me-round",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "a944e16227eb31b1a749fde5a306dbfcdfa5f694"
    }
@@ -664,7 +664,7 @@
    "official_path": "subjects/a-winning-argument",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/a-winning-argument",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "e872cc81ac7c093c5caf7348b66e7beb89410985"
    }
@@ -673,7 +673,7 @@
    "official_path": "subjects/two-can-play-that-game",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/two-can-play-that-game",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "258171cf8c638014b0a909fbc56e81c6842fc730"
    }
@@ -682,7 +682,7 @@
    "official_path": "subjects/maximus",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/maximus",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "e07fc5415306c5ace49271d546e1355098874689"
    }
@@ -691,7 +691,7 @@
    "official_path": "subjects/level-up",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/level-up",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "b035061f3d0159f9bc2b9849a23181cb4ffcabbf"
    }
@@ -700,7 +700,7 @@
    "official_path": "subjects/give-it-a-rest",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/give-it-a-rest",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "dcde2dd185503edb7fa8f23659d7e4b4ce7d6e74"
    }
@@ -709,7 +709,7 @@
    "official_path": "subjects/rest-in-peace",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/rest-in-peace",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "2e7093ba4665ba60b2c9a9b829d20fd2c670d6a2"
    }
@@ -718,7 +718,7 @@
    "official_path": "subjects/spread-the-word",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/spread-the-word",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "c82aa5cce0f7dfb235303e1bf223e52d5c5867b8"
    }
@@ -727,7 +727,7 @@
    "official_path": "subjects/give-back",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/give-back",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "eff5a75760043ce094415dff0f101c913cde4dc5"
    }
@@ -736,16 +736,16 @@
    "official_path": "subjects/funfunfunction",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/funfunfunction",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "221f54456309f2b72d10761b3dc5c87578b7cf88"
    }
   },
   {
    "official_path": "subjects/ultra-venom-speed-control-system-rgb",
-   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/ultra-venom-speed-control-system-rgb",
+   "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/ultra-venom-speed-control-system-rgb",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "956cf8ec4c2db339732021ae761df608a8733bac"
    }
@@ -754,7 +754,7 @@
    "official_path": "subjects/go-to-11",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/go-to-11",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "dd90a445b5295fc3ada8c2d6e3297a2e1fe1fe8a"
    }
@@ -763,7 +763,7 @@
    "official_path": "subjects/count-up-to",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/count-up-to",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "164a355210a30d93e8dc406b98e4221a8d4dd64c"
    }
@@ -772,7 +772,7 @@
    "official_path": "subjects/count-from-10",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/count-from-10",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "e11bde07a9ccb69e74e6efc41d0af6a9f995a6b1"
    }
@@ -781,7 +781,7 @@
    "official_path": "subjects/power-ranger",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/power-ranger",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "bd5a77cd8cd2d095c7b96a269d90e4e732a4e7bd"
    }
@@ -790,7 +790,7 @@
    "official_path": "subjects/fikbuk",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/fikbuk",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "39c7d8271b727c4d70078f1940250f2e5b6df692"
    }
@@ -799,7 +799,7 @@
    "official_path": "subjects/diamon",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/diamon",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "8ea4e028294e16abbdbab64d36075c7e058e27ed"
    }
@@ -808,7 +808,7 @@
    "official_path": "subjects/total",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/total",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "723704b6086cb149bd5e802e330d84abea9bbf90"
    }
@@ -817,7 +817,7 @@
    "official_path": "subjects/average",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/average",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "65af611af7a77f2141dadc6cbac8d7df872ca9bb"
    }
@@ -826,7 +826,7 @@
    "official_path": "subjects/extremes",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/extremes",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "ef6b240c2a418904fffc584daece72ed125fbb63"
    }
@@ -835,7 +835,7 @@
    "official_path": "subjects/squared",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/squared",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "0b5052dfd619f01a61c943156c4ef505da1b8c52"
    }
@@ -844,7 +844,7 @@
    "official_path": "subjects/no-adults-wanted",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/no-adults-wanted",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "10f453fe3e073703438332e7773ea3b732393d4d"
    }
@@ -853,7 +853,7 @@
    "official_path": "subjects/give-me-the-code",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/give-me-the-code",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "3e675f6b1c21aadbaf280d4f28c4633af972ecb0"
    }
@@ -862,7 +862,7 @@
    "official_path": "subjects/concat-str",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/concat-str",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "5653dd77232ea56a2ff7a3646447d3e0079e6672"
    }
@@ -871,7 +871,7 @@
    "official_path": "subjects/get",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/get",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "ef673e8de43d7380b0d96bdb85c02a16ba0a1a05"
    }
@@ -880,7 +880,7 @@
    "official_path": "subjects/sign",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/sign",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "d4ba02211303ca110ee28f8b67d8bbd3e056bb68"
    }
@@ -889,7 +889,7 @@
    "official_path": "subjects/sunny-sunday",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/sunny-sunday",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "bb63097bb64cedb708e85e7629ed75d6d98cd6d3"
    }
@@ -898,7 +898,7 @@
    "official_path": "subjects/olympic",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/olympic",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "b82df8ef159f0d8d18355e7ed201fcec315374db"
    }
@@ -907,7 +907,7 @@
    "official_path": "subjects/about-time",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/about-time",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "4aa98929d7c7fdcefda5d408098f5725e424c024"
    }
@@ -916,7 +916,7 @@
    "official_path": "subjects/speed-run",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/speed-run",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "048cff17acb387947d32bd8d7b98143b623f43d1"
    }
@@ -925,7 +925,7 @@
    "official_path": "subjects/greedy-url",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/greedy-url",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "17188a5773201e5cfec4a213781e93e43ab3ab1f"
    }
@@ -934,7 +934,7 @@
    "official_path": "subjects/veterinary",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-08-classes-and-asynchronous-code/veterinary",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "bf77f1bb0717e74fa1ebbc0c0ca5ce16804f2975"
    }
@@ -943,7 +943,7 @@
    "official_path": "subjects/animals",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-08-classes-and-asynchronous-code/animals",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "8519c6f41007aec33491f873cdeb8d1dccb3b231"
    }
@@ -952,7 +952,7 @@
    "official_path": "subjects/kept-promise",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-08-classes-and-asynchronous-code/kept-promise",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "104590c5e2c2e6945f60c25d00300a7035fa50eb"
    }
@@ -961,7 +961,7 @@
    "official_path": "subjects/broken-promise",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-08-classes-and-asynchronous-code/broken-promise",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "43c42376b5a36004a4b283c9e3a063147fffc8b9"
    }
@@ -970,7 +970,7 @@
    "official_path": "subjects/skeleton",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/skeleton",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "0893d0d733ed8c38f1db5ae977d23338438a1773"
    }
@@ -979,7 +979,7 @@
    "official_path": "subjects/select-and-style",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/select-and-style",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "abbfd62aca64d904969d3562364c53857da2e832",
     "select-and-style.png": "68a316ac48354e4c123ba140c080b507a7dca05b"
@@ -989,7 +989,7 @@
    "official_path": "subjects/the-calling",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/the-calling",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "2b16f9ed2fced7141967befe1faaf7e493d9031f"
    }
@@ -998,7 +998,7 @@
    "official_path": "subjects/class-that",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/class-that",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "8679b4dcda3b7500790b844df5913fe6c97725ee",
     "class-that.png": "9d7f4d1df22c4d099aa9ce3e37df6df888999bfe"
@@ -1008,7 +1008,7 @@
    "official_path": "subjects/nesting-organs",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/nesting-organs",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "776feeb6536188767a1bc728d5a7bd3b0eb5b205",
     "nesting-organs.png": "5d1a4c76171b305134377f43eeac3eb52e59ef6d"
@@ -1018,7 +1018,7 @@
    "official_path": "subjects/bring-it-to-life",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/bring-it-to-life",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "dbce45c0b9711f81641eedef2cfed98bf99c2605",
     "bring-it-to-life.png": "d418d20a40d14640c3c0c32c3797fa9ae2188344"
@@ -1028,7 +1028,7 @@
    "official_path": "subjects/action-reaction",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/action-reaction",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "b00ce62a89655c6a834d46558f1c6935a0ec61b3"
    }
@@ -1037,7 +1037,7 @@
    "official_path": "subjects/baby-shower",
    "local_path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/baby-shower",
    "role": "quest-exercise",
-   "guide": false,
+   "guide": true,
    "files": {
     "README.md": "4fb50b21c1db8e79d5d656522473c5fcce7418f2",
     "baby-shower.gif": "61d78fc313039b6568b7714bea67588d32c17247"

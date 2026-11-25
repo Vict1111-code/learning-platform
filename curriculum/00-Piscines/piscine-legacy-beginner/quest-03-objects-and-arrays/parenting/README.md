@@ -23,3 +23,36 @@ Declare 2 variables of objects:
 
 - The object `parent` with a `child` property of the `child` object
 - The object `child` with a `parent` property of the `parent` object
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`virus19`](../virus19/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Circular references between objects.
+
+### Implementation milestones
+
+1. Create `parent` and `child` that reference each other.
+
+### Independent test matrix
+
+- [ ] `parent.child.parent === parent`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Working with objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/parenting); original Git blob `a9aad9718d8e5cd52711a969e04d0b25907641b6`. Content before the divider is original and unchanged.

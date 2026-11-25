@@ -31,3 +31,36 @@ It is just like pyramid + a reversed pyramid
 
 - [nan-academy.github.io/js-training/examples/loops](https://nan-academy.github.io/js-training/examples/loops.js)
 - [nan-academy.github.io/js-training/examples/recursion](https://nan-academy.github.io/js-training/examples/recursion.js)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`fikbuk`](../fikbuk/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Nested loops and string padding.
+
+### Implementation milestones
+
+1. Build a pyramid then its reverse, matching the output example.
+
+### Independent test matrix
+
+- [ ] Size 1 and the statement's size 5 example.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — String.prototype.repeat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/repeat)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/diamon); original Git blob `8ea4e028294e16abbdbab64d36075c7e058e27ed`. Content before the divider is original and unchanged.

@@ -69,3 +69,36 @@ Now, sometimes the communications will have to given quietly.
 
 For this you will create the function `secretOrders` which does the same as
 `battleCry` except that it lowercases the argument before sending it.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`a-new-purpose`](../a-new-purpose/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Using methods on arguments.
+
+### Implementation milestones
+
+1. `battleCry` logs upper-case; `secretOrders` logs lower-case.
+
+### Independent test matrix
+
+- [ ] Mixed-case input.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — String.prototype.toUpperCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/a-winning-argument); original Git blob `e872cc81ac7c093c5caf7348b66e7beb89410985`. Content before the divider is original and unchanged.

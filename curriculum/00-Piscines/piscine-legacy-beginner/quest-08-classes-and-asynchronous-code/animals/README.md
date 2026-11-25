@@ -78,3 +78,36 @@ $
 - [Object prototypes](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Object_prototypes)
 
 - [Object.assign()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign?retiredLocale=it)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`veterinary`](../veterinary/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Prototypal inheritance without `class`.
+
+### Implementation milestones
+
+1. Create `Animal` and the derived objects with the low-level functions the statement allows.
+
+### Independent test matrix
+
+- [ ] Inherited methods work on derived objects.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Inheritance and the prototype chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/animals); original Git blob `8519c6f41007aec33491f873cdeb8d1dccb3b231`. Content before the divider is original and unchanged.

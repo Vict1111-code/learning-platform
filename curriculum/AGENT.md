@@ -862,3 +862,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Links: 60 distinct; 28 returned HTTP 200; the 32 gnu.org manual links (Bash, coreutils, findutils, grep, sed, gawk) could not be checked because gnu.org did not respond from this network (also a 60 s single test). Re-check from another network.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
 
+
+### 2026-11-25 — Legacy Beginner learning guides
+- Branch `feat/legacy-learning-guides`, stacked on PR #11 (DevOps guides).
+- Read all 98 Legacy Beginner statements; added editorial guides (JS boundary format) to every exercise; Legacy Beginner is 98/98 enriched; manifest entries `guide: true`.
+- Order fixes from statement cues (folders moved with `git mv`): `names-plz`, `jaden-case` and `happy` into the Functions quest; `ultra-venom-speed-control-system-rgb`, `what-9000` and `phant0m-writ3r` into the Conditions quest; Quest 4 and Quest 9 (DOM) reordered so each exercise follows the one it builds on; `speed-run` before `about-time`.
+- Links: 72 distinct (mostly MDN), all reachable on 2026-11-25.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links; all 699 Piscine exercises enriched.
+- Next: merge PRs #11 and this one; refresh `OFFICIAL-SUBJECT-INVENTORY`; next phase (Milestone 5 validation, track-project guides for recovered projects).

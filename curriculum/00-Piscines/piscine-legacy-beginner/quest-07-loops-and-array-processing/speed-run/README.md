@@ -32,3 +32,36 @@ let result = scoreboard([
 
 console.log(result) // ['Noura, 235 seconds', 'Muntaser, 122 seconds']
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`olympic`](../olympic/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Sorting objects and formatting a scoreboard.
+
+### Implementation milestones
+
+1. Sort scores by duration and format lines as specified.
+
+### Independent test matrix
+
+- [ ] Ties.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/speed-run); original Git blob `048cff17acb387947d32bd8d7b98143b623f43d1`. Content before the divider is original and unchanged.

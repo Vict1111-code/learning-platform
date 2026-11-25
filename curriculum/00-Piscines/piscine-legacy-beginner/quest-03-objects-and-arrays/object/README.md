@@ -79,3 +79,36 @@ Declare a variable `human` which has a value **an object** with 3 properties:
 
 > “I paint objects as I think them, not as I see them.” \
 > ― Pablo Picasso
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 2.
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Object literals.
+
+### Implementation milestones
+
+1. Declare `human` with `name`, `age`, `secureLuggage`.
+
+### Independent test matrix
+
+- [ ] Property types are correct.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Working with objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/object); original Git blob `2aca794c436fd8cebca972ba06d7facba950ab3c`. Content before the divider is original and unchanged.

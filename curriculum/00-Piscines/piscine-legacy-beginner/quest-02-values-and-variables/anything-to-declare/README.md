@@ -123,3 +123,36 @@ Declare three variables:
   luggage contains dangerous materials. _(for obvious security reasons)_
 
 > PS: Remember you are trying to board a plane, so use reasonable values.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 1.
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Declaring variables with `let`: number, string and boolean.
+
+### Implementation milestones
+
+1. Declare `age`, `name`, `secureLuggage` with the right types.
+
+### Independent test matrix
+
+- [ ] `typeof` each variable matches.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/anything-to-declare); original Git blob `89ef1e21416048b2e381dbea41a82b218f7e4e11`. Content before the divider is original and unchanged.

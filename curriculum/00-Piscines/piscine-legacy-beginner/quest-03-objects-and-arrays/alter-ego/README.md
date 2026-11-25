@@ -53,3 +53,36 @@ Modify the provided `alterEgo` variable:
 - add a `fullName` property that is the joined value of the `firstName` and the
   `lastName` with a space in between.
 - add `10` to it's `points` property
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`nested-objects`](../nested-objects/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Adding and updating properties.
+
+### Implementation milestones
+
+1. Add `self` and `fullName`; add 10 to `points`.
+
+### Independent test matrix
+
+- [ ] `alterEgo` is modified, not replaced.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Working with objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/alter-ego); original Git blob `06f10736888c46d461aacc293f44b05e65814171`. Content before the divider is original and unchanged.
