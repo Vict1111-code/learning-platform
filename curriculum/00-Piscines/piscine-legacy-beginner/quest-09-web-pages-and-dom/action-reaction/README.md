@@ -79,3 +79,36 @@ button.addEventListener('click', handleClick)
 - [`addEventListener`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) / [`click` event](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event#javascript)
 - [`classList` / `toggle`](https://css-tricks.com/snippets/javascript/the-classlist-api/)
 - [Setting style with JS](https://developer.mozilla.org/en-US/docs/Web/API/ElementCSSInlineStyle/style#setting_styles)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`bring-it-to-life`](../bring-it-to-life/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** `querySelector`, click events and toggling.
+
+### Implementation milestones
+
+1. Add the button; on click toggle the eye and update the text.
+
+### Independent test matrix
+
+- [ ] Repeated clicks alternate correctly.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — addEventListener()](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/action-reaction); original Git blob `b00ce62a89655c6a834d46558f1c6935a0ec61b3`. Content before the divider is original and unchanged.

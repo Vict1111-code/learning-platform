@@ -69,3 +69,36 @@ arguments and will log them togethers as in the example below.
 
 > Example: calling: `duosWork('Batman', 'Robin', 'protect Gotham')` should log :
 > `Batman and Robin protect Gotham !`
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`a-winning-argument`](../a-winning-argument/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Two and three arguments.
+
+### Implementation milestones
+
+1. `duos` logs `a and b !`; `duosWork` logs the three-argument sentence.
+
+### Independent test matrix
+
+- [ ] Spacing matches the examples exactly.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/two-can-play-that-game); original Git blob `258171cf8c638014b0a909fbc56e81c6842fc730`. Content before the divider is original and unchanged.

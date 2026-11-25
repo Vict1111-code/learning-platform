@@ -42,3 +42,36 @@ const result = childrenOnly([12, 11, 23, 44, 10])
 
 console.log(result) // [12, 11, 10]
 ```
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`squared`](../squared/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Filtering arrays.
+
+### Implementation milestones
+
+1. `childrenOnly` keeps numbers below 18.
+
+### Independent test matrix
+
+- [ ] 18 is excluded.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Array.prototype.filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/no-adults-wanted); original Git blob `10f453fe3e073703438332e7773ea3b732393d4d`. Content before the divider is original and unchanged.

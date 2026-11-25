@@ -24,3 +24,36 @@ Check if the provided variable `customer` can afford the ticket:
 - or, if he has a voucher (`customer.hasVoucher` property is `true`)
 
 If so, you must increment the provided variable `ticketSold` value by `1`.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`special-promo`](../special-promo/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Combining conditions with `||`.
+
+### Implementation milestones
+
+1. Increment `ticketSold` if cash ≥ 9.99 or a voucher exists.
+
+### Independent test matrix
+
+- [ ] Exactly 9.99 cash qualifies.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Logical OR](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/time-to-pay); original Git blob `574db505dedef8fce75ea4271480d98f185c2a2c`. Content before the divider is original and unchanged.

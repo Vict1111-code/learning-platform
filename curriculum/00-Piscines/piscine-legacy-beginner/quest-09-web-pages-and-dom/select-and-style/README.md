@@ -79,3 +79,36 @@ This is what you should see in the browser: ![screenshot][8]
 [6]: https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics#different_types_of_selectors
 [7]: https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics
 [8]: https://github.com/01-edu/public/blob/master/subjects/select-and-style/select-and-style.png?raw=true
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`the-calling`](../the-calling/README.md) — it styles the sections you identified there.
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Linking CSS and selectors.
+
+### Implementation milestones
+
+1. Link the stylesheet and apply every listed rule.
+
+### Independent test matrix
+
+- [ ] Matches the expected screenshot.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — CSS basics](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/select-and-style); original Git blob `abbfd62aca64d904969d3562364c53857da2e832`. Content before the divider is original and unchanged.

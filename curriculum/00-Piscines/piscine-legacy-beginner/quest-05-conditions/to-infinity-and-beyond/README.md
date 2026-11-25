@@ -41,3 +41,36 @@ You must log which planet the `candidate` can access
 
 > And there seems to be no sign of intelligent life anywhere. \
 > ― Buzz Lightyear
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`seeker-of-truth`](../seeker-of-truth/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** `else if` chains.
+
+### Implementation milestones
+
+1. Implement the destination rules in order.
+
+### Independent test matrix
+
+- [ ] Boundary at 80 aptitude.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — if...else](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/to-infinity-and-beyond); original Git blob `65e12635ee424e018c079debbdd34ca1d607f479`. Content before the divider is original and unchanged.

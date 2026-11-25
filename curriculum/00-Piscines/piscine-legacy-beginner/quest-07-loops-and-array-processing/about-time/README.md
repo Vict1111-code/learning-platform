@@ -36,3 +36,37 @@ console.log(scoreboard) /* [
 ```
 
 > This time, no more instructions, find the steps yourselfs, good luck !
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`speed-run`](../speed-run/README.md) — this is its "ultimate" version.
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Top-N, `mm:ss` formatting and padding.
+
+### Implementation milestones
+
+1. Sort, keep `count`, format durations and positions.
+
+### Independent test matrix
+
+- [ ] `123` → `02:03`.
+- [ ] `count` larger than the list.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — String.prototype.padStart()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/about-time); original Git blob `4aa98929d7c7fdcefda5d408098f5725e424c024`. Content before the divider is original and unchanged.

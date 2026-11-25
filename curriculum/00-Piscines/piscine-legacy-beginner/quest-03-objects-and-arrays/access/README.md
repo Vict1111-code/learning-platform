@@ -50,3 +50,36 @@ Your job will be to decompose each property in its own variable:
   variable
 - same for `age`
 - and same for `secureLuggage`
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`object`](../object/README.md) — the statement says "just like the one you did in the previous exercise".
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Dot notation access.
+
+### Implementation milestones
+
+1. Copy each property of `human` into its own variable.
+
+### Independent test matrix
+
+- [ ] Values equal the provided object's properties.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Property accessors](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/access); original Git blob `5cc51c3d64fd1c844bd2e6008199453252cc941c`. Content before the divider is original and unchanged.

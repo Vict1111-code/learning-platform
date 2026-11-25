@@ -133,3 +133,40 @@ Videos designed to give **hints** are assigned to each quest. It is strongly sug
 - Code Editor
 - Git
 - JS
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`commandments`](../commandments/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Installing tools, Git, and a first JavaScript program run with Node.js.
+
+### Implementation milestones
+
+1. Install the tools, create and clone your repository.
+2. Write `hello-there.js` logging `Hello There !`, a number and a boolean.
+3. Commit and push.
+
+### Independent test matrix
+
+- [ ] The first line is exactly `Hello There !`.
+
+### Original audit and source boundaries
+
+**Note:** The statement refers to a campus Gitea host (`((DOMAIN))`) and repository name `((ROOT))`; use your own Git host and repository.
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — JavaScript first steps](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/hello-there); original Git blob `9764bfbfd3a3a7953e0165124007058abbc55330`. Content before the divider is original and unchanged.

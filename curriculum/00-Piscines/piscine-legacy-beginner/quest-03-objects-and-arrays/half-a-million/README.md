@@ -60,3 +60,36 @@ choice.
 
 > I sure hope you didn't do anything stupid, Jackie. \
 > ― Ray Nicolette
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`keymaker`](../keymaker/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Using a variable's value as a key.
+
+### Implementation milestones
+
+1. `loot = vault[secret]`.
+
+### Independent test matrix
+
+- [ ] Works for any provided `secret`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Property accessors](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/half-a-million); original Git blob `760b3db9bbd5cbd811c0d194ab26e528882b4f3b`. Content before the divider is original and unchanged.

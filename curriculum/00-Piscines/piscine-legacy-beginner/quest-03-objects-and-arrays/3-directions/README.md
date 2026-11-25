@@ -54,3 +54,36 @@ access them and assign their values to variables:
 >     🎵 . Baby let me be your last . 🎵
 >     ✨ ... Your last first kiss ... ✨
 >     ― One Direction
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`mixed-feelings`](../mixed-feelings/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Indexes, `.length` and the last element.
+
+### Implementation milestones
+
+1. `first`, `last`, `kiss = [last, first]`.
+
+### Independent test matrix
+
+- [ ] Works for any list length.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Array: length](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/3-directions); original Git blob `4c130e7c9d9a2d1921d3a24c4f4b875060d12603`. Content before the divider is original and unchanged.

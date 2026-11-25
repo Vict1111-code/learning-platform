@@ -55,3 +55,36 @@ This is what you should see in the browser:
 ### Notions
 
 - [CSS class](https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`nesting-organs`](../nesting-organs/README.md) — it creates the paired organs this exercise styles.
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** CSS classes.
+
+### Implementation milestones
+
+1. Create and apply `eye`, `arm`, `leg` and the shared class.
+
+### Independent test matrix
+
+- [ ] Elements carry multiple classes where required.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Class selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/class-that); original Git blob `8679b4dcda3b7500790b844df5913fe6c97725ee`. Content before the divider is original and unchanged.

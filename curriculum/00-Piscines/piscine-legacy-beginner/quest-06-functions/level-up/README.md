@@ -50,3 +50,36 @@ console.log(shaker(1, "chocolate", false));
 ```
 
 Ps: watch out for your plurals!
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`two-can-play-that-game`](../two-can-play-that-game/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Building a result string from several typed arguments.
+
+### Implementation milestones
+
+1. Implement `shaker(quantity, fruit, diet)` to match every example.
+
+### Independent test matrix
+
+- [ ] Each example in the statement.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/level-up); original Git blob `b035061f3d0159f9bc2b9849a23181cb4ffcabbf`. Content before the divider is original and unchanged.

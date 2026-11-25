@@ -54,3 +54,36 @@ You will declare a few variables:
 
 > BGM:
 > [Sade - Smooth Operator - Official - 1984](https://www.youtube.com/watch?v=4TYv2PhG89A)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`wololo`](../wololo/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Math operators and precedence.
+
+### Implementation milestones
+
+1. Compute `lessSmooth`, `semiSmooth`, `plus11`, `ultraSmooth` from `smooth`.
+
+### Independent test matrix
+
+- [ ] Values derive from `smooth`, not constants.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Arithmetic operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#arithmetic_operators)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/smooth-operator); original Git blob `8fc6ab1ab14214e6dafc5e4318f09adca1fbcc68`. Content before the divider is original and unchanged.

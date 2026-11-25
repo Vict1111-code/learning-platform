@@ -38,3 +38,36 @@ For this exercise you will have to use the methods `toUpperCase` and
 
 > Just remember ALL CAPS when you spell the man name \
 > ― MF DOOM
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+Quest 3.
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Case methods.
+
+### Implementation milestones
+
+1. `noCaps` and `allCaps` from `message`.
+
+### Independent test matrix
+
+- [ ] Original `message` unchanged.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — String.prototype.toUpperCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/all-caps); original Git blob `36ef3b9d2cd03479b3f4b272fb5d91acd024fd14`. Content before the divider is original and unchanged.

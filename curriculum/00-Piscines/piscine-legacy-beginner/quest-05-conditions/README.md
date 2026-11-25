@@ -1,6 +1,6 @@
 # Quest 5 — Conditions
 
-> Recommended editorial sequence, **not** official unlock order. Exact official statements from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects); per-exercise learning guides are not written yet.
+> Recommended editorial sequence, **not** official unlock order. Exact official statements from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects); each followed by an editorial learning guide.
 
 Make decisions in code.
 
@@ -14,17 +14,19 @@ Quest 4.
 
 ## Exercise sequence
 
-1. [`the-true-king`](./the-true-king/README.md) — If the provided variable `name` is the string `'Arthur'` you must change the value of the provided…
-2. [`griswold-the-blacksmith`](./griswold-the-blacksmith/README.md) — You are Griswold the Blacksmith, and you must give the list of items the player can buy with the money he…
-3. [`seeker-of-truth`](./seeker-of-truth/README.md) — Seek the truth and claim your verdict !
-4. [`to-infinity-and-beyond`](./to-infinity-and-beyond/README.md) — The year is 2042 Elon's dream came true He now has spaceship lines to mars and to the moon and a big pool…
-5. [`what-else`](./what-else/README.md) — You must check if `'George Clooney'` is included in the provided array `vips`
-6. [`special-promo`](./special-promo/README.md) — Your traveling company have a new special promo for members between 18 and 25 years old.
-7. [`time-to-pay`](./time-to-pay/README.md) — You are selling planes tickets, they all cost `9.99$` you must confirm that the `customer` has the means…
-8. [`inequality`](./inequality/README.md) — Create a `inequality` value that is not equal to itself.
-9. [`何`](./何/README.md) — Create a `inequality` value that is not equal to itself
-10. [`security`](./security/README.md) — The infamous **virus19** is spreading ! As an airport control agent your role is to ensure that the…
-11. [`happy`](./happy/README.md) — With all that you know now you are not a truly happy, efficient and independent robot.
+1. [`the-true-king`](./the-true-king/README.md) — A first `if` statement.
+2. [`griswold-the-blacksmith`](./griswold-the-blacksmith/README.md) — Several independent `if` conditions and comparisons.
+3. [`seeker-of-truth`](./seeker-of-truth/README.md) — Truthy and falsy values.
+4. [`to-infinity-and-beyond`](./to-infinity-and-beyond/README.md) — `else if` chains.
+5. [`ultra-venom-speed-control-system-rgb`](./ultra-venom-speed-control-system-rgb/README.md) — Choosing a `const` value with ordered conditions.
+6. [`what-else`](./what-else/README.md) — `Array.prototype.includes`.
+7. [`special-promo`](./special-promo/README.md) — Combining conditions with `&&`.
+8. [`time-to-pay`](./time-to-pay/README.md) — Combining conditions with `||`.
+9. [`security`](./security/README.md) — Grouping `&&` and `||` with parentheses.
+10. [`inequality`](./inequality/README.md) — `NaN` is the only value not equal to itself.
+11. [`何`](./何/README.md) — Same task as `inequality`, kept as its own official subject.
+12. [`what-9000`](./what-9000/README.md) — Choosing a `const` value conditionally (ternary).
+13. [`phant0m-writ3r`](./phant0m-writ3r/README.md) — `endsWith`, `startsWith` and combined conditions.
 
 ## Completion criteria
 

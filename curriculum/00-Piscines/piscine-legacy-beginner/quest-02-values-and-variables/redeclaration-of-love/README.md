@@ -29,3 +29,36 @@ You must try to re-assign the `love` variable to the string value
 > `var`'s since 2015. It's ancient syntax and it was pretty problematic. Never
 > use it! If you see code using it, try to find a more recent example. This one
 > is outdated.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`unchanging`](../unchanging/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Re-assignment without re-declaration.
+
+### Implementation milestones
+
+1. Assign `I still love you !!` to the provided `love`.
+
+### Independent test matrix
+
+- [ ] No `let`/`const` before `love`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Assignment)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/redeclaration-of-love); original Git blob `d1aaa4b64735e9e462f9afc79b5f7f538be24954`. Content before the divider is original and unchanged.

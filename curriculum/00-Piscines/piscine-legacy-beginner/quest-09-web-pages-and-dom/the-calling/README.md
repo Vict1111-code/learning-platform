@@ -38,3 +38,36 @@ Set the `id` of a `div` tag to `"my-lil-div"`:
 ### Notions
 
 - [`id` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`skeleton`](../skeleton/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** The `id` attribute.
+
+### Implementation milestones
+
+1. Move each section's text into its `id`.
+
+### Independent test matrix
+
+- [ ] Unique ids in the inspector.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/the-calling); original Git blob `2b16f9ed2fced7141967befe1faaf7e493d9031f`. Content before the divider is original and unchanged.

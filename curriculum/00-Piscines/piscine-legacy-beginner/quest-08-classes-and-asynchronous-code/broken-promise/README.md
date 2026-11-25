@@ -122,3 +122,36 @@ End thenCatch
 - [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
 - [async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
 - [then](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`kept-promise`](../kept-promise/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Handling rejection with `try`/`catch`.
+
+### Implementation milestones
+
+1. `doubleIt` doubles a resolved value and prefixes `Error: ` on rejection.
+
+### Independent test matrix
+
+- [ ] Both outcomes.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/broken-promise); original Git blob `43c42376b5a36004a4b283c9e3a063147fffc8b9`. Content before the divider is original and unchanged.

@@ -1,6 +1,6 @@
 # Quest 6 — Functions
 
-> Recommended editorial sequence, **not** official unlock order. Exact official statements from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects); per-exercise learning guides are not written yet.
+> Recommended editorial sequence, **not** official unlock order. Exact official statements from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects); each followed by an editorial learning guide.
 
 Write and call your own functions (Rick's robot story).
 
@@ -14,20 +14,22 @@ Declaring and calling functions, arguments, return values, multiple arguments, r
 
 ## Exercise sequence
 
-1. [`what-is-my-purpose`](./what-is-my-purpose/README.md) — You are a robot made by a scientist called Rick and you want to know your purpose.
-2. [`you-pass-butter`](./you-pass-butter/README.md) — As Rick's robot, you now know your purpose. (Remember ? `'You pass butter.'`)
-3. [`a-new-purpose`](./a-new-purpose/README.md) — As Rick's robot, you want to do something more than just pass the butter. You want to level up so you…
-4. [`you-spin-me-round`](./you-spin-me-round/README.md) — We have prepared a variable `num`. Just as a warm up, use this variable `num` as `argument` of some `Math`…
-5. [`a-winning-argument`](./a-winning-argument/README.md) — You are a general's aide who has to transmit the communications to the other soldiers.
-6. [`two-can-play-that-game`](./two-can-play-that-game/README.md) — You want to conquer the world! _(of entertainment)_.
-7. [`maximus`](./maximus/README.md) — We provide you with 3 users objects assigned in their respective variables `martin`, `kevin`, and `stephanie`.
-8. [`level-up`](./level-up/README.md) — As Rick's robot, you are continuing your training to add yourself new ... skills (I could have said…
-9. [`give-it-a-rest`](./give-it-a-rest/README.md) — You are now a butter passer, calculator, and barttender all-in-one robot. You want to keep on improving…
-10. [`rest-in-peace`](./rest-in-peace/README.md) — The battle is won! The Army of the Dead have finally fulfilled their oath. It is now time to free them so…
-11. [`spread-the-word`](./spread-the-word/README.md) — Gondor needs help!
-12. [`give-back`](./give-back/README.md) — Declare a `giveBack` function which takes an argument and returns a new function that when called will…
-13. [`funfunfunction`](./funfunfunction/README.md) — Declare an `exec` function that takes a function and call it
-14. [`ultra-venom-speed-control-system-rgb`](./ultra-venom-speed-control-system-rgb/README.md) — You are writing the cooling controller of your new gaming PC. \ Declare a constant variable `fanSpeed` of…
+1. [`you-spin-me-round`](./you-spin-me-round/README.md) — Calling built-in functions: the `Math` object.
+2. [`maximus`](./maximus/README.md) — Functions with several arguments (`Math.max`).
+3. [`what-is-my-purpose`](./what-is-my-purpose/README.md) — Declaring and calling your own functions.
+4. [`you-pass-butter`](./you-pass-butter/README.md) — `return` values.
+5. [`a-new-purpose`](./a-new-purpose/README.md) — Parameters and returning computed values.
+6. [`a-winning-argument`](./a-winning-argument/README.md) — Using methods on arguments.
+7. [`two-can-play-that-game`](./two-can-play-that-game/README.md) — Two and three arguments.
+8. [`level-up`](./level-up/README.md) — Building a result string from several typed arguments.
+9. [`happy`](./happy/README.md) — A function returning a boolean from `includes` (and a ternary).
+10. [`give-it-a-rest`](./give-it-a-rest/README.md) — Rest parameters.
+11. [`rest-in-peace`](./rest-in-peace/README.md) — Spread syntax to combine arrays.
+12. [`spread-the-word`](./spread-the-word/README.md) — Spread syntax instead of `concat`/`push`/`unshift`.
+13. [`funfunfunction`](./funfunfunction/README.md) — Functions as values.
+14. [`give-back`](./give-back/README.md) — Returning functions (closures).
+15. [`names-plz`](./names-plz/README.md) — Chaining `map` and `join` with a callback.
+16. [`jaden-case`](./jaden-case/README.md) — `split`, `map` and `join` together.
 
 ## Completion criteria
 

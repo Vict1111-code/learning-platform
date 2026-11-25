@@ -32,3 +32,36 @@ Declare a `presentation` variable of the string:
 But use placeholders to build the string you will put inside `presentation`.  
 Put the values of the provided variables `age` and `name` inside those
 placeholders.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`notorious`](../notorious/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Template literals.
+
+### Implementation milestones
+
+1. Build `presentation` with `${name}` and `${age}`.
+
+### Independent test matrix
+
+- [ ] Exact spacing and punctuation.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/placeholders); original Git blob `507fd59cea8eb6311aa1c4d113e46b163695ce4c`. Content before the divider is original and unchanged.

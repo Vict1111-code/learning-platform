@@ -112,3 +112,37 @@ and in it, you must create a file named `turn_in` () in which you write EXACTLY 
 ### Submiting your solution
 
 Your work should be commited and pushed in the master branch of your own fork of this repository.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+None.
+
+## Skills, Tech Stack & Concepts
+
+Rules and Git. **Focus:** The programme's rules and peer-learning principles (the statement is in French).
+
+### Implementation milestones
+
+1. Read every commandment; translate any you are unsure of.
+2. Discuss with peers how you will apply them.
+
+### Independent test matrix
+
+- [ ] You can explain the rules on peer evaluation and collaboration.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- Discuss the commandments with your peers; no external resource is needed.
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/commandments); original Git blob `e2fe4082c087cad06aa872dfe4ec9cfe93b2dcaf`. Content before the divider is original and unchanged.

@@ -39,3 +39,37 @@ escapes, in this exercise you are going to **escape some strings**:
 > “How did I escape? With difficulty. How did I plan this moment? With
 > pleasure.” \
 > ― Alexandre Dumas, The Count of Monte Cristo
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`placeholders`](../placeholders/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Escaping quotes and backslashes.
+
+### Implementation milestones
+
+1. Create `escapeFromDelimiters` with all three quote types.
+2. Create `escapeTheEscape` with a backslash.
+
+### Independent test matrix
+
+- [ ] Strings parse without syntax errors.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — String escape sequences](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String#escape_sequences)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/the-great-escape); original Git blob `96bc4e4e234598d9c51aa06af79beeaf252d5b64`. Content before the divider is original and unchanged.

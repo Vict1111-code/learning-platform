@@ -22,3 +22,36 @@ We provide you with 3 users objects assigned in their respective variables
 
 Hint: Maybe find out how the Math.max function works before starting this
 exercise.
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`you-spin-me-round`](../you-spin-me-round/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Functions with several arguments (`Math.max`).
+
+### Implementation milestones
+
+1. `oldestAge = Math.max(martin.age, kevin.age, stephanie.age)`.
+
+### Independent test matrix
+
+- [ ] Equal ages.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Math.max()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/maximus); original Git blob `e07fc5415306c5ace49271d546e1355098874689`. Content before the divider is original and unchanged.

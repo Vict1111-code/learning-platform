@@ -111,3 +111,36 @@ Use `if` conditions and compare the cost of the goods with the provided variable
 `playerCoins` that contains the number of coins available to the player.
 
 > You must order elements by price
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`the-true-king`](../the-true-king/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** Several independent `if` conditions and comparisons.
+
+### Implementation milestones
+
+1. Push each item the player can afford.
+
+### Independent test matrix
+
+- [ ] Exact prices, including 299.99.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — Comparison operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/griswold-the-blacksmith); original Git blob `76e24dce3ba7870daecf233d7cd8263ec80d4dc2`. Content before the divider is original and unchanged.

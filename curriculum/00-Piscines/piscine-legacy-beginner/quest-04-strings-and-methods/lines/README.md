@@ -43,3 +43,36 @@ string method.
 ### Notions
 
 - [devdocs.io/javascript/global_objects/string/trim](https://devdocs.io/javascript/global_objects/string/trim)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`mirror`](../mirror/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** `trim` and counting lines with `split('\n')`.
+
+### Implementation milestones
+
+1. Trim `poem`, then count lines.
+
+### Independent test matrix
+
+- [ ] Leading/trailing blank lines are not counted.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — String.prototype.trim()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/lines); original Git blob `8ad682e1c4bafbe7d182bee4b37aef3a39bf783b`. Content before the divider is original and unchanged.

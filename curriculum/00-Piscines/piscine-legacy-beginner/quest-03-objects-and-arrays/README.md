@@ -1,6 +1,6 @@
 # Quest 3 — Objects and arrays
 
-> Recommended editorial sequence, **not** official unlock order. Exact official statements from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects); per-exercise learning guides are not written yet.
+> Recommended editorial sequence, **not** official unlock order. Exact official statements from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects); each followed by an editorial learning guide.
 
 Model data with objects and arrays and change them.
 
@@ -14,21 +14,21 @@ Object literals, nested objects, property access, keys as strings/variables, arr
 
 ## Exercise sequence
 
-1. [`object`](./object/README.md) — Declare a variable `human` which has a value **an object** with 3 properties:
-2. [`nested-objects`](./nested-objects/README.md) — Create an object `address` with 3 properties:
-3. [`access`](./access/README.md) — We will provide a `human` variable of type object just like the one you did in the previous exercise
-4. [`alter-ego`](./alter-ego/README.md) — Modify the provided `alterEgo` variable:
-5. [`keymaker`](./keymaker/README.md) — Now that your are a true **Keymaker** you have a few tasks to do to assert your power.
-6. [`half-a-million`](./half-a-million/README.md) — In this exercise, we will do a heist.
-7. [`my-house`](./my-house/README.md) — We will declare the same `mainHouse` seen in the lesson above.
-8. [`virus19`](./virus19/README.md) — Level 4 Alert! A very smart `virus19` has escaped the laboratory! You have 5 mins to fight this virus on…
-9. [`parenting`](./parenting/README.md) — You will make such circular structure by representing a `parent` / `child` relationship.
-10. [`the-four-seasons`](./the-four-seasons/README.md) — You must declare a variable `seasons` that contains 4 strings, one for each seasons.
-11. [`mixed-feelings`](./mixed-feelings/README.md) — You must create a `mixedFeelings` variable that is an array of 3 _emotions_.
-12. [`3-directions`](./3-directions/README.md) — We provide you a variable `list` that contains some elements, you will have to access them and assign…
-13. [`cultural-shift`](./cultural-shift/README.md) — You must modify the provided `popArtists` array using a combination of the `push` and `unshift` array methods.
-14. [`pop-art`](./pop-art/README.md) — You must modify the provided `popArtists` array using its methods.
-15. [`swapy`](./swapy/README.md) — - You must replace the third element of the provided `replaceMe` array by the string `'great'`
+1. [`object`](./object/README.md) — Object literals.
+2. [`access`](./access/README.md) — Dot notation access.
+3. [`nested-objects`](./nested-objects/README.md) — Objects inside objects.
+4. [`alter-ego`](./alter-ego/README.md) — Adding and updating properties.
+5. [`keymaker`](./keymaker/README.md) — String keys and bracket notation.
+6. [`half-a-million`](./half-a-million/README.md) — Using a variable's value as a key.
+7. [`my-house`](./my-house/README.md) — Shallow versus deep copies.
+8. [`virus19`](./virus19/README.md) — `Object.freeze` and secure (deep) copies.
+9. [`parenting`](./parenting/README.md) — Circular references between objects.
+10. [`the-four-seasons`](./the-four-seasons/README.md) — Array literals.
+11. [`mixed-feelings`](./mixed-feelings/README.md) — Arrays of objects.
+12. [`3-directions`](./3-directions/README.md) — Indexes, `.length` and the last element.
+13. [`cultural-shift`](./cultural-shift/README.md) — `push` and `unshift`.
+14. [`pop-art`](./pop-art/README.md) — `shift`, `pop`, `splice` on the same array.
+15. [`swapy`](./swapy/README.md) — Replacing and swapping elements in place.
 
 ## Completion criteria
 

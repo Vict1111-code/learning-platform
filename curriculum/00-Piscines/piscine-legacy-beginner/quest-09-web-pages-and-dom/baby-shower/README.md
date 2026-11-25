@@ -38,3 +38,38 @@ This is what you should see in the browser:
 [1]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import
 [2]: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
 [3]: https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event#javascript
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`action-reaction`](../action-reaction/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Importing a third-party library (canvas-confetti) and keyboard events.
+
+### Implementation milestones
+
+1. Import the package as its documentation shows.
+2. Fire confetti on load and on every `keydown`.
+
+### Independent test matrix
+
+- [ ] Works for any key.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+- [MDN — keydown event](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/baby-shower); original Git blob `4fb50b21c1db8e79d5d656522473c5fcce7418f2`. Content before the divider is original and unchanged.

@@ -68,3 +68,36 @@ Videos designed to give **hints** are assigned to each quest. It is strongly sug
 ### You will learn about
 
 - JavaScript primitive values
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`hello-there`](../hello-there/README.md).
+
+## Skills, Tech Stack & Concepts
+
+JavaScript. **Focus:** The same first program in the platform's editor.
+
+### Implementation milestones
+
+1. Log `Hello There !`, a number and a boolean.
+
+### Independent test matrix
+
+- [ ] Logged values have the right types.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file. Use the exact variable, function, file, `id` and class names from the statement.
+
+## Learning Resources
+
+- [MDN — console.log()](https://developer.mozilla.org/en-US/docs/Web/API/console/log_static)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/hello-there-editor); original Git blob `393282846ee4ed882ad896cdc29a3c341737bd72`. Content before the divider is original and unchanged.
