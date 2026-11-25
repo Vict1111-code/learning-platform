@@ -64,3 +64,41 @@ This is what you should see in the browser:
 ### Notions
 
 - [CSS class](https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`embedded-organs`](../embedded-organs/README.md) (it creates `eye-left`, `arm-left`, `leg-left`…).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Reuse styles with classes. CSS class selectors, applying several classes to one element, and when to prefer a class over an `id`.
+
+### Implementation milestones
+
+1. Create the `eye`, `arm` and `leg` classes with the given rulesets.
+2. Attach each class to its left/right pair.
+3. Create `body-member` and add it to arms and legs alongside their class.
+
+### Independent test matrix
+
+- [ ] Both eyes are red 60px circles.
+- [ ] Arms and legs have their colour and the `body-member` width and margin.
+- [ ] Elements carry both classes where required.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file; AI.GO exercises are checked by the platform's code editor. Use the exact variable, function, `id`, class and file names from the statement. Use AI tools to understand concepts, not to produce the answer.
+
+## Learning Resources
+
+- [MDN — Class selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors)
+- [MDN — `class` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/class)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/AI.GO/class-it); original Git blob `22bd052489636fba56a340ea965c9293ac6765e5`. Content before the divider is original and unchanged.

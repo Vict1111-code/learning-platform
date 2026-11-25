@@ -39,3 +39,40 @@ To set the `id` of a `div` tag to `"my-lil-div"`:
 ### Notions
 
 - [`id` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`the-skeleton`](../the-skeleton/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Identify elements with `id`. The `id` global attribute as a unique identifier, and inspecting the DOM with browser developer tools.
+
+### Implementation milestones
+
+1. Copy your previous code.
+2. Move each section's text into its `id` attribute and leave the sections empty.
+3. Inspect the page to confirm the three `id`s.
+
+### Independent test matrix
+
+- [ ] Each section has the right unique `id` and no text.
+- [ ] No two elements share an `id`.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file; AI.GO exercises are checked by the platform's code editor. Use the exact variable, function, `id`, class and file names from the statement. Use AI tools to understand concepts, not to produce the answer.
+
+## Learning Resources
+
+- [MDN — `id` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id)
+- [MDN — What are browser developer tools?](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Tools_and_setup/What_are_browser_developer_tools)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/AI.GO/call-it); original Git blob `d08b7454b7739c2d99fce3cec8b0894745bdf179`. Content before the divider is original and unchanged.

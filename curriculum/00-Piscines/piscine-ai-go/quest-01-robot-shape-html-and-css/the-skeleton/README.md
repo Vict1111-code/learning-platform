@@ -73,3 +73,41 @@ To create a `div` tag with `hello` as text content inside the `body`:
 - [`title` tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title)
 - [`body` tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body)
 - [`section` tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+None.
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Build the HTML skeleton. HTML document structure: `<head>` with a `<title>` chosen from the five powers, `<body>` with three `section` elements (face, upper body, lower body).
+
+### Implementation milestones
+
+1. Create `the-skeleton.html` with `html`, `head`, `title` and `body`.
+2. Pick one of the listed powers as the title.
+3. Add three `section` elements with the text `face`, `upper-body`, `lower-body`.
+4. Press Render (or open the file in a browser) after each change.
+
+### Independent test matrix
+
+- [ ] The page title is exactly one of the five listed powers.
+- [ ] The body contains exactly three sections in order.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file; AI.GO exercises are checked by the platform's code editor. Use the exact variable, function, `id`, class and file names from the statement. Use AI tools to understand concepts, not to produce the answer.
+
+## Learning Resources
+
+- [MDN — Getting started with HTML](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Getting_started)
+- [MDN — `<section>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/AI.GO/the-skeleton); original Git blob `47dcfa1c12403bd24f279f687c6105916014042f`. Content before the divider is original and unchanged.

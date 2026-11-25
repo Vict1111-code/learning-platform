@@ -1691,11 +1691,12 @@
   },
   {
    "official_path": "subjects/AI.GO/star-forge",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/star-forge",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/star-forge",
    "role": "quest-exercise",
    "files": {
     "README.md": "ce7455d4be2d776f24adedf36de56d77e5fb5aa5"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/the-skeleton",
@@ -1703,7 +1704,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "47dcfa1c12403bd24f279f687c6105916014042f"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/select-then-style",
@@ -1711,7 +1713,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "d7c8db2dde95d67edaebd8fce5817d611498bb16"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/call-it",
@@ -1719,7 +1722,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "d08b7454b7739c2d99fce3cec8b0894745bdf179"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/class-it",
@@ -1727,7 +1731,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "22bd052489636fba56a340ea965c9293ac6765e5"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/embedded-organs",
@@ -1735,7 +1740,8 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "4e6ec9e155670f156aa66652a2d9598749d1e351"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/first-move",
@@ -1743,127 +1749,143 @@
    "role": "quest-exercise",
    "files": {
     "README.md": "efd76973bab7ddea7c62d7e492f2aa7c9d00eb4e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/glance-on-power",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/glance-on-power",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/glance-on-power",
    "role": "quest-exercise",
    "files": {
     "README.md": "d322183b60c286656fe653842536f6de16ed5b17"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/declare-everything",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/declare-everything",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/declare-everything",
    "role": "quest-exercise",
    "files": {
     "README.md": "c44abef71c6bcb3f0f17efa9284e4c93cf815249"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/play-with-variables",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/play-with-variables",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/play-with-variables",
    "role": "quest-exercise",
    "files": {
     "README.md": "b7dec513bed4d925cfa983f3d8f2faebb35747ee"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/objects-around",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/objects-around",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/objects-around",
    "role": "quest-exercise",
    "files": {
     "README.md": "263eaa80b1d0cedec6f8799c454d28d9e25ede93"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/listed",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/listed",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/listed",
    "role": "quest-exercise",
    "files": {
     "README.md": "d3319847e484f683950ff2136e0d137ebc3b5205"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/transform-objects",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/transform-objects",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/transform-objects",
    "role": "quest-exercise",
    "files": {
     "README.md": "c9da92e9646c3e8400b2f4fc1b22a03320ae02a4"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/the-smooth-operator",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/the-smooth-operator",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/the-smooth-operator",
    "role": "quest-exercise",
    "files": {
     "README.md": "8bb5066ecd172cc43d6a3fd665bd4e6a42ec693e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/only-if",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/only-if",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/only-if",
    "role": "quest-exercise",
    "files": {
     "README.md": "ce97a494cb27bfc0d3519b3151ff91e9a5e8d1e7"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/first-function",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/first-function",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-power-methods-and-functions/first-function",
    "role": "quest-exercise",
    "files": {
     "README.md": "a45187a6d6570410cd0a942773cb54767024b5ad"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/i-win-arguments",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-javascript-basics/i-win-arguments",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-power-methods-and-functions/i-win-arguments",
    "role": "quest-exercise",
    "files": {
     "README.md": "7c16cba8bf106a58e94381055de505782e6d48e5"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/good-recipe",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/good-recipe",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-power-methods-and-functions/good-recipe",
    "role": "quest-exercise",
    "files": {
     "README.md": "54f757bf351762db4317573d0c0a6a356e7a44ce"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/first-wink",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/first-wink",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-04-robot-life-dom-and-events/first-wink",
    "role": "quest-exercise",
    "files": {
     "README.md": "f32bfc0b765230403e80a6ba4f91617197951a26"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/first-hello",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/first-hello",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-04-robot-life-dom-and-events/first-hello",
    "role": "quest-exercise",
    "files": {
     "README.md": "35c9d896f1940415d937ce4dd15993849fff64ec"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/colorful-arms",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/colorful-arms",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-04-robot-life-dom-and-events/colorful-arms",
    "role": "quest-exercise",
    "files": {
     "README.md": "8ecdea509532d6a4bcd6ccb3eeaf39937d5e27cc"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/colorful-legs",
-   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-life-methods-and-dom/colorful-legs",
+   "local_path": "curriculum/00-Piscines/piscine-ai-go/quest-04-robot-life-dom-and-events/colorful-legs",
    "role": "quest-exercise",
    "files": {
     "README.md": "39ef5d8e6d25cb1ebf3ef1c325efa94db7b2570e"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/robots-harmony",

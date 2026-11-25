@@ -102,3 +102,40 @@ This is what you should see in the browser:
 - [Anatomy of an HTML element](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Getting_started#anatomy_of_an_html_element)
 - [Nesting HTML elements](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Getting_started#nesting_elements)
 - [Flexbox layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox), you can train on [Flexbox froggy](https://flexboxfroggy.com/)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`select-then-style`](../select-then-style/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Nest elements and use flexbox. Nesting HTML elements, the parent/child structure of the DOM, and `display: flex` with `justify-content`/`align-items`.
+
+### Implementation milestones
+
+1. Replace the sections' content with the nested structure given in Task 1.
+2. Make every `section` a flex container centred horizontally.
+3. Paste the Task 3 CSS and check the layout.
+
+### Independent test matrix
+
+- [ ] Every `id` from the given structure exists at the right nesting level.
+- [ ] Sections are flex containers with centred content.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file; AI.GO exercises are checked by the platform's code editor. Use the exact variable, function, `id`, class and file names from the statement. Use AI tools to understand concepts, not to produce the answer.
+
+## Learning Resources
+
+- [MDN — Flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox)
+- [MDN — Introduction to the DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/AI.GO/embedded-organs); original Git blob `4e6ec9e155670f156aa66652a2d9598749d1e351`. Content before the divider is original and unchanged.

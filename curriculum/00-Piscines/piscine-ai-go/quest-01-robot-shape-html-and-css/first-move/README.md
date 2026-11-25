@@ -106,3 +106,42 @@ We provide you with some content to get started smoothly, check it out!
 - Video [DOM JS - Set an element's inline style](https://www.youtube.com/watch?v=pxlYKvju1z8&list=PLHyAJ_GrRtf979iZZ1N3qYMfsPj9PCCrF&index=15)
 - Video [DOM JS - classList: add & remove](https://www.youtube.com/watch?v=uQEM-3_4vPA&list=PLHyAJ_GrRtf979iZZ1N3qYMfsPj9PCCrF&index=17)
 - [Memo DOM JS](https://github.com/nan-academy/js-training/blob/gh-pages/examples/dom.js)
+
+
+---
+
+## Reconstruction learning guide (editorial; original source above preserved)
+
+### Prerequisites
+
+[`class-it`](../class-it/README.md).
+
+## Skills, Tech Stack & Concepts
+
+HTML, CSS and JavaScript in the browser. **Focus:** Change the page with JavaScript. Linking a JS file with `<script>`, `document.getElementById`, `classList.add` and setting `element.style` from JavaScript.
+
+### Implementation milestones
+
+1. Add the `.eye-closed` class to your CSS.
+2. Link `first-move.js` to the HTML.
+3. Select `eye-left` by `id`, set its background colour and add `eye-closed`.
+4. Optional: rotate the arms to give the robot personality.
+
+### Independent test matrix
+
+- [ ] The left eye appears closed when the page loads.
+- [ ] No errors in the browser console.
+
+### Original audit and source boundaries
+
+The official subject has no public peer-audit file; AI.GO exercises are checked by the platform's code editor. Use the exact variable, function, `id`, class and file names from the statement. Use AI tools to understand concepts, not to produce the answer.
+
+## Learning Resources
+
+- [MDN — `<script>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script)
+- [MDN — getElementById()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById)
+- [MDN — Element.classList](https://developer.mozilla.org/en-US/docs/Web/API/Element/classList)
+
+### Official provenance
+
+[Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/AI.GO/first-move); original Git blob `efd76973bab7ddea7c62d7e492f2aa7c9d00eb4e`. Content before the divider is original and unchanged.
