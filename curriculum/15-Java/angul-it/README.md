@@ -51,3 +51,44 @@ Your project will be extensively tested for the following aspects:
   
 - correctness of state management implementation and data saving in the browser.
 
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The [Java Piscine](../../00-Piscines/piscine-java/QUESTS.md) and basic web front-end work (HTML/CSS/TypeScript). This is an **Angular** project, so install Node.js and the Angular CLI.
+
+### Skills, Tech Stack & Concepts
+
+Angular application structure (components, routing, services), reactive/template-driven **form validation**, client-side **state management** that survives a page refresh (persisted to `localStorage`/`sessionStorage`), route guards to stop direct navigation to the results page, and a multi-stage wizard flow. A CAPTCHA here is a UI/logic exercise, not a security control.
+
+### Suggested implementation milestones
+
+1. Scaffold the app with the Angular CLI and create `HomeComponent`, `CaptchaComponent`, `ResultComponent`.
+2. Build one image-grid challenge with validation that blocks advancing until it is solved.
+3. Chain stages with the ability to revisit a previous stage.
+4. Persist progress so a refresh keeps the user's place.
+5. Add a route guard so `/result` is only reachable after completing all stages.
+
+### Independent test matrix
+
+- [ ] The three components exist and behave as specified.
+- [ ] Form validation prevents skipping an unsolved challenge.
+- [ ] State survives a page refresh.
+- [ ] Direct access to the results page redirects back to the challenge.
+
+### Source and dependency caveats
+
+The statement says 'latest version of Angular'; pin the exact version you used in your README so auditors can reproduce. CAPTCHA logic here is for learning flow control, not bot resistance.
+
+### Learning Resources
+
+- [Angular documentation](https://angular.dev/)
+- [Angular forms & validation](https://angular.dev/guide/forms)
+- [Angular router & route guards](https://angular.dev/guide/routing)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

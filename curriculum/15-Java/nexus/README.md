@@ -42,3 +42,44 @@ In this project, You will have to be working with, at least, java 11 and a versi
 Your project will be evaluated based on the completion of all required tasks. Refer to the provided evaluation audit document for the criteria and checklist used by the evaluator.
 
 Enjoy your journey into the world of Nexus and artifact management!
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+A buildable Maven project (clone of buy-02 per the statement), Java 11 and a compatible Maven. Basic Docker.
+
+### Skills, Tech Stack & Concepts
+
+**Artifact management with Sonatype Nexus**: installing/configuring Nexus (running as a non-root `nexus` user), hosted repositories for JAR/WAR/Docker artifacts, Maven `distributionManagement`/`settings.xml` to publish, using Nexus as a proxy for external dependencies, artifact versioning, a Docker registry in Nexus, CI publishing on push, and (bonus) role-based access control.
+
+### Suggested implementation milestones
+
+1. Install Nexus and run it under a dedicated `nexus` user; create the repositories.
+2. Configure Maven to publish the sample app's artifacts to Nexus.
+3. Use Nexus as a dependency proxy and resolve builds through it.
+4. Publish a Docker image to a Nexus Docker repository.
+5. Add artifact publishing to the CI pipeline and document everything with screenshots.
+
+### Independent test matrix
+
+- [ ] Nexus runs as a non-root user with repositories for each artifact type.
+- [ ] Maven publishes artifacts and resolves dependencies via Nexus.
+- [ ] A Docker image is published to Nexus.
+- [ ] CI publishes artifacts on push; docs include setup and screenshots.
+
+### Source and dependency caveats
+
+Run Nexus in your own/local environment; keep deployment credentials in Maven `settings.xml` security or CI secrets, not the repo. Pin the Nexus and Java/Maven versions used.
+
+### Learning Resources
+
+- [Sonatype Nexus Repository documentation](https://help.sonatype.com/en/sonatype-nexus-repository.html)
+- [Maven distribution management](https://maven.apache.org/pom.html#distribution-management)
+- [Docker registry concepts](https://docs.docker.com/get-started/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

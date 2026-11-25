@@ -67,3 +67,43 @@ In order for auditors to test your program, you will have to run your project us
 ### Resources
 [Spring initializer](https://start.spring.io/)
 [Rest Documentation](https://docs.github.com/en/rest?apiVersion=2022-11-28)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The Java Piscine and REST fundamentals. This is the first Spring Boot project — install a JDK, Maven/Gradle and MongoDB (a local container is easiest).
+
+### Skills, Tech Stack & Concepts
+
+**Spring Boot REST APIs** with **MongoDB** (Spring Data), the User↔Product one-to-many model from the statement's class diagram, **token-based auth** with Spring Security (roles admin/user), global exception handling so no 5XX leaks, and the security baseline: password hashing+salting, input validation against NoSQL injection, never returning sensitive fields, HTTPS.
+
+### Suggested implementation milestones
+
+1. Model `User` and `Product` and wire Spring Data MongoDB repositories.
+2. Expose CRUD endpoints following REST conventions; leave `GET products` public.
+3. Add Spring Security with token auth and role-based access.
+4. Add a global exception handler returning correct 4xx codes (never 5xx).
+5. Hash+salt passwords, validate inputs, strip sensitive fields, serve over HTTPS.
+
+### Independent test matrix
+
+- [ ] CRUD on users and products behaves per REST semantics.
+- [ ] Auth/authorization enforced; `GET products` works unauthenticated.
+- [ ] No 5XX responses for handled error cases.
+- [ ] Passwords are hashed+salted and never returned.
+
+### Source and dependency caveats
+
+The statement links `start.spring.io`; record the exact Spring Boot/Java versions. Use a disposable local MongoDB and never commit real credentials.
+
+### Learning Resources
+
+- [Spring Initializr](https://start.spring.io/)
+- [Spring Data MongoDB reference](https://docs.spring.io/spring-data/mongodb/reference/)
+- [Spring Security reference](https://docs.spring.io/spring-security/reference/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
