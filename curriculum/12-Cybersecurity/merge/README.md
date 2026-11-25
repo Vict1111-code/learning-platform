@@ -102,3 +102,49 @@ Some useful resources:
 - [Executable File Formats](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format): Learn about ELF, PE, and Mach-O file formats.
 - [Entry Point](https://en.wikipedia.org/wiki/Entry_point): Understand how programs start execution.
 - [Hex Editors and Debuggers](https://hexed.it/): A tool for analyzing and editing binary files.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+Systems programming and file I/O; a reading knowledge of at least one executable format. Related to [`injector`](../injector/README.md).
+
+### Skills, Tech Stack & Concepts
+
+**Executable file formats and program loading**: ELF/PE/Mach-O structure, sections, entry points and how the loader starts a process. Building a binder that merges two executables into one teaches you to parse and emit these structures and to reason about execution order.
+
+### Lab setup & safety
+
+Use a Linux VM and only binaries you build. The role-play frames you as a *binary analyst* explaining structure and defences — stay in that defensive framing.
+
+### Suggested learning milestones
+
+1. Parse and summarise the headers/sections of a sample binary.
+2. Implement `merge source1 source2 -o output` matching the usage examples.
+3. Verify the output runs both programs' output in order.
+4. Document how executables can be protected against tampering.
+
+### Detection & mitigation (defender's view)
+
+Discuss integrity protections (code signing, hashing, secure boot, EDR) that detect a tampered or bound binary — the audit explicitly asks you to justify recommendations for securing executables.
+
+### Independent checklist
+
+- [ ] `merge` with no args prints the usage/welcome text.
+- [ ] Merged output runs both source programs seamlessly.
+- [ ] The README analyses the binary format and discusses tamper protections.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Executable and Linkable Format (ELF) — Wikipedia](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format)
+- [Portable Executable — Wikipedia](https://en.wikipedia.org/wiki/Portable_Executable)
+- [Mach-O — Wikipedia](https://en.wikipedia.org/wiki/Mach-O)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

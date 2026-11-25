@@ -133,3 +133,49 @@ Some useful resources:
 - [Radare2](https://radare.org/n/radare2.html): An open-source framework for reverse engineering and analyzing binaries.
 - [Ghidra](https://ghidra-sre.org/): A software reverse engineering suite developed by the NSA.
 - [GDB Documentation](https://www.gnu.org/software/gdb/documentation/): Official GNU Debugger documentation.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+C, memory layout (stack/heap), pointers, and a Linux VM with standard debugging tools. One of the harder projects.
+
+### Skills, Tech Stack & Concepts
+
+**Memory-corruption concepts and binary exploitation fundamentals** at a defensive-education level: how unsafe memory handling leads to corruption, and the mitigations (ASLR, stack canaries, NX/DEP, RELRO) that exist to stop it.
+
+### Lab setup & safety
+
+Work only on the provided/owned binaries inside an isolated VM. Everything here is for understanding memory safety — apply nothing to systems you do not own.
+
+### Suggested learning milestones
+
+1. Explain the memory region and unsafe pattern the exercise centres on.
+2. Reproduce the intended behaviour against the provided binary in the lab.
+3. Document the standard mitigations and how each would have prevented the issue.
+4. Recommend the secure-coding fix (bounds checks, safe APIs, compiler flags).
+
+### Detection & mitigation (defender's view)
+
+Centre the write-up on memory-safety defences: compiler hardening (`-fstack-protector`, FORTIFY), ASLR/NX, and memory-safe languages. That is the lasting lesson.
+
+### Independent checklist
+
+- [ ] All work stayed within owned binaries in an isolated VM.
+- [ ] The README explains the memory concept and the mitigations.
+- [ ] A concrete secure-coding fix is given.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Address space layout randomization — Wikipedia](https://en.wikipedia.org/wiki/Address_space_layout_randomization)
+- [Stack buffer overflow — Wikipedia](https://en.wikipedia.org/wiki/Stack_buffer_overflow)
+- [NX bit / executable-space protection — Wikipedia](https://en.wikipedia.org/wiki/Executable-space_protection)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

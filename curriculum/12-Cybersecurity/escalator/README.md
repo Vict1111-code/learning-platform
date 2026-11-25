@@ -138,3 +138,49 @@ Some useful resources:
 - [Privilege_escalation](https://en.wikipedia.org/wiki/Privilege_escalation): Privilege escalation - Wikipedia.
 - [Nmap](https://nmap.org/): A powerful network scanning tool for discovering hosts and services.
 - [Dirsearch](https://github.com/maurosoria/dirsearch): A web path scanner useful for directory enumeration.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+Linux fundamentals, VirtualBox/UTM, enumeration tooling, and report writing. Pairs with [`local`](../local/README.md).
+
+### Skills, Tech Stack & Concepts
+
+**Linux privilege escalation for penetration testers**: enumeration, spotting misconfigurations that lead to root, and — crucially — responsible disclosure and remediation. You also practise the professional deliverables (bug-bounty-style report, ethics section).
+
+### Lab setup & safety
+
+Use only the provided `01-Local` VM verified by its published SHA1, on an isolated host-only network. Do not use any technique against systems outside this VM.
+
+### Suggested learning milestones
+
+1. Import and verify the VM by SHA1; snapshot it.
+2. Discover the VM's IP and enumerate services, permissions and configs.
+3. Reach root via the intended path and read `/root/root.txt`.
+4. Write the remediation and the responsible-disclosure report email.
+
+### Detection & mitigation (defender's view)
+
+The audit values remediation and responsible disclosure. For each weakness, give the fix and explain how you would report it without causing harm.
+
+### Independent checklist
+
+- [ ] VM SHA1 matches; all testing stayed inside the VM.
+- [ ] Root reached by the intended path; flag retrieved.
+- [ ] Remediation, report email and ethics section are complete.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Privilege escalation — Wikipedia](https://en.wikipedia.org/wiki/Privilege_escalation)
+- [Nmap reference guide](https://nmap.org/book/man.html)
+- [Responsible/coordinated vulnerability disclosure — Wikipedia](https://en.wikipedia.org/wiki/Coordinated_vulnerability_disclosure)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

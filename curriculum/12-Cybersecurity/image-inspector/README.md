@@ -135,3 +135,49 @@ Upon completing this project, you should submit the following:
 - Your documentation in the `README.md` file.
 - The source code for your tool.
 - Any required files to run your tool.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This guide is defensive and for **authorized, isolated lab use only** — it adds concepts, safe-lab setup, detection and mitigation, and ethics context, not new offensive steps.
+
+### Prerequisites
+
+An interpreted language (Python recommended) with image/EXIF and steganography libraries. This is the fuller version of [`inspector-image`](../inspector-image/README.md) — study this one.
+
+### Skills, Tech Stack & Concepts
+
+**Image forensics and metadata privacy**: extracting EXIF metadata (device, geolocation) and detecting steganographically hidden data (here a PGP key), across several sample images. Optional bonuses add GUI, more stego methods and facial comparison.
+
+### Lab setup & safety
+
+Analyse only the bundled sample images in `resources/`. Passive analysis only — no network or third-party systems.
+
+### Suggested learning milestones
+
+1. Extract and display EXIF metadata, including geolocation, for the sample images.
+2. Detect and extract the hidden PGP key via steganography.
+3. Present results clearly (and optionally a simple GUI as a bonus).
+4. Explain the privacy lesson: what metadata leaks and how to strip it.
+
+### Detection & mitigation (defender's view)
+
+Centre the write-up on metadata hygiene — stripping EXIF before publishing prevents location/device disclosure — and how hidden data is detected.
+
+### Independent checklist
+
+- [ ] Metadata (incl. geolocation) is extracted for the samples.
+- [ ] The hidden PGP key is recovered.
+- [ ] The README explains EXIF, steganography and the privacy mitigation.
+
+### Ethics & legal
+
+Only ever act on systems, samples and data you own or are explicitly authorized to test, inside the isolated lab this project describes. The techniques here can be illegal and harmful if used elsewhere; the audit's own ethics section is part of the grade. When reporting a real issue, follow coordinated/responsible disclosure.
+
+### Learning Resources
+
+- [Exif — Wikipedia](https://en.wikipedia.org/wiki/Exif)
+- [Steganography — Wikipedia](https://en.wikipedia.org/wiki/Steganography)
+- [Pillow (Python imaging library) docs](https://pillow.readthedocs.io/en/stable/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

@@ -1,0 +1,231 @@
+{
+ "schema": 1,
+ "description": "Broken relative links inside preserved ORIGINAL official text (statements/audits). The originals are not edited; each gap is reviewed and, where possible, points to the local equivalent. Checked by scripts/validate_relative_links.py.",
+ "gaps": [
+  {
+   "source": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/in-back-ground/README.md",
+   "target": "./facts",
+   "reason": "Upstream statement references a facts folder that the official subject does not ship."
+  },
+  {
+   "source": "curriculum/02-Architecture-Rust/filler/README.md",
+   "target": "../ascii-art-web/dockerize/README.md",
+   "reason": "Upstream layout link to subjects/ascii-art-web/dockerize.",
+   "local_equivalent": "curriculum/01-Imperative-Go/ascii-art-web/dockerize/README.md"
+  },
+  {
+   "source": "curriculum/02-Architecture-Rust/filler/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/bomberman-dom/README.md",
+   "target": "../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/graphql/README.md",
+   "target": "../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/graphql/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/make-your-game/README.md",
+   "target": "../good-practices/README.md#game-performance",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/make-your-game/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/make-your-game/different-maps/audit/README.md",
+   "target": "../../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/make-your-game/different-maps/audit.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/make-your-game/history/audit/README.md",
+   "target": "../../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/make-your-game/history/audit.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/make-your-game/score-handling/audit/README.md",
+   "target": "../../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/make-your-game/score-handling/audit.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/mini-framework/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/real-time-forum/README.md",
+   "target": "../forum/README.md#Communication",
+   "reason": "Upstream layout link to subjects/forum.",
+   "local_equivalent": "curriculum/01-Imperative-Go/forum/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/real-time-forum/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/real-time-forum/typing-in-progress/audit/README.md",
+   "target": "../../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/03-Full-Stack-JS/real-time-forum/typing-in-progress/audit.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/06-Inner-Ring-Imperative-Algorithm/my-ls-1/README.md",
+   "target": "../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/06-Inner-Ring-Imperative-Algorithm/my-ls-1/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/06-Inner-Ring-Imperative-Algorithm/net-cat/README.md",
+   "target": "../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/06-Inner-Ring-Imperative-Algorithm/net-cat/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/06-Inner-Ring-Imperative-Algorithm/push-swap/README.md",
+   "target": "../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/06-Inner-Ring-Imperative-Algorithm/push-swap/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/06-Inner-Ring-Imperative-Algorithm/tetris-optimizer/README.md",
+   "target": "../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/06-Inner-Ring-Imperative-Algorithm/tetris-optimizer/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/08-Full-Stack-Side-Branch/netfix/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/08-Full-Stack-Side-Branch/stock-exchange-sim/audit/README.md",
+   "target": "../../good-practices/README.md",
+   "reason": "Upstream layout link to subjects/good-practices; the track folder layout differs.",
+   "local_equivalent": "curriculum/01-Imperative-Go/good-practices/README.md"
+  },
+  {
+   "source": "curriculum/12-Cybersecurity/image-inspector/audit/README.md",
+   "target": "resources/image-example1.jpeg",
+   "reason": "Upstream bug: the audit links resources/ relative to audit/; the images are in ../resources/.",
+   "local_equivalent": "curriculum/12-Cybersecurity/image-inspector/resources/"
+  },
+  {
+   "source": "curriculum/12-Cybersecurity/image-inspector/audit/README.md",
+   "target": "resources/image-example2.jpeg",
+   "reason": "Upstream bug: the audit links resources/ relative to audit/; the images are in ../resources/.",
+   "local_equivalent": "curriculum/12-Cybersecurity/image-inspector/resources/"
+  },
+  {
+   "source": "curriculum/12-Cybersecurity/image-inspector/audit/README.md",
+   "target": "resources/image-example3.jpeg",
+   "reason": "Upstream bug: the audit links resources/ relative to audit/; the images are in ../resources/.",
+   "local_equivalent": "curriculum/12-Cybersecurity/image-inspector/resources/"
+  },
+  {
+   "source": "curriculum/12-Cybersecurity/image-inspector/audit/README.md",
+   "target": "resources/image-example4.jpeg",
+   "reason": "Upstream bug: the audit links resources/ relative to audit/; the images are in ../resources/.",
+   "local_equivalent": "curriculum/12-Cybersecurity/image-inspector/resources/"
+  },
+  {
+   "source": "curriculum/12-Cybersecurity/mal-track/README.md",
+   "target": "./resources/mal-track(Fynloski%20sample%2C%20ON%20VM%20ONLY",
+   "reason": "Live malware sample deliberately not stored (OFFICIAL-FILE-EXCEPTIONS.json)."
+  },
+  {
+   "source": "curriculum/12-Cybersecurity/mal-track/audit/README.md",
+   "target": "../resources/mal-track(Fynloski%20sample%2C%20ON%20VM%20ONLY",
+   "reason": "Live malware sample deliberately not stored (OFFICIAL-FILE-EXCEPTIONS.json)."
+  },
+  {
+   "source": "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week02/day01/README.md",
+   "target": "w2_day01_linear_regression_video.gif",
+   "reason": "Original Branch-AI statement embeds an 18 MB demo GIF; kept as a single copy rather than duplicated beside each README to avoid ~54 MB of identical bytes.",
+   "local_equivalent": "curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn/w2_day01_linear_regression_video.gif"
+  },
+  {
+   "source": "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week02/day01/ex00/README.md",
+   "target": "w2_day01_linear_regression_video.gif",
+   "reason": "Original Branch-AI statement embeds an 18 MB demo GIF; kept as a single copy rather than duplicated beside each README to avoid ~54 MB of identical bytes.",
+   "local_equivalent": "curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn/w2_day01_linear_regression_video.gif"
+  },
+  {
+   "source": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/linear-regression/README.md",
+   "target": "w2_day01_linear_regression_video.gif",
+   "reason": "Original Branch-AI statement embeds an 18 MB demo GIF; kept as a single copy rather than duplicated beside each README to avoid ~54 MB of identical bytes.",
+   "local_equivalent": "curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn/w2_day01_linear_regression_video.gif"
+  }
+ ]
+}
