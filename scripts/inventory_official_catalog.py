@@ -9,8 +9,8 @@ java/piscine/<x> or devops/<x>) and matches each one by CONTENT:
   present-exact    official README bytes are a byte prefix of a local README
                    (the repo's "original prefix + editorial guide" convention)
   present-adapted  whitespace-normalised official README text is contained in a
-                   local README, or another original file of the root (audit,
-                   runner, asset) has an identical Git blob in curriculum/
+                   local README, or another original non-image file of the root
+                   (audit, runner, asset) has an identical Git blob in curriculum/
   name-collision   a local directory has the same slug but no original content
                    matches; treat as a DIFFERENT subject until reviewed
   absent           no name and no content match anywhere in curriculum/
@@ -41,6 +41,7 @@ import sys
 
 OFFICIAL_COMMIT = "cf255dd85e85da3dfd55aee4873c89b25c14b04c"
 SUBJECTS_TREE = "b78ec066b3c1123fc72c65d983aa5190c3f29d79"
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp")
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -142,7 +143,10 @@ def main():
         on = norm(text)
         prefix = sorted(p for p, b in local_readmes.items() if text and b.startswith(text))
         contained = [] if prefix else sorted(p for p, b in local_norm.items() if len(on) > 80 and on in b)
-        sha_hits = sorted({lp for p in own for lp in lblob_paths.get(oblobs[p], [])})
+        # A shared image alone does not identify a subject (cybersecurity/image-inspector
+        # shares one sample image with the different inspector-image subject).
+        sha_hits = sorted({lp for p in own if not p.lower().endswith(IMAGE_EXT)
+                           for lp in lblob_paths.get(oblobs[p], [])})
         names = sorted(seg_dirs.get(slug, []))
         if prefix:
             status = "present-exact"

@@ -2,7 +2,7 @@
 
 Exams, also called **checkpoints**, are timed individual tests in the 01Edu Piscine. Their exercises are kept here, separate from the numbered quests and from the [raids](../raids/README.md). Each folder holds the exact official statement and any original files from [`01-edu/public@cf255dd8`](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects), with **no editorial guide**, so practice stays close to exam conditions.
 
-**184 exercises.** These are official Go exercise subjects that appear in no Go Piscine quest and no track. `01-edu/public` publishes no exam pool list, so membership is **by elimination**, supported by the official exam rules note preserved here as [`disclaimer`](./disclaimer/README.md) ("tested with the exam own main").
+**185 exercises.** These are official Go exercise subjects that appear in no Go Piscine quest and no track. `01-edu/public` publishes no exam pool list, so membership is **by elimination**, supported by the official exam rules note preserved here as [`disclaimer`](./disclaimer/README.md) ("tested with the exam own main").
 
 How to practise: finish the quests first, then pick exercises at random, set a timer, write the solution without notes, and test it against the examples in the statement.
 
@@ -158,6 +158,7 @@ How to practise: finish the quests first, then pick exercises at random, set a t
 | [`rotatevowels`](./rotatevowels/README.md) | Write a **program** that checks the arguments for vowels. |
 | [`rpncalc`](./rpncalc/README.md) | Write a program that takes a `string` which contains an equation written in `Reverse Polish Notation` (RPN) as its first argument, that… |
 | [`sametree`](./sametree/README.md) | Given two binary trees, write a function to check if they are the same or not. |
+| [`samecase`](./samecase/README.md) | Write a program that takes 2 characters as arguments and does the following: (official file name `REDME.md`, misspelled upstream) |
 | [`saveandmiss`](./saveandmiss/README.md) | Write a function called `SaveAndMiss()` that takes a `string` and an `int` as an argument. The function should move through the `string`… |
 | [`searchreplace`](./searchreplace/README.md) | Write a program that takes 3 arguments, the first argument is a `string` in which a letter (the 2nd argument) will be replaced by… |
 | [`secondhalf`](./secondhalf/README.md) | Write a function `SecondHalf()` that receives a slice of `int` and returns another slice of `int` with the second half of the values. |

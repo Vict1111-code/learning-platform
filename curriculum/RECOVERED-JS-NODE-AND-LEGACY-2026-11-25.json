@@ -1109,6 +1109,49 @@
     "README.md": "f3f9a0e2052ddcbc176fea28cf99f8c08822f274",
     "bring-it-to-life.png": "d418d20a40d14640c3c0c32c3797fa9ae2188344"
    }
+  },
+  {
+   "official_path": "subjects/pimp-my-style-dom",
+   "local_path": "curriculum/00-Piscines/piscine-js/source-variants/pimp-my-style-dom",
+   "role": "source-variant",
+   "guide": false,
+   "files": {
+    "README.md": "d29a2e071cd684d05f80d105436fc50701af936a",
+    "pimp-my-style.data.js": "23f66eb4b1a175ba94a68fc47adeca38be41b67c",
+    "pimp-my-style.html": "7c12d1aebe9122c5dd31c960560c0969e5f1a841"
+   }
+  },
+  {
+   "official_path": "subjects/where-do-we-go-dom",
+   "local_path": "curriculum/00-Piscines/piscine-js/source-variants/where-do-we-go-dom",
+   "role": "source-variant",
+   "guide": false,
+   "files": {
+    "README.md": "63d0660d1a9bd5d24d87ca34bf6555ad52e810b7",
+    "where-do-we-go.data.js": "65d57a445564019f4e08ad2a3e9e1653a2bf549e",
+    "where-do-we-go.html": "b1fd879558ff7b8bef02680636eb1ffec2d7f7e4",
+    "where-do-we-go_images/almeria.jpg": "7364bfa354a2d09d84a845581b905f4b4ad0a35d",
+    "where-do-we-go_images/arlit.jpg": "b7b324a77bef64cef261ae063d52bc32bfda2740",
+    "where-do-we-go_images/atlanta.jpg": "e0e9882c2d67ce326f0846e90e5f64ce06a2c423",
+    "where-do-we-go_images/black-rock-desert.jpg": "3adb6d78209aa5c18538d55f6cdb6ae90a7f3b56",
+    "where-do-we-go_images/cordoba.jpg": "f212ac15893277e990eca3be93794efb8fc9b053",
+    "where-do-we-go_images/georgetown.jpg": "807c9513782fa3a1ab6273711b37a98b7447688f",
+    "where-do-we-go_images/killeen.jpg": "8ebcd7f342dbe75d3d7080c07862d41d6c06732e",
+    "where-do-we-go_images/lisse.jpg": "7563d88b6f8b2c4b102d127606221f7ca8beb788",
+    "where-do-we-go_images/los-caracoles-pass.jpg": "e30d2efd3b823c83dd22a8043e0a5b36a3b0da05",
+    "where-do-we-go_images/marrakesh.jpg": "3eda43e79a852cc42a645843257efba2f9670cc2",
+    "where-do-we-go_images/moab.jpg": "ebcd2477e6f966f32bcc6a15d9002f63b8cb6094",
+    "where-do-we-go_images/mount-fuji.jpg": "9a9efa28ddc211d552c816be011ce5035b057c6e",
+    "where-do-we-go_images/namib-desert.jpg": "ef63c37cfb3eecfef02f9bfb5960e4fe1bc0baa2",
+    "where-do-we-go_images/newark.jpg": "bcc2110de46572f8cfc08ad1201b2efe85f61ca9",
+    "where-do-we-go_images/nishinoshima-island.jpg": "f47e6f39785c39cef7085d0ef00589d25880b183",
+    "where-do-we-go_images/qinhuangdao.jpg": "e0308110d19b3d1ccc86e243a58f87d4f25ab4bb",
+    "where-do-we-go_images/rio-de-janeiro.jpg": "c452b1fd5e48acb8adedbaef436500a7244af3c3",
+    "where-do-we-go_images/shadegan-lagoon.jpg": "231c6e209aee3e4e10115d761ec1a6fe94e740b6",
+    "where-do-we-go_images/skafta-river.jpg": "b0091eee49aaa196d29c0f9c55bbf92766d60d44",
+    "where-do-we-go_images/tucson.jpg": "c71cadf83dae04d0da79e3d977ce347a40a4d74f",
+    "where-do-we-go_images/yuanyang-county.jpg": "b79061f25db3f17815b912a8de0d2f2c48500c6f"
+   }
   }
  ],
  "aliases": {

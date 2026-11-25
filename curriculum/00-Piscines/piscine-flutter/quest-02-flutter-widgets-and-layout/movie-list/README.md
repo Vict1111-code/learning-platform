@@ -80,6 +80,6 @@ The `appbar` in this page should have the name of the movie and a back button.
 
 Original references and audit requirements above remain unchanged.
 
-## Reconstructed dataset notice
+## Dataset provenance
 
-The original `movies.json` file was absent from the reconstructed course repository, and a verified official copy has not yet been located. The adjacent [`movies.json`](./movies.json) is a **clearly labeled demonstration fixture**, not a recovered official 01edu asset. It contains a small set of records for practicing parsing, sorting, navigation, search and layout. Its movie ratings and metadata are illustrative; do **not** treat them as verified IMDb information. Poster links point to a third-party placeholder service and require network access. For official assessment equivalence, the source dataset must still be recovered and compared with this fixture.
+The adjacent [`movies.json`](./movies.json) is the **official** 01edu file from [`subjects/mobile-dev/movie-list/movies.json`](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/mobile-dev/movie-list/movies.json) (`01-edu/public@cf255dd8`, Git blob `fef25dbba9cebe14269a986384cb7ea1b1cd1c46`), recovered 2026-11-25. It replaces a four-record demonstration fixture that had been supplied while the official file was missing. It is a JSON array of 16 movies with OMDb-style fields (`Title`, `Year`, `Genre`, `Plot`, `imdbRating`, `Poster`, `Images`, …); poster and image URLs point to external hosts and need network access.

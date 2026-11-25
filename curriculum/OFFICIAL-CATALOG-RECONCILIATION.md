@@ -124,7 +124,7 @@ Each Piscine now has three parts: numbered quests, an **exam bank** (`exams/`, a
 
 | Bank | Exercises | Files | Membership evidence |
 | --- | ---: | ---: | --- |
-| `piscine-go/exams/` | 184 + exam rules note `disclaimer` | 225 | Official Go subjects absent from all quests/tracks (by elimination); `disclaimer` is the official exam-rules note |
+| `piscine-go/exams/` | 185 + exam rules note `disclaimer` | 226 | Official Go subjects absent from all quests/tracks (by elimination); `disclaimer` is the official exam-rules note |
 | `piscine-rust/exams/` | 44 | 75 | Official Rust subjects absent from all quests/tracks (by elimination) |
 | `piscine-js/exams/` | 28 | 28 | Official `js-*` subjects in checkpoint format |
 

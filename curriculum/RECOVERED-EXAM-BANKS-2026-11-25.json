@@ -936,6 +936,9 @@
      "README.md": "ea82e0009e1b6e2994ae37672b5ab7f9a5650a26"
     }
    },
+   "samecase": {
+    "README.md": "49408993b36e74c35737854eb9f9f9b4188884a5"
+   },
    "sametree": {
     "official_path": "subjects/sametree",
     "files": {
@@ -1631,5 +1634,8 @@
     }
    }
   }
+ },
+ "filename_notes": {
+  "go/samecase/README.md": "Official file is subjects/samecase/REDME.md (misspelled upstream; official blob 49408993b36e74c35737854eb9f9f9b4188884a5). Bytes identical; stored as README.md so the exercise is navigable."
  }
 }
