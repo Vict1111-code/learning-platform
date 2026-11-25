@@ -243,3 +243,43 @@ CI/CD must be configured correctly for the audit session.
 
 > In the audit you will be asked different questions about the concepts and the
 > practice of this project, prepare yourself!
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+GitLab CI, Ansible, Docker, Terraform, and a cloud account. Capstone-style CI/CD + security pipeline over the microservices app.
+
+### Skills, Tech Stack & Concepts
+
+A full **CI/CD + security pipeline** with **GitLab CI**: source and infra in version control, pipelines to create/update/delete staging and production infra (**Terraform**), CI to build/test/**scan** code, CD to deploy to both environments, and configuration management with **Ansible** — emphasising security and reliability at each stage.
+
+### Suggested implementation milestones
+
+1. Set up GitLab and runners (via Ansible) for the project.
+2. Build an infra pipeline to create/update/delete staging and prod (Terraform).
+3. Build a CI pipeline: build, test and security-scan the code.
+4. Build a CD pipeline deploying to staging then production.
+5. Add security/reliability gates and document the whole flow.
+
+### Independent test matrix
+
+- [ ] Infra changes flow through a reviewed pipeline.
+- [ ] CI builds, tests and scans on each change.
+- [ ] CD promotes through staging to production.
+- [ ] Secrets are managed by the CI, never committed.
+
+### Source and dependency caveats
+
+Provision cloud resources you can afford and destroy; keep all credentials in GitLab CI variables/secret stores. Note: this project's statement already has its own `### Prerequisites`; the list above is the editorial supplement.
+
+### Learning Resources
+
+- [GitLab CI/CD documentation](https://docs.gitlab.com/ee/ci/)
+- [Terraform documentation](https://developer.hashicorp.com/terraform/docs)
+- [Ansible documentation](https://docs.ansible.com/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

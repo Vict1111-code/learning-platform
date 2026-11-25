@@ -179,3 +179,43 @@ Files that must be inside your repository:
 
 > It's Forbidden to use external scripts!
 > Any use of external scripts or use of commands without understanding their jobs is considered cheating!
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The scripting pool / Linux CLI basics and VirtualBox. A hands-on Linux server administration project.
+
+### Skills, Tech Stack & Concepts
+
+**Linux server administration** on Ubuntu Server LTS: disk partitioning (swap, `/`, `/home`, `/backup`), static networking, **SSH hardening** (no root login, custom port 2222), host **firewall** (deny-by-default), `sudo` and user management (key-based auth), and installing common services — all documented and reproducible.
+
+### Suggested implementation milestones
+
+1. Install Ubuntu Server LTS in a 30 GB VM with the required partitions and hostname.
+2. Configure a static IP with working internet (no dynamic interfaces).
+3. Harden SSH (disable root login, port 2222) and configure a deny-by-default firewall.
+4. Create the required users with key-based auth and appropriate sudo.
+5. Install the requested services; keep backups of each config you change.
+
+### Independent test matrix
+
+- [ ] Partitions, hostname and static IP match the spec.
+- [ ] Root SSH login is disabled and SSH listens on 2222.
+- [ ] Only justified ports are open.
+- [ ] Users exist with the correct auth and sudo; configs are backed up.
+
+### Source and dependency caveats
+
+The statement deliberately exposes sample passwords/keys for learning — never reuse them, and keep this to a disposable lab VM.
+
+### Learning Resources
+
+- [Ubuntu Server documentation](https://ubuntu.com/server/docs)
+- [OpenSSH server (man page)](https://man.openbsd.org/sshd_config)
+- [UFW — Ubuntu firewall guide](https://help.ubuntu.com/community/UFW)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

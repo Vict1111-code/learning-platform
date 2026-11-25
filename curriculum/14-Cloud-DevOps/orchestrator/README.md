@@ -169,3 +169,43 @@ recommend you to learn and practice more about Kubernetes and even get a
 certification for Kubernetes.
 
 [https://kubernetes.io/training/](https://kubernetes.io/training/)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+[`play-with-containers`](../play-with-containers/README.md) (the container images) and Kubernetes basics. Uses **K3s** on **Vagrant** VMs.
+
+### Skills, Tech Stack & Concepts
+
+Deploying the microservices stack on **Kubernetes (K3s)**: core objects (Pods, Deployments, Services, Ingress), an API-gateway ingress, config/secrets, and declarative **manifests as IaC**. Introduces cluster architecture and CI/CD thinking.
+
+### Suggested implementation milestones
+
+1. Create two K3s VMs with Vagrant (control plane + agent).
+2. Write Deployments and Services for each component.
+3. Expose the gateway via Ingress.
+4. Manage configuration and secrets as Kubernetes objects.
+5. Verify the app in-cluster and document the manifests.
+
+### Independent test matrix
+
+- [ ] A K3s cluster comes up reproducibly via Vagrant.
+- [ ] All components run as Deployments with Services.
+- [ ] The gateway is reachable through Ingress.
+- [ ] Secrets are Kubernetes Secrets, not committed files.
+
+### Source and dependency caveats
+
+K3s/Kubernetes API versions matter; pin them. The provided Dockerfiles/solution are starting points — justify any changes.
+
+### Learning Resources
+
+- [Kubernetes documentation](https://kubernetes.io/docs/home/)
+- [K3s documentation](https://docs.k3s.io/)
+- [Kubernetes Ingress concepts](https://kubernetes.io/docs/concepts/services-networking/ingress/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

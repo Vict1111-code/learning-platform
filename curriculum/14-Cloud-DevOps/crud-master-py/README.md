@@ -314,3 +314,43 @@ be able to explain and justify your decision during the audit.
 > As a best practice it is strongly advised to add `venv/` to your
 > `.gitignore` in order not to upload useless files into your git repository
 > (they will be auto-generated during the build process).
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+Python 3, REST fundamentals, SQL basics, and VirtualBox + Vagrant. The Python edition of [`crud-master`](../crud-master/README.md); its solution is the base for the container/orchestration projects.
+
+### Skills, Tech Stack & Concepts
+
+The same three-VM microservices design in **Python**: an API gateway, an `inventory` CRUD service (**Flask + SQLAlchemy** over PostgreSQL) and a `billing` service driven purely by **RabbitMQ** messages. Covers REST, ORM, message queues and Vagrant provisioning.
+
+### Suggested implementation milestones
+
+1. Provision the three VMs with Vagrant.
+2. Build the Inventory CRUD API (Flask + SQLAlchemy + PostgreSQL).
+3. Build the Billing service consuming RabbitMQ (no direct DB).
+4. Build the API gateway routing HTTP to inventory and queue to billing.
+5. Test endpoints and write the README.
+
+### Independent test matrix
+
+- [ ] All three VMs start with `vagrant up`.
+- [ ] Inventory CRUD routes match the spec.
+- [ ] Billing consumes from RabbitMQ only.
+- [ ] No credentials committed; `.env` excluded.
+
+### Source and dependency caveats
+
+Pin Python/Flask/SQLAlchemy versions. The billing service has no database by design — don't add one.
+
+### Learning Resources
+
+- [Flask documentation](https://flask.palletsprojects.com/)
+- [SQLAlchemy documentation](https://docs.sqlalchemy.org/)
+- [RabbitMQ tutorials](https://www.rabbitmq.com/tutorials)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

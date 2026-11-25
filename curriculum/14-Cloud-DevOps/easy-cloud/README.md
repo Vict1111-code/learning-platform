@@ -82,3 +82,43 @@ Upon completing this project, you should submit the following:
 - Your documentation in the `README.md` file.
 - Configuration files for your Infrastructure as Code (IaC), containerization, and orchestration tools.
 - Your cost estimation file.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+Docker, Terraform, and cloud fundamentals. A managed-services take on the cloud deployment, lighter than [`cloud-kube`](../cloud-kube/README.md).
+
+### Skills, Tech Stack & Concepts
+
+Deploying containerised microservices using **managed cloud services** (managed web/container services) to cut operational overhead: Terraform IaC, monitoring/logging, auto-scaling, and security/networking — plus a role-play defending the design.
+
+### Suggested implementation milestones
+
+1. Design a scalable environment around managed services.
+2. Provision it with Terraform.
+3. Deploy the containers via the managed web/container service.
+4. Add monitoring, logging, auto-scaling and security.
+5. Document the rationale and tear down.
+
+### Independent test matrix
+
+- [ ] Managed services are used to reduce ops overhead.
+- [ ] Infra is Terraform-defined and reproducible.
+- [ ] Monitoring/logging/auto-scaling/security are present.
+- [ ] Resources destroyed after use.
+
+### Source and dependency caveats
+
+Watch cost; prefer free tiers and destroy resources. Keep credentials out of the repo.
+
+### Learning Resources
+
+- [Terraform documentation](https://developer.hashicorp.com/terraform/docs)
+- [AWS App Runner / managed container services](https://docs.aws.amazon.com/apprunner/)
+- [Twelve-Factor App](https://12factor.net/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

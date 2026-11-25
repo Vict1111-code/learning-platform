@@ -1811,7 +1811,8 @@
     "main.tf": "45f3691d28268471ab8a7509fc29ff869060d4e0",
     "modules/aws_slack_bot/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
     "modules/aws_slack_bot/bot/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/road-to-ccp",
@@ -1819,7 +1820,8 @@
    "role": "track-project",
    "files": {
     "README.md": "657f5bcaf2e5100bbb1e0eb2dee4c0dde72571b4"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/devops/technical-file",
@@ -1827,7 +1829,8 @@
    "role": "track-project",
    "files": {
     "README.md": "3f5c7162afeae67cd9dae97d6cfac8fae92f2ebc"
-   }
+   },
+   "guide": true
   },
   {
    "official_path": "subjects/AI.GO/star-forge",

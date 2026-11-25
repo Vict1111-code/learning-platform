@@ -213,3 +213,43 @@ Upon completing this project, you should submit the following:
 - Source code for the microservices and any scripts used for deployment.
 - Configuration files for your Infrastructure as Code (IaC), containerization,
   and orchestration tools.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The full microservices line (crud-master, play-with-containers, orchestrator), plus AWS and Terraform basics. Related to [`cloud-kube`](../cloud-kube/README.md) and [`easy-cloud`](../easy-cloud/README.md).
+
+### Skills, Tech Stack & Concepts
+
+Designing and deploying the microservices app on **AWS**: **Terraform** IaC (VPC, EC2, networking, storage), container orchestration (ECS/EKS), load balancing, **monitoring/logging** (CloudWatch, Prometheus, Grafana, ELK), auto-scaling, managed auth (Cognito), and cost management on the free tier.
+
+### Suggested implementation milestones
+
+1. Design the architecture (scalability, availability, security, cost, simplicity) with diagrams.
+2. Provision the VPC, compute, networking and storage with Terraform.
+3. Containerise and deploy the services behind a load balancer.
+4. Add monitoring, logging and auto-scaling; restrict private resources to the VPC.
+5. Document decisions and tear everything down to avoid charges.
+
+### Independent test matrix
+
+- [ ] Infrastructure is defined in Terraform and reproducible.
+- [ ] Databases/private resources are reachable only within the VPC.
+- [ ] Monitoring, logging and auto-scaling are in place.
+- [ ] Resources are destroyed after use; costs tracked.
+
+### Source and dependency caveats
+
+Cloud spend is the learner's responsibility — set billing alerts, prefer free tier, and `terraform destroy` when done. Never commit AWS keys; use profiles/roles.
+
+### Learning Resources
+
+- [AWS documentation](https://docs.aws.amazon.com/)
+- [Terraform AWS provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

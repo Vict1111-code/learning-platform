@@ -248,7 +248,7 @@
    "local_path": "curriculum/14-Cloud-DevOps/cloud-kube",
    "kind": "cloud-devops project",
    "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "5f4c01491c8ae787d01d2a759282437a84b9c6ba",
     "audit/README.md": "406ab56012e46dfa2db8f83ceff84b866b9ef88d",
@@ -260,7 +260,7 @@
    "local_path": "curriculum/14-Cloud-DevOps/cloud-press",
    "kind": "cloud-devops project",
    "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "05d1e27cea96fb0f912c73e6f599d8a9844fadd7",
     "audit/README.md": "55f331e858fc45c72dc6a338a1b064e5a0b13168",
@@ -272,7 +272,7 @@
    "local_path": "curriculum/14-Cloud-DevOps/easy-cloud",
    "kind": "cloud-devops project",
    "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "d658bc79ad0290c3e7ac99989b1b52e7c3dcf33a",
     "audit/README.md": "ebeb38c3cb4292797c01322e8ffddec9fe2d1d43",
@@ -284,7 +284,7 @@
    "local_path": "curriculum/14-Cloud-DevOps/crud-master-py",
    "kind": "cloud-devops project",
    "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "5bed9a8316af36e3aa07c2be667ed8d69050a42d",
     "audit/README.md": "1497f269e4f2425acaa75067d85ae2e51dd2ecbc",
@@ -296,7 +296,7 @@
    "local_path": "curriculum/14-Cloud-DevOps/road-to-dofd",
    "kind": "cloud-devops project",
    "navigation": "curriculum/14-Cloud-DevOps/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "bc10b646ca475546a30a49e4d6aaaa8b8fbd481e",
     "audit/README.md": "4227881436aff2eef77a87a569a7f152fd3246f7"

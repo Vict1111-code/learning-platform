@@ -227,3 +227,43 @@ user:~/deep-in-net$
 > In the audit you must answer a group of questions, and recreate a network in the `cisco packet tracer`, be prepared.
 > You must also explain any calculations that you have made without the use of tools!
 > If you fail to do any of this, then your project will be considered a failed project! so take your time to learn and practice.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+Basic IP addressing and a willingness to subnet by hand. Uses **Cisco Packet Tracer**.
+
+### Skills, Tech Stack & Concepts
+
+**Networking fundamentals** in Cisco Packet Tracer across 8 exercises: cabling (straight-through vs crossover), hubs vs switches vs routers and their **OSI layers**, core services (DHCP, DNS records, HTTP/HTTPS, FTP), TCP vs UDP and ports, subnetting and routing tables, and Linux networking commands — building toward multi-subnet routed topologies.
+
+### Suggested implementation milestones
+
+1. Install Packet Tracer and build the Ex.1 point-to-point PCs.
+2. Contrast hub vs switch (Ex.2); add servers with DHCP/DNS/HTTPS/FTP (Ex.3).
+3. Introduce routers and default gateways (Ex.4).
+4. Build multi-subnet routed networks (Ex.5–8), subnetting by hand.
+5. Save each as a `.pkt` and document addresses, subnets and OSI layers.
+
+### Independent test matrix
+
+- [ ] All eight topologies connect as specified and are saved as `.pkt`.
+- [ ] DHCP assigns addresses; DNS records and HTTPS redirect work in Ex.3.
+- [ ] Subnet calculations are shown without calculator tools.
+- [ ] The README explains devices, OSI layers and protocols.
+
+### Source and dependency caveats
+
+The audit requires re-creating a topology and explaining subnet maths by hand — practise without IP calculators.
+
+### Learning Resources
+
+- [OSI model — Wikipedia](https://en.wikipedia.org/wiki/OSI_model)
+- [Cisco Packet Tracer (Networking Academy)](https://www.netacad.com/courses/packet-tracer)
+- [Subnetting — Wikipedia](https://en.wikipedia.org/wiki/Subnetwork)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

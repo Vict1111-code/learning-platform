@@ -82,3 +82,43 @@ Your CloudPress project will be evaluated based on:
 ### Conclusion
 
 Completing CloudPress will equip you with valuable experience in deploying web applications on a public cloud. Emphasizing infrastructure as code practices and configuration management, you'll have a functional WordPress website hosted on AWS, preparing you for similar real-world tasks in your career.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+AWS basics, Terraform, Ansible, and web-server/database fundamentals.
+
+### Skills, Tech Stack & Concepts
+
+Deploying a production-style **WordPress + MariaDB + Nginx** stack on **AWS**: **Terraform** for infrastructure (EC2, security groups, storage, networking) and **Ansible** for configuration (Linux, Nginx, PHP, MariaDB, WordPress), with security hardening and optimisation.
+
+### Suggested implementation milestones
+
+1. Provision EC2, security groups, storage and networking with Terraform.
+2. Write Ansible playbooks to install/configure Nginx, PHP, MariaDB and WordPress.
+3. Secure SSH and the instance; apply web/database hardening.
+4. Verify the production-ready site and document it.
+5. Terminate all services when finished.
+
+### Independent test matrix
+
+- [ ] Terraform provisions the AWS infrastructure.
+- [ ] Ansible configures the full LEMP + WordPress stack.
+- [ ] Security and optimisation steps are applied and documented.
+- [ ] Services are terminated after use to avoid bills.
+
+### Source and dependency caveats
+
+Stay on the free tier where possible and tear down. Keep AWS keys and DB passwords out of the repo (use Ansible Vault / env).
+
+### Learning Resources
+
+- [Terraform AWS provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
+- [Ansible documentation](https://docs.ansible.com/)
+- [WordPress on Nginx (official docs)](https://wordpress.org/documentation/article/nginx/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
