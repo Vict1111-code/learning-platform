@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "curriculum" / "00-Piscines"
-TRACKS = ("go", "js", "rust", "ai", "flutter", "blockchain", "ui", "ux", "java", "devops", "ai-go")
+TRACKS = ("go", "js", "rust", "ai", "flutter", "blockchain", "ui", "ux", "java", "devops", "ai-go", "legacy-beginner")
 LINK = re.compile(r"\]\((\.\.?/[^)#?]+)(?:#[^)]*)?\)")
 EXERCISE = re.compile(r"^\d+\. \[`([^`]+)`\]\((\./[^)]+/README\.md)\)", re.M)
 

@@ -12,3 +12,14 @@ These are four separately named first-party 01edu public-source versions **not c
 **Preservation:** See [SOURCE-MANIFEST.json](./SOURCE-MANIFEST.json) for upstream README and fixture SHA hashes; source-prefix and fixture byte integrity are CI checked. Related text does not prove identical assessed behavior or Galaxy placement.
 
 **Working protocol:** Choose one authentic version when studying an exercise. Test against *that* version's published fixtures and requirements. Do not blend different versions or double-count them as mandatory projects. The source lacks public audit directories for these four alternate roots.
+
+## Further official `-dom` versions (source only, added 2026-11-25)
+
+Exact official files with no editorial guide; the required exercise remains the Quest 06 version.
+
+| Variant | Required Quest 06 exercise |
+|---|---|
+| [`harder-bigger-bolder-stronger-dom`](./harder-bigger-bolder-stronger-dom/README.md) | [`harder-bigger-bolder-stronger`](../quest-06-browser-dom-and-interaction/harder-bigger-bolder-stronger/README.md) |
+| [`keycodes-symphony-dom`](./keycodes-symphony-dom/README.md) | [`keycodes-symphony`](../quest-06-browser-dom-and-interaction/keycodes-symphony/README.md) |
+| [`mouse-trap-dom`](./mouse-trap-dom/README.md) | [`mouse-trap`](../quest-06-browser-dom-and-interaction/mouse-trap/README.md) |
+| [`pick-and-click-dom`](./pick-and-click-dom/README.md) | [`pick-and-click`](../quest-06-browser-dom-and-interaction/pick-and-click/README.md) |

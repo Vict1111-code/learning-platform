@@ -148,6 +148,16 @@ Quest order is editorial (narrative and dependency cues such as "keep your files
 
 **Still unplaced (needs a decision):** the legacy beginner web/JS family — video DOM lessons (`skeleton`, `select-and-style`, `the-calling`, `class-that`, …, plus `-dom` versions), story JS lessons (`hello-there`, `a-new-purpose`, 🌟 exercises, …) and their raids `carbon-copy`, `ephemeris`, `free-project`; 12 Node.js `.mjs` JS subjects; `git`; shell `explain`, `teacher`, `cl`.
 
+### JS Quest 09 (Node.js) and Legacy Beginner Piscine (2026-11-25)
+
+User decision: a separate Legacy Beginner Piscine, and a Node.js quest in the JS Piscine. Recorded in [`RECOVERED-JS-NODE-AND-LEGACY-2026-11-25.json`](./RECOVERED-JS-NODE-AND-LEGACY-2026-11-25.json); checked by `scripts/validate_new_piscines.py`.
+
+- **`piscine-js/quest-09-nodejs-scripts-files-and-http/`** — 12 official `.mjs` subjects in story order: `verydisco`, `verydisco-forever`, `verydisco-reverso`, `tell-me-how-many` (with original `resources/guests.zip`), `tell-me-who`, `tell-me-vip`, `tell-it-cypher`, `personal-shopper`, `happiness-manager`, `friend-support`, `uninvited`, `gatecrashers`. Each has an editorial guide in the JS Piscine format, so the JS Piscine stays fully enriched (115 exercises).
+- **`piscine-js/source-variants/`** — four more official `-dom` versions, source only: `harder-bigger-bolder-stronger-dom`, `keycodes-symphony-dom`, `mouse-trap-dom`, `pick-and-click-dom`.
+- **`piscine-legacy-beginner/`** — 9 editorial quests, 98 exercises (getting started, values, objects/arrays, strings, conditions, functions, loops, classes/async, web pages/DOM); raids `carbon-copy`, `ephemeris`, `free-project`; no checkpoints upstream; differing `skeleton-dom`, `select-and-style-dom`, `bring-it-to-life-dom` kept as source variants; identical `class-that-dom`, `nesting-organs-dom`, `the-calling-dom` recorded as aliases. Per-exercise guides not written yet.
+- **Out of scope (13):** placeholder stubs `cloning-vs-copying`, `firebase-demo`, `frozen-more-about-mutability`, `functions`, `if-methods`, `nested-loops`, `nested-loops-2`, `nested-loops-3`, `recursion`, `repeated`, `unavailable`, `your-own`, and programme overview `sys`.
+- **Held for decision (4):** `cl`, `explain`, `teacher` (shell story continuing Go Quest 01) and `git` (Git Ready project).
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.
