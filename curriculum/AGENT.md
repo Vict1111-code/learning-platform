@@ -875,3 +875,12 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - PRs #11 and #12 merged on user instruction (master `509e472`).
 - Branch `chore/refresh-official-inventory`: re-ran `inventory_official_catalog.py`; 1,211 present-exact + 9 present-adapted = 1,220 of 1,233, 0 name collisions, 13 absent (out-of-scope stubs). Fixed non-ASCII path skipping (`git ls-tree -z`), which had wrongly listed `subjects/何` as absent.
 - Next: Milestone 5 validation (external links, referenced assets, audit completeness), then guides for recovered track projects.
+
+### 2026-11-25 — Milestone 5: official file completeness
+- Branch `feat/official-file-completeness`, stacked on PR #13 (inventory re-run).
+- File-level check of all 1,968 pinned official files. Recovered 53 files byte-for-byte: new Cybersecurity project `image-inspector` (was a false content match with `inspector-image` via one shared image), JS source variants `pimp-my-style-dom` and `where-do-we-go-dom`, `nlp-scraper` CSVs, `chess`/`kaquiz`/`stock-market` starter files (incl. 40.7 MB `sample-stocks.zip`), `web-hack` DVWA archive, `code-keeper.png`; official `movies.json` replaces the Flutter demo fixture (notice and ASSET-PROVENANCE updated).
+- `samecase` (official README misspelled `REDME.md`, never detected before) added to the Go exam bank (185).
+- New CI gate `scripts/validate_official_files.py` with committed `OFFICIAL-FILE-MANIFEST-cf255dd8.json` and `OFFICIAL-FILE-EXCEPTIONS.json`: 1,214 READMEs + 723 files verified, 31 recorded exceptions (13 out-of-scope roots + 1 image, 6 adapted READMEs, 2 malware ZIPs never stored, 3 Branch-AI data files, 6 upstream tooling files), 0 errors.
+- Inventory rule: a shared image no longer counts as a content match. Re-run: 1,214 exact, 6 adapted, 13 absent.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
+- Next (Milestone 5 cont.): repo-wide relative-link and image-reference check for all track folders; external link check with a recorded report.

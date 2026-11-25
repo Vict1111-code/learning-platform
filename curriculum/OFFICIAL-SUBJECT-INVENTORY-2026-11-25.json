@@ -9,9 +9,9 @@
  },
  "local": {
   "repo": "Vict1111-code/learning-platform",
-  "commit": "509e472d71af71a97d8ac7642dcf7214e819083c"
+  "commit": "8b5512a4018a5effdf5a2ce03269ec13d5de106a"
  },
- "method": "Content-based inventory of pinned official 01-edu/public subjects vs curriculum/.\n\nUnlike the 2026-11-06 name diff (801 top-level directory names only), this\ninventory enumerates every official subject root (any directory under\nsubjects/ holding a README.md outside audit/, including nested roots such as\njava/piscine/<x> or devops/<x>) and matches each one by CONTENT:\n\n  present-exact    official README bytes are a byte prefix of a local README\n                   (the repo's \"original prefix + editorial guide\" convention)\n  present-adapted  whitespace-normalised official README text is contained in a\n                   local README, or another original file of the root (audit,\n                   runner, asset) has an identical Git blob in curriculum/\n  name-collision   a local directory has the same slug but no original content\n                   matches; treat as a DIFFERENT subject until reviewed\n  absent           no name and no content match anywhere in curriculum/\n\nAbsent and name-collision roots get a `candidate_group` (heuristic: parent\nfolder, official js/dom/sh test membership, code-fence language, audit/\npresence). These are review queues, NOT certified Galaxy omissions.",
+ "method": "Content-based inventory of pinned official 01-edu/public subjects vs curriculum/.\n\nUnlike the 2026-11-06 name diff (801 top-level directory names only), this\ninventory enumerates every official subject root (any directory under\nsubjects/ holding a README.md outside audit/, including nested roots such as\njava/piscine/<x> or devops/<x>) and matches each one by CONTENT:\n\n  present-exact    official README bytes are a byte prefix of a local README\n                   (the repo's \"original prefix + editorial guide\" convention)\n  present-adapted  whitespace-normalised official README text is contained in a\n                   local README, or another original non-image file of the root\n                   (audit, runner, asset) has an identical Git blob in curriculum/\n  name-collision   a local directory has the same slug but no original content\n                   matches; treat as a DIFFERENT subject until reviewed\n  absent           no name and no content match anywhere in curriculum/\n\nAbsent and name-collision roots get a `candidate_group` (heuristic: parent\nfolder, official js/dom/sh test membership, code-fence language, audit/\npresence). These are review queues, NOT certified Galaxy omissions.",
  "counts": {
   "official_subject_roots": 1233,
   "container_dirs_without_readme": [
@@ -26,8 +26,8 @@
    "user-experience"
   ],
   "by_status": {
-   "present-exact": 1211,
-   "present-adapted": 9,
+   "present-exact": 1214,
+   "present-adapted": 6,
    "absent": 13
   },
   "review_queue_by_candidate_group": {
@@ -400,10 +400,7 @@
    "readme_blob": "7eb4f3b9add51cf84390492ed253dbedec82868d",
    "status": "present-adapted",
    "local_paths": [
-    "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week01/raid01/images",
     "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/backtesting-sp500/audit",
-    "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/backtesting-sp500/images",
-    "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/backtesting-sp500/results/plots",
     "curriculum/09-Artificial-Intelligence/backtesting-on-the-sp500/data"
    ]
   },
@@ -2295,9 +2292,9 @@
   {
    "official_path": "subjects/cybersecurity/image-inspector",
    "readme_blob": "7a6a2d9368c3ba299c9e842c809ccf431137ce4a",
-   "status": "present-adapted",
+   "status": "present-exact",
    "local_paths": [
-    "curriculum/12-Cybersecurity/inspector-image"
+    "curriculum/12-Cybersecurity/image-inspector"
    ]
   },
   {
@@ -7530,9 +7527,9 @@
   {
    "official_path": "subjects/pimp-my-style-dom",
    "readme_blob": "d29a2e071cd684d05f80d105436fc50701af936a",
-   "status": "present-adapted",
+   "status": "present-exact",
    "local_paths": [
-    "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/pimp-my-style"
+    "curriculum/00-Piscines/piscine-js/source-variants/pimp-my-style-dom"
    ]
   },
   {
@@ -9818,10 +9815,9 @@
   {
    "official_path": "subjects/where-do-we-go-dom",
    "readme_blob": "63d0660d1a9bd5d24d87ca34bf6555ad52e810b7",
-   "status": "present-adapted",
+   "status": "present-exact",
    "local_paths": [
-    "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/where-do-we-go",
-    "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/where-do-we-go/where-do-we-go_images"
+    "curriculum/00-Piscines/piscine-js/source-variants/where-do-we-go-dom"
    ]
   },
   {

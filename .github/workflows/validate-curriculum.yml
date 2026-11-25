@@ -167,6 +167,9 @@ jobs:
       - name: Verify Java, DevOps and AI.GO Piscines and Java projects against official blobs
         run: python3 scripts/validate_new_piscines.py
 
+      - name: Validate official file completeness (all 1,968 pinned official files)
+        run: python3 scripts/validate_official_files.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail

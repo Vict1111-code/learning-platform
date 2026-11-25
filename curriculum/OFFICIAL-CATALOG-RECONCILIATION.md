@@ -182,6 +182,25 @@ The 13 absent roots are the recorded out-of-scope stubs and overview pages (`clo
 
 Script fix in this run: `git ls-tree` C-quotes non-ASCII paths, so `subjects/何` (present in Legacy Beginner Quest 05) was silently skipped and reported absent. The script now reads `ls-tree -z` output.
 
+### Official file completeness — every pinned file accounted for (2026-11-25)
+
+The inventory compares subject READMEs only. A file-level check of every present subject found **31 official files with no identical copy** in the repository, plus one exercise that no tool had seen, because its README is misspelled upstream (`samecase/REDME.md`).
+
+| Finding | Files | Action |
+| --- | ---: | --- |
+| Missing starter assets / data | 21 | Recovered byte-for-byte: `nlp-scraper` BBC CSVs; `chess` server (`Dockerfile`, `go.mod`, `go.sum`, `main.go`); `kaquiz/swagger.yml`; `stock-market` mock data server (9 files, incl. 40.7 MB `sample-stocks.zip`); `web-hack/resources/webhack.zip` (DVWA, GPL, deliberately vulnerable app); `code-keeper.png` |
+| `cybersecurity/image-inspector` wrongly counted present | 7 | A **different, newer** project than local `inspector-image`; it shared only one sample image. Recovered as `12-Cybersecurity/image-inspector` (README, audit, 5 images). The inventory no longer treats a shared image as a content match |
+| `-dom` variants with local files from the non-DOM version | 2 roots | `pimp-my-style-dom`, `where-do-we-go-dom` added to `piscine-js/source-variants/` |
+| Demo fixture standing in for an official file | 1 | Official `movies.json` (16 records) replaces the four-record synthetic fixture in Flutter `movie-list` |
+| AI data from `01-edu/Branch-AI` | 3 | Kept: a different official source, pinned in `09-Artificial-Intelligence/SOURCE-MANIFEST.json`; recorded as alternate-source exceptions |
+| Live malware samples | 2 | `defuse` and `mal-track` Fynloski ZIPs: never stored; recorded exclusions |
+| `samecase` (misspelled `REDME.md`) | 1 | Go program exercise absent from all quests: added to the Go exam bank (now 185), stored as `README.md` with identical bytes |
+| Upstream tooling outside any subject | 6 | Prettier guide + images, `Dockerfile`, `package.json`: recorded as infrastructure, not curriculum |
+
+New gate `scripts/validate_official_files.py` (in CI, offline) reads the committed [`OFFICIAL-FILE-MANIFEST-cf255dd8.json`](./OFFICIAL-FILE-MANIFEST-cf255dd8.json) (all 1,968 blobs under `subjects/`: path → SHA, size) and [`OFFICIAL-FILE-EXCEPTIONS.json`](./OFFICIAL-FILE-EXCEPTIONS.json). Result: **1,214 READMEs and 723 other files verified, 31 recorded exceptions, 0 errors** (1,214 + 723 + 31 = 1,968). Any new gap fails CI.
+
+Inventory after this batch: **1,214 present-exact, 6 present-adapted, 13 absent** (out of scope).
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.

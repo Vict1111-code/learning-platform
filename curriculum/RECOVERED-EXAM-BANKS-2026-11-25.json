@@ -937,7 +937,10 @@
     }
    },
    "samecase": {
-    "README.md": "49408993b36e74c35737854eb9f9f9b4188884a5"
+    "official_path": "subjects/samecase",
+    "files": {
+     "README.md": "49408993b36e74c35737854eb9f9f9b4188884a5"
+    }
    },
    "sametree": {
     "official_path": "subjects/sametree",
