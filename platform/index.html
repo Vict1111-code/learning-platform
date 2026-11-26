@@ -66,6 +66,32 @@
   .stat b { font-family: var(--font-display); font-size: 1.05rem; display: block; font-variant-numeric: tabular-nums; }
   .stat span { color: var(--muted); font-size: 0.7rem; }
   .src { color: var(--muted); font-size: 0.74rem; line-height: 1.45; border-top: 1px solid var(--line); padding-top: 0.7rem; }
+
+  .tabs { display: flex; gap: 0.3rem; }
+  .tab {
+    flex: 1; background: transparent; border: 1px solid var(--line); color: var(--muted);
+    font: inherit; font-size: 0.78rem; padding: 0.35rem 0.4rem; border-radius: 7px; cursor: pointer;
+  }
+  .tab.on { color: var(--accent); border-color: var(--accent-dim); background: #10251c; }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ol.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; counter-reset: s; }
+  ol.path li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.5rem; align-items: baseline; }
+  ol.path .sn {
+    font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
+    font-variant-numeric: tabular-nums; text-align: right;
+  }
+  ol.path button {
+    text-align: left; background: transparent; border: 0; color: var(--ink); font: inherit;
+    font-size: 0.82rem; padding: 0.1rem 0; cursor: pointer; border-radius: 4px;
+  }
+  ol.path button:hover, ol.path button:focus-visible { color: var(--accent); outline: none; }
+  ol.path .opt { color: var(--muted); font-size: 0.7rem; font-family: var(--font-mono); }
+  ol.path li.unmapped button { color: var(--warn); cursor: default; }
+  .spec { margin-top: 0.8rem; border-top: 1px solid var(--line); padding-top: 0.7rem; }
+  .spec h3 { font-family: var(--font-display); font-size: 0.86rem; margin: 0 0 0.35rem; }
+  .spec p { color: var(--muted); font-size: 0.78rem; line-height: 1.5; margin: 0 0 0.4rem; }
+  .spec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; font-size: 0.8rem; }
+  .spec .nopis { color: var(--warn); font-size: 0.7rem; font-family: var(--font-mono); }
 </style>
 
 <div class="shell">
@@ -75,6 +101,11 @@
     <div class="canvaswrap"><svg class="galaxy" id="g" viewBox="0 0 400 400" role="img" aria-label="Radial map of the curriculum: inner branches around three core Piscines, with outer specialisation branches."></svg></div>
   </main>
   <aside class="rail" id="rail">
+    <div class="tabs" role="tablist">
+      <button id="tabInfo" class="tab on" role="tab" aria-selected="true">Details</button>
+      <button id="tabPath" class="tab" role="tab" aria-selected="false">Recommended path</button>
+    </div>
+    <div id="pathPanel" hidden></div>
     <h2 id="rtitle">Select a node</h2>
     <p class="hint" id="rhint">The inner ring holds the three core Piscines and the tracks that follow them. The outer arcs are the specialisations. Node names come from the Galaxy image; the counts and file paths come from the repository.</p>
     <div class="stats" id="stats"></div>
@@ -130,7 +161,7 @@ function draw(d) {
     b.nodes.forEach((nd, i) => {
       const a = n === 1 ? mid : s0 + (sp * i) / (n - 1);
       const [x, y] = pos(a, b.r);
-      const grp = el('g', { class: 'node', tabindex: 0, role: 'button' });
+      const grp = el('g', { class: 'node', tabindex: 0, role: 'button', 'data-branch': b.id });
       grp.appendChild(el('circle', { cx: x, cy: y, r: 2.6, fill: 'var(--muted)' }));
       const flip = Math.cos((a * Math.PI) / 180) < 0;
       const tx = x + (flip ? -5 : 5);
@@ -146,7 +177,7 @@ function draw(d) {
 
   d.piscines.forEach(p => {
     const [x, y] = pos(p.angle, p.radius);
-    const g = el('g', { class: 'node pis', tabindex: 0, role: 'button' });
+    const g = el('g', { class: 'node pis', tabindex: 0, role: 'button', 'data-pis': p.piscine });
     g.appendChild(el('circle', { cx: x, cy: y, r: 3.4 }));
     const t = el('text', { x: x, y: y - 5.4, 'text-anchor': 'middle' });
     t.textContent = p.label;
@@ -159,10 +190,57 @@ function draw(d) {
   RAIL.s.innerHTML = stat(c.piscines, 'Piscines') + stat(c.piscine_exercises, 'exercises')
     + stat(c.tracks, 'tracks') + stat(c.track_projects, 'projects');
   RAIL.src.textContent = d.source_note.what_it_does_not_establish;
+  renderPath(d);
   window.__d = d;
 }
 
 const stat = (v, k) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`;
+
+// --- Recommended path panel -------------------------------------------------
+const TABS = { info: document.getElementById('tabInfo'), path: document.getElementById('tabPath') };
+const PANEL = document.getElementById('pathPanel');
+const INFO = [document.getElementById('rtitle'), document.getElementById('rhint'),
+              document.getElementById('stats'), document.getElementById('src')];
+
+function showTab(which) {
+  const p = which === 'path';
+  PANEL.hidden = !p;
+  INFO.forEach(n => { n.hidden = p; });
+  TABS.path.classList.toggle('on', p); TABS.info.classList.toggle('on', !p);
+  TABS.path.setAttribute('aria-selected', String(p));
+  TABS.info.setAttribute('aria-selected', String(!p));
+}
+TABS.info.addEventListener('click', () => showTab('info'));
+TABS.path.addEventListener('click', () => showTab('path'));
+
+function renderPath(d) {
+  const lp = d.path;
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const steps = lp.core_sequence.map(s => {
+    const opt = s.optional ? `<span class="opt">optional</span>` : '';
+    if (s.kind === 'unmapped') {
+      return `<li class="unmapped"><span class="sn">${s.step}</span><span>`
+        + `<button type="button" disabled>${esc(s.label)}</button> <span class="opt">not in this repo</span></span></li>`;
+    }
+    return `<li><span class="sn">${s.step}</span><span>`
+      + `<button type="button" data-goto="${esc(s.id)}">${esc(s.label)}</button> ${opt}</span></li>`;
+  }).join('');
+  const spec = lp.specialisation_stage.specialisations.map(s =>
+    `<li>${esc(s.label)}${s.piscine ? '' : ' <span class="nopis">no Piscine</span>'}</li>`).join('');
+  PANEL.innerHTML = `<ol class="path">${steps}</ol>`
+    + `<div class="spec"><h3>Then any specialisation</h3>`
+    + `<p>${esc(lp.specialisation_stage.rule)}</p><ul>${spec}</ul></div>`
+    + `<div class="src" style="margin-top:0.8rem">${esc(lp.source.what_it_does_not_establish)}</div>`;
+  PANEL.querySelectorAll('button[data-goto]').forEach(b =>
+    b.addEventListener('click', () => gotoStep(d, b.dataset.goto)));
+}
+
+function gotoStep(d, id) {
+  const br = d.branches.find(b => b.track === id);
+  if (br) { const g = document.querySelector(`[data-branch="${br.id}"]`); if (g) { g.dispatchEvent(new Event('click')); showTab('info'); return; } }
+  const pn = d.piscines.find(p => p.piscine === id);
+  if (pn) { const g = document.querySelector(`[data-pis="${pn.piscine}"]`); if (g) { g.dispatchEvent(new Event('click')); showTab('info'); } }
+}
 function clearSel() { document.querySelectorAll('.node.sel').forEach(n => n.classList.remove('sel')); }
 
 function select(branch, node, grp) {

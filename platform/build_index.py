@@ -20,6 +20,7 @@ CUR = ROOT / "curriculum"
 OUT = ROOT / "platform" / "data" / "curriculum-index.json"
 VIEW = ROOT / "platform" / "data" / "galaxy-view.json"
 TOPOLOGY = ROOT / "platform" / "data" / "galaxy-topology.json"
+LEARNING_PATH = ROOT / "platform" / "data" / "learning-path.json"
 GUIDE = re.compile(r"^#{2,3} Learning Resources", re.M)
 
 PISCINE_LABELS = {
@@ -142,6 +143,7 @@ def main() -> int:
                       for n in b["resolved_nodes"]],
         } for b in topo["branches"]],
         "piscines": topo["piscine_nodes"],
+        "path": json.loads(LEARNING_PATH.read_text(encoding="utf-8")),
         "counts": index["counts"],
         "piscine_meta": {p["slug"]: {"label": p["label"], "ex": p["exercise_count"],
                                      "quests": len(p["quests"]), "exams": p["exams"], "raids": p["raids"]}

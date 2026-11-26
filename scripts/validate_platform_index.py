@@ -17,6 +17,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 INDEX = ROOT / "platform" / "data" / "curriculum-index.json"
 VIEW = ROOT / "platform" / "data" / "galaxy-view.json"
+PATH_FILE = ROOT / "platform" / "data" / "learning-path.json"
 
 
 def main() -> int:
@@ -42,6 +43,39 @@ def main() -> int:
                 errors.append(f"galaxy node {b['id']}/{n['name']} resolves to no directory")
             elif not (ROOT / n["path"]).is_file():
                 errors.append(f"galaxy node {b['id']}/{n['name']} points at a missing file: {n['path']}")
+
+    # The recommended progression must keep pointing at real directories, and must not
+    # silently drop a track or Piscine as the curriculum grows.
+    if PATH_FILE.is_file():
+        lp = json.loads(PATH_FILE.read_text(encoding="utf-8"))
+        used_tracks, used_piscines = set(), set()
+        for s in lp["core_sequence"]:
+            if s["kind"] == "unmapped":
+                if s.get("path"):
+                    errors.append(f"learning path step {s['id']} is 'unmapped' but carries a path")
+                continue
+            if not s["path"] or not (ROOT / s["path"]).is_dir():
+                errors.append(f"learning path step {s['id']} points at a missing directory: {s['path']}")
+                continue
+            (used_tracks if s["kind"] == "track" else used_piscines).add(pathlib.Path(s["path"]).name)
+        for sp in lp["specialisation_stage"]["specialisations"]:
+            for key in ("piscine", "track"):
+                v = sp.get(key)
+                if v is None:
+                    continue
+                if not (ROOT / v).is_dir():
+                    errors.append(f"specialisation {sp['id']} {key} points at a missing directory: {v}")
+                else:
+                    (used_tracks if key == "track" else used_piscines).add(pathlib.Path(v).name)
+        all_tracks = {p.name for p in (ROOT / "curriculum").glob("[01]*-*")
+                      if p.is_dir() and p.name != "00-Piscines"}
+        all_pis = {p.name for p in (ROOT / "curriculum" / "00-Piscines").glob("piscine-*")}
+        for t in sorted(all_tracks - used_tracks):
+            errors.append(f"track {t} appears nowhere in the recommended learning path")
+        for p in sorted(all_pis - used_piscines):
+            errors.append(f"piscine {p} appears nowhere in the recommended learning path")
+    else:
+        errors.append("platform/data/learning-path.json is missing")
 
     if VIEW.is_file():
         view = json.loads(VIEW.read_text(encoding="utf-8"))

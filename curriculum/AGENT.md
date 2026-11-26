@@ -1002,3 +1002,14 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - **Galaxy placement is unchanged at `reconstructed`.** Drawing the map does not verify it: the image gives grouping and visual order, not node identifiers, unlock edges or conditions.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links; 55 checks.
 - Next platform modules (none started): dashboard/competency engine, AI tutor, coding workspace, assessment and peer audits, GitHub integration, knowledge library, portfolio generator, administration.
+
+### 2026-11-26 — Recommended learning progression recorded (owner-stated)
+- Owner stated the canonical order: AI.GO → Legacy Beginner (opt) → Piscine Go → Algorithm (opt) → Imperative → Inner Ring (opt) → **Graphics (opt)** → Piscine JS → Full-Stack → Piscine UX/UI (opt) → Full-Stack side branch (opt) → AdminSys (opt) → Piscine Rust → Architecture → Architecture outer branch (opt); then any specialisation Piscine followed by its track.
+- Encoded in `platform/data/learning-path.json` with provenance `repository-owner-statement`. The owner's own labels (`Most`, `Optional`) are stored verbatim; steps they left unlabelled are recorded as `owner_label: null` rather than given a guessed label.
+- **Verification: all 27 referenced paths resolve, and the progression covers every one of the 15 tracks and all 12 Piscines** — no track or Piscine is left out.
+- **One step has no home here: `Graphics`.** It is on the Galaxy image and in the owner's order, but there is no Graphics track in this repository (all 15 tracks are accounted for as 8 core-sequence + 7 specialisation). Recorded as `kind: "unmapped"` with `path: null` and surfaced as "not in this repo" in both the docs and the platform UI, rather than being guessed at or silently dropped. **Open question for the owner.**
+- Two specialisations have **no Piscine** in this repository (Video Games, Cybersecurity); their tracks are entered directly. Recorded.
+- `scripts/validate_platform_index.py` extended (negative-tested): every path in the progression must resolve, an `unmapped` step must not carry a path, and **no track or Piscine may be missing from the progression** — so the path cannot silently fall out of date as the curriculum grows.
+- Platform: the Galaxy page gained a **Recommended path** tab listing the ordered steps; clicking a step selects that branch or Piscine on the map. Script syntax-checked with `node --check`.
+- `curriculum/README.md` now carries the full progression, replacing the earlier three-pipeline summary.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
