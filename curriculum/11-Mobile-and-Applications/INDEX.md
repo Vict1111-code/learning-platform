@@ -1,5 +1,7 @@
 # Mobile & Applications
 
+> **Learning guides (2026-11-26):** every project now carries an editorial *Reconstruction learning guide* appended after its preserved original statement. Note the track is **mixed**: `twenty-forty-eight`, `sky-map`, `stock-market`, `secure-messenger`, `kaquiz` and `chess` are Flutter app builds (the last two fullstack), while `a-table`, `get-a-room`, `lets-do-some-sports` and `lets-fair-trade` are **UX/UI design-process** projects with no code to grade. Originals and audits are unchanged.
+
 | Map label | Folder | Has audit | Sub-projects | Notes |
 |---|---|---|---|---|
 | a-table | `a-table` | yes | - | Piscine UI/UX branch |

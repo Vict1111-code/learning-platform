@@ -111,3 +111,43 @@ Make sure:
 **Quote:**
 
 “Your mission in any presentation is to inform, educate, and inspire.” Robert Ballard.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+No coding — a **UX/UI design** project for desktop + mobile e-commerce (~4 weeks, teams up to 3). Prototyping tool and real second-hand shoppers to interview.
+
+### Skills, Tech Stack & Concepts
+
+**E-commerce UX plus data storytelling**: designing a second-hand clothing marketplace whose differentiator is surfacing *environmental impact* per item (age, origin, distance travelled, water use). You practise information architecture for product listings, trust/provenance display, and the full design process with mid-fi then hi-fi tested prototypes.
+
+### Suggested implementation milestones
+
+1. Research second-hand buyers and the impact data they trust.
+2. Define persona(s) and the problem statement; design the impact-data model to display.
+3. Build and test the mid-fidelity prototype with ≥5 people.
+4. Build the tested high-fidelity prototype with moodboard and style guide.
+5. Present to the 'client' and gather feedback forms.
+
+### Independent test matrix
+
+- [ ] Environmental impact per item is presented clearly and verifiably.
+- [ ] Both desktop and mobile layouts are designed.
+- [ ] Both phases were tested with ≥5 people.
+- [ ] Deliverables follow the naming convention.
+
+### Source and dependency caveats
+
+Design deliverable only. The water/km figures quoted in the brief are illustrative — if you display impact data, show its source rather than presenting estimates as fact.
+
+### Learning Resources
+
+- [E-commerce UX research (NN/g)](https://www.nngroup.com/articles/ecommerce-usability/)
+- [Information architecture basics (NN/g)](https://www.nngroup.com/articles/information-architecture-study-guide/)
+- [Figma — prototyping](https://help.figma.com/hc/en-us/categories/360002051613-Prototyping)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

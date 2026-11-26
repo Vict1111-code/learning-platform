@@ -113,3 +113,43 @@ Make sure:
 **Quote:**
 
 "Your mission in any presentation is to inform, educate, and inspire." Robert Ballard.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+No coding required — this is a **UX/UI design** project. A prototyping tool (Figma or similar) and access to real people to interview and test with. Solo project, ~2 weeks.
+
+### Skills, Tech Stack & Concepts
+
+The full **design process** end to end for a desktop room-booking service: Empathy/user research, Define, Problem Statement, Ideation, Prototype and Test. You practise interviewing real users, questioning the brief, building a mid-fidelity then a **tested high-fidelity prototype**, a moodboard and style guide (colour, branding, typography), usability testing with at least 5 people, and presenting to a client with a feedback form.
+
+### Suggested implementation milestones
+
+1. Question the brief: research Barbara's booking problem and interview real users.
+2. Define personas and a problem statement; ideate concepts.
+3. Build and test a mid-fidelity prototype with ≥5 people.
+4. Build the high-fidelity prototype with a moodboard and style guide; test with ≥5 people.
+5. Present to the 'client' (≥5 in the audience, 20 min + 10 min Q&A) and collect feedback forms.
+
+### Independent test matrix
+
+- [ ] Real people were interviewed in both research and test phases.
+- [ ] Both prototypes were tested with at least 5 people each.
+- [ ] Deliverables follow the required naming/zip convention on GitHub.
+- [ ] The presentation covers the whole UX then UI process and stays within time.
+
+### Source and dependency caveats
+
+Despite sitting in the Mobile & Applications track, this is a **design** deliverable (desktop booking site) with no code to grade. Booking the 3 spot types (monthly/weekly/daily hot spots) and upfront payment are the core constraints. The audit also governs the presentation itself.
+
+### Learning Resources
+
+- [Design thinking — IDEO overview](https://designthinking.ideo.com/)
+- [Usability testing with 5 users (NN/g)](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
+- [Figma — prototyping](https://help.figma.com/hc/en-us/categories/360002051613-Prototyping)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

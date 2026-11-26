@@ -44,3 +44,43 @@ Build a secure mobile messaging app using `Flutter` and `Firebase` (or similar t
 - [encrypt](https://pub.dev/packages/encrypt)
 - [local_auth](https://pub.dev/packages/local_auth)
 - [firebase_messaging](https://firebase.flutter.dev/docs/messaging/overview/)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The Flutter Piscine and a Firebase project. The most security-sensitive build here — read the whole statement before starting.
+
+### Skills, Tech Stack & Concepts
+
+A cross-platform **secure messaging app** with Flutter + Firebase: biometric authentication, user profiles and search, contacts (username or QR), messaging with **read receipts** and **typing indicators**, edit/delete, and **end-to-end encrypted** secret chats. Teaches realtime data modelling and the difference between transport security and true E2E encryption.
+
+### Suggested implementation milestones
+
+1. Set up Firebase auth with biometric unlock (login/signup).
+2. Build profiles, user search and contact adding (incl. QR).
+3. Implement messaging with text, images and video.
+4. Add read receipts, typing indicators and edit/delete.
+5. Implement secret chats with an end-to-end encryption scheme.
+
+### Independent test matrix
+
+- [ ] Biometric authentication gates access to the app.
+- [ ] Read receipts and typing indicators behave correctly both ways.
+- [ ] Secret-chat messages are encrypted end to end, unreadable server-side.
+- [ ] Runs on both iOS and Android.
+
+### Source and dependency caveats
+
+Do not invent your own cipher — use a vetted library and document the key-exchange/storage design, which is where E2E schemes usually fail. Keep Firebase config and keys out of version control, and lock down Firestore/Storage security rules.
+
+### Learning Resources
+
+- [Firebase Authentication for Flutter](https://firebase.google.com/docs/auth/flutter/start)
+- [Cloud Firestore (FlutterFire)](https://firebase.flutter.dev/docs/firestore/overview/)
+- [local_auth (biometrics) package](https://pub.dev/packages/local_auth)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

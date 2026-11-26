@@ -127,3 +127,43 @@ Make sure:
 **Quote:**
 
 “Your mission in any presentation is to inform, educate, and inspire.” Robert Ballard
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+No coding — a **UX/UI design** project, the largest in this track (~5 weeks, teams up to 3). A prototyping tool and real users to interview. Same process as [`get-a-room`](../get-a-room/README.md) but for four audiences at once.
+
+### Skills, Tech Stack & Concepts
+
+Multi-persona **service design** for a food-delivery platform across mobile and desktop: four personas (customers, restaurants, runners, runner managers) → four user journeys → four problem statements → four prototypes. You run the full design process twice (mid-fi then hi-fi), test 5 users × 4 journeys, and build a style guide plus a 30-minute client presentation.
+
+### Suggested implementation milestones
+
+1. Research each of the four audiences and build personas from real interviews.
+2. Write four problem statements that re-frame the initial brief.
+3. Ideate and build mid-fidelity prototypes for all four journeys; test 5×4.
+4. Produce moodboard, style guide and tested high-fidelity prototypes for all four journeys.
+5. Deliver the 30 min + 10 min Q&A presentation with feedback forms.
+
+### Independent test matrix
+
+- [ ] Four personas, journeys, problem statements and prototypes exist.
+- [ ] Usability testing covered 5 people per journey in both phases.
+- [ ] The presentation covers the UX and UI phases and stays under 40 minutes.
+- [ ] Deliverables are zipped/named per the convention.
+
+### Source and dependency caveats
+
+A design project, not a build — the real complaints in the brief (delivery estimates, cutlery waste, route allocation, manager visibility, on-site vs take-away prep) are the problems to solve. Team coordination across four journeys is the main risk.
+
+### Learning Resources
+
+- [Design thinking — IDEO overview](https://designthinking.ideo.com/)
+- [Personas (NN/g)](https://www.nngroup.com/articles/personas-study-guide/)
+- [Journey mapping (NN/g)](https://www.nngroup.com/articles/journey-mapping-101/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
