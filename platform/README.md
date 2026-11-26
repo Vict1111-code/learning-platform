@@ -11,11 +11,13 @@ module actually needs one (progress sync, the AI tutor), not before.
 
 ```sh
 python3 platform/build_index.py     # rebuild the index from curriculum/
-python3 -m http.server --directory platform 8777
-# open http://127.0.0.1:8777/
+python3 -m http.server 8777         # from the repository root
+# open http://127.0.0.1:8777/platform/
 ```
 
-`fetch()` does not work from `file://`, so it must be served over http.
+Serve the **repository root**, not the `platform` folder. Every page links to statements under
+`curriculum/`, and those links only resolve when that folder is served too. `fetch()` does not
+work from `file://`, so it must be served over http.
 
 ## Files
 
@@ -28,6 +30,8 @@ python3 -m http.server --directory platform 8777
 | `index.html` | The Galaxy view. No framework, no runtime dependency. |
 | `dashboard.html` | Progress against the recommended path. Ticks persist in the browser only. |
 | `data/learning-path.json` | The owner's recommended progression, hand-edited, checked in CI. |
+| `library.html` | Knowledge library: search concepts and cited resources across all guides. |
+| `data/library.json` | Generated. Skills and resources extracted from every guide. |
 
 ## What the Galaxy image is, and is not
 
@@ -54,7 +58,21 @@ browser only: not uploaded, not shared between devices, erased by clearing site 
 reference documents such as `good-practices` are flagged `reference` in the index and are not
 trackable, since there is nothing to complete.
 
+## Knowledge library
+
+`library.html` searches what the guides already say. `build_index.py` reads the
+**Skills, Tech Stack & Concepts** and **Learning Resources** sections of all 740 guided pages, so
+nothing in the library is written separately and it cannot disagree with the guides.
+
+- **Concepts** finds exercises and projects by what they teach, with their stack, prerequisites,
+  difficulty and resources.
+- **Resources** lists the 793 distinct links the guides cite, most-cited first, each with the
+  exercises that cite it.
+
+Guides spell their skill fields many ways, such as "Concepts" or "Core skills and concepts". The
+build groups them by keyword for display and keeps the original label beside every value.
+
 ## Not built yet
 
 Competency engine · AI tutor · coding workspace · assessment and peer audits ·
-GitHub integration · knowledge library · portfolio generator · administration.
+GitHub integration · portfolio generator · administration.

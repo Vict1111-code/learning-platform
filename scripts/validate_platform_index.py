@@ -7,7 +7,9 @@ not rebuilt, the platform silently shows stale content. This gate prevents that:
 - rebuilding the index must reproduce the committed platform/data/curriculum-index.json
   byte for byte (run `python3 platform/build_index.py` after changing the curriculum);
 - every Galaxy node must resolve to a file that exists on disk;
-- the derived view model must agree with the index it was built from.
+- the derived view model must agree with the index it was built from;
+- the knowledge library must be current and cover every guided page with skills, and every
+  resource it lists must be cited by at least one item.
 """
 import json
 import pathlib
@@ -18,6 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 INDEX = ROOT / "platform" / "data" / "curriculum-index.json"
 VIEW = ROOT / "platform" / "data" / "galaxy-view.json"
 PATH_FILE = ROOT / "platform" / "data" / "learning-path.json"
+LIBRARY = ROOT / "platform" / "data" / "library.json"
 
 
 def main() -> int:
@@ -27,12 +30,19 @@ def main() -> int:
         return 1
 
     committed = INDEX.read_text(encoding="utf-8")
+    committed_lib = LIBRARY.read_text(encoding="utf-8") if LIBRARY.is_file() else None
     subprocess.run([sys.executable, str(ROOT / "platform" / "build_index.py")],
                    check=True, capture_output=True, cwd=ROOT)
     rebuilt = INDEX.read_text(encoding="utf-8")
     if committed != rebuilt:
         INDEX.write_text(committed, encoding="utf-8")  # leave the tree as we found it
         errors.append("curriculum-index.json is stale; run `python3 platform/build_index.py` and commit")
+    rebuilt_lib = LIBRARY.read_text(encoding="utf-8")
+    if committed_lib is None:
+        errors.append("platform/data/library.json is missing; run platform/build_index.py and commit")
+    elif committed_lib != rebuilt_lib:
+        LIBRARY.write_text(committed_lib, encoding="utf-8")
+        errors.append("library.json is stale; run `python3 platform/build_index.py` and commit")
 
     index = json.loads(rebuilt)
     nodes = 0
@@ -77,6 +87,21 @@ def main() -> int:
     else:
         errors.append("platform/data/learning-path.json is missing")
 
+    lib = json.loads(rebuilt_lib)
+    guided = {e["path"] for p in index["piscines"] for q in p["quests"] for e in q["exercises"] if e["guide"]}
+    guided |= {x["path"] for t in index["tracks"] for x in t["projects"] if x["guide"]}
+    in_lib = {i["p"] for i in lib["items"]}
+    for p in sorted(guided - in_lib):
+        errors.append(f"guided page missing from the library: {p}")
+    for i in lib["items"]:
+        if not i["skills"]:
+            errors.append(f"library extracted no skills from {i['p']}; check its Skills section format")
+    for r in lib["resources"]:
+        if not r["by"]:
+            errors.append(f"library resource cited by nothing: {r['u']}")
+        if r["k"] == "internal" and not (ROOT / r["u"]).exists():
+            errors.append(f"library resource points at a missing file: {r['u']}")
+
     if VIEW.is_file():
         view = json.loads(VIEW.read_text(encoding="utf-8"))
         if view.get("counts") != index["counts"]:
@@ -90,7 +115,8 @@ def main() -> int:
     for e in errors:
         print("ERROR:", e)
     print(f"Platform index: {index['counts']['piscines']} Piscines, {index['counts']['tracks']} tracks, "
-          f"{nodes} Galaxy nodes resolved, {len(errors)} errors")
+          f"{nodes} Galaxy nodes resolved, {lib['counts']['items']} library items, "
+          f"{lib['counts']['resources']} resources, {len(errors)} errors")
     return 1 if errors else 0
 
 
