@@ -92,3 +92,7 @@ The official directory contains this README, an original `main.rs` example and `
 ### Original source provenance
 
 [Official subject](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/insertion_sort); README Git blob `d581fa3f56865976cde75beaccb3dc70f71f046b`. Original statement above divider is unchanged.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

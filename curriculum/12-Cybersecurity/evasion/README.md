@@ -77,3 +77,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Sandbox (computer security) — Wikipedia](https://en.wikipedia.org/wiki/Sandbox_(computer_security))
 - [MITRE ATT&CK — Defense Evasion](https://attack.mitre.org/tactics/TA0005/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

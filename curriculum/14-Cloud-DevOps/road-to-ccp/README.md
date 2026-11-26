@@ -102,3 +102,7 @@ Reading/certification track; nothing to build. Confirm the current exam code (CL
 - [AWS Certified Cloud Practitioner (exam page)](https://aws.amazon.com/certification/certified-cloud-practitioner/)
 - [AWS Whitepapers](https://aws.amazon.com/whitepapers/)
 - [Original statement](./README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

@@ -61,3 +61,7 @@ $
 - [Rust Book: Generics and Traits](https://doc.rust-lang.org/book/ch10-00-generics.html)
 - [Rust Book: Closures](https://doc.rust-lang.org/book/ch13-01-closures.html)
 - [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

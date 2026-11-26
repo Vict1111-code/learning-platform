@@ -64,3 +64,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Web shell — Wikipedia](https://en.wikipedia.org/wiki/Web_shell)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

@@ -122,3 +122,7 @@ The official subject has no public peer-audit file; AI.GO exercises are checked 
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/AI.GO/first-function); original Git blob `a45187a6d6570410cd0a942773cb54767024b5ad`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [AI.GO Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

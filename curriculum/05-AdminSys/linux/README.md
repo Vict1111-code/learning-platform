@@ -88,3 +88,7 @@ The original contains **two consecutive “Installation” headings**; preserve 
 - [VirtualBox manual](https://www.virtualbox.org/manual/)
 - [UTM documentation](https://docs.getutm.app/)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ AdminSys projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

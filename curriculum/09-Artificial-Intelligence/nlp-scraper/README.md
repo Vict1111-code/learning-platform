@@ -281,3 +281,7 @@ The original references `bbc_news_train.csv` and `bbc_news_tests.csv`, which sho
 - [Scikit-learn text feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction)
 - [Scrapy documentation](https://docs.scrapy.org/en/latest/)
 - [Original local audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

@@ -215,3 +215,7 @@ The original Docker-prerequisite link `../ascii-art-web/dockerize/README.md` is 
 - [Rust vector](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [Rust unit tests](https://doc.rust-lang.org/book/ch11-01-writing-tests.html)
 - [Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
+
+---
+
+**Navigation:** [↑ Architecture Rust projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

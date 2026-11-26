@@ -389,3 +389,6 @@ The official folder name has a trailing space; local directory is normalized to 
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/model_evaluation.html)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

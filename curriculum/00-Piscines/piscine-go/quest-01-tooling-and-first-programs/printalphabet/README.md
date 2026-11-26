@@ -33,3 +33,7 @@ $
 
 - [Go by Example — For](https://gobyexample.com/for)
 - [01edu z01](https://github.com/01-edu/z01)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

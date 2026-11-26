@@ -79,3 +79,7 @@ Pin the UE5 version and note the animation asset source/licence. Build zips go t
 - [Aim Offset](https://dev.epicgames.com/documentation/en-us/unreal-engine/aim-offset-in-unreal-engine)
 - [Blend Spaces](https://dev.epicgames.com/documentation/en-us/unreal-engine/blend-spaces-in-unreal-engine)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Video Games projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

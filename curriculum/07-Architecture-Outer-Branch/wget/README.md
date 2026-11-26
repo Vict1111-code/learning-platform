@@ -238,3 +238,7 @@ Original audit example URLs are historical and may no longer serve the same byte
 - [Go URL handling](https://pkg.go.dev/net/url)
 - [GNU wget manual](https://www.gnu.org/software/wget/manual/wget.html)
 - [Original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Architecture Outer Branch projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

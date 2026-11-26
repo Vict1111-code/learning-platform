@@ -94,3 +94,7 @@ A **fullstack friend-location app**: email auth, searching users by email, frien
 - [google_maps_flutter package](https://pub.dev/packages/google_maps_flutter)
 - [geolocator package](https://pub.dev/packages/geolocator)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

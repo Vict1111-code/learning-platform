@@ -82,3 +82,7 @@ The 'cancel' scenario is a **same-nonce fee replacement**, not a true cancellati
 - [Clique PoA (EIP-225)](https://eips.ethereum.org/EIPS/eip-225)
 - [Nethermind documentation](https://docs.nethermind.io/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Blockchain and Crypto projects](../INDEX.md) · [Curriculum map](../../README.md)

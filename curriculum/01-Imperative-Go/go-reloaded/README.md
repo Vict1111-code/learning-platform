@@ -117,3 +117,7 @@ This project will help you learn about :
 - [Official 01edu good practices](../good-practices/README.md)
 
 **Original source:** [01-edu/public — go-reloaded](https://github.com/01-edu/public/blob/master/subjects/go-reloaded/README.md). Verified the original source text matches the locally preserved instruction block before this enrichment.
+
+---
+
+**Navigation:** [↑ Imperative Go projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

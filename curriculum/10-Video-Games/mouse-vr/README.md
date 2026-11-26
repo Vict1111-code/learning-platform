@@ -94,3 +94,7 @@ Pin the UE5 version. The provided content folder's assets carry their own licenc
 - [Scene Capture / Scene Capture Cube](https://dev.epicgames.com/documentation/en-us/unreal-engine/scene-capture-in-unreal-engine)
 - [Materials](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Video Games projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

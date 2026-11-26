@@ -73,3 +73,7 @@ The official subject has no public peer-audit file. Compile and run with `javac 
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/StarInheritance); original Git blob `09f289f0904882a8a06df5001d093b4246d3636c`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Java Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -96,3 +96,7 @@ Go with only the allowed packages (`fmt`, `os`, `os/user`, `strconv`, `strings`,
 - [Go `syscall` package](https://pkg.go.dev/syscall)
 - [Go `os/user` package](https://pkg.go.dev/os/user)
 - [Original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Imperative Go projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

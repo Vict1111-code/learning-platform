@@ -166,3 +166,7 @@ The current reconstructed source/audit differ from today's official `01-edu/Bran
 - [Scikit-learn common pitfalls and data leakage](https://scikit-learn.org/stable/common_pitfalls.html)
 - [SHAP documentation](https://shap.readthedocs.io/en/latest/)
 - [Original local audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

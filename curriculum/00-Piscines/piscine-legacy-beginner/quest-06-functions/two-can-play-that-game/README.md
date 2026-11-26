@@ -102,3 +102,7 @@ The official subject has no public peer-audit file. Use the exact variable, func
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/two-can-play-that-game); original Git blob `258171cf8c638014b0a909fbc56e81c6842fc730`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Legacy Beginner Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

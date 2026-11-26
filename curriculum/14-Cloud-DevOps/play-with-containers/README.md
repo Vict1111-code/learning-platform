@@ -166,3 +166,7 @@ Avoid `latest` tags; pin versions for reproducibility. Keep secrets in env files
 - [Dockerfile best practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 - [Docker Compose documentation](https://docs.docker.com/compose/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

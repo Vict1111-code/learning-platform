@@ -85,3 +85,7 @@ $
 - [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
 - [Go specification — Struct types](https://go.dev/ref/spec#Struct_types)
 - [Go specification — Function types](https://go.dev/ref/spec#Function_types)
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -56,3 +56,7 @@ $
 
 - [Primary documentation](https://go.dev/tour/moretypes/19)
 - [Related documentation](https://gobyexample.com/maps)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

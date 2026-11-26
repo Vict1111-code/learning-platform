@@ -65,3 +65,7 @@ $
 - [Verified record 70](https://github.com/akabab/superhero-api/blob/master/api/id/70.json)
 - [jq manual](https://jqlang.org/manual/)
 - [curl documentation](https://curl.se/docs/)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

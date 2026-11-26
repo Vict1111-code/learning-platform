@@ -107,3 +107,7 @@ The statement links `start.spring.io`; record the exact Spring Boot/Java version
 - [Spring Data MongoDB reference](https://docs.spring.io/spring-data/mongodb/reference/)
 - [Spring Security reference](https://docs.spring.io/spring-security/reference/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

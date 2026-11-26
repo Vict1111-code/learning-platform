@@ -151,3 +151,7 @@ Design deliverable only. The water/km figures quoted in the brief are illustrati
 - [Information architecture basics (NN/g)](https://www.nngroup.com/articles/information-architecture-study-guide/)
 - [Figma — prototyping](https://help.figma.com/hc/en-us/categories/360002051613-Prototyping)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

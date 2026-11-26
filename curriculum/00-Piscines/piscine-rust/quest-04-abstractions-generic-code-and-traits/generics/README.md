@@ -54,3 +54,7 @@ $
 - [Rust Book: Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
 - [Rust By Example: Iterators](https://doc.rust-lang.org/rust-by-example/trait/iter.html)
 - [Rust standard library](https://doc.rust-lang.org/std/)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

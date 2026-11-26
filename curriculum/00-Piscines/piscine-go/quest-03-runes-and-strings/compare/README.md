@@ -60,3 +60,7 @@ $
 
 - [strings.Compare reference](https://pkg.go.dev/strings#Compare)
 - [Go comparison operators](https://go.dev/ref/spec#Comparison_operators)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -62,3 +62,7 @@ $
 
 - [Go specification — Function types](https://go.dev/ref/spec#Function_types)
 - [slices.SortFunc — reference behavior](https://pkg.go.dev/slices#SortFunc)
+
+---
+
+**Navigation:** [↑ Quest 8](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -32,3 +32,7 @@ Don't forget to learn about the syntax of ports. But remember, the maximum TCP p
 - [MDN Array reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
 - [MDN Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions)
 - [JavaScript.info: Array methods](https://javascript.info/array-methods)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

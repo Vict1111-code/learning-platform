@@ -53,3 +53,7 @@ $
 
 - [Go string types](https://go.dev/ref/spec#String_types)
 - [Go strings and runes](https://go.dev/blog/strings)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

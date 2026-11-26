@@ -200,3 +200,7 @@ The source explicitly references the Rust Piscine `road_intersection` raid, whic
 - [Rust Instant for elapsed time](https://doc.rust-lang.org/std/time/struct.Instant.html)
 - [Game Programming Patterns — Game Loop](https://gameprogrammingpatterns.com/game-loop.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Architecture Rust projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

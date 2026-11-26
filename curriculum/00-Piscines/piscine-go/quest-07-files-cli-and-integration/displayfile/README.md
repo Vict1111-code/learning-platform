@@ -31,3 +31,7 @@ Almost there!!
 
 - [os.ReadFile reference](https://pkg.go.dev/os#ReadFile)
 - [Go by Example — Reading Files](https://gobyexample.com/reading-files)
+
+---
+
+**Navigation:** [↑ Quest 7](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

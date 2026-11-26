@@ -226,3 +226,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Subdomain takeover (OWASP guidance)](https://owasp.org/www-community/attacks/Subdomain_takeover)
 - [OSINT tools topic on GitHub](https://github.com/topics/osint-tools)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

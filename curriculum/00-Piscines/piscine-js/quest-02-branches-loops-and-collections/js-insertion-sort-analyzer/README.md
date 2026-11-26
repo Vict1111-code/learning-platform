@@ -81,3 +81,7 @@ The pinned official subject directory contains only `README.md`, and no public p
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/js-insertion-sort-analyzer/README.md); original Git blob `39986a54b9d5e3082ab9d75741cf78eddf1c0421`. Content preceding the divider is original, unchanged.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

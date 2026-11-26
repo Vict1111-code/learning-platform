@@ -133,3 +133,7 @@ The audit depends on the **documentation working from scratch** (install → nod
 - [Hardhat documentation](https://hardhat.org/docs)
 - [OpenZeppelin Contracts (ERC721)](https://docs.openzeppelin.com/contracts/5.x/erc721)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Blockchain and Crypto projects](../INDEX.md) · [Curriculum map](../../README.md)

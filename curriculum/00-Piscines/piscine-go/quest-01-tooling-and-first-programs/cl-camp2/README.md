@@ -31,3 +31,7 @@ $
 
 - [GNU cat manual](https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html)
 - [Bash redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -52,3 +52,7 @@ const ex = 'If he you want to buy something you have to pay.'
 - [MDN Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
 - [MDN Arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
 - [JavaScript.info](https://javascript.info/)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

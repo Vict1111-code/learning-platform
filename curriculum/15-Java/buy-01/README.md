@@ -105,3 +105,7 @@ The statement suggests Kafka and Eureka; justify the stack you actually used. Us
 - [Spring Cloud Netflix Eureka (Baeldung)](https://www.baeldung.com/spring-cloud-netflix-eureka)
 - [Angular documentation](https://angular.dev/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

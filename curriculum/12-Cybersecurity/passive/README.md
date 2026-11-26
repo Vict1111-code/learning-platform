@@ -122,3 +122,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Doxing — Wikipedia (what NOT to enable)](https://en.wikipedia.org/wiki/Doxing)
 - [OSINT tools topic on GitHub](https://github.com/topics/osint-tools)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

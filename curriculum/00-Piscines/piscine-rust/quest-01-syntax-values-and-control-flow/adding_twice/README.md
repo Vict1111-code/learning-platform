@@ -75,3 +75,7 @@ $
 - [Rust Book](https://doc.rust-lang.org/book/)
 - [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
 - [Cargo Book](https://doc.rust-lang.org/cargo/)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

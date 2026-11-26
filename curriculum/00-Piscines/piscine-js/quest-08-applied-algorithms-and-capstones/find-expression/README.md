@@ -40,3 +40,7 @@ const mul2 = '*2'
 - [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
 - [JavaScript.info browser document and events](https://javascript.info/document)
+
+---
+
+**Navigation:** [↑ Quest 8](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

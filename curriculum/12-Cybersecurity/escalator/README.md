@@ -184,3 +184,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Nmap reference guide](https://nmap.org/book/man.html)
 - [Responsible/coordinated vulnerability disclosure — Wikipedia](https://en.wikipedia.org/wiki/Coordinated_vulnerability_disclosure)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

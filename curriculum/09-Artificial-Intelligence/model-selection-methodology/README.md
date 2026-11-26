@@ -289,3 +289,6 @@ A single holdout score is noisy; reserve the untouched test partition. Original 
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/cross_validation.html)
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/learning_curve.html)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

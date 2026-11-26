@@ -60,3 +60,7 @@ $
 
 - [Primary concept documentation](https://go.dev/tour/moretypes/15)
 - [Related documentation](https://go.dev/tour/moretypes/11)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

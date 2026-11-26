@@ -57,3 +57,7 @@ $
 
 - [strings.Join reference](https://pkg.go.dev/strings#Join)
 - [Go slices](https://go.dev/tour/moretypes/7)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -70,3 +70,7 @@ You only need to create & submit the JS file `get-them-all.js` ; we're providing
 - [MDN Regular Expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
 - [MDN Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
 - [JavaScript.info: async](https://javascript.info/async)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

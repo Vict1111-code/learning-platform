@@ -108,3 +108,7 @@ Builds on a third-party base project — read and credit it; its marketplace ava
 - [Online Subsystem Sessions](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-in-unreal-engine)
 - [Replication](https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-and-multiplayer-in-unreal-engine)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Video Games projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

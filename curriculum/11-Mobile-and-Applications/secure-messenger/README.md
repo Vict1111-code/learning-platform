@@ -84,3 +84,7 @@ Do not invent your own cipher — use a vetted library and document the key-exch
 - [Cloud Firestore (FlutterFire)](https://firebase.flutter.dev/docs/firestore/overview/)
 - [local_auth (biometrics) package](https://pub.dev/packages/local_auth)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

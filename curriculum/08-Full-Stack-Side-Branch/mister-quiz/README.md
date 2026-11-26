@@ -158,3 +158,7 @@ The original rank descriptions overlap at **5000 XP** (`1500–5000` and `5000�
 - [Laravel validation](https://laravel.com/docs/8.x/validation)
 - [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Full Stack Side Branch projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

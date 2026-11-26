@@ -99,3 +99,7 @@ $
 - [A Tour of Go — Structs](https://go.dev/tour/moretypes/2)
 - [Go specification — Pointer types](https://go.dev/ref/spec#Pointer_types)
 - [Tree traversal — reference](https://en.wikipedia.org/wiki/Tree_traversal)
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

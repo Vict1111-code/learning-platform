@@ -202,3 +202,6 @@ Backtest profitability does not imply real-world performance; trading costs and 
 - [pandas.pydata.org resource](https://pandas.pydata.org/docs/user_guide/timeseries.html)
 - [pandas.pydata.org resource](https://pandas.pydata.org/docs/user_guide/window.html)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

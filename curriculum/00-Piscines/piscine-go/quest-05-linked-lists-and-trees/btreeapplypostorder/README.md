@@ -83,3 +83,7 @@ Empty tree makes no callback; leaf called once; ensure left subtree then right s
 ### Original source provenance
 
 [Official statement](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/btreeapplypostorder/README.md). The original statement remains byte-identical above this divider. This supplement is not part of the original task contract.
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

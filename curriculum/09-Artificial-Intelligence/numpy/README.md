@@ -301,3 +301,7 @@ The source's NumPy 1.18.1 and Python 3.8 references are historical and may not i
 - [NumPy broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)
 - [Python itertools](https://docs.python.org/3/library/itertools.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

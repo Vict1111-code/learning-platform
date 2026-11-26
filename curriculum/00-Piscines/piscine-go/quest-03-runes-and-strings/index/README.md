@@ -60,3 +60,7 @@ $
 
 - [strings.Index reference](https://pkg.go.dev/strings#Index)
 - [Go strings and runes](https://go.dev/blog/strings)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -291,3 +291,7 @@ The statement pins Node.js/Express/Sequelize; record exact versions. Keep VM cre
 - [Sequelize ORM documentation](https://sequelize.org/docs/v6/)
 - [RabbitMQ tutorials](https://www.rabbitmq.com/tutorials)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

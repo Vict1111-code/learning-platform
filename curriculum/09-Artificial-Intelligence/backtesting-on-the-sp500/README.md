@@ -185,3 +185,6 @@ Original source explicitly warns its historical stock dataset has errors, missin
 - [pandas.pydata.org resource](https://pandas.pydata.org/docs/user_guide/timeseries.html)
 - [www.investopedia.com resource](https://www.investopedia.com/terms/b/backtesting.asp)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

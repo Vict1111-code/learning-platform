@@ -219,3 +219,7 @@ The statement deliberately exposes sample passwords/keys for learning — never 
 - [OpenSSH server (man page)](https://man.openbsd.org/sshd_config)
 - [UFW — Ubuntu firewall guide](https://help.ubuntu.com/community/UFW)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

@@ -89,3 +89,7 @@ The official subject has no public peer-audit file. Make scripts executable (`ch
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/head-and-tail); original Git blob `57ebca884224ee31b8e0d5ce7865de326093d15a`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [DevOps Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

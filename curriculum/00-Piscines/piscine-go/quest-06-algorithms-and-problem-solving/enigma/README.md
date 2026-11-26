@@ -102,3 +102,7 @@ $
 
 - [A Tour of Go — Pointers](https://go.dev/tour/moretypes/1)
 - [Go pointer types](https://go.dev/ref/spec#Pointer_types)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

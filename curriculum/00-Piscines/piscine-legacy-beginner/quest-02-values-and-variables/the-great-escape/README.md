@@ -73,3 +73,7 @@ The official subject has no public peer-audit file. Use the exact variable, func
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/the-great-escape); original Git blob `96bc4e4e234598d9c51aa06af79beeaf252d5b64`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Legacy Beginner Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

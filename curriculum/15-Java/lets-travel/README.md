@@ -99,3 +99,7 @@ Reuses the travel-plan infrastructure and sandbox payment credentials. Record El
 - [Neo4j documentation](https://neo4j.com/docs/)
 - [Angular documentation](https://angular.dev/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

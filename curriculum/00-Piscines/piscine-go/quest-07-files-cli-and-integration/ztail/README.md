@@ -69,3 +69,7 @@ $
 - [os.ReadFile reference](https://pkg.go.dev/os#ReadFile)
 - [os.Exit reference](https://pkg.go.dev/os#Exit)
 - [io reference](https://pkg.go.dev/io)
+
+---
+
+**Navigation:** [↑ Quest 7](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

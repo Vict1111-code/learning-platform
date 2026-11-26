@@ -75,3 +75,7 @@ No upstream peer-audit directory exists in the pinned public subject folder. Do 
 ### Original provenance
 
 [Official original statement](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/is_anagram/README.md) with upstream Git blob SHA `53375e686806a302056b44ad3ce4e607692e9815`. Original content above the divider is preserved byte-for-byte.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

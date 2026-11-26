@@ -104,3 +104,7 @@ This pinned official `-dom` directory contains only `README.md` and no public pe
 ### Source provenance
 
 [Original 01edu statement](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/first-words-dom/README.md); original Git blob SHA `302341a6b953a53a14f189495fac16be3efd5913`. Original README text is preserved before this divider.
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

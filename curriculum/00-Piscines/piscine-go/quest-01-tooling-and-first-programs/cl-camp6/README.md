@@ -29,3 +29,7 @@ $
 
 - [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
 - [GNU wc manual](https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

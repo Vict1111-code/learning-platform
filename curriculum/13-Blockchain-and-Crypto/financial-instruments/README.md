@@ -217,3 +217,7 @@ The README file at the root of the project must specify where to find this docum
 - [OpenZeppelin Contracts (ERC20)](https://docs.openzeppelin.com/contracts/5.x/erc20)
 - [Ethereum smart contract security considerations](https://ethereum.org/en/developers/docs/smart-contracts/security/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Blockchain and Crypto projects](../INDEX.md) · [Curriculum map](../../README.md)

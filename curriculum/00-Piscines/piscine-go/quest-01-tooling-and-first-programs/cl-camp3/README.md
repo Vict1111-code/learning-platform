@@ -29,3 +29,7 @@ Read the `find` man...
 
 - [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
 - [Bash pattern matching](https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

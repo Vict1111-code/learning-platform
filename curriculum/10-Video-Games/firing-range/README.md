@@ -163,3 +163,7 @@ Pin the UE5 version. Use Git LFS/GitHub for the build zip. The AI docs link is v
 - [Projectile Movement Component](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Game/Components/ProjectileMovement?application_version=5.5)
 - [Mixamo (animations/models)](https://www.mixamo.com/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Video Games projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

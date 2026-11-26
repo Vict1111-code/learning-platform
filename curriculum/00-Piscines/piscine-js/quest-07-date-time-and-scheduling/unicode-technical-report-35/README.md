@@ -54,3 +54,7 @@ format(d, 'HH(mm)ss [dd] <MMM>') // -> '03(08)19 [07] <Jan>'
 - [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [ECMAScript language reference](https://tc39.es/ecma262/)
 - [JavaScript.info](https://javascript.info/)
+
+---
+
+**Navigation:** [↑ Quest 7](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

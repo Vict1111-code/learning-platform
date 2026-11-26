@@ -148,3 +148,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Portable Executable — Wikipedia](https://en.wikipedia.org/wiki/Portable_Executable)
 - [Mach-O — Wikipedia](https://en.wikipedia.org/wiki/Mach-O)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

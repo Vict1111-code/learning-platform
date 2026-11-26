@@ -88,3 +88,7 @@ The official subject has no public peer-audit file. Use the exact variable, func
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/class-that); original Git blob `8679b4dcda3b7500790b844df5913fe6c97725ee`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 9](../README.md) · [Legacy Beginner Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

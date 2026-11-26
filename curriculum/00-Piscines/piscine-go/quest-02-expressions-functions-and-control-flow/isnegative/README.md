@@ -58,3 +58,7 @@ $
 - [Topic documentation](https://go.dev/tour/basics/16)
 - [Go language specification](https://go.dev/ref/spec)
 - [Go by Example](https://gobyexample.com/)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

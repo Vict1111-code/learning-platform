@@ -192,3 +192,6 @@ Pretrained spaCy model availability and similarity outcomes change across versio
 - [spacy.io resource](https://spacy.io/usage/spacy-101)
 - [spacy.io resource](https://spacy.io/usage/linguistic-features)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

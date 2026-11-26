@@ -355,3 +355,6 @@ Original includes ~18.8 MB animated GIF and several PNGs; preserve as data witho
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/linear_model.html)
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/cross_validation.html)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

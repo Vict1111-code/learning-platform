@@ -68,3 +68,7 @@ The pinned official subject has no public peer-audit file. Follow the statement'
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/tell-me-how-many); original Git blob `6500570e8b057d07c40f801c4bb0b86182fdf998`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 9](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

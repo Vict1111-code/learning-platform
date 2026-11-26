@@ -70,3 +70,7 @@ $
 - [Rust Sized trait](https://doc.rust-lang.org/std/marker/trait.Sized.html)
 - [Rust Book — Traits](https://doc.rust-lang.org/book/ch10-02-traits.html)
 - [Rust Book — Advanced traits](https://doc.rust-lang.org/book/ch20-02-advanced-traits.html)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

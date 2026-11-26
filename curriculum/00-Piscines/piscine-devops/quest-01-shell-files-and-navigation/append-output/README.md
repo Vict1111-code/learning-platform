@@ -100,3 +100,7 @@ The official subject has no public peer-audit file. Make scripts executable (`ch
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/append-output); original Git blob `664a57eae20f62466c6f85e522c89253e3c91b35`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [DevOps Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

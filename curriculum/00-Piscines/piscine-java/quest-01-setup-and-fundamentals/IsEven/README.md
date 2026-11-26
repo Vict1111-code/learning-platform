@@ -80,3 +80,7 @@ The official subject has no public peer-audit file. Compile and run with `javac 
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/IsEven); original Git blob `4a5d6bb4773afdff233f3ff4ca51c45ddd13d01d`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Java Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

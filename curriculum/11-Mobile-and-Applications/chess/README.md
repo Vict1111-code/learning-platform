@@ -81,3 +81,7 @@ Validate moves **server-side** — client-only validation lets a tampered client
 - [Rules of chess — Wikipedia](https://en.wikipedia.org/wiki/Rules_of_chess)
 - [WebSockets in Flutter](https://docs.flutter.dev/cookbook/networking/web-sockets)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

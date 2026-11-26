@@ -112,3 +112,7 @@ This is individual, personal work and a writing deliverable — there is no code
 - [Markdown guide](https://www.markdownguide.org/)
 - [Technical writing (Google course)](https://developers.google.com/tech-writing)
 - [Original statement](./README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

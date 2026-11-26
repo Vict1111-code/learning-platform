@@ -123,3 +123,7 @@ Do **not** reconfigure the user's real host network or third-party machines to r
 - [DHCP overview](https://www.rfc-editor.org/rfc/rfc2131)
 - [IPv4 addressing](https://www.rfc-editor.org/rfc/rfc791)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ AdminSys projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

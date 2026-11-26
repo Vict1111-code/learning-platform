@@ -348,3 +348,7 @@ The README has historical typographical errors and uses stochastic example value
 - [Pandas groupby](https://pandas.pydata.org/docs/user_guide/groupby.html)
 - [Pandas reshaping](https://pandas.pydata.org/docs/user_guide/reshaping.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

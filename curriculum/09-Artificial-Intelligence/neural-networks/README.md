@@ -304,3 +304,6 @@ Manual implementations precede Keras; do not confuse training-loss minimization 
 - [numpy.org resource](https://numpy.org/doc/stable/)
 - [www.deeplearningbook.org resource](https://www.deeplearningbook.org/)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

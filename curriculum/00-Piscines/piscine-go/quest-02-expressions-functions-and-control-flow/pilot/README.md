@@ -47,3 +47,7 @@ This task follows `point` in the current quest, reinforcing struct declarations 
 
 - [Tour of Go — Structs](https://go.dev/tour/moretypes/2)
 - [Go specification — Structs](https://go.dev/ref/spec#Struct_types)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

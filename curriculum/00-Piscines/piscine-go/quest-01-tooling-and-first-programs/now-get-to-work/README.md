@@ -40,3 +40,7 @@ The referenced GitHub repository is public and its README states that it supplie
 - [01edu source challenge repository](https://github.com/01-edu/the-final-cl-test)
 - [GNU head reference](https://www.gnu.org/software/coreutils/manual/html_node/head-invocation.html)
 - [GNU tail reference](https://www.gnu.org/software/coreutils/manual/html_node/tail-invocation.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -61,3 +61,7 @@ $
 
 - [Pointers](https://go.dev/tour/moretypes/1)
 - [Assignments](https://go.dev/ref/spec#Assignments)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

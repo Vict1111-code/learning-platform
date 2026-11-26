@@ -71,3 +71,7 @@ The classic pitfall is double-merging in one move — settle the merge rule befo
 - [Flutter gestures](https://docs.flutter.dev/ui/interactivity/gestures)
 - [Dart language tour](https://dart.dev/language)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

@@ -118,3 +118,7 @@ The original describes Linear Stats as `linear_stats`, whereas the catalog folde
 - [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient)
 - [Prediction interval](https://en.wikipedia.org/wiki/Prediction_interval)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

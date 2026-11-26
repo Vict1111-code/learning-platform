@@ -89,3 +89,7 @@ Pin the UE5 version. Use only one Animation Blueprint as the statement requires.
 - [Blueprint inheritance](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-class-inheritance-in-unreal-engine)
 - [Physical Materials](https://dev.epicgames.com/documentation/en-us/unreal-engine/physical-materials-in-unreal-engine)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Video Games projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

@@ -69,3 +69,7 @@ $
 - [Verified record 1](https://github.com/akabab/superhero-api/blob/master/api/id/1.json)
 - [jq manual](https://jqlang.org/manual/)
 - [Bash environment](https://www.gnu.org/software/bash/manual/html_node/Environment.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

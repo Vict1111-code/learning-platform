@@ -125,3 +125,7 @@ Chameleon
 Male
 $
 ```
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

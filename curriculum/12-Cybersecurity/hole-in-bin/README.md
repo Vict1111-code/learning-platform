@@ -179,3 +179,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Stack buffer overflow — Wikipedia](https://en.wikipedia.org/wiki/Stack_buffer_overflow)
 - [NX bit / executable-space protection — Wikipedia](https://en.wikipedia.org/wiki/Executable-space_protection)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

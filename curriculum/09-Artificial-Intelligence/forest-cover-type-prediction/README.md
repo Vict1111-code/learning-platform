@@ -135,3 +135,6 @@ The original says test.csv is withheld until the last day; do not fabricate test
 - [scikit-learn.org resource](https://scikit-learn.org/stable/supervised_learning.html)
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/compose.html)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

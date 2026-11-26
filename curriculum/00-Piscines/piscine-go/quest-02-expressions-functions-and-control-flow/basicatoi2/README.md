@@ -69,3 +69,7 @@ $
 - [strconv.Atoi API reference](https://pkg.go.dev/strconv#Atoi)
 - [Go specification — For statements](https://go.dev/ref/spec#For_statements)
 - [Go by Example — Strings and Runes](https://gobyexample.com/strings-and-runes)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

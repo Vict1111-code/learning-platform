@@ -211,3 +211,7 @@ The subject calls its approach “non-comparative sorting,” but the actual ass
 - [Sorting algorithms](https://en.wikipedia.org/wiki/Sorting_algorithm)
 - [Go standard packages](https://pkg.go.dev/std)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Inner Ring Imperative Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

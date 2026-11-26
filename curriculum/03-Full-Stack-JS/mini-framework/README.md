@@ -181,3 +181,7 @@ The [Bomberman DOM](../bomberman-dom/README.md) project explicitly depends on th
 - [MDN JavaScript closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures)
 - [TodoMVC](https://todomvc.com/)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Full Stack JS projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

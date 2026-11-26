@@ -118,3 +118,7 @@ Depends on Widget Factory (keep that project's settings compatible). Pin the UE5
 - [AI Controllers](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-controllers-in-unreal-engine)
 - [UMG UI Designer](https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-for-unreal-engine)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Video Games projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

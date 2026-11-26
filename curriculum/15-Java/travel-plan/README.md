@@ -108,3 +108,7 @@ Use Stripe/PayPal **sandbox** credentials only, stored in Vault or env secrets �
 - [Ansible documentation](https://docs.ansible.com/)
 - [Stripe developer docs](https://stripe.com/docs/development)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

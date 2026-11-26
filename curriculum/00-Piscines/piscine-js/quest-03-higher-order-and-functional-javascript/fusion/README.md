@@ -55,3 +55,7 @@ fusion({ a: "hello", b: [] }, { a: 4 }); // -> { a: 4, b: [] }
 - [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
 - [JavaScript.info browser document and events](https://javascript.info/document)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

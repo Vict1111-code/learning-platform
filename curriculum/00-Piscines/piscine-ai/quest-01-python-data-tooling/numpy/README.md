@@ -364,3 +364,7 @@ The expected output is:
 
 - [NumPy guide](https://numpy.org/doc/stable/user/)
 - [Python tutorial](https://docs.python.org/3/tutorial/)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [AI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

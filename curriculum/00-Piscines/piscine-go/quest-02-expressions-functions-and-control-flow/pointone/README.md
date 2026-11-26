@@ -58,3 +58,7 @@ $
 
 - [Pointers](https://go.dev/tour/moretypes/1)
 - [Pointer types](https://go.dev/ref/spec#Pointer_types)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

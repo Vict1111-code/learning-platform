@@ -50,3 +50,7 @@ $
 
 - [Ethereum accounts](https://ethereum.org/en/developers/docs/accounts/)
 - [Ethereum developer docs](https://ethereum.org/en/developers/docs/)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

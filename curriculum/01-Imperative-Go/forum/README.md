@@ -133,3 +133,7 @@ The historical source describes password storage protection as a **bonus** in th
 - [SQLite foreign keys](https://www.sqlite.org/foreignkeys.html)
 - [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 - [Original good-practices requirements](../good-practices/README.md)
+
+---
+
+**Navigation:** [↑ Imperative Go projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

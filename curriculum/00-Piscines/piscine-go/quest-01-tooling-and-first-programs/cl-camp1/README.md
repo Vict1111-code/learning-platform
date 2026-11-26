@@ -35,3 +35,7 @@ Read the man...
 
 - [GNU ls manual](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
 - [GNU ls sort and formatting](https://www.gnu.org/software/coreutils/manual/html_node/Sorting-the-output.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

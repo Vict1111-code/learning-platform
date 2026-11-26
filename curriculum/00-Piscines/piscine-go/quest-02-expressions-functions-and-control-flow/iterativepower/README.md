@@ -55,3 +55,7 @@ $
 
 - [Go by Example — For](https://gobyexample.com/for)
 - [Go specification — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

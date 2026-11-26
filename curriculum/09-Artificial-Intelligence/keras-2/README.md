@@ -171,3 +171,6 @@ Model runs are stochastic; compare meaningful invariants rather than demanding b
 - [keras.io resource](https://keras.io/api/optimizers/)
 - [keras.io resource](https://keras.io/api/losses/)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

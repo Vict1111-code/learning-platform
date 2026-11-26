@@ -145,3 +145,7 @@ The original historical PPM example includes a malformed-looking `015 175` line 
 - [Rust std::io::Write](https://doc.rust-lang.org/std/io/trait.Write.html)
 - [Rust floating-point functions](https://doc.rust-lang.org/std/primitive.f64.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Architecture Rust projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

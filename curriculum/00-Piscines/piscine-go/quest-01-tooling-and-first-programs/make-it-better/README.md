@@ -61,3 +61,7 @@ Run this in a dedicated temporary Unix filesystem directory, not in the Git repo
 - [GNU touch reference](https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html)
 - [GNU tar reference](https://www.gnu.org/software/tar/manual/)
 - [GNU ln reference](https://www.gnu.org/software/coreutils/manual/html_node/ln-invocation.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -26,3 +26,7 @@ Create an object named `circular` that has a property named `circular` with itse
 - [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
 - [JavaScript.info browser document and events](https://javascript.info/document)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

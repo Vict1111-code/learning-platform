@@ -248,3 +248,7 @@ The source introduction describes generic NetCat's TCP/UDP capabilities, but the
 - [Go sync package](https://pkg.go.dev/sync)
 - [Go concurrency patterns](https://go.dev/blog/pipelines)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Inner Ring Imperative Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

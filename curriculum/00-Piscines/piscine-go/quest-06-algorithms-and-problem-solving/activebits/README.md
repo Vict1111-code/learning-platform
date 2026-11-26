@@ -52,3 +52,7 @@ $
 
 - [Go bitwise operators](https://go.dev/ref/spec#Arithmetic_operators)
 - [math/bits.OnesCount reference](https://pkg.go.dev/math/bits#OnesCount)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -74,3 +74,7 @@ You can see an example of the expected result [here](https://youtu.be/VIRf3TBDTN
 - [MDN Regular Expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
 - [MDN Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
 - [JavaScript.info: async](https://javascript.info/async)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

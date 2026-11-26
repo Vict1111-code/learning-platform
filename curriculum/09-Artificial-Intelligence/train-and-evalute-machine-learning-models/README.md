@@ -330,3 +330,6 @@ The original directory spells 'evalute', retain it. Original text may imply usin
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/model_evaluation.html)
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/grid_search.html)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

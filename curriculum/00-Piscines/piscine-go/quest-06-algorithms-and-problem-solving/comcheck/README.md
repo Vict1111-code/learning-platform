@@ -33,3 +33,7 @@ $
 
 - [Go by Example — Command-line arguments](https://gobyexample.com/command-line-arguments)
 - [Go os.Args](https://pkg.go.dev/os#Args)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

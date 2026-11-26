@@ -182,3 +182,7 @@ The security of a channel rests on the **nonce and signature checks** — a `clo
 - [State channels explained (Jeff Coleman)](https://www.jeffcoleman.ca/state-channels/)
 - [ethers.js documentation (signing/verification)](https://docs.ethers.org/v6/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Blockchain and Crypto projects](../INDEX.md) · [Curriculum map](../../README.md)

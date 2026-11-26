@@ -106,3 +106,7 @@ Reused by [`zombie-ai`](../zombie-ai/README.md) (migrate the settings menu). Pin
 - [Set console variables / Execute Console Command](https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-reference-for-unreal-engine)
 - [Unreal Engine beginner playlist (YouTube)](https://www.youtube.com/playlist?list=PLHyAJ_GrRtf9sxZqgfPVM06PrLk8_CWA-)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Video Games projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

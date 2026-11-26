@@ -154,3 +154,7 @@ Design deliverable only. The brief names Apple Watch/iPhone — follow the relev
 - [Data visualisation basics (Material)](https://m3.material.io/foundations/content-design/alt-text)
 - [Usability testing with 5 users (NN/g)](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

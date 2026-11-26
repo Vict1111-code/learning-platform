@@ -283,3 +283,7 @@ Provision cloud resources you can afford and destroy; keep all credentials in Gi
 - [Terraform documentation](https://developer.hashicorp.com/terraform/docs)
 - [Ansible documentation](https://docs.ansible.com/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

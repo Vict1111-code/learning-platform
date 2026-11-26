@@ -54,3 +54,7 @@ $
 
 - [Primary concept documentation](https://go.dev/tour/moretypes/7)
 - [Related documentation](https://pkg.go.dev/slices#Sort)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

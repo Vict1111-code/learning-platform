@@ -70,3 +70,7 @@ The pinned first-party directory has no public `audit/` folder. These checks are
 ### Official source provenance
 
 [First-party original README](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/slices_to_map/README.md); original Git blob SHA `7f04ca10da43eba35fe1ee1018c0b232ac1068ed`. Text above the divider remains the original instruction.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -267,3 +267,7 @@ The audit requires re-creating a topology and explaining subnet maths by hand �
 - [Cisco Packet Tracer (Networking Academy)](https://www.netacad.com/courses/packet-tracer)
 - [Subnetting — Wikipedia](https://en.wikipedia.org/wiki/Subnetwork)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)
