@@ -47,3 +47,7 @@ When users are logged in, they should be able to:
 - [Dart language documentation](https://dart.dev/language)
 
 Original references and audit requirements above remain unchanged.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Flutter Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

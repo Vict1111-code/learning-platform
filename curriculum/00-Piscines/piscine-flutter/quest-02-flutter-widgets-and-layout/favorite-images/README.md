@@ -66,3 +66,7 @@ Here are three possible bonus features you could add to this project:
 - [Dart language documentation](https://dart.dev/language)
 
 Original references and audit requirements above remain unchanged.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Flutter Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

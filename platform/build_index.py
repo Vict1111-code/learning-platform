@@ -23,7 +23,13 @@ VIEW = ROOT / "platform" / "data" / "galaxy-view.json"
 TOPOLOGY = ROOT / "platform" / "data" / "galaxy-topology.json"
 LEARNING_PATH = ROOT / "platform" / "data" / "learning-path.json"
 LIBRARY = ROOT / "platform" / "data" / "library.json"
-GUIDE = re.compile(r"^#{2,3} Learning Resources", re.M)
+COMPETENCIES = ROOT / "platform" / "data" / "competencies.json"
+COMPETENCY_MAP = ROOT / "platform" / "data" / "competency-map.json"
+# Piscine guides repeat boilerplate in their stack and outcome fields, so only these are searched.
+PISCINE_FIELDS = {"concepts", "focus"}
+# Most guides title the section "Learning Resources"; the AI, Blockchain, Flutter, UI and UX
+# Piscine guides title it "Curated Learning Resources". Both are the same guide section.
+GUIDE = re.compile(r"^#{2,3} (?:Curated )?Learning Resources", re.M)
 # Directories that live beside projects but are shared reference material, not work to complete.
 REFERENCE_DIRS = {"good-practices"}
 
@@ -103,7 +109,7 @@ def build_tracks():
 
 
 SKILLS_HEAD = re.compile(r"^#{2,3} Skills, Tech Stack & Concepts\s*$", re.M)
-RES_HEAD = re.compile(r"^#{2,3} Learning Resources\s*$", re.M)
+RES_HEAD = re.compile(r"^#{2,3} (?:Curated )?Learning Resources\s*$", re.M)
 LABELLED = re.compile(r"^- \*\*(.+?):\*\*\s*(.*)$")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 INLINE_LABEL = re.compile(r"\*\*([^*]{1,40}?):\*\*")
@@ -205,6 +211,55 @@ def build_library(piscines, tracks):
     }
 
 
+def unit_order(lp):
+    """Rank Piscines and tracks in the owner's recommended order, specialisations last."""
+    order = [pathlib.Path(x["path"]).name for x in lp["core_sequence"] if x["path"]]
+    for sp in lp["specialisation_stage"]["specialisations"]:
+        order += [pathlib.Path(sp[k]).name for k in ("piscine", "track") if sp.get(k)]
+    return {u: n for n, u in enumerate(order)}
+
+
+def build_competency_map(library, lp):
+    """Map library items to the overview's competencies using the rules in competencies.json.
+
+    The rules are editorial inference; each mapping records the rule that produced it.
+    """
+    spec = json.loads(COMPETENCIES.read_text(encoding="utf-8"))
+    rank = unit_order(lp)
+    items = library["items"]
+    order = sorted(range(len(items)), key=lambda n: (rank.get(items[n]["unit"], 999), n))
+    texts = []
+    for it in items:
+        project = not it["unit"].startswith("piscine-")
+        fields = [s[2] for s in it["skills"] if (s[0] != "prereq" if project else s[0] in PISCINE_FIELDS)]
+        text = " ".join([re.sub(r"[-_]", " ", it["n"])] + fields).lower()
+        texts.append(re.sub(r"https?://\S+", " ", text))  # a URL is not a topic
+    out, mapped = [], set()
+    for c in spec["competencies"]:
+        pats = [(k, re.compile(r"(?<![\w/-])" + re.escape(k.lower()) + r"(?![\w-])")) for k in c["keywords"]]
+        hits = []
+        for n in order:
+            it = items[n]
+            if it["unit"] in c["units"]:
+                why = "unit"
+            elif c.get("track_projects") and not it["unit"].startswith("piscine-"):
+                why = "project"
+            else:
+                why = next(("keyword: " + k for k, p in pats if p.search(texts[n])), None)
+            if why:
+                hits.append([n, why])
+                mapped.add(n)
+        out.append({"id": c["id"], "label": c["label"], "items": hits,
+                    "projects": sum(1 for n, _ in hits if not items[n]["unit"].startswith("piscine-"))})
+    return {
+        "generated": "from platform/build_index.py — rules in data/competencies.json applied to data/library.json",
+        "counts": {"items": len(items), "mapped": len(mapped), "unmapped": len(items) - len(mapped),
+                   "competencies": len(out)},
+        "unmapped": [items[n]["p"] for n in range(len(items)) if n not in mapped],
+        "competencies": out,
+    }
+
+
 def main() -> int:
     topo = json.loads(TOPOLOGY.read_text(encoding="utf-8"))
     piscines = build_piscines()
@@ -266,7 +321,11 @@ def main() -> int:
     library = build_library(piscines, tracks)
     LIBRARY.write_text(json.dumps(library, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
+    cmap = build_competency_map(library, json.loads(LEARNING_PATH.read_text(encoding="utf-8")))
+    COMPETENCY_MAP.write_text(json.dumps(cmap, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+
     print(json.dumps(index["counts"], indent=1))
+    print("competencies:", json.dumps(cmap["counts"]))
     print("library:", json.dumps(library["counts"]))
     if unresolved:
         print("Galaxy nodes with no matching project directory:")

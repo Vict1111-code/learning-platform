@@ -35,3 +35,7 @@ Also, in order for payments to go orderly, we decide that artists can get payed 
 - [OWASP Smart Contract Security](https://scs.owasp.org/)
 
 Original task requirements and resource links above are preserved.
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

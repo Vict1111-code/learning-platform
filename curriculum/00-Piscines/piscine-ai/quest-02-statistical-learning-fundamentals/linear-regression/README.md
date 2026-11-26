@@ -351,3 +351,7 @@ In a nutshell, Gradient descent is an optimization algorithm used to minimize so
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
 
 The original exercise's own reference links and audit requirements remain authoritative for the task.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [AI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

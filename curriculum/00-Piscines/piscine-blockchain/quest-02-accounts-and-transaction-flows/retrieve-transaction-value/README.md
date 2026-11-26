@@ -50,3 +50,7 @@ Internally, Bitcoin uses satoshis, 1 satoshi = 10^-8 bitcoin
 - [Solidity documentation](https://docs.soliditylang.org/)
 
 Original exercise resources remain above.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

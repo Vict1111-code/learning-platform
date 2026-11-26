@@ -170,3 +170,7 @@ document-categorization-tagging/
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
 
 Additional original exercise resources and audit requirements are retained above.
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [AI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

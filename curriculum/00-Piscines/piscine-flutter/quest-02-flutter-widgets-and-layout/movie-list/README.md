@@ -83,3 +83,7 @@ Original references and audit requirements above remain unchanged.
 ## Dataset provenance
 
 The adjacent [`movies.json`](./movies.json) is the **official** 01edu file from [`subjects/mobile-dev/movie-list/movies.json`](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/mobile-dev/movie-list/movies.json) (`01-edu/public@cf255dd8`, Git blob `fef25dbba9cebe14269a986384cb7ea1b1cd1c46`), recovered 2026-11-25. It replaces a four-record demonstration fixture that had been supplied while the official file was missing. It is a JSON array of 16 movies with OMDb-style fields (`Title`, `Year`, `Genre`, `Plot`, `imdbRating`, `Poster`, `Images`, …); poster and image URLs point to external hosts and need network access.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Flutter Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

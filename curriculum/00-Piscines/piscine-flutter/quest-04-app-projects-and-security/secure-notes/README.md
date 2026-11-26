@@ -71,3 +71,7 @@ To localize the app, follow the instructions provided by [Flutter](https://docs.
 - [Dart language documentation](https://dart.dev/language)
 
 Original references and audit requirements above remain unchanged.
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Flutter Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

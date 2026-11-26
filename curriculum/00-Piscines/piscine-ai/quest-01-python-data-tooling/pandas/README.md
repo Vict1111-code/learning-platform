@@ -197,3 +197,7 @@ For this exercise, use [this dataset](./data/iris.csv).
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
 
 The original exercise's own reference links and audit requirements remain authoritative for the task.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [AI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

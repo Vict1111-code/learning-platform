@@ -48,3 +48,7 @@ checkDocument(
 - [MetaMask developer documentation](https://docs.metamask.io/)
 
 Original instructions and audit material remain intact.
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

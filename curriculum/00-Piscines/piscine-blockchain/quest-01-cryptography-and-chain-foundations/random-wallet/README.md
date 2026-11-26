@@ -39,3 +39,7 @@ You might need to send Ether from one of the default accounts of your local node
 - [Solidity documentation](https://docs.soliditylang.org/)
 
 Original task links and references are retained above.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

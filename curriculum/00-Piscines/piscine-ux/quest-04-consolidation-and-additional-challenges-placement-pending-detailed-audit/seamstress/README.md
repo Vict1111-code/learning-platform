@@ -315,3 +315,7 @@ Don't forget to:
 - [W3C WAI resources](https://www.w3.org/WAI/)
 
 Original assignment links and the audit remain preserved above.
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [UX Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

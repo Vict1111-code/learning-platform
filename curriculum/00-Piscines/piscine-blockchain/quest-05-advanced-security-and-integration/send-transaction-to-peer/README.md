@@ -63,3 +63,7 @@ Congrats for your first real peer to peer Bitcoin transaction!
 - [OWASP Smart Contract Security](https://scs.owasp.org/)
 
 Original task requirements and resource links above are preserved.
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

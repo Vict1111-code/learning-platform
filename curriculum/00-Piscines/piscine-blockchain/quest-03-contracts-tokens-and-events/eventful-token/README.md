@@ -36,3 +36,7 @@ The `indexed` keyword will facilitate the filtering by this field of the event i
 - [Solidity documentation](https://docs.soliditylang.org/)
 
 Original exercise resources remain above.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

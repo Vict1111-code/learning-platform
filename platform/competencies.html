@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competencies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: level summary, a grid of the fourteen competencies, then the selected competency's mapped work. */
+  :root {
+    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
+    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: Inter, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
+  .wrap {
+    max-width: 60rem; margin: 0 auto; padding-block: 1.6rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+  h1 { font-size: 1.4rem; font-weight: 700; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
+  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
+  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin-top: 1rem; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 0.8rem 0.9rem; min-width: 0; }
+  .card b { font-family: var(--font-display); font-size: 1.45rem; display: block; font-variant-numeric: tabular-nums; }
+  .card span { color: var(--muted); font-size: 0.76rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.6rem; margin-top: 1.4rem; }
+  button.comp { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; color: var(--ink);
+                font: inherit; padding: 0.8rem 0.9rem; cursor: pointer; min-width: 0; display: grid; gap: 0.35rem; }
+  button.comp:hover { border-color: var(--accent-dim); }
+  button.comp[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  button.comp:focus-visible, button.mini:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .comp .top { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+  .comp .nm { font-weight: 600; font-size: 0.9rem; }
+  .comp .sub { color: var(--muted); font-size: 0.74rem; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .comp .nx { color: var(--muted); font-size: 0.78rem; overflow-wrap: anywhere; }
+  .lv { font-family: var(--font-mono); font-size: 0.66rem; padding: 0.06rem 0.42rem; border-radius: 99px; border: 1px solid var(--line);
+        color: var(--muted); white-space: nowrap; }
+  .lv.developing { color: var(--warn); border-color: #4a3c1c; }
+  .lv.practised { color: #7fb4ff; border-color: #24406b; }
+  .lv.demonstrated { color: var(--accent); border-color: var(--accent-dim); }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .detail { margin-top: 1.4rem; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 1rem; }
+  .detail h2 { font-size: 1.05rem; }
+  .detail .why { color: var(--muted); font-size: 0.82rem; margin: 0.3rem 0 0.6rem; }
+  .detail label.f { color: var(--muted); font-size: 0.8rem; display: inline-flex; gap: 0.35rem; align-items: center; cursor: pointer; }
+  .unit { margin-top: 0.9rem; }
+  .unit h3 { font-size: 0.82rem; color: var(--muted); font-weight: 500; font-family: var(--font-mono); }
+  .unit ul { list-style: none; padding: 0; margin: 0.3rem 0 0; display: grid; gap: 0.1rem; }
+  .unit li { display: grid; grid-template-columns: 1.1rem 1fr auto; gap: 0.5rem; font-size: 0.85rem; align-items: baseline; }
+  .unit li a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+  .unit li a:hover { color: var(--accent); }
+  .unit li.on a { color: var(--muted); text-decoration: line-through; }
+  .unit li .ck { color: var(--accent); font-size: 0.8rem; }
+  .unit li .rs { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
+  .unit li.proj a::after { content: " · project"; color: var(--warn); font-size: 0.72rem; }
+  @media (max-width: 560px) { .unit li { grid-template-columns: 1.1rem 1fr; } .unit li .rs { grid-column: 2; } }
+  button.mini { background: transparent; border: 1px solid var(--line); color: var(--muted); font: inherit;
+                font-size: 0.8rem; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; margin-top: 0.6rem; }
+  button.mini:hover { color: var(--accent); border-color: var(--accent-dim); }
+  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
+  .foot a { color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <nav>
+    <a href="./index.html">Galaxy</a>
+    <a href="./dashboard.html">Dashboard</a>
+    <a href="./competencies.html" class="on">Competencies</a>
+    <a href="./library.html">Library</a>
+  </nav>
+  <h1>Competencies</h1>
+  <p style="color:var(--muted);font-size:0.88rem;margin:0.3rem 0 0">
+    The fourteen graduate competencies, built from the work you tick on the dashboard.</p>
+  <div class="summary" id="summary"></div>
+  <div class="grid" id="grid"></div>
+  <div class="detail" id="detail" hidden></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const href = p => '../' + p.split('/').map(encodeURIComponent).join('/');
+const $ = id => document.getElementById(id);
+let done = {};
+try { done = JSON.parse(localStorage.getItem('galaxy-progress-v1') || '{}') || {}; } catch (e) { done = {}; }
+let SPEC, MAP, LIB, selected = null, onlyOpen = false;
+
+const isProject = it => !it.unit.startsWith('piscine-');
+const unitLabel = it => isProject(it) ? it.ctx : it.ctx.split(' · ')[0];
+
+function assess(c) {
+  const t = SPEC.level_thresholds;
+  const items = c.items.map(([n, why]) => ({ it: LIB.items[n], why }));
+  const fin = items.filter(x => done[x.it.p]);
+  const projDone = fin.filter(x => isProject(x.it)).length;
+  const practised = fin.length >= t.practised_min_items || fin.length >= t.practised_min_fraction * items.length;
+  const level = !fin.length ? 'not-started'
+    : practised && projDone >= t.demonstrated_min_projects ? 'demonstrated'
+    : practised ? 'practised' : 'developing';
+  // Items are already in the recommended order, so the first unfinished one is the next step.
+  const next = items.find(x => !done[x.it.p]);
+  const nextProj = items.find(x => isProject(x.it) && !done[x.it.p]);
+  return { items, fin: fin.length, projDone, projects: c.projects, level, next, nextProj };
+}
+const LEVEL_LABEL = () => Object.fromEntries(SPEC.levels.map(l => [l.id, l.label]));
+
+function render() {
+  const LL = LEVEL_LABEL();
+  const rows = MAP.competencies.map(c => ({ c, a: assess(c) }));
+  const count = id => rows.filter(r => r.a.level === id).length;
+  $('summary').innerHTML = SPEC.levels.slice().reverse().map(l =>
+    `<div class="card"><b>${count(l.id)}</b><span>${esc(l.label)}</span></div>`).join('');
+  $('grid').innerHTML = rows.map(({ c, a }) => {
+    const pct = Math.round(100 * a.fin / a.items.length);
+    const nx = a.level === 'practised' && a.nextProj ? a.nextProj : a.next;
+    const nxText = !nx ? 'All mapped work ticked.'
+      : `${a.level === 'practised' && a.nextProj ? 'Next project' : 'Next'}: ${esc(nx.it.n)} <span style="opacity:.75">(${esc(unitLabel(nx.it))})</span>`;
+    return `<button class="comp" data-id="${esc(c.id)}" aria-pressed="${selected === c.id}">`
+      + `<div class="top"><span class="nm">${esc(c.label)}</span><span class="lv ${a.level}">${esc(LL[a.level])}</span></div>`
+      + `<div class="bar"><i style="width:${pct}%"></i></div>`
+      + `<div class="sub">${a.fin}/${a.items.length} items · ${a.projDone}/${a.projects} projects</div>`
+      + `<div class="nx">${nxText}</div></button>`;
+  }).join('');
+  for (const b of document.querySelectorAll('button.comp')) b.onclick = () => {
+    selected = selected === b.dataset.id ? null : b.dataset.id; render();
+    if (selected) $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  renderDetail(rows);
+}
+
+function renderDetail(rows) {
+  const row = rows.find(r => r.c.id === selected);
+  const d = $('detail');
+  if (!row) { d.hidden = true; return; }
+  d.hidden = false;
+  const { c, a } = row;
+  const rule = SPEC.competencies.find(x => x.id === c.id);
+  const groups = new Map();
+  for (const x of a.items) {
+    if (onlyOpen && done[x.it.p]) continue;
+    const k = unitLabel(x.it);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(x);
+  }
+  const why = [rule.units.length ? `whole units: ${rule.units.join(', ')}` : '',
+               rule.track_projects ? 'every track project' : '',
+               rule.keywords.length ? `${rule.keywords.length} keywords` : ''].filter(Boolean).join(' · ');
+  d.innerHTML = `<h2>${esc(c.label)}</h2>`
+    + `<p class="why">Mapped by editorial rule (${esc(why)}). Each item shows the rule that matched it. `
+    + `Listed in the recommended order.</p>`
+    + `<label class="f"><input type="checkbox" id="open" ${onlyOpen ? 'checked' : ''}> Hide ticked items</label>`
+    + ([...groups].map(([u, xs]) => `<div class="unit"><h3>${esc(u)} · ${xs.length}</h3><ul>`
+      + xs.map(x => `<li class="${done[x.it.p] ? 'on' : ''}${isProject(x.it) ? ' proj' : ''}">`
+        + `<span class="ck">${done[x.it.p] ? '✓' : ''}</span>`
+        + `<a href="${href(x.it.p)}" target="_blank" rel="noopener">${esc(x.it.n)}</a>`
+        + `<span class="rs">${esc(x.why)}</span></li>`).join('') + '</ul></div>').join('')
+      || '<p class="why">Every mapped item is ticked.</p>')
+    + `<button class="mini" id="close">Close</button>`;
+  $('open').onchange = e => { onlyOpen = e.target.checked; render(); };
+  $('close').onclick = () => { selected = null; render(); };
+}
+
+Promise.all(['competencies', 'competency-map', 'library'].map(f => fetch(`./data/${f}.json`).then(r => r.json())))
+  .then(([spec, map, lib]) => {
+    SPEC = spec; MAP = map; LIB = lib;
+    const t = spec.level_thresholds;
+    $('foot').innerHTML = `<b>Where the names come from.</b> The fourteen competencies are quoted from section 14 of the `
+      + `project overview. <b>Which work builds which competency is editorial inference</b>, not 01Edu metadata: rules in `
+      + `<a href="${href('platform/data/competencies.json')}">competencies.json</a> match each guide's concepts and focus `
+      + `(and, for track projects, the whole guide). ${map.counts.mapped} of ${map.counts.items} items are mapped; one item can build several competencies.<br>`
+      + `<b>Levels.</b> ${spec.levels.map(l => `${esc(l.label)}: ${esc(l.rule)}`).join(' ')} `
+      + `<b>Ticks are self-reported</b> on the dashboard and stored in this browser only. Nothing here is assessed yet: `
+      + `"Demonstrated" means you ticked an audited project, not that an audit passed.`;
+    render();
+  }).catch(e => { $('grid').innerHTML = `<p style="color:var(--muted)">Could not load data (${esc(e.message)}). `
+    + 'Serve the repository root over http; see platform/README.md.</p>'; });
+</script>

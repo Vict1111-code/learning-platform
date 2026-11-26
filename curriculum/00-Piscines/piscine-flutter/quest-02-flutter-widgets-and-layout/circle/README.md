@@ -81,3 +81,7 @@ void main() {
 - [Dart language documentation](https://dart.dev/language)
 
 Original references and audit requirements above remain unchanged.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Flutter Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

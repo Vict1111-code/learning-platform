@@ -38,3 +38,7 @@ module.exports = sendEther
 - [Solidity documentation](https://docs.soliditylang.org/)
 
 Original exercise resources remain above.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

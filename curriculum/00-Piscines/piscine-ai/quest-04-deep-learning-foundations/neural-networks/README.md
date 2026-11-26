@@ -318,3 +318,7 @@ Compute and return the output of the neural network for each of the students. He
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
 
 Additional original exercise resources and audit requirements are retained above.
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [AI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

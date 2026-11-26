@@ -41,3 +41,7 @@ console.log(solution)
 - [OWASP Smart Contract Security](https://scs.owasp.org/)
 
 Original task requirements and resource links above are preserved.
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

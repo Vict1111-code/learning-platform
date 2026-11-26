@@ -262,3 +262,7 @@ The original exercise's own reference links and audit requirements remain author
 ### Dataset availability and reproducibility
 
 **Reconstructed curriculum note:** The original exercise's `data/sp500.csv` and `data/stock_prices.csv` are not present in this GitHub curriculum repository. Public copies are available in [elhaouchomar/backtesting-sp500](https://github.com/elhaouchomar/backtesting-sp500/tree/main/data). Download both files into a local `data/` directory before following the exercise. These are **third-party copies**, and their exact identity with the original 01edu course assets has not been verified. The `stock_prices.csv` file is large (approximately 26.7 MB), so it has deliberately not been embedded in this curriculum repository. This note is for asset provenance, not a modification to the required task behavior.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [AI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)
