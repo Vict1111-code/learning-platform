@@ -1,5 +1,7 @@
 # Cloud DevOps
 
+> **Learning guides (2026-11-25):** every project above now carries an editorial *Reconstruction learning guide* appended after its preserved original statement (concepts, prerequisites, milestones, a test matrix, caveats and resources). The certification/portfolio subjects `road-to-ccp`, `serverless` and `technical-file` ship no peer audit; the rest (including `road-to-dofd`) keep their original audits. Originals are unchanged.
+
 | Map label | Folder | Has audit | Sub-projects | Notes |
 |---|---|---|---|---|
 | code-keeper | `code-keeper` | yes | - |  |

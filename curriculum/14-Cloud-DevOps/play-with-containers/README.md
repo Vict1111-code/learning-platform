@@ -126,3 +126,43 @@ manage your infrastructure: docker-compose, Dockerfiles, scripts and so on.
 > The infrastructure must be able to be created, deleted, and managed only by
 > `docker-compose`. In the audit you will be asked different questions about
 > the concepts and the practices of this project, prepare yourself!
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+[`crud-master`](../crud-master/README.md) or [`crud-master-py`](../crud-master-py/README.md) (the services you containerise), plus Docker on a Linux VM.
+
+### Skills, Tech Stack & Concepts
+
+**Containerising a microservices app** with **Docker** and **Docker Compose**: writing lean, layer-aware Dockerfiles (pinned base tags, no `latest`), Docker **networks** for inter-service traffic, **volumes** for persistence, and a Compose file orchestrating gateway, inventory, billing, databases and RabbitMQ.
+
+### Suggested implementation milestones
+
+1. Write a Dockerfile per service, optimising layers and image size.
+2. Define networks so services resolve each other by name.
+3. Use volumes for database persistence.
+4. Compose the whole stack and bring it up with one command.
+5. Verify the app end to end and document it.
+
+### Independent test matrix
+
+- [ ] Each service has a pinned-tag, layer-efficient Dockerfile.
+- [ ] `docker compose up` starts the full stack.
+- [ ] Data persists across container restarts via volumes.
+- [ ] `.env`/secrets excluded from the repo.
+
+### Source and dependency caveats
+
+Avoid `latest` tags; pin versions for reproducibility. Keep secrets in env files that are git-ignored.
+
+### Learning Resources
+
+- [Docker documentation](https://docs.docker.com/)
+- [Dockerfile best practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
+- [Docker Compose documentation](https://docs.docker.com/compose/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

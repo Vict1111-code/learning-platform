@@ -63,3 +63,41 @@ https://www.devopsinstitute.com/certifications/devops-foundation/
 ### Audit
 
 Your effort for the certification preparation will be audited through a series of questions and topics covered in an audit session. You will be asked to provide explanations, demonstrate your understanding, and answer questions related to the DevOps Foundation Certification exam. The audit will assess your knowledge and proficiency in the domains covered by the exam guide, ensuring that you are well-prepared to successfully pass the certification exam.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+Some exposure to DevOps practice from the earlier projects. This is **exam preparation**, not a build project.
+
+### Skills, Tech Stack & Concepts
+
+Preparing for the **DevOps Institute DevOps Foundation (DOFD)** certification: DevOps basics, culture and organisation, processes and practices, automation and tooling, measurement and metrics, and sharing/communication.
+
+### Suggested implementation milestones
+
+1. Review the official DOFD exam study guide and syllabus.
+2. Study each domain and note weightings.
+3. Read recommended books/whitepapers and real case studies.
+4. Take practice questions and review weak areas.
+
+### Independent test matrix
+
+- [ ] You can explain the six DOFD domains.
+- [ ] You can articulate DevOps culture, flow and feedback principles.
+- [ ] You have worked through practice questions.
+
+### Source and dependency caveats
+
+This is a reading/certification track; there is no code to submit. Verify the current exam version with the DevOps Institute before booking.
+
+### Learning Resources
+
+- [DevOps Institute — DevOps Foundation](https://www.devopsinstitute.com/certifications/devops-foundation/)
+- [The DevOps Handbook (overview)](https://itrevolution.com/product/the-devops-handbook/)
+- [Google SRE books (free)](https://sre.google/books/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

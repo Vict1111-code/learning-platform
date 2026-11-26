@@ -73,3 +73,42 @@ Your technical file must demonstrate your knowledge in the following three core 
   - Be responsible for sharing knowledge and disseminating good Agile DevOps practices
 
 > This project will not be audited.
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above is preserved and retains assessment authority. This subject ships no peer-audit document.
+
+### Prerequisites
+
+Completion (and reports) of the other DevOps projects. A documentation/portfolio deliverable toward the RNCP Level 7 title.
+
+### Skills, Tech Stack & Concepts
+
+**Technical writing and portfolio building**: writing a per-project report (problem, constraints, CI/CD and QC stages, technology choices, expected vs actual results and problems) and compiling them into a technical file covering three skill blocks — cloud providers/infrastructure, automation/orchestration of containerised services, and DevOps project management.
+
+### Suggested implementation milestones
+
+1. After each validated project, write a structured report using the required sections.
+2. Store reports as Markdown in this project's repository.
+3. Map reports to the three core skill blocks.
+4. Compile the reports into the final technical file.
+
+### Independent test matrix
+
+- [ ] Each completed project has a report with all required sections.
+- [ ] Reports cover the three skill blocks.
+- [ ] Reports are kept as Markdown in the repo.
+
+### Source and dependency caveats
+
+This is individual, personal work and a writing deliverable — there is no code to grade. Keep it honest to what you actually built.
+
+### Learning Resources
+
+- [France compétences — RNCP register](https://www.francecompetences.fr/recherche_certificationprofessionnelle/)
+- [Markdown guide](https://www.markdownguide.org/)
+- [Technical writing (Google course)](https://developers.google.com/tech-writing)
+- [Original statement](./README.md)

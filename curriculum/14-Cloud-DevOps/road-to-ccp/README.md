@@ -62,3 +62,43 @@ You can schedule the AWS Certified Cloud Practitioner exam through the [AWS Trai
 ### Audit
 
 There is no audit session in this subject.
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above is preserved and retains assessment authority. This subject ships no peer-audit document.
+
+### Prerequisites
+
+Basic cloud awareness; helpful after the AWS build projects. **Exam preparation**, not a build project.
+
+### Skills, Tech Stack & Concepts
+
+Preparing for the **AWS Certified Cloud Practitioner (CLF-C02)** exam: cloud concepts, AWS global infrastructure, core services, security and compliance (shared responsibility), and billing/pricing/support.
+
+### Suggested implementation milestones
+
+1. Complete AWS Cloud Practitioner Essentials training.
+2. Read the official exam guide and key whitepapers.
+3. Study the shared-responsibility model and core services.
+4. Work through sample questions and review gaps.
+
+### Independent test matrix
+
+- [ ] You can describe the AWS global infrastructure and core services.
+- [ ] You understand the shared-responsibility model.
+- [ ] You can reason about AWS pricing and support plans.
+- [ ] You have completed sample questions.
+
+### Source and dependency caveats
+
+Reading/certification track; nothing to build. Confirm the current exam code (CLF-C02) and guide version with AWS before booking.
+
+### Learning Resources
+
+- [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/learn-about/cloud-practitioner/)
+- [AWS Certified Cloud Practitioner (exam page)](https://aws.amazon.com/certification/certified-cloud-practitioner/)
+- [AWS Whitepapers](https://aws.amazon.com/whitepapers/)
+- [Original statement](./README.md)

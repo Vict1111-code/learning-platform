@@ -909,3 +909,12 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Hardened `audit_external_links.py`: balanced-paren URL extraction, trailing-markdown trimming, and `expected-private-repo`/`expected-placeholder` classes so expected failures are not reported as defects.
 - Validation: `validate_official_files.py` still verifies every official README prefix (the Node.js fix was in editorial text, after the guide boundary): 0 errors.
 - Milestone 5 status: automated validation (official files, relative links, external links) in place. Remaining enhancement work: track-project guides for 14-Cloud-DevOps (15), 10-Video-Games (11), 11-Mobile (10), 13-Blockchain (4).
+
+### 2026-11-25 — Cloud DevOps track (14-Cloud-DevOps) learning guides
+- Branch `feat/cloud-devops-track-guides` from master (after PRs #16, #17 merged).
+- Added editorial *Reconstruction learning guide* sections to all **15** `14-Cloud-DevOps` projects (was 0/15): crud-master, crud-master-py, play-with-containers, orchestrator, cloud-design, cloud-kube, easy-cloud, cloud-press, code-keeper, deep-in-system, deep-in-net, serverless, road-to-dofd, road-to-ccp, technical-file.
+- Three manifest categories handled with the boundary each validator expects: 5 audited-projects (single-newline boundary, required headings, `editorial_guide_appended`→true), 3 new-piscines (JS boundary, `guide`→true), 7 pre-existing (single-newline, no manifest). Official README bytes remain an exact prefix (0 errors).
+- Guides cover microservices (Node/Express/Sequelize, Python/Flask/SQLAlchemy, RabbitMQ), Docker/Compose, Kubernetes/K3s, Terraform/Ansible IaC, AWS (ECS/EKS, Lambda/EventBridge, Cognito, Terraform), GitLab CI/CD, Cisco networking/OSI, Linux server admin, and the DOFD/AWS-CCP certification prep + RNCP technical file.
+- Fixed guide links for the 3 certification/doc subjects that ship **no** `audit/` (road-to-ccp, serverless, technical-file): guide no longer references a non-existent audit.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 38 recorded upstream relative-link gaps).
+- Remaining track-project guides (0 guides each): 10-Video-Games 11, 11-Mobile 10, 13-Blockchain 4.

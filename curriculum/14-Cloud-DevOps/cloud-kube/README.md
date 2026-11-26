@@ -208,3 +208,43 @@ Upon completing this project, you should submit the following:
 - Source code for the microservices and any scripts used for deployment.
 - Configuration files for your Infrastructure as Code (IaC), containerization,
   and orchestration tools.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+[`orchestrator`](../orchestrator/README.md) and [`cloud-design`](../cloud-design/README.md); Kubernetes, Terraform and a cloud provider account. A managed-Kubernetes variant of the cloud deployment.
+
+### Skills, Tech Stack & Concepts
+
+Running the microservices app on **managed Kubernetes** in a cloud provider (e.g. EKS/GKE/AKS): **Terraform**-provisioned cluster and networking, VPC isolation, monitoring/logging/scaling, and managed authentication — the cloud-native scale-up of the orchestrator project.
+
+### Suggested implementation milestones
+
+1. Provision a managed Kubernetes cluster and network with Terraform.
+2. Deploy the microservices with manifests/Helm.
+3. Add monitoring, logging and horizontal scaling.
+4. Restrict databases/private resources to the VPC; add managed auth.
+5. Document and tear down to control cost.
+
+### Independent test matrix
+
+- [ ] The cluster and network are Terraform-provisioned.
+- [ ] Workloads scale under load.
+- [ ] Private resources are VPC-only; public apps use managed auth.
+- [ ] Cloud resources are destroyed after use.
+
+### Source and dependency caveats
+
+Managed clusters incur real cost — budget, alert, and destroy. Keep cloud credentials out of the repo.
+
+### Learning Resources
+
+- [Kubernetes documentation](https://kubernetes.io/docs/home/)
+- [Terraform documentation](https://developer.hashicorp.com/terraform/docs)
+- [Amazon EKS documentation](https://docs.aws.amazon.com/eks/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

@@ -157,3 +157,44 @@ module "slack_bot" {
 - `terraform init` - Initialize the terraform project and remote state.
 - `terraform plan` - Plan the resources you're going to provision. It will show you the changes that will be made.
 - `terraform apply` - Apply the terraform project only if you're sure that everything is correct during the plan.
+
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above is preserved and retains assessment authority. This subject ships no peer-audit document.
+
+### Prerequisites
+
+AWS basics, a scripting language, and a Slack workspace you control. Introduces the **Serverless Framework**.
+
+### Skills, Tech Stack & Concepts
+
+A **serverless** Slack reminder bot: an **AWS Lambda** function triggered by **EventBridge (CloudWatch Events)**, deployed via the **Serverless Framework** (with CloudFormation/Terraform), environment-variable configuration (webhook URL, amount, IBAN), a computed due date, and tests. Levels add complexity progressively.
+
+### Suggested implementation milestones
+
+1. Write the Slack bot and test it locally posting to a channel.
+2. Add unit tests for the message/date logic.
+3. Deploy the Lambda via the Serverless Framework.
+4. Schedule it with EventBridge for the monthly reminder.
+5. Progress through the higher levels as comfort allows.
+
+### Independent test matrix
+
+- [ ] The bot posts the correctly-formatted reminder with a computed due date.
+- [ ] Config comes from environment variables, not hard-coded.
+- [ ] Tests pass locally.
+- [ ] The deployed Lambda is triggered on schedule.
+
+### Source and dependency caveats
+
+Keep the Slack webhook URL and any IBAN in environment variables / secrets, never committed. Stay within the AWS free tier and remove the stack when done.
+
+### Learning Resources
+
+- [AWS Lambda documentation](https://docs.aws.amazon.com/lambda/)
+- [Serverless Framework documentation](https://www.serverless.com/framework/docs)
+- [Amazon EventBridge documentation](https://docs.aws.amazon.com/eventbridge/)
+- [Original statement](./README.md)
