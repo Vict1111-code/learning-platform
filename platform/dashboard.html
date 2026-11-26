@@ -1,0 +1,236 @@
+<title>Learner Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: progress summary, then the recommended path as expandable steps with per-item checkboxes. */
+  :root {
+    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
+    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: Inter, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
+  .wrap {
+    max-width: 60rem; margin: 0 auto; padding-block: 1.6rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+  h1 { font-size: 1.4rem; font-weight: 700; }
+  nav { display: flex; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
+  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
+  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
+
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin-top: 1rem; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 0.85rem 0.95rem; min-width: 0; }
+  .card b { font-family: var(--font-display); font-size: 1.5rem; display: block; font-variant-numeric: tabular-nums; }
+  .card span { color: var(--muted); font-size: 0.76rem; }
+
+  .bar { height: 7px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 0.45rem; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
+
+  .next { background: var(--panel); border: 1px solid var(--accent-dim); border-left: 3px solid var(--accent);
+          border-radius: 9px; padding: 0.9rem 1rem; margin-top: 1.2rem; }
+  .next h2 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.2rem; }
+  .next p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+
+  section { margin-top: 2rem; }
+  h2.sec { font-size: 1.05rem; margin-bottom: 0.7rem; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; margin-bottom: 0.5rem; overflow: hidden; }
+  .step.done { border-color: var(--accent-dim); }
+  .step > summary {
+    cursor: pointer; list-style: none; padding: 0.7rem 0.9rem; display: grid;
+    grid-template-columns: 1.8rem 1fr auto; gap: 0.7rem; align-items: center;
+  }
+  .step > summary::-webkit-details-marker { display: none; }
+  .step .sn { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .step .nm { font-weight: 600; font-size: 0.92rem; min-width: 0; }
+  .step .nm small { display: block; color: var(--muted); font-weight: 400; font-size: 0.75rem; font-family: var(--font-mono); }
+  .step .pct { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { font-family: var(--font-mono); font-size: 0.64rem; padding: 0.05rem 0.38rem; border-radius: 99px;
+         border: 1px solid var(--line); color: var(--muted); margin-left: 0.35rem; }
+  .tag.req { color: var(--accent); border-color: var(--accent-dim); }
+  .tag.park { color: var(--warn); border-color: #4a3c1c; }
+  .items { border-top: 1px solid var(--line); padding: 0.6rem 0.9rem 0.8rem; display: grid; gap: 0.1rem; }
+  .items .grp { color: var(--muted); font-size: 0.74rem; font-family: var(--font-mono); margin-top: 0.5rem; }
+  .it { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem; align-items: center; padding: 0.12rem 0; }
+  .it label { font-size: 0.85rem; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+  .it input { accent-color: var(--accent); width: 0.95rem; height: 0.95rem; cursor: pointer; }
+  .it a { color: var(--muted); font-size: 0.7rem; font-family: var(--font-mono); text-decoration: none; }
+  .it a:hover { color: var(--accent); }
+  .it.on label { color: var(--muted); text-decoration: line-through; }
+  .rowbtns { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+  button.mini {
+    background: transparent; border: 1px solid var(--line); color: var(--muted); font: inherit;
+    font-size: 0.74rem; padding: 0.22rem 0.55rem; border-radius: 6px; cursor: pointer;
+  }
+  button.mini:hover { color: var(--accent); border-color: var(--accent-dim); }
+  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+  .foot button.mini { margin-right: 0.4rem; }
+</style>
+
+<div class="wrap">
+  <nav>
+    <a href="./index.html">Galaxy</a>
+    <a href="./dashboard.html" class="on">Dashboard</a>
+  </nav>
+  <h1>Learner dashboard</h1>
+  <p style="color:var(--muted);font-size:0.88rem;margin:0.3rem 0 0">
+    Progress along the recommended path. Ticks are stored in this browser only.</p>
+
+  <div class="summary" id="summary"></div>
+  <div class="next" id="next"></div>
+  <section><h2 class="sec">Core sequence</h2><div id="core"></div></section>
+  <section><h2 class="sec">Specialisations</h2><div id="spec"></div></section>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const KEY = 'galaxy-progress-v1';
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+Promise.all([
+  fetch('./data/curriculum-index.json').then(r => r.json()),
+  fetch('./data/learning-path.json').then(r => r.json()),
+]).then(([idx, lp]) => render(idx, lp)).catch(() => {
+  document.getElementById('core').innerHTML =
+    '<p style="color:var(--warn)">Could not load the index. Run <code>python3 platform/build_index.py</code> and serve this directory over http.</p>';
+});
+
+// Collect the trackable items for one step: a Piscine's exercises or a track's projects.
+function itemsFor(idx, kind, path) {
+  const name = path.split('/').pop();
+  if (kind === 'piscine') {
+    const p = idx.piscines.find(x => 'piscine-' + x.slug === name);
+    if (!p) return [];
+    return p.quests.flatMap(q => q.exercises.map(e => ({ n: e.name, p: e.path, grp: q.title })));
+  }
+  const t = idx.tracks.find(x => x.slug === name);
+  if (!t) return [];
+  // Reference documents are not work to complete, so they are not trackable.
+  return t.projects.filter(pr => !pr.reference).map(pr => ({ n: pr.name, p: pr.path, grp: null }));
+}
+
+function stepEl(s, items, label, tags) {
+  const d = document.createElement('details');
+  d.className = 'step';
+  const c = items.filter(i => done[i.p]).length;
+  if (items.length && c === items.length) d.classList.add('done');
+  let grp = null, rows = '';
+  for (const i of items) {
+    if (i.grp && i.grp !== grp) { grp = i.grp; rows += `<div class="grp">${esc(grp)}</div>`; }
+    const on = !!done[i.p];
+    rows += `<div class="it ${on ? 'on' : ''}"><input type="checkbox" id="${esc(i.p)}" data-p="${esc(i.p)}" ${on ? 'checked' : ''}>`
+      + `<label for="${esc(i.p)}">${esc(i.n)}</label>`
+      + `<a href="../${esc(i.p)}" title="open statement">open</a></div>`;
+  }
+  d.innerHTML = `<summary><span class="sn">${esc(s)}</span>`
+    + `<span class="nm">${esc(label)}${tags}<small>${items.length} items</small></span>`
+    + `<span class="pct"><span class="cnt">${c}/${items.length}</span><span class="bar" style="width:5.5rem"><i style="width:${pct(c, items.length)}%"></i></span></span>`
+    + `</summary><div class="items">${rows || '<p style="color:var(--muted);font-size:0.84rem;margin:0">Nothing trackable here.</p>'}`
+    + `<div class="rowbtns"><button class="mini" data-all="1">Mark all</button><button class="mini" data-none="1">Clear</button></div></div>`;
+  return d;
+}
+
+function render(idx, lp) {
+  const core = document.getElementById('core'), spec = document.getElementById('spec');
+  const reg = []; // [{el, items, required}]
+
+  for (const s of lp.core_sequence) {
+    if (s.kind === 'unmapped') {
+      const d = document.createElement('div');
+      d.className = 'step';
+      d.innerHTML = `<div style="padding:0.7rem 0.9rem;display:grid;grid-template-columns:1.8rem 1fr;gap:0.7rem">`
+        + `<span class="sn">${s.step}</span><span class="nm">${esc(s.label)}`
+        + `<span class="tag park">set aside</span><small>no track in this repository</small></span></div>`;
+      core.appendChild(d);
+      continue;
+    }
+    const items = itemsFor(idx, s.kind, s.path);
+    const tags = s.optional ? '<span class="tag">optional</span>' : '<span class="tag req">required</span>';
+    const d = stepEl(s.step, items, s.label, tags);
+    core.appendChild(d);
+    reg.push({ el: d, items, required: !s.optional });
+  }
+
+  for (const sp of lp.specialisation_stage.specialisations) {
+    const items = (sp.piscine ? itemsFor(idx, 'piscine', sp.piscine) : [])
+      .concat(itemsFor(idx, 'track', sp.track));
+    const tags = sp.piscine ? '' : '<span class="tag park">no Piscine</span>';
+    const d = stepEl('—', items, sp.label, tags);
+    spec.appendChild(d);
+    reg.push({ el: d, items, required: false });
+  }
+
+  document.body.addEventListener('change', e => {
+    const cb = e.target.closest('input[type=checkbox][data-p]');
+    if (!cb) return;
+    if (cb.checked) done[cb.dataset.p] = true; else delete done[cb.dataset.p];
+    cb.closest('.it').classList.toggle('on', cb.checked);
+    save(); refresh();
+  });
+  document.body.addEventListener('click', e => {
+    const b = e.target.closest('button.mini[data-all], button.mini[data-none]');
+    if (!b) return;
+    const box = b.closest('.step');
+    box.querySelectorAll('input[data-p]').forEach(cb => {
+      cb.checked = b.hasAttribute('data-all');
+      if (cb.checked) done[cb.dataset.p] = true; else delete done[cb.dataset.p];
+      cb.closest('.it').classList.toggle('on', cb.checked);
+    });
+    save(); refresh();
+  });
+
+  window.__reg = reg; window.__lp = lp;
+  refresh();
+  document.getElementById('foot').innerHTML =
+    `<button class="mini" id="reset">Reset all progress</button>`
+    + `Progress lives in this browser's local storage only — it is not uploaded, not shared between devices, `
+    + `and clearing site data erases it. The recommended order is the repository owner's; it is not official `
+    + `Galaxy unlock metadata.`;
+  document.getElementById('reset').addEventListener('click', () => {
+    done = {};
+    save();
+    document.querySelectorAll('input[data-p]').forEach(cb => { cb.checked = false; cb.closest('.it').classList.remove('on'); });
+    refresh();
+  });
+}
+
+function refresh() {
+  const reg = window.__reg || [];
+  let rd = 0, rt = 0, ad = 0, at = 0, next = null;
+  for (const g of reg) {
+    const c = g.items.filter(i => done[i.p]).length;
+    ad += c; at += g.items.length;
+    if (g.required) { rd += c; rt += g.items.length; }
+    if (!next && g.required && g.items.length && c < g.items.length) next = { g, c };
+    const cnt = g.el.querySelector('.cnt'), bar = g.el.querySelector('.bar i');
+    if (cnt) cnt.textContent = `${c}/${g.items.length}`;
+    if (bar) bar.style.width = pct(c, g.items.length) + '%';
+    g.el.classList.toggle('done', !!g.items.length && c === g.items.length);
+  }
+  document.getElementById('summary').innerHTML =
+    card(pct(rd, rt) + '%', 'required line complete', pct(rd, rt))
+    + card(`${rd}/${rt}`, 'required items')
+    + card(`${ad}/${at}`, 'all items incl. optional')
+    + card(reg.filter(g => g.required && g.items.length && g.items.filter(i => done[i.p]).length === g.items.length).length
+        + '/' + reg.filter(g => g.required && g.items.length).length, 'required steps finished');
+  const n = document.getElementById('next');
+  if (next) {
+    const lbl = next.g.el.querySelector('.nm').childNodes[0].textContent.trim();
+    const left = next.g.items.length - next.c;
+    n.innerHTML = `<h2>Next up</h2><p><strong>${esc(lbl)}</strong> — ${left} item${left === 1 ? '' : 's'} remaining.</p>`;
+  } else {
+    n.innerHTML = `<h2>Required line complete</h2><p>Every required step is finished. Any specialisation can be taken now.</p>`;
+  }
+}
+const card = (v, k, bar) => `<div class="card"><b>${v}</b><span>${k}</span>`
+  + (bar === undefined ? '' : `<span class="bar"><i style="width:${bar}%"></i></span>`) + `</div>`;
+</script>

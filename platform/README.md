@@ -26,6 +26,8 @@ python3 -m http.server --directory platform 8777
 | `data/curriculum-index.json` | Generated. Piscines, quests, exercises, tracks, projects, guide/audit flags. |
 | `data/galaxy-view.json` | Generated. Compact model the page fetches. |
 | `index.html` | The Galaxy view. No framework, no runtime dependency. |
+| `dashboard.html` | Progress against the recommended path. Ticks persist in the browser only. |
+| `data/learning-path.json` | The owner's recommended progression, hand-edited, checked in CI. |
 
 ## What the Galaxy image is, and is not
 
@@ -44,7 +46,15 @@ does not verify it.
 a fresh build, if any Galaxy node points at a missing file, or if the view model and index disagree.
 So the platform cannot silently drift from the curriculum it claims to describe.
 
+## Progress tracking
+
+`dashboard.html` tracks the 834 trackable items (392 required, 133 optional, 309 specialisation)
+against the recommended path, and shows what to do next. Ticks live in `localStorage` for that
+browser only: not uploaded, not shared between devices, erased by clearing site data. Shared
+reference documents such as `good-practices` are flagged `reference` in the index and are not
+trackable, since there is nothing to complete.
+
 ## Not built yet
 
-Dashboard and competency engine · AI tutor · coding workspace · assessment and peer audits ·
+Competency engine · AI tutor · coding workspace · assessment and peer audits ·
 GitHub integration · knowledge library · portfolio generator · administration.

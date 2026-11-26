@@ -1013,3 +1013,12 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Platform: the Galaxy page gained a **Recommended path** tab listing the ordered steps; clicking a step selects that branch or Piscine on the map. Script syntax-checked with `node --check`.
 - `curriculum/README.md` now carries the full progression, replacing the earlier three-pipeline summary.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
+
+### 2026-11-26 — Platform module 2: learner dashboard (progress against the recommended path)
+- PR #26 merged. New `platform/dashboard.html`: progress tracking along the owner's recommended progression, with per-item checkboxes, per-step bars, overall completion and a "Next up" card naming the first unfinished required step.
+- Trackable set: **834 items — 392 required, 133 optional, 309 specialisation.** Verified every step resolves to a non-empty item list and that no item path is duplicated, so progress cannot be double-counted.
+- **Index correction found while building it.** `01-Imperative-Go` was being counted as 8 projects because `good-practices` — a shared reference document with no audit and nothing to complete — sat among them. Added a `REFERENCE_DIRS` flag to `build_index.py`: such entries are marked `reference: true` and excluded from `project_count`. Track projects now read **135**, matching the figure the README and AGENT log already used, and `01-Imperative-Go` reads 7 projects + 1 reference. The dashboard does not list reference docs as trackable.
+- Progress is stored in `localStorage` under `galaxy-progress-v1`: per-browser only, never uploaded, erased by clearing site data. Stated plainly in the UI rather than implied.
+- Galaxy and dashboard now cross-link via a small top nav. Both pages' scripts syntax-checked with `node --check`.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links; platform index gate 0 errors.
+- Remaining platform modules: competency engine, AI tutor, coding workspace, assessment and peer audits, GitHub integration, knowledge library, portfolio generator, administration.

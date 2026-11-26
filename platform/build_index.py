@@ -22,6 +22,8 @@ VIEW = ROOT / "platform" / "data" / "galaxy-view.json"
 TOPOLOGY = ROOT / "platform" / "data" / "galaxy-topology.json"
 LEARNING_PATH = ROOT / "platform" / "data" / "learning-path.json"
 GUIDE = re.compile(r"^#{2,3} Learning Resources", re.M)
+# Directories that live beside projects but are shared reference material, not work to complete.
+REFERENCE_DIRS = {"good-practices"}
 
 PISCINE_LABELS = {
     "go": "Go", "js": "JavaScript", "rust": "Rust", "ai": "AI", "flutter": "Flutter",
@@ -85,11 +87,15 @@ def build_tracks():
             projects.append({
                 "name": p.name, "path": str(r.relative_to(ROOT)),
                 "guide": has_guide(r), "audit": (p / "audit" / "README.md").is_file(),
+                # Shared reference documents are not graded projects: they carry no audit and
+                # nothing to complete, so they must not be counted or tracked as work.
+                "reference": p.name in REFERENCE_DIRS,
             })
         out.append({
             "slug": d.name, "label": d.name.split("-", 1)[1].replace("-", " "),
             "path": str(d.relative_to(ROOT)), "projects": projects,
-            "project_count": len(projects),
+            "project_count": sum(1 for x in projects if not x["reference"]),
+            "reference_count": sum(1 for x in projects if x["reference"]),
         })
     return out
 
