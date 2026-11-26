@@ -141,3 +141,44 @@ The executables can be available by any means (docker, npm, executables…) and 
 
 - Import wallets using a keyfile
 - Provide the command line interface for the challenge function
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+Solidity, cryptographic signatures, and peer-to-peer networking basics. The hardest project in the track — read the whole contract spec before coding.
+
+### Skills, Tech Stack & Concepts
+
+**Layer-2 payment channels**: a `thunderd` node plus `thunder-cli` that open a channel, make off-chain payments and settle on chain, over an ERC20 (THD). The **PaymentChannel** contract implements the state machine (EMPTY/ACTIVE/CLOSING/CLOSED) with `fund()`, a pure `message()` hash of (nonce, balanceA, balanceB), `closing()` verifying the counterparty's signature, `withdraw()` after a 24-block challenge period, and `challenge()` to punish a stale close with a higher-nonce signed message.
+
+### Suggested implementation milestones
+
+1. Deploy the THD ERC20 on a local testnet and fund an address.
+2. Write the PaymentChannel contract: state enum, variables, constructor and `fund()`.
+3. Implement `message()`, signing, and `closing()` with signature verification.
+4. Implement `withdraw()` (24-block delay) and `challenge()` with nonce comparison.
+5. Build `thunderd` + `thunder-cli` (infos, importwallet, balance, connect, openchannel, pay, closechannel, withdraw) and package for the four required platforms.
+
+### Independent test matrix
+
+- [ ] Two nodes connect, open a channel and both fund it to the channel amount.
+- [ ] `pay` updates off-chain balances with an incrementing nonce and signed receipts.
+- [ ] Closing with a stale nonce can be successfully challenged.
+- [ ] `withdraw` only succeeds after the 24-block challenge period.
+- [ ] Executables build for Linux AMD64, macOS ARM64/AMD64 and Windows AMD64.
+
+### Source and dependency caveats
+
+The security of a channel rests on the **nonce and signature checks** — a `closing()` that accepts an unsigned or self-signed message, or a `challenge()` that does not require a strictly higher nonce, lets one party steal the balance. Scope is one channel between two nodes; more is a bonus. The statement's variable list mixes cases (`Nonce`) and the `closing` parameters appear with French names in places — implement the documented behaviour and note your chosen signatures. Everything here runs on a **local or private test network**. Never point these projects at mainnet or use real funds, and never commit seed phrases, keyfiles or private keys — test mnemonics printed by local nodes are public by design and must stay in throwaway wallets.
+
+### Learning Resources
+
+- [Solidity documentation](https://docs.soliditylang.org/)
+- [State channels explained (Jeff Coleman)](https://www.jeffcoleman.ca/state-channels/)
+- [ethers.js documentation (signing/verification)](https://docs.ethers.org/v6/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

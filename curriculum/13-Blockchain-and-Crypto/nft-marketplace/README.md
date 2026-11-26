@@ -92,3 +92,44 @@ Ideally, an user would have to do :
 - _Use the graph to find NFTs_
 - _Allow to mint directly on the platform_
 - _Provide an API_
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+[`node-dashboard`](../node-dashboard/README.md) for a local chain, plus web development (any stack) and Solidity basics. Hardhat (or the equivalent for a non-EVM chain).
+
+### Skills, Tech Stack & Concepts
+
+A full **NFT marketplace**: **ERC-721** tokens, a marketplace smart contract with the approve-then-sell flow, wallet connection from both a browser extension and a mobile wallet (e.g. WalletConnect), and a web app with Welcome, Explore (paginated, lazy-loaded images), Submit-an-NFT, NFT detail (owner + transfer history) and Portfolio pages. The statement encourages a **non-EVM** chain (Tezos, Solana, Avalanche) as long as functionality and setup docs match.
+
+### Suggested implementation milestones
+
+1. Pick the chain, scaffold the project, and write/deploy the marketplace contract locally.
+2. Build the reference database (or object store) and the Submit page, incl. token-ID ranges.
+3. Build Welcome (highest 24h sale + one for sale, random fallback) and paginated Explore.
+4. Add wallet connect (extension + mobile) and the Portfolio page filtered by the connected address.
+5. Implement List (approve transfer to the marketplace contract) and Buy, then write the step-by-step README and sample-NFT script.
+
+### Independent test matrix
+
+- [ ] Explore paginates and loads images lazily as the user scrolls.
+- [ ] Listing requires the owner to approve the marketplace contract.
+- [ ] Buy transfers the token to the buyer once the transaction confirms.
+- [ ] At least three sample NFTs deploy, two are referenced, one stays available for the auditor.
+- [ ] The documented flow works from zero tooling and serves on `localhost:8080`.
+
+### Source and dependency caveats
+
+The audit depends on the **documentation working from scratch** (install → node → deploy → samples → serve), so test it on a clean checkout. Sample NFT images should be assets you may legally use (e.g. Wikimedia). On a testnet the sample script can only reference NFTs that already exist. Everything here runs on a **local or private test network**. Never point these projects at mainnet or use real funds, and never commit seed phrases, keyfiles or private keys — test mnemonics printed by local nodes are public by design and must stay in throwaway wallets.
+
+### Learning Resources
+
+- [EIP-721: Non-Fungible Token Standard](https://eips.ethereum.org/EIPS/eip-721)
+- [Hardhat documentation](https://hardhat.org/docs)
+- [OpenZeppelin Contracts (ERC721)](https://docs.openzeppelin.com/contracts/5.x/erc721)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

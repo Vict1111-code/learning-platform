@@ -41,3 +41,44 @@ To study our network further, benchy can disrupt the current network by randomly
 - _Add the possibility to connect one node to a testnet network _
   - _Infos displays information only about this node_
   - _`Scenario` runs the same scenarios on different addresses_
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The [Blockchain Piscine](../../00-Piscines/piscine-blockchain/QUESTS.md) plus comfort with Docker and a CLI language. First project in the track — it builds the private network the later ones reuse.
+
+### Skills, Tech Stack & Concepts
+
+**Running and benchmarking an Ethereum network**: a `benchy` CLI that launches a five-node private network (Alice, Bob, Cassandra, Driss, Elena — the first three validating) across **two different clients** (e.g. Geth and Nethermind) under **clique** proof-of-authority consensus. You then instrument it: latest block, peer lists, mempool depth, per-node CPU/memory (via `docker stats`/`ps`), addresses and balances; scripted transaction scenarios; and fault injection.
+
+### Suggested implementation milestones
+
+1. Write node configs and a clique genesis; launch 5 nodes in the background so `launch-network` returns immediately.
+2. Implement `infos`: latest block, peers, mempool count, CPU/memory, address and balance per node.
+3. Implement the scenarios, including the ERC20 (3000 BY) deploy and distribution.
+4. Implement the fee-replacement scenario (same-nonce transaction with a higher fee) and report the outcome.
+5. Implement `temporary-failure X` (stop node X for 40s, then restore) and observe re-sync.
+
+### Independent test matrix
+
+- [ ] Five nodes run with two distinct clients under clique; three are validators.
+- [ ] `launch-network` returns immediately with nodes running in the background.
+- [ ] `infos` reports all required fields for every node.
+- [ ] Each scenario reports feedback including updated balances.
+- [ ] `temporary-failure` stops and restores a node, and the network recovers.
+
+### Source and dependency caveats
+
+The 'cancel' scenario is a **same-nonce fee replacement**, not a true cancellation — whether the original or the replacement lands is a race, so report what actually happened rather than assuming. Validators need ETH from the genesis allocation or block rewards before transfers work. Pin your client versions: Geth and Nethermind flags change between releases. Everything here runs on a **local or private test network**. Never point these projects at mainnet or use real funds, and never commit seed phrases, keyfiles or private keys — test mnemonics printed by local nodes are public by design and must stay in throwaway wallets.
+
+### Learning Resources
+
+- [Ethereum development documentation](https://ethereum.org/en/developers/docs/)
+- [Clique PoA (EIP-225)](https://eips.ethereum.org/EIPS/eip-225)
+- [Nethermind documentation](https://docs.nethermind.io/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
