@@ -120,3 +120,7 @@ The original expressly forbids Rust server frameworks such as `tokio` and `nix`.
 - [Rust TCP listener](https://doc.rust-lang.org/std/net/struct.TcpListener.html)
 - [Linux epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)
 - [Rust file descriptors](https://doc.rust-lang.org/std/os/fd/)
+
+---
+
+**Navigation:** [↑ Architecture Rust projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

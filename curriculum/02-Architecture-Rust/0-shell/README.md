@@ -137,3 +137,7 @@ Prompt and Ctrl+D exit; each required command including `ls -l/-a/-F` and `rm -r
 - [Rust std::path](https://doc.rust-lang.org/std/path/)
 - [Rust error handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Architecture Rust projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

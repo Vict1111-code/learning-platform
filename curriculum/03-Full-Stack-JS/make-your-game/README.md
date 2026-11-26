@@ -132,3 +132,7 @@ The original relative link `../good-practices/README.md#game-performance` is inv
 - [MDN CSS transform](https://developer.mozilla.org/en-US/docs/Web/CSS/transform)
 - [Chrome performance tooling](https://developer.chrome.com/docs/devtools/performance/)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Full Stack JS projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

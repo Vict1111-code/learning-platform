@@ -60,3 +60,7 @@ $
 - [Go numeric types](https://go.dev/ref/spec#Numeric_types)
 - [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
 - [strconv.ParseInt reference](https://pkg.go.dev/strconv#ParseInt)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

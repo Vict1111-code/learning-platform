@@ -28,3 +28,7 @@ Create a constant variable for each of the following primitive types:
 
 - [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [JavaScript.info](https://javascript.info/)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

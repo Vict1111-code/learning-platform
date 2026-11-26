@@ -67,3 +67,7 @@ $
 - [strconv.Atoi API reference](https://pkg.go.dev/strconv#Atoi)
 - [Go by Example — Strings and Runes](https://gobyexample.com/strings-and-runes)
 - [Go specification — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

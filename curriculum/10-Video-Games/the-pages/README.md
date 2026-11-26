@@ -89,3 +89,7 @@ Pin the UE5 version; some documentation links are legacy UE paths. Provided asse
 - [Geometry (BSP) brushes](https://dev.epicgames.com/documentation/en-us/unreal-engine/geometry-brush-actors-in-unreal-engine)
 - [AI Perception](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Video Games projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

@@ -29,3 +29,7 @@ $
 
 - [Bash quoting](https://www.gnu.org/software/bash/manual/html_node/Quoting.html)
 - [Bash redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -78,3 +78,7 @@ The official subject has no public peer-audit file. Make scripts executable (`ch
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/set-internal-vars); original Git blob `1c65fc05121323860fb10969bfd9383c724ce843`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [DevOps Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

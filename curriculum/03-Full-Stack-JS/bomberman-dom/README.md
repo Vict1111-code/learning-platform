@@ -128,3 +128,7 @@ The original `../good-practices/README.md` relative link does not resolve after 
 - [MDN CSS transform](https://developer.mozilla.org/en-US/docs/Web/CSS/transform)
 - [MDN keyboard events](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Full Stack JS projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

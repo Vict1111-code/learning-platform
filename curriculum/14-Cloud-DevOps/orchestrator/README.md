@@ -209,3 +209,7 @@ K3s/Kubernetes API versions matter; pin them. The provided Dockerfiles/solution 
 - [K3s documentation](https://docs.k3s.io/)
 - [Kubernetes Ingress concepts](https://kubernetes.io/docs/concepts/services-networking/ingress/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

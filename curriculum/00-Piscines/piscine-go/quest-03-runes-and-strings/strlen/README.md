@@ -54,3 +54,7 @@ $
 - [Go blog — Strings, bytes, runes and characters](https://go.dev/blog/strings)
 - [Go by Example — Strings and Runes](https://gobyexample.com/strings-and-runes)
 - [Go specification — For statements](https://go.dev/ref/spec#For_statements)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

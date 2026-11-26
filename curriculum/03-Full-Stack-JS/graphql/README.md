@@ -225,3 +225,7 @@ The original `../good-practices/README.md` link is historical and does **not** r
 - [MDN HTTP authentication](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication)
 - [OWASP JWT guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Full Stack JS projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

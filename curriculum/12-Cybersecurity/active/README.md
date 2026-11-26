@@ -92,3 +92,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Port scanner — Wikipedia](https://en.wikipedia.org/wiki/Port_scanner)
 - [IANA service name and port registry](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

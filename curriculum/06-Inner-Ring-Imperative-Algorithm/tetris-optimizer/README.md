@@ -146,3 +146,7 @@ The eleven nested `badexample*`, `badformat`, `goodexample*` and `hardexam` fold
 - [Tetromino](https://en.wikipedia.org/wiki/Tetromino)
 - [Go standard library](https://pkg.go.dev/std)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Inner Ring Imperative Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

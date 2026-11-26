@@ -161,3 +161,7 @@ Kaggle score and leaderboard availability depend on current platform access and 
 - [Scikit-learn pipelines](https://scikit-learn.org/stable/modules/compose.html)
 - [Pandas user guide](https://pandas.pydata.org/docs/user_guide/index.html)
 - [Original local audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

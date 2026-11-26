@@ -54,3 +54,7 @@ $
 
 - [strings.ToUpper reference](https://pkg.go.dev/strings#ToUpper)
 - [strings.ToLower reference](https://pkg.go.dev/strings#ToLower)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -49,3 +49,7 @@ $
 - [io.Copy reference](https://pkg.go.dev/io#Copy)
 - [os.Open reference](https://pkg.go.dev/os#Open)
 - [Go by Example — Reading Files](https://gobyexample.com/reading-files)
+
+---
+
+**Navigation:** [↑ Quest 7](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

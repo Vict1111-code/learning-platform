@@ -92,3 +92,7 @@ The statement says 'latest version of Angular'; pin the exact version you used i
 - [Angular forms & validation](https://angular.dev/guide/forms)
 - [Angular router & route guards](https://angular.dev/guide/routing)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

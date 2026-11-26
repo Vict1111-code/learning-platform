@@ -116,3 +116,7 @@ The official subject has no public peer-audit file. Make scripts executable (`ch
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/division); original Git blob `699f31ee31fea67da77f43d02346841b5f00d14f`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [DevOps Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

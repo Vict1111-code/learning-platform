@@ -124,3 +124,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Steganography — Wikipedia](https://en.wikipedia.org/wiki/Steganography)
 - [Pillow (Python imaging library) docs](https://pillow.readthedocs.io/en/stable/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

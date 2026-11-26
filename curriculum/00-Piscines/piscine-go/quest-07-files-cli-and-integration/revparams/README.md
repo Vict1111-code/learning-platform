@@ -31,3 +31,7 @@ $
 
 - [Command-line arguments](https://gobyexample.com/command-line-arguments)
 - [Go slices](https://go.dev/tour/moretypes/7)
+
+---
+
+**Navigation:** [↑ Quest 7](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

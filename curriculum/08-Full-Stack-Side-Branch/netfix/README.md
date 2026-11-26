@@ -178,3 +178,7 @@ The source explicitly names Django **3.1.14** and a missing Customer model, so a
 - [Django models](https://docs.djangoproject.com/en/3.1/topics/db/models/)
 - [OWASP Access Control guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Full Stack Side Branch projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

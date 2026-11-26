@@ -102,3 +102,7 @@ The audit compares against the **host system's** `ls`, whose locale, implementat
 - [Go os package](https://pkg.go.dev/os)
 - [Go io/fs package](https://pkg.go.dev/io/fs)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Inner Ring Imperative Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

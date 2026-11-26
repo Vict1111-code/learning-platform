@@ -100,3 +100,7 @@ The provided `env.zip` and `sonar.properties` are starter scaffolding; keep any 
 - [SonarQube documentation](https://docs.sonarsource.com/sonarqube-server/latest/)
 - [Docker Compose documentation](https://docs.docker.com/compose/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

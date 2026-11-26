@@ -32,3 +32,7 @@ Array.prototype.reverse = undefined
 - [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [ECMAScript language reference](https://tc39.es/ecma262/)
 - [JavaScript.info](https://javascript.info/)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

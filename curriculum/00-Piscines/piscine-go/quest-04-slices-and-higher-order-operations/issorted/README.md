@@ -69,3 +69,7 @@ $
 
 - [Primary concept documentation](https://go.dev/ref/spec#Function_types)
 - [Related documentation](https://pkg.go.dev/slices#IsSortedFunc)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

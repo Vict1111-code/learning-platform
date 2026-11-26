@@ -72,3 +72,7 @@ Sensor fusion and coordinate conversion are the hard parts — verify orientatio
 - [sensors_plus package](https://pub.dev/packages/sensors_plus)
 - [geolocator package](https://pub.dev/packages/geolocator)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

@@ -93,3 +93,7 @@ SonarQube versions and rule profiles change results; record the version and prof
 - [GitHub Actions documentation](https://docs.github.com/en/actions)
 - [SonarScanner](https://docs.sonarsource.com/sonarqube-server/latest/analyzing-source-code/scanners/sonarscanner/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

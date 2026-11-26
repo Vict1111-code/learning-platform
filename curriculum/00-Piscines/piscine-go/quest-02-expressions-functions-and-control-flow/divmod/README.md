@@ -67,3 +67,7 @@ $
 
 - [Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
 - [Pointers](https://go.dev/tour/moretypes/1)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

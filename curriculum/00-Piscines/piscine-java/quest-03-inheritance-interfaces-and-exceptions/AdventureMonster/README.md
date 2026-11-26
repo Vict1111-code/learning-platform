@@ -85,3 +85,7 @@ The official subject has no public peer-audit file. Compile and run with `javac 
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/java/piscine/AdventureMonster); original Git blob `66e1db7d875e7e56d0a08b2ca1c52d244cf83a6a`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Java Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

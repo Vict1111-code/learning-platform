@@ -217,3 +217,7 @@ The exercise includes sample credit-card-like identifiers and email fields; trea
 - [Pandas missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html)
 - [Pandas groupby](https://pandas.pydata.org/docs/user_guide/groupby.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

@@ -122,3 +122,7 @@ Watch cost; prefer free tiers and destroy resources. Keep credentials out of the
 - [AWS App Runner / managed container services](https://docs.aws.amazon.com/apprunner/)
 - [Twelve-Factor App](https://12factor.net/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

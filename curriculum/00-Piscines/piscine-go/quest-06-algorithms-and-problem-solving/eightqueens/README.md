@@ -46,3 +46,7 @@ func EightQueens() {
 
 - [Eight queens puzzle](https://en.wikipedia.org/wiki/Eight_queens_puzzle)
 - [Go recursion example](https://gobyexample.com/recursion)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

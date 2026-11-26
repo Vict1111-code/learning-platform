@@ -26,3 +26,7 @@ Create a function named `replica` that allows you to deep assign the values of a
 - [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [ECMAScript language reference](https://tc39.es/ecma262/)
 - [JavaScript.info](https://javascript.info/)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

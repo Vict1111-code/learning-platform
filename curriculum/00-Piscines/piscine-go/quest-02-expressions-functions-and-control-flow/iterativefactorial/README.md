@@ -56,3 +56,7 @@ $
 - [Go by Example — For](https://gobyexample.com/for)
 - [Go specification — Integer types](https://go.dev/ref/spec#Integer_types)
 - [Go specification — Integer overflow](https://go.dev/ref/spec#Integer_overflow)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

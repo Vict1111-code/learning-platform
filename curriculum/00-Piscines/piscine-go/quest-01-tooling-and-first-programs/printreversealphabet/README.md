@@ -35,3 +35,7 @@ $
 
 - [Go by Example — For](https://gobyexample.com/for)
 - [Go specification — Rune literals](https://go.dev/ref/spec#Rune_literals)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -413,3 +413,7 @@ The canonical audit references `data/playground.zip`, `players_src/valid`, `play
 - [GNU binary utilities](https://www.gnu.org/software/binutils/)
 - [Original configuration](./data/config.md)
 - [Original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Architecture Outer Branch projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

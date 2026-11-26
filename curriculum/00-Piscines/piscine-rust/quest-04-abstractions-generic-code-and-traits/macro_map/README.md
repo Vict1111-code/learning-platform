@@ -84,3 +84,7 @@ The pinned official subject directory contains no original public `audit/`; do n
 ### Source provenance
 
 [Official original statement](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/macro_map/README.md); original Git blob `42fa581f6ee0eb93efbac3fca10513ecd8592d9d`. Original statement before this divider is unchanged.
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

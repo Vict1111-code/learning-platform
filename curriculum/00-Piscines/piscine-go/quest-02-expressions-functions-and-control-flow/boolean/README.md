@@ -60,3 +60,7 @@ I have an odd number of arguments
 - [Command-line arguments (Go by Example)](https://gobyexample.com/command-line-arguments)
 - [Go specification — Type definitions](https://go.dev/ref/spec#Type_definitions)
 - [Go specification — Constants](https://go.dev/ref/spec#Constants)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

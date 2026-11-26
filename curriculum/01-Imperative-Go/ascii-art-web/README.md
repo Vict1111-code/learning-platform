@@ -91,3 +91,7 @@ Use the original audit for the final acceptance checklist. Validate all existing
 - [Go httptest](https://pkg.go.dev/net/http/httptest)
 - [Go testing tutorial](https://go.dev/doc/tutorial/add-a-test)
 - [Official 01edu good practices](../good-practices/README.md)
+
+---
+
+**Navigation:** [↑ Imperative Go projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

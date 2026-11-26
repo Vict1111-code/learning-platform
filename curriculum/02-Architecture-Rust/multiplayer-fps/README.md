@@ -101,3 +101,7 @@ The source requires a central client-server architecture **using UDP**. A TCP-on
 - [Game Programming Patterns — Game Loop](https://gameprogrammingpatterns.com/game-loop.html)
 - [Rust Instant for frame timing](https://doc.rust-lang.org/std/time/struct.Instant.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Architecture Rust projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

@@ -28,3 +28,7 @@ Create the following functions with the "currying" process. Those functions shou
 - [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [ECMAScript language reference](https://tc39.es/ecma262/)
 - [JavaScript.info](https://javascript.info/)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

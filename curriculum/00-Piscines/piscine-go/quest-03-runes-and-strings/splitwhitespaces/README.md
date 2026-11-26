@@ -54,3 +54,7 @@ $
 
 - [strings.Fields reference — comparison](https://pkg.go.dev/strings#Fields)
 - [Go slices](https://go.dev/tour/moretypes/7)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

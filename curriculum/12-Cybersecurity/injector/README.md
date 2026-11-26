@@ -86,3 +86,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Entry point — Wikipedia](https://en.wikipedia.org/wiki/Entry_point)
 - [Code signing — Wikipedia](https://en.wikipedia.org/wiki/Code_signing)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

@@ -77,3 +77,7 @@ The pinned official subject has no public peer-audit file. Follow the statement'
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/uninvited); original Git blob `fa96be3bab6bd5e4fb06ec77046f62b0f4e1aeb0`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 9](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

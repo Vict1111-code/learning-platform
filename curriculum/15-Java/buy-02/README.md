@@ -116,3 +116,7 @@ Reuses buy-01 security; re-verify nothing regressed. Record Spring Boot/Angular/
 - [SonarQube documentation](https://docs.sonarsource.com/sonarqube-server/latest/)
 - [Angular documentation](https://angular.dev/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

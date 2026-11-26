@@ -286,3 +286,7 @@ Algorithms and data structures, maps, queues, graph dependencies, discrete-event
 - [Discrete-event simulation](https://en.wikipedia.org/wiki/Discrete-event_simulation)
 - [Python heapq concepts (language-neutral priority queues)](https://docs.python.org/3/library/heapq.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Full Stack Side Branch projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

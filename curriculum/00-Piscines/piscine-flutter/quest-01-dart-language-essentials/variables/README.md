@@ -41,3 +41,7 @@ String strSpongebob = 'Spongebob';
 
 - [Dart language](https://dart.dev/language)
 - [Flutter documentation](https://docs.flutter.dev/)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Flutter Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

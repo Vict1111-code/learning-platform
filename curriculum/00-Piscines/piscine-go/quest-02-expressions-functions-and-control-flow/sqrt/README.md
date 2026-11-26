@@ -55,3 +55,7 @@ $
 - [Go specification — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
 - [math.Sqrt reference (comparison only)](https://pkg.go.dev/math#Sqrt)
 - [Go by Example — For](https://gobyexample.com/for)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

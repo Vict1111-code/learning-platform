@@ -63,3 +63,7 @@ $
 
 - [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
 - [Go strings and runes](https://go.dev/blog/strings)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

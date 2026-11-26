@@ -34,3 +34,7 @@ $
 
 - [Go strings.Compare](https://pkg.go.dev/strings#Compare)
 - [Go slices.Sort](https://pkg.go.dev/slices#Sort)
+
+---
+
+**Navigation:** [↑ Quest 7](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

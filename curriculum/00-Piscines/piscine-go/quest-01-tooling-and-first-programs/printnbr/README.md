@@ -64,3 +64,7 @@ $
 - [Go numeric types](https://go.dev/ref/spec#Numeric_types)
 - [Go integer overflow](https://go.dev/ref/spec#Integer_overflow)
 - [01edu z01](https://github.com/01-edu/z01)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

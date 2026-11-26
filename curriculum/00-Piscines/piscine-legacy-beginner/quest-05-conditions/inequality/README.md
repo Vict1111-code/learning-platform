@@ -43,3 +43,7 @@ The official subject has no public peer-audit file. Use the exact variable, func
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/inequality); original Git blob `1c20d3ce75f8abf4cc91d167deb92c1ba63d78d2`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Legacy Beginner Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

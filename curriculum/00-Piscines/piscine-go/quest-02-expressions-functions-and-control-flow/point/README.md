@@ -50,3 +50,7 @@ $
 
 - [Structs](https://go.dev/tour/moretypes/2)
 - [Pointers to structs](https://go.dev/tour/moretypes/4)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

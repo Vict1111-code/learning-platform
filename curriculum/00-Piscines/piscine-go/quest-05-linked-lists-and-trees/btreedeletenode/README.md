@@ -72,3 +72,7 @@ $
 - [Binary search trees](https://en.wikipedia.org/wiki/Binary_search_tree)
 - [Tree traversal](https://en.wikipedia.org/wiki/Tree_traversal)
 - [Go pointers](https://go.dev/tour/moretypes/1)
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

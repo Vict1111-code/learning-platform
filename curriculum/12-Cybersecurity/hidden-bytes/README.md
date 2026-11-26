@@ -200,3 +200,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [MITRE ATT&CK — Defense Evasion](https://attack.mitre.org/tactics/TA0005/)
 - [Endpoint detection and response — Wikipedia](https://en.wikipedia.org/wiki/Endpoint_detection_and_response)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

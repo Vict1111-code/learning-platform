@@ -88,3 +88,7 @@ The original calls the dependent previous exercise “the first exercise,” whi
 - [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient)
 - [Numerical stability](https://en.wikipedia.org/wiki/Numerical_stability)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

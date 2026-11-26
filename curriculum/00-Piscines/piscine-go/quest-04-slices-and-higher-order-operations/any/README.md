@@ -68,3 +68,7 @@ $
 
 - [Primary concept documentation](https://go.dev/ref/spec#Function_types)
 - [Related documentation](https://go.dev/tour/flowcontrol/5)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -109,3 +109,7 @@ The source ships a **root account whose password is a single space**. This is a 
 - [UTM documentation](https://docs.getutm.app/)
 - [Debian virtualization reference](https://wiki.debian.org/Virtualization)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ AdminSys projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

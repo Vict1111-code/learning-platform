@@ -218,3 +218,7 @@ A model trained on facial expression images recognizes **visual-expression class
 - [Keras model saving](https://keras.io/guides/serialization_and_saving/)
 - [OpenCV video handling](https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html)
 - [Original local audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

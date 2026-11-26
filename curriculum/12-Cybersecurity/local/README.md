@@ -74,3 +74,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Linux SUID/SGID permissions — man page](https://man7.org/linux/man-pages/man1/chmod.1.html)
 - [sudo security — sudoers manual](https://www.sudo.ws/docs/man/sudoers.man/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

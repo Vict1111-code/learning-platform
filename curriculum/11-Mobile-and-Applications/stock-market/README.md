@@ -73,3 +73,7 @@ The mock server (including a large `sample-stocks.zip`) ships with the subject �
 - [Flutter state management options](https://docs.flutter.dev/data-and-backend/state-mgmt/options)
 - [fl_chart package](https://pub.dev/packages/fl_chart)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

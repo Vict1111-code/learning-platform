@@ -74,3 +74,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Sysinternals Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
 - [Autoruns for Windows (persistence inspection)](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

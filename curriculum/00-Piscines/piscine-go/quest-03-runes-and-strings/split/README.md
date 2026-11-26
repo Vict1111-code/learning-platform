@@ -53,3 +53,7 @@ $
 
 - [strings.Split reference](https://pkg.go.dev/strings#Split)
 - [strings.Index reference](https://pkg.go.dev/strings#Index)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

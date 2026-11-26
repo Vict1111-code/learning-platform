@@ -68,3 +68,7 @@ $
 - [Go by Example — For loops](https://gobyexample.com/for)
 - [Go specification — Comparison operators](https://go.dev/ref/spec#Comparison_operators)
 - [01edu z01 character output](https://github.com/01-edu/z01)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

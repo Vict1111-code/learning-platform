@@ -70,3 +70,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Polymorphic code — Wikipedia](https://en.wikipedia.org/wiki/Polymorphic_code)
 - [Antivirus software — detection techniques](https://en.wikipedia.org/wiki/Antivirus_software)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

@@ -258,3 +258,7 @@ The original describes simplified historical constituents and excludes a period 
 - [Pandas time series](https://pandas.pydata.org/docs/user_guide/timeseries.html)
 - [Investopedia maximum drawdown](https://www.investopedia.com/terms/d/drawdown.asp)
 - [Original local audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

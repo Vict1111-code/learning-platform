@@ -118,3 +118,7 @@ The original example ranges are explicitly **illustrative, not correct predictio
 - [Prediction interval](https://en.wikipedia.org/wiki/Prediction_interval)
 - [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

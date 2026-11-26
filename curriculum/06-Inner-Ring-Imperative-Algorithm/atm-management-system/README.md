@@ -183,3 +183,7 @@ The original source refers to account type **`savings`**, while an audit example
 - [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
 - [SQLite](https://www.sqlite.org/docs.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Inner Ring Imperative Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

@@ -35,3 +35,7 @@ student/piscine/printprogramname$
 - [os.Args reference](https://pkg.go.dev/os#Args)
 - [filepath.Base reference](https://pkg.go.dev/path/filepath#Base)
 - [Go command — build](https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

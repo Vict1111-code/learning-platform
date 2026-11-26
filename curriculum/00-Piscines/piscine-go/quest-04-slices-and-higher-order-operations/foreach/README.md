@@ -56,3 +56,7 @@ $
 
 - [Primary concept documentation](https://go.dev/ref/spec#Function_types)
 - [Related documentation](https://gobyexample.com/functions)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -167,3 +167,7 @@ A design project, not a build — the real complaints in the brief (delivery est
 - [Personas (NN/g)](https://www.nngroup.com/articles/personas-study-guide/)
 - [Journey mapping (NN/g)](https://www.nngroup.com/articles/journey-mapping-101/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

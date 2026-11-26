@@ -170,3 +170,7 @@ This action will run the tests on your submitted `hello.sh` file.
 Videos designed to give **hints** are assigned to each quest. It is strongly suggested to watch them as you go.
 
 There are subtitles available in French and English.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

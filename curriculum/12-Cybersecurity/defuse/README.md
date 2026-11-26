@@ -177,3 +177,7 @@ Only ever act on systems, samples and data you own or are explicitly authorized 
 - [Sysinternals Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
 - [SANS incident handling process (overview)](https://www.sans.org/white-papers/incident-handlers-handbook/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cybersecurity projects](../INDEX.md) · [Curriculum map](../../README.md)

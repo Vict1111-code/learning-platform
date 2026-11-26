@@ -80,3 +80,7 @@ $
 
 - [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
 - [01edu z01 library](https://github.com/01-edu/z01)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

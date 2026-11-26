@@ -26,3 +26,7 @@ Write a command line in a `skip.sh` file that prints the result of a `ls -l` ski
 - [GNU sed manual](https://www.gnu.org/software/sed/manual/)
 - [GNU awk manual](https://www.gnu.org/software/gawk/manual/)
 - [GNU ls manual](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -166,3 +166,6 @@ The original was authored for older Keras/TensorFlow versions; seed and library 
 - [keras.io resource](https://keras.io/guides/sequential_model/)
 - [keras.io resource](https://keras.io/guides/training_with_built_in_methods/)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

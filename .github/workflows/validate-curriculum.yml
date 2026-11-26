@@ -176,6 +176,9 @@ jobs:
       - name: Validate Galaxy placement register (verified vs reconstructed)
         run: python3 scripts/validate_galaxy_placement.py
 
+      - name: Validate learner navigation (guided pages are navigable)
+        run: python3 scripts/validate_navigation.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail

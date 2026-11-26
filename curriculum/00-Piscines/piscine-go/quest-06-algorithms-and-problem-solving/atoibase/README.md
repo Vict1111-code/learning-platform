@@ -79,3 +79,7 @@ $
 
 - [Go string types](https://go.dev/ref/spec#String_types)
 - [Go arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

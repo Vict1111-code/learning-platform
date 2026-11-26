@@ -99,3 +99,7 @@ Record Neo4j, Spring Boot and Angular versions. Keep any seed movie datasets and
 - [Spring Data Neo4j reference](https://docs.spring.io/spring-data/neo4j/reference/)
 - [Angular documentation](https://angular.dev/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

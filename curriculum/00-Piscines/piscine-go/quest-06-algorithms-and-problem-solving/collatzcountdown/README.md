@@ -55,3 +55,7 @@ $
 
 - [Collatz conjecture](https://en.wikipedia.org/wiki/Collatz_conjecture)
 - [Go by Example — For loops](https://gobyexample.com/for)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

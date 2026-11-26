@@ -74,3 +74,7 @@ The official subject has no public peer-audit file. Use the exact variable, func
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/to-infinity-and-beyond); original Git blob `65e12635ee424e018c079debbdd34ca1d607f479`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Legacy Beginner Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

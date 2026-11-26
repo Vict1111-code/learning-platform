@@ -55,3 +55,7 @@ $
 
 - [Go unicode.IsUpper](https://pkg.go.dev/unicode#IsUpper)
 - [Go rune literals](https://go.dev/ref/spec#Rune_literals)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

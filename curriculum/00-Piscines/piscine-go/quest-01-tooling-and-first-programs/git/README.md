@@ -374,3 +374,7 @@ Your work must be submitted at the `gitea` link provided. The evaluation will be
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/git); original Git blob `51287738a0bcba78bd510eccf31728339ea7b57c`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

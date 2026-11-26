@@ -198,3 +198,7 @@ Keep the Slack webhook URL and any IBAN in environment variables / secrets, neve
 - [Serverless Framework documentation](https://www.serverless.com/framework/docs)
 - [Amazon EventBridge documentation](https://docs.aws.amazon.com/eventbridge/)
 - [Original statement](./README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

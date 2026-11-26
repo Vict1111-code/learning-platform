@@ -960,3 +960,17 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - New CI gate `scripts/validate_galaxy_placement.py`: every unit must have a record; no unit may claim `verified` without a recorded export; every edge quote must still occur in a statement. **Both guardrails negative-tested** (a false `verified` and a fabricated edge each fail).
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
 - Release-checklist status: catalog/classification, original preservation, exercise + quest documentation (699/699 Piscine exercises, 135/135 track projects), prerequisites, Galaxy placement, external resources, automated validation and AGENT/indexes are all now addressed. Remaining judgement items: licensing/attribution review and the independent-study readability pass.
+
+### 2026-11-26 — Independent-study readability pass (release-checklist item)
+- PR #22 merged; Galaxy gate live on master. Branch `docs/readability-pass`.
+- Walked the curriculum as a beginner, following only links that exist. Six findings, all fixed:
+  1. **No page linked back up.** 0 of 400 sampled Piscine exercises and 0 of 136 track projects had an up-link. Every link resolved, so CI could not see it. Added a `**Navigation:**` footer to all **740** guided pages (605 Piscine exercises + 135 track projects): quest README, Piscine roadmap, All Piscines / track INDEX, curriculum map. Appended inside editorial guide text only — official bytes untouched (official-file gate still 0 errors).
+  2. **No learner-facing entry in `curriculum/`** — it held only reconstruction paperwork. Added `curriculum/README.md`: a curriculum map (how to study, 12 Piscines with exercise counts and exam/raid links, 15 tracks with Galaxy placement status, and the reconstruction records listed separately as *not* study material).
+  3. **Root README badly stale** — status said "PR #1"; metrics were the superseded 801/435/420 figures with a now-false "not a fresh tree inventory" caveat. Replaced with verified CI-produced numbers; added a "Start learning" path pointing at the map.
+  4. **"eight Piscines" in three places** (it is twelve). Fixed, with the historical table explicitly labelled superseded.
+  5. **`00-Piscines/README.md` claimed Java/DevOps/AI.GO guides "still to be written"** — they were finished. Corrected, and added a "Which one first?" hint (AI.GO/Legacy Beginner for beginners, Go for the main path).
+  6. Recorded that `kaquiz` is an upstream name mismatch in the root README notes, where the old "check these four" label guesses were still unresolved.
+- Noted but not changed: older Piscine guides omit the "Reconstruction learning guide" title that newer ones carry (both have `## Learning Resources`); headings are inconsistent but all content is present.
+- New CI gate `scripts/validate_navigation.py` (negative-tested): every guided page must keep its navigation footer and up-links, and both learner entry points must exist. 740 pages checked, 0 errors.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links; 54 checks.
+- Release-checklist status: **11 of 12 items met.** Only *source attribution and licensing* remains (deferred by the user). v1.0 tagging is now a declaration rather than outstanding work.

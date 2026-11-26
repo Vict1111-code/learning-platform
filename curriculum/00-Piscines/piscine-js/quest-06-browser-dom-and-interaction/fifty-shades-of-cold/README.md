@@ -61,3 +61,7 @@ You can see an example of the expected result [here](https://youtu.be/a-3JDEvW-Q
 - [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [MDN DOM Introduction](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
 - [JavaScript.info browser document and events](https://javascript.info/document)
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [JavaScript Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

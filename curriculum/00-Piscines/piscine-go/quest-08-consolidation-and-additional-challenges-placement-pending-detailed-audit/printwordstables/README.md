@@ -53,3 +53,7 @@ $
 
 - [Go Tour — Range](https://go.dev/tour/moretypes/16)
 - [Go specification — For statements](https://go.dev/ref/spec#For_statements)
+
+---
+
+**Navigation:** [↑ Quest 8](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

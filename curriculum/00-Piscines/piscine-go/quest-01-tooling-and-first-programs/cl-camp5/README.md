@@ -41,3 +41,7 @@ A little `cut`ing might be useful...
 - [GNU find manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
 - [GNU sort manual](https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html)
 - [GNU cut manual](https://www.gnu.org/software/coreutils/manual/html_node/cut-invocation.html)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

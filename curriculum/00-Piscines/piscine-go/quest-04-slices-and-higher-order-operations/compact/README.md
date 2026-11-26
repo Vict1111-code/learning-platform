@@ -83,3 +83,7 @@ $
 - [Primary concept documentation](https://go.dev/tour/moretypes/7)
 - [Related documentation](https://go.dev/tour/basics/12)
 - [Additional reference](https://go.dev/tour/moretypes/1)
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

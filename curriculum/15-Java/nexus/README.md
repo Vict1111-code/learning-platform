@@ -83,3 +83,7 @@ Run Nexus in your own/local environment; keep deployment credentials in Maven `s
 - [Maven distribution management](https://maven.apache.org/pom.html#distribution-management)
 - [Docker registry concepts](https://docs.docker.com/get-started/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

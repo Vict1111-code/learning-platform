@@ -101,3 +101,7 @@ This is a reading/certification track; there is no code to submit. Verify the cu
 - [The DevOps Handbook (overview)](https://itrevolution.com/product/the-devops-handbook/)
 - [Google SRE books (free)](https://sre.google/books/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

@@ -62,3 +62,7 @@ func main() {
 - [Go by Example — Structs](https://gobyexample.com/structs)
 - [Go specification — Function declarations](https://go.dev/ref/spec#Function_declarations)
 - [Go Tour — Pointers to structs](https://go.dev/tour/moretypes/4)
+
+---
+
+**Navigation:** [↑ Quest 7](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

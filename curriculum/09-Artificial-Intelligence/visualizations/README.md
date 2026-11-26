@@ -302,3 +302,6 @@ Seven source PNGs are canonical visual references; plot appearance varies across
 - [plotly.com resource](https://plotly.com/python/)
 - [pandas.pydata.org resource](https://pandas.pydata.org/docs/user_guide/visualization.html)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

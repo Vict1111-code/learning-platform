@@ -76,3 +76,7 @@ The original recommends changing port 22 to discourage bots. **Port changes are 
 - [Ubuntu UFW introduction](https://ubuntu.com/server/docs/firewalls)
 - [VirtualBox NAT port forwarding](https://www.virtualbox.org/manual/ch06.html)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ AdminSys projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

@@ -153,3 +153,7 @@ Despite sitting in the Mobile & Applications track, this is a **design** deliver
 - [Usability testing with 5 users (NN/g)](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
 - [Figma — prototyping](https://help.figma.com/hc/en-us/categories/360002051613-Prototyping)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Mobile and Applications projects](../INDEX.md) · [Curriculum map](../../README.md)

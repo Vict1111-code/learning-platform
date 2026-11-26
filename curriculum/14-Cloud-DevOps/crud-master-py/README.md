@@ -354,3 +354,7 @@ Pin Python/Flask/SQLAlchemy versions. The billing service has no database by des
 - [SQLAlchemy documentation](https://docs.sqlalchemy.org/)
 - [RabbitMQ tutorials](https://www.rabbitmq.com/tutorials)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

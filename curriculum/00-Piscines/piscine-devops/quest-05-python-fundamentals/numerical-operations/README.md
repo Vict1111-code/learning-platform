@@ -106,3 +106,7 @@ The official subject has no public peer-audit file. Test with your own `test.py`
 ### Official provenance
 
 [Official original](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/devops/numerical-operations); original Git blob `7abd6a18fbf74e407a9f54f40b66767edef8a58b`. Content before the divider is original and unchanged.
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [DevOps Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

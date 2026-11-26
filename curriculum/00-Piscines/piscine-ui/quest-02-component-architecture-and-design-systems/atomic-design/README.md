@@ -201,3 +201,7 @@ Don't forget to:
 
 - [Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/)
 - [Material Design](https://m3.material.io/)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [UI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

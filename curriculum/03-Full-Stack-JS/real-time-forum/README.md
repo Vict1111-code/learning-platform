@@ -145,3 +145,7 @@ The original introductory line jokes about live video/screen sharing and explici
 - [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 - [MDN throttle/debounce overview](https://developer.mozilla.org/en-US/docs/Glossary/Debounce)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Full Stack JS projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

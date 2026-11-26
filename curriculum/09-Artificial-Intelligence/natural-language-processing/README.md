@@ -248,3 +248,6 @@ Stop-word removal and stemming lose information; do not assume all languages or 
 - [www.nltk.org resource](https://www.nltk.org/)
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

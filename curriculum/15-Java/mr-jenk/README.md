@@ -92,3 +92,7 @@ Keep deployment targets and credentials to environments you own; store secrets i
 - [JUnit 5 user guide](https://junit.org/junit5/docs/current/user-guide/)
 - [Angular testing guide](https://angular.dev/guide/testing)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Java projects](../INDEX.md) · [Curriculum map](../../README.md)

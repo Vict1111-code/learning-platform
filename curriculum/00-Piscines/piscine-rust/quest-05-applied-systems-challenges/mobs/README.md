@@ -76,3 +76,7 @@ Every data structure should derive at least `Debug` and `PartialEq`.
 - [Rust Book](https://doc.rust-lang.org/book/)
 - [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
 - [Rust standard library](https://doc.rust-lang.org/std/)
+
+---
+
+**Navigation:** [↑ Quest 5](../README.md) · [Rust Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

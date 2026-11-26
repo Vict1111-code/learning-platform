@@ -54,3 +54,7 @@ $
 
 - [unicode.IsDigit reference](https://pkg.go.dev/unicode#IsDigit)
 - [Go rune literals](https://go.dev/ref/spec#Rune_literals)
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

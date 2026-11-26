@@ -53,3 +53,7 @@ $
 
 - [Go specification — Comparison operators](https://go.dev/ref/spec#Comparison_operators)
 - [Go Tour — Slices](https://go.dev/tour/moretypes/7)
+
+---
+
+**Navigation:** [↑ Quest 8](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

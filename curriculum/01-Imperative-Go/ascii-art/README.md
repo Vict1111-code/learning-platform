@@ -210,3 +210,7 @@ Verify three original banner files and their row separators; build glyph lookup 
 - [Go os package](https://pkg.go.dev/os)
 - [Go bufio](https://pkg.go.dev/bufio)
 - [Official good practices](../good-practices/README.md)
+
+---
+
+**Navigation:** [↑ Imperative Go projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

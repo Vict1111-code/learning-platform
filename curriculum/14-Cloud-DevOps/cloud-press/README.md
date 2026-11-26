@@ -122,3 +122,7 @@ Stay on the free tier where possible and tear down. Keep AWS keys and DB passwor
 - [Ansible documentation](https://docs.ansible.com/)
 - [WordPress on Nginx (official docs)](https://wordpress.org/documentation/article/nginx/)
 - [Original statement](./README.md) and [original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Cloud DevOps projects](../INDEX.md) · [Curriculum map](../../README.md)

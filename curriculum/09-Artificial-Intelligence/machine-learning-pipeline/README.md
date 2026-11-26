@@ -396,3 +396,6 @@ One-hot encoding can explode dimensionality; do not fit imputers/encoders to hel
 - [scikit-learn.org resource](https://scikit-learn.org/stable/modules/compose.html)
 - [scikit-learn.org resource](https://scikit-learn.org/stable/common_pitfalls.html)
 
+---
+
+**Navigation:** [↑ Artificial Intelligence projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

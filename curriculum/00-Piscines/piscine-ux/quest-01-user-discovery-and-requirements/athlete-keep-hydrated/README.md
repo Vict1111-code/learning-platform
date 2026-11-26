@@ -376,3 +376,7 @@ Don't forget to:
 
 - [Nielsen Norman Group](https://www.nngroup.com/articles/)
 - [W3C WAI](https://www.w3.org/WAI/tutorials/)
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [UX Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

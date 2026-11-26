@@ -59,3 +59,7 @@ $
 - [Go by Example — For](https://gobyexample.com/for)
 - [Go specification — Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators)
 - [Trial division — background](https://en.wikipedia.org/wiki/Trial_division)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

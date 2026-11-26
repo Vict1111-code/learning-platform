@@ -92,3 +92,7 @@ The original explicitly assigns the same **weak training password** to user and 
 - [GNU Bash history](https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html)
 - [Linux man-pages](https://man7.org/linux/man-pages/)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ AdminSys projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

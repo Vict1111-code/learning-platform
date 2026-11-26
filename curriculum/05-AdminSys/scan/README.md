@@ -110,3 +110,7 @@ The subject's VM-target scenario is an explicitly contained teaching lab, not an
 - [Nmap reference](https://nmap.org/book/man.html)
 - [TCP specification](https://www.rfc-editor.org/rfc/rfc9293)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ AdminSys projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

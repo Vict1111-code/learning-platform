@@ -56,3 +56,7 @@ $
 - [Go by Example — Recursion](https://gobyexample.com/recursion)
 - [Go specification — Integer overflow](https://go.dev/ref/spec#Integer_overflow)
 - [Go specification — Function declarations](https://go.dev/ref/spec#Function_declarations)
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

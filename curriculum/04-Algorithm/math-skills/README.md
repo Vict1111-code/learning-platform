@@ -100,3 +100,7 @@ The source says the data represent a **statistical population** and prints round
 - [Variance](https://en.wikipedia.org/wiki/Variance)
 - [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation)
 - [Original peer audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Algorithm projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

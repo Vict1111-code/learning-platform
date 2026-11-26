@@ -398,3 +398,7 @@ The source's ascension table starts with a single-player level 1→2 requirement
 - [POSIX socket overview](https://man7.org/linux/man-pages/man7/socket.7.html)
 - [Python selectors concepts](https://docs.python.org/3/library/selectors.html)
 - [Original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Architecture Outer Branch projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

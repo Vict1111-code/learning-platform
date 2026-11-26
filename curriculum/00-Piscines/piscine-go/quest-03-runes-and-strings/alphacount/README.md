@@ -74,3 +74,7 @@ No claim is made here about private graders or hidden test cases. The source sta
 ### Provenance
 
 [Original official statement](https://github.com/01-edu/public/blob/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects/alphacount/README.md); source Git blob SHA-1 `036477426d3a347223dd8373a8dce0b9e569ed55`. This independent editorial guide is not an official audit.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -247,3 +247,7 @@ This project will help you learn about :
 - [Source-provided examples](./examples/README.md)
 
 **Provenance:** The unchanged project instruction, audit and examples were directly compared with `01-edu/public@master/subjects/lem-in/` on 2026-11-05 and matched exactly before this guide was appended. No executable ant-farm solution was built or benchmarked during this reconstruction.
+
+---
+
+**Navigation:** [↑ Imperative Go projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

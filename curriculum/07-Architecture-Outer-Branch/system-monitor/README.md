@@ -210,3 +210,7 @@ Original audit references a specific IBM thermal sensor path which is absent on 
 - [Linux proc manual](https://man7.org/linux/man-pages/man5/proc.5.html)
 - [SDL2 documentation](https://wiki.libsdl.org/SDL2/FrontPage)
 - [Original audit](./audit/README.md)
+
+---
+
+**Navigation:** [↑ Architecture Outer Branch projects](../INDEX.md) · [Track roadmap](../QUESTS.md) · [Curriculum map](../../README.md)

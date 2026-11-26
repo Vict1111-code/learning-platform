@@ -55,3 +55,7 @@ $
 
 - [Go specification — Comparison operators](https://go.dev/ref/spec#Comparison_operators)
 - [Go slices.Sort — reference behavior](https://pkg.go.dev/slices#Sort)
+
+---
+
+**Navigation:** [↑ Quest 8](../README.md) · [Go Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)
