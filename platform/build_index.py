@@ -195,8 +195,14 @@ def build_library(piscines, tracks):
             if len(items) not in r["by"]:
                 r["by"].append(len(items))
                 res_ids.append(by_key[key])
-        items.append({"n": path.parent.name, "p": entry["path"], "ctx": ctx, "unit": unit,
-                      "skills": skills, "res": res_ids})
+        item = {"n": path.parent.name, "p": entry["path"], "ctx": ctx, "unit": unit,
+                "skills": skills, "res": res_ids}
+        if not unit.startswith("piscine-"):
+            # Track projects are what a portfolio shows, so keep the statement's own title.
+            head = re.search(r"^#{1,2} (.+?)\s*$", text, re.M)
+            title = head.group(1).strip() if head else path.parent.name
+            item["title"] = re.sub(r"^Project Title:\s*", "", title)  # one statement labels its heading
+        items.append(item)
 
     for r in resources:
         # Most-used link text wins; ties go to the alphabetically first, so builds are stable.

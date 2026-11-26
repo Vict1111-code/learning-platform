@@ -74,6 +74,7 @@
     <a href="./index.html">Galaxy</a>
     <a href="./dashboard.html">Dashboard</a>
     <a href="./competencies.html" class="on">Competencies</a>
+    <a href="./portfolio.html">Portfolio</a>
     <a href="./library.html">Library</a>
   </nav>
   <h1>Competencies</h1>
@@ -85,32 +86,13 @@
   <div class="foot" id="foot"></div>
 </div>
 
-<script>
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
-const href = p => '../' + p.split('/').map(encodeURIComponent).join('/');
+<script type="module">
+import { loadDone, loadData, esc, href, isProject, unitLabel, assess as assessOne, levelLabels } from './js/progress.js';
 const $ = id => document.getElementById(id);
-let done = {};
-try { done = JSON.parse(localStorage.getItem('galaxy-progress-v1') || '{}') || {}; } catch (e) { done = {}; }
+const done = loadDone();
 let SPEC, MAP, LIB, selected = null, onlyOpen = false;
-
-const isProject = it => !it.unit.startsWith('piscine-');
-const unitLabel = it => isProject(it) ? it.ctx : it.ctx.split(' · ')[0];
-
-function assess(c) {
-  const t = SPEC.level_thresholds;
-  const items = c.items.map(([n, why]) => ({ it: LIB.items[n], why }));
-  const fin = items.filter(x => done[x.it.p]);
-  const projDone = fin.filter(x => isProject(x.it)).length;
-  const practised = fin.length >= t.practised_min_items || fin.length >= t.practised_min_fraction * items.length;
-  const level = !fin.length ? 'not-started'
-    : practised && projDone >= t.demonstrated_min_projects ? 'demonstrated'
-    : practised ? 'practised' : 'developing';
-  // Items are already in the recommended order, so the first unfinished one is the next step.
-  const next = items.find(x => !done[x.it.p]);
-  const nextProj = items.find(x => isProject(x.it) && !done[x.it.p]);
-  return { items, fin: fin.length, projDone, projects: c.projects, level, next, nextProj };
-}
-const LEVEL_LABEL = () => Object.fromEntries(SPEC.levels.map(l => [l.id, l.label]));
+const assess = c => assessOne(SPEC, LIB, c, done);
+const LEVEL_LABEL = () => levelLabels(SPEC);
 
 function render() {
   const LL = LEVEL_LABEL();
@@ -168,7 +150,7 @@ function renderDetail(rows) {
   $('close').onclick = () => { selected = null; render(); };
 }
 
-Promise.all(['competencies', 'competency-map', 'library'].map(f => fetch(`./data/${f}.json`).then(r => r.json())))
+loadData(['competencies', 'competency-map', 'library'])
   .then(([spec, map, lib]) => {
     SPEC = spec; MAP = map; LIB = lib;
     const t = spec.level_thresholds;

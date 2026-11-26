@@ -33,6 +33,8 @@ work from `file://`, so it must be served over http.
 | `competencies.html` | Competency engine: the overview's 14 graduate competencies, levelled from dashboard ticks. |
 | `data/competencies.json` | Hand-edited. Competency names quoted from the overview, plus the editorial mapping rules and level thresholds. |
 | `data/competency-map.json` | Generated. Which items build which competency, with the rule that matched each. |
+| `portfolio.html` | Portfolio generator: completed track projects as a printable page or Markdown. |
+| `js/progress.js` | Shared module: reads dashboard ticks and computes competency levels for the pages that show them. |
 | `library.html` | Knowledge library: search concepts and cited resources across all guides. |
 | `data/library.json` | Generated. Skills and resources extracted from every guide. |
 
@@ -96,7 +98,21 @@ CI fails if the map is stale, if a competency name stops matching the overview's
 rule names a Piscine or track that does not exist, if any item builds no competency, or if a
 competency could never reach Demonstrated.
 
+## Portfolio generator
+
+`portfolio.html` turns the learner's ticked **track projects** into a shareable page. Track
+projects are the peer-audited engineering work; Piscine exercises are practice and are left out.
+
+- Each project shows its statement's title, its track, a summary from its guide and the
+  competencies it builds. The learner can add a repository link and a note, write the summary in
+  their own words, or leave a project out.
+- Practised and Demonstrated competencies are listed with their level, computed by the same
+  shared module as the competencies page, so the two pages cannot disagree.
+- Export by printing to PDF (the editor is hidden in print) or downloading Markdown.
+- Details, links and notes stay in `localStorage` for that browser and are never uploaded.
+- Only `http(s)` links are ever rendered, and learner text is escaped in both the page and the
+  Markdown. Every output ends with a line saying completion and levels are self-reported.
+
 ## Not built yet
 
-AI tutor · coding workspace · assessment and peer audits ·
-GitHub integration · portfolio generator · administration.
+AI tutor · coding workspace · assessment and peer audits · GitHub integration · administration.

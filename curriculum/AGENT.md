@@ -1046,3 +1046,12 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - `scripts/validate_platform_index.py` now fails on a stale map, a competency name not quoted from the overview, a rule naming a nonexistent Piscine or track, an unmapped item, an unreachable Demonstrated level, or level wording that disagrees with the numeric thresholds. All six were negative-tested.
 - Verified in headless Chrome with seeded progress (whole Go Piscine plus `forum`): levels matched the rules exactly. At phone width the four-link nav overflowed by 10px on every page; nav now wraps.
 - Ticks remain self-reported and per-browser. "Demonstrated" means a ticked audited project, not a passed audit; the page states this.
+
+## 2026-11-26 — Platform: portfolio generator
+
+- Added `platform/portfolio.html`, the fifth platform module (overview: "Showcase completed engineering projects"). It lists the learner's ticked **track projects**, each with the statement's own title, its track, a guide-derived summary and the competencies it builds, plus the learner's Practised and Demonstrated competencies. Exports: print to PDF (editor hidden in print) and Markdown download.
+- Learner details, repository links, notes and own-words summaries are stored in `localStorage` (`galaxy-portfolio-v1`) only. Guide "Tech stack" text was left out: it appears on 17 of 135 projects and 7 of those are instructions to the learner, not portfolio prose.
+- Moved tick loading and competency levelling into a shared module, `platform/js/progress.js`, now imported by both the competencies and portfolio pages so their levels cannot diverge.
+- `build_index.py` records each track project's statement title in `library.json` (one statement's leading "Project Title:" label is stripped).
+- Tested in headless Chrome with hostile saved state: an HTML-injection name is escaped on the page and in the Markdown, a `javascript:` profile link is refused with a hint, a corrupted project entry recovers, a hidden project stays out, and the page fits a phone width. Print-to-PDF output contains only the portfolio.
+- Every output ends with a line saying the projects come from a reconstruction of the 01Edu curriculum and that completion and levels are self-reported.
