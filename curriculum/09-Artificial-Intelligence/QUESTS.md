@@ -2,6 +2,11 @@
 
 > **22/22 named subjects** from [official `01-edu/Branch-AI/subjects/ai`](https://github.com/01-edu/Branch-AI/tree/master/subjects/ai) are represented locally. This is a curated pedagogical progression, **not** an official Galaxy unlock graph. The five historical adapted capstones are not current-upstream-byte-identical; all other seventeen subject instructions and audits are exact official copies, with source SHA evidence.
 
+> **What comes before.** This track is the **project stage** of the AI path. Work the
+> [AI Piscine](../00-Piscines/piscine-ai/QUESTS.md) first — it is the exercise stage, holding the byte-exact
+> `01-edu/public` `subjects/ai` statements. The overlapping subject names here are the fuller
+> `01-edu/Branch-AI` versions with peer audits, so the repetition is deliberate rather than duplicated work.
+
 ## Quest 01 — Python numerical and data foundations
 
 1. [NumPy](./numpy/README.md) — arrays, shape, dtype, slicing, broadcasting, NaN, wine analysis, combinatorial optimization; 10 original exercises.

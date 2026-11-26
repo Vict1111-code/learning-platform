@@ -16,7 +16,9 @@ clearly-marked **editorial learning guide** added by this reconstruction. The tw
 3. **Exam-bank exercises carry no guide on purpose**, so you can practise under exam-like conditions.
    **Raids** are group projects.
 4. **Then move to the tracks** — the project work that follows a Piscine. Go → Imperative,
-   Rust → Architecture, JavaScript → Full Stack.
+   Rust → Architecture, JavaScript → Full Stack, and **AI Piscine → Artificial Intelligence**
+   (exercise stage then project stage; the shared subject names come from two different official
+   upstreams, so the track is not a repeat of the Piscine).
 
 > **Ordering is editorial.** Quest grouping and project order are a reconstruction, not official 01edu
 > Galaxy unlock metadata. See the [Galaxy placement register](./GALAXY-PLACEMENT-REGISTER.md): no unit
