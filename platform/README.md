@@ -1,0 +1,50 @@
+# Platform — interactive Galaxy
+
+First module of the platform (PDF milestone 7). It renders the curriculum as the Galaxy:
+an interactive radial map where every node links to the real statement in this repository.
+
+**Static by design.** No server, no database, no secrets, no build toolchain. A Python script
+turns the curriculum into JSON; a single HTML page renders it. A backend gets added when a
+module actually needs one (progress sync, the AI tutor), not before.
+
+## Run it
+
+```sh
+python3 platform/build_index.py     # rebuild the index from curriculum/
+python3 -m http.server --directory platform 8777
+# open http://127.0.0.1:8777/
+```
+
+`fetch()` does not work from `file://`, so it must be served over http.
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `build_index.py` | Walks `curriculum/` and emits both JSON files below. The only generator. |
+| `data/galaxy-topology.json` | Branch layout and node names **transcribed by eye** from the Galaxy reference image, with provenance and limits recorded. Hand-edited. |
+| `data/curriculum-index.json` | Generated. Piscines, quests, exercises, tracks, projects, guide/audit flags. |
+| `data/galaxy-view.json` | Generated. Compact model the page fetches. |
+| `index.html` | The Galaxy view. No framework, no runtime dependency. |
+
+## What the Galaxy image is, and is not
+
+The topology comes from a Galaxy screenshot supplied by the repository owner. It establishes
+**visible grouping and visual order**. It is **not** a machine-readable export: it carries no node
+identifiers, unlock edges, prerequisite conditions or difficulty, and the names were read by eye.
+
+88 of the 89 transcribed names resolve to real directories; the exception is `make-your-own`,
+already recorded as absent from the pinned upstream repository. Placement stays `reconstructed`
+in [`GALAXY-PLACEMENT-REGISTER.md`](../curriculum/GALAXY-PLACEMENT-REGISTER.md) — drawing the map
+does not verify it.
+
+## Guardrail
+
+`scripts/validate_platform_index.py` runs in CI and fails if the committed index no longer matches
+a fresh build, if any Galaxy node points at a missing file, or if the view model and index disagree.
+So the platform cannot silently drift from the curriculum it claims to describe.
+
+## Not built yet
+
+Dashboard and competency engine · AI tutor · coding workspace · assessment and peer audits ·
+GitHub integration · knowledge library · portfolio generator · administration.

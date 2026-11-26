@@ -1,0 +1,192 @@
+<title>Curriculum Galaxy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: full-bleed radial galaxy canvas with a detail rail that fills on selection. */
+  :root {
+    --bg: #0c0e13;
+    --panel: #141821;
+    --ink: #e9ecf3;
+    --muted: #8b94a7;
+    --line: #262c3a;
+    --accent: #3ddc97;
+    --accent-dim: #1d6b4c;
+    --warn: #e2b45f;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: Inter, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; }
+  .shell { display: grid; grid-template-columns: 1fr 22rem; min-height: 100%; }
+  @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } }
+
+  .stage {
+    position: relative; display: grid; gap: 0.6rem; align-content: start;
+    padding-block: 1.25rem 2rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 0.82rem; margin: 0; }
+  .canvaswrap { overflow-x: auto; }
+  svg.galaxy { display: block; width: 100%; min-width: 560px; max-width: 980px; height: auto; margin: 0 auto; }
+
+  .node { cursor: pointer; }
+  .node circle { transition: r 0.12s ease, fill 0.12s ease; }
+  .node:hover circle, .node:focus-visible circle { fill: var(--accent); r: 4.4; }
+  .node:focus-visible { outline: none; }
+  .node.sel circle { fill: var(--accent); }
+  .node text { fill: var(--muted); font-family: var(--font-mono); font-size: 5.4px; pointer-events: none; }
+  .node:hover text, .node.sel text { fill: var(--ink); }
+  .branchlabel { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; }
+  .pis circle { fill: var(--accent); }
+  .pis text { fill: var(--ink); font-family: var(--font-mono); font-size: 5.6px; font-weight: 500; }
+
+  .rail {
+    background: var(--panel); border-left: 1px solid var(--line); padding: 1.25rem 1.1rem 2rem;
+    padding-right: max(1.1rem, env(safe-area-inset-right, 0px));
+    display: grid; gap: 0.9rem; align-content: start;
+  }
+  @media (max-width: 860px) { .rail { border-left: 0; border-top: 1px solid var(--line); } }
+  .rail h2 { font-family: var(--font-display); font-size: 1rem; margin: 0; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.7rem; font-size: 0.84rem; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; }
+  .pill {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; padding: 0.12rem 0.45rem;
+    border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
+  }
+  .pill.ok { color: var(--accent); border-color: var(--accent-dim); }
+  .pill.no { color: var(--warn); border-color: #4a3c1c; }
+  .rail a { color: var(--accent); font-family: var(--font-mono); font-size: 0.78rem; overflow-wrap: anywhere; }
+  .rail .hint { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 0.45rem; }
+  .stat { border: 1px solid var(--line); border-radius: 7px; padding: 0.45rem 0.55rem; }
+  .stat b { font-family: var(--font-display); font-size: 1.05rem; display: block; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 0.7rem; }
+  .src { color: var(--muted); font-size: 0.74rem; line-height: 1.45; border-top: 1px solid var(--line); padding-top: 0.7rem; }
+</style>
+
+<div class="shell">
+  <main class="stage">
+    <h1>Curriculum Galaxy</h1>
+    <p class="sub">Branch layout transcribed from the Galaxy reference; every node resolves to a real directory in this repository. Click a node.</p>
+    <div class="canvaswrap"><svg class="galaxy" id="g" viewBox="0 0 400 400" role="img" aria-label="Radial map of the curriculum: inner branches around three core Piscines, with outer specialisation branches."></svg></div>
+  </main>
+  <aside class="rail" id="rail">
+    <h2 id="rtitle">Select a node</h2>
+    <p class="hint" id="rhint">The inner ring holds the three core Piscines and the tracks that follow them. The outer arcs are the specialisations. Node names come from the Galaxy image; the counts and file paths come from the repository.</p>
+    <div class="stats" id="stats"></div>
+    <div class="src" id="src"></div>
+  </aside>
+</div>
+
+<script>
+const G = document.getElementById('g'), RAIL = {
+  t: document.getElementById('rtitle'), h: document.getElementById('rhint'),
+  s: document.getElementById('stats'), src: document.getElementById('src')
+};
+const NS = 'http://www.w3.org/2000/svg';
+const C = 200, R = 182;
+const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+const pos = (deg, rad) => { const t = (deg * Math.PI) / 180; return [C + Math.cos(t) * rad * R, C - Math.sin(t) * rad * R]; };
+
+fetch('./data/galaxy-view.json').then(r => r.json()).then(draw).catch(e => {
+  RAIL.t.textContent = 'Could not load the index';
+  RAIL.h.textContent = 'Run platform/build_index.py, then serve this directory over http (fetch does not work from file://).';
+});
+
+function draw(d) {
+  // faint rings
+  [0.30, 0.60, 0.80].forEach(r => G.appendChild(el('circle', {
+    cx: C, cy: C, r: r * R, fill: 'none', stroke: 'var(--line)', 'stroke-width': 0.5, opacity: 0.6 })));
+  G.appendChild(el('circle', { cx: C, cy: C, r: 2.6, fill: 'var(--muted)' }));
+
+  d.branches.forEach(b => {
+    const span = b.a1 - b.a0, n = b.nodes.length;
+    // arc path
+    const [x0, y0] = pos(b.a0, b.r), [x1, y1] = pos(b.a1, b.r);
+    const arc = el('path', {
+      d: `M ${x0} ${y0} A ${b.r * R} ${b.r * R} 0 0 0 ${x1} ${y1}`,
+      fill: 'none', stroke: b.ring === 'outer' ? 'var(--line)' : 'var(--accent-dim)',
+      'stroke-width': b.ring === 'outer' ? 0.7 : 1.1, opacity: 0.9 });
+    G.appendChild(arc);
+
+    // branch label at arc midpoint, pushed outward
+    const mid = b.a0 + span / 2;
+    const [lx, ly] = pos(mid, b.r + (b.ring === 'outer' ? 0.11 : 0.09));
+    const lab = el('text', {
+      x: lx, y: ly, 'text-anchor': 'middle', class: 'branchlabel',
+      fill: b.ring === 'outer' ? 'var(--ink)' : 'var(--accent)',
+      'font-size': b.ring === 'outer' ? 7.6 : 7.0, transform: `rotate(${-(mid - 90) % 360} ${lx} ${ly})` });
+    lab.textContent = b.label;
+    G.appendChild(lab);
+
+    // Inset node placement from the arc ends, so the last node of one branch and the
+    // first node of the next do not land on the same point at a shared boundary angle.
+    const pad = Math.min(4, span * 0.12);
+    const s0 = b.a0 + pad, s1 = b.a1 - pad, sp = s1 - s0;
+    b.nodes.forEach((nd, i) => {
+      const a = n === 1 ? mid : s0 + (sp * i) / (n - 1);
+      const [x, y] = pos(a, b.r);
+      const grp = el('g', { class: 'node', tabindex: 0, role: 'button' });
+      grp.appendChild(el('circle', { cx: x, cy: y, r: 2.6, fill: 'var(--muted)' }));
+      const flip = Math.cos((a * Math.PI) / 180) < 0;
+      const tx = x + (flip ? -5 : 5);
+      const t = el('text', { x: tx, y: y + 1.9, 'text-anchor': flip ? 'end' : 'start' });
+      t.textContent = nd.n;
+      grp.appendChild(t);
+      const act = () => select(b, nd, grp);
+      grp.addEventListener('click', act);
+      grp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      G.appendChild(grp);
+    });
+  });
+
+  d.piscines.forEach(p => {
+    const [x, y] = pos(p.angle, p.radius);
+    const g = el('g', { class: 'node pis', tabindex: 0, role: 'button' });
+    g.appendChild(el('circle', { cx: x, cy: y, r: 3.4 }));
+    const t = el('text', { x: x, y: y - 5.4, 'text-anchor': 'middle' });
+    t.textContent = p.label;
+    g.appendChild(t);
+    g.addEventListener('click', () => selectPiscine(d, p, g));
+    G.appendChild(g);
+  });
+
+  const c = d.counts;
+  RAIL.s.innerHTML = stat(c.piscines, 'Piscines') + stat(c.piscine_exercises, 'exercises')
+    + stat(c.tracks, 'tracks') + stat(c.track_projects, 'projects');
+  RAIL.src.textContent = d.source_note.what_it_does_not_establish;
+  window.__d = d;
+}
+
+const stat = (v, k) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`;
+function clearSel() { document.querySelectorAll('.node.sel').forEach(n => n.classList.remove('sel')); }
+
+function select(branch, node, grp) {
+  clearSel(); grp.classList.add('sel');
+  RAIL.t.textContent = node.n;
+  const tm = window.__d.track_meta[branch.track] || {};
+  RAIL.h.innerHTML = `<span class="pill">${branch.label}</span> `
+    + `<span class="pill ${node.g ? 'ok' : 'no'}">${node.g ? 'has learning guide' : 'no guide'}</span> `
+    + `<span class="pill ${node.a ? 'ok' : 'no'}">${node.a ? 'has peer audit' : 'no audit'}</span>`;
+  RAIL.s.innerHTML = `<div class="stat" style="grid-column:1/-1">`
+    + `<span>track</span><b style="font-size:0.9rem">${tm.label || branch.track || '—'}</b></div>`
+    + (tm.projects ? stat(tm.projects, 'projects in track') : '');
+  RAIL.src.innerHTML = node.p
+    ? `<a href="../${node.p}">${node.p}</a>`
+    : 'No directory resolved for this node.';
+}
+
+function selectPiscine(d, p, grp) {
+  clearSel(); grp.classList.add('sel');
+  const m = d.piscine_meta[p.piscine.replace('piscine-', '')] || {};
+  RAIL.t.textContent = p.label;
+  RAIL.h.innerHTML = `<span class="pill ok">Piscine</span> exercise practice before the track work.`;
+  RAIL.s.innerHTML = stat(m.ex ?? '—', 'exercises') + stat(m.quests ?? '—', 'quests')
+    + stat(m.exams ?? 0, 'exam bank') + stat(m.raids ?? 0, 'raids');
+  RAIL.src.innerHTML = `<a href="../curriculum/00-Piscines/${p.piscine}/QUESTS.md">curriculum/00-Piscines/${p.piscine}/QUESTS.md</a>`;
+}
+</script>

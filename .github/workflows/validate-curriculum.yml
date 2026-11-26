@@ -179,6 +179,9 @@ jobs:
       - name: Validate learner navigation (guided pages are navigable)
         run: python3 scripts/validate_navigation.py
 
+      - name: Validate platform index is in sync with the curriculum
+        run: python3 scripts/validate_platform_index.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
