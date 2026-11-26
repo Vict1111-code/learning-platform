@@ -114,3 +114,43 @@ Make sure:
 **Quote:**
 
 "Your mission in any presentation is to inform, educate, and inspire." Robert Ballard.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+No coding — a **UX/UI design** project for a phone **and smartwatch** app (~2 weeks, teams of 2). Prototyping tool plus real runners to interview.
+
+### Skills, Tech Stack & Concepts
+
+**Cross-device design and data visualisation**: designing a training-tracking experience for a small watch screen and a phone, choosing which metrics matter, visualising progress over time, and sharing results with a coach. Runs the same Empathy→Define→Ideate→Prototype→Test process with ≥5 testers per phase.
+
+### Suggested implementation milestones
+
+1. Interview real runners about the data they actually want.
+2. Define the persona and problem statement; decide the metric set.
+3. Design the watch and phone flows; build and test the mid-fi prototype.
+4. Build the tested high-fidelity prototype with a style guide.
+5. Present the work and collect feedback forms.
+
+### Independent test matrix
+
+- [ ] Both watch and mobile journeys are designed, not just mobile.
+- [ ] Data visualisations are legible at watch size.
+- [ ] Prototypes were tested with ≥5 people in each phase.
+- [ ] Sharing results with a coach is covered.
+
+### Source and dependency caveats
+
+Design deliverable only. The brief names Apple Watch/iPhone — follow the relevant platform human-interface guidance for watch constraints rather than shrinking phone screens.
+
+### Learning Resources
+
+- [Apple Human Interface Guidelines — watchOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos)
+- [Data visualisation basics (Material)](https://m3.material.io/foundations/content-design/alt-text)
+- [Usability testing with 5 users (NN/g)](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

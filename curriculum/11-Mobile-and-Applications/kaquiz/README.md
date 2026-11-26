@@ -54,3 +54,43 @@ To ensure accurate location tracking and smooth backend integration, keep the fo
 
   - Implement a mechanism that sends the user's current location to the server.
   - Set the interval to every 5 seconds when the app is open to maintain up-to-date location data.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The Flutter Piscine plus a backend you implement. **Fullstack**: the backend contract is the bundled [`swagger.yml`](./swagger.yml).
+
+### Skills, Tech Stack & Concepts
+
+A **fullstack friend-location app**: email auth, searching users by email, friend requests (send/accept/deny/delete), and showing friends' last known location on a **map**, with the client pushing its location every 5 seconds. You implement both the API (to the Swagger spec) and the Flutter client.
+
+### Suggested implementation milestones
+
+1. Read `swagger.yml` and implement the backend endpoints it defines.
+2. Build email authentication on both tiers.
+3. Implement user search and the friend-request lifecycle.
+4. Add location capture and push the current location every 5 seconds while open.
+5. Render friends' last known locations on a map.
+
+### Independent test matrix
+
+- [ ] Backend matches the Swagger contract.
+- [ ] Duplicate/invalid friend requests are rejected.
+- [ ] Location updates are sent every 5 seconds while the app is open.
+- [ ] Friends' last known locations display on the map.
+
+### Source and dependency caveats
+
+**Naming discrepancy (original left unchanged):** the folder/title is `kaquiz`, but the statement describes a friend-location tracker, not a quiz app — build what the statement and `swagger.yml` specify. Location tracking is sensitive: request permission explicitly, disclose it, and keep test data to your own accounts.
+
+### Learning Resources
+
+- [OpenAPI/Swagger specification](https://swagger.io/specification/)
+- [google_maps_flutter package](https://pub.dev/packages/google_maps_flutter)
+- [geolocator package](https://pub.dev/packages/geolocator)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

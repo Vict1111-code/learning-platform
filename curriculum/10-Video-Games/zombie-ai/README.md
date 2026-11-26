@@ -78,3 +78,43 @@ To make the game more interesting you could:
 - Make the player have to reload the weapon, in other words, make the gun go out of ammo.
 
 [Here](https://www.youtube.com/playlist?list=PLHyAJ_GrRtf9sxZqgfPVM06PrLk8_CWA-) you can find an instructional playlist on Unreal Engine.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+[`widget-factory`](../widget-factory/README.md) (its settings menu is migrated in) and basic UE5 AI. Source-confirmed dependency: widget-factory → zombie-ai.
+
+### Skills, Tech Stack & Concepts
+
+UE5 **AI with Behavior Trees**: a wave-based zombie survival game — a spawning system (staggered, one every N seconds), zombie animations (run/attack) driven by a Behavior Tree, player health + wave HUD, and a menu that reuses the Widget Factory settings.
+
+### Suggested implementation milestones
+
+1. Build the menu (Start/Settings/Quit); migrate the Widget Factory settings.
+2. Create a staggered enemy spawner placeable in the world.
+3. Build zombie run/attack animations driven by a Behavior Tree.
+4. Add the player health + wave HUD.
+5. Tie waves into a continuous game loop.
+
+### Independent test matrix
+
+- [ ] Zombies spawn one-by-one every N seconds, not all at once.
+- [ ] Behavior Tree drives run and attack animations.
+- [ ] HUD shows player life and wave number.
+- [ ] The migrated settings menu works.
+
+### Source and dependency caveats
+
+Depends on Widget Factory (keep that project's settings compatible). Pin the UE5 version; build zips via GitHub.
+
+### Learning Resources
+
+- [Behavior Trees](https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine)
+- [AI Controllers](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-controllers-in-unreal-engine)
+- [UMG UI Designer](https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-for-unreal-engine)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

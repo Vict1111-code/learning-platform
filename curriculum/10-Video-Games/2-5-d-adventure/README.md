@@ -146,3 +146,43 @@ Your level design shouldn't consist of just a long, empty run to the finish poin
 - [Mixamo for animations and character models](https://www.mixamo.com/)
 - [SketchFab for 3D models](https://sketchfab.com/)
 - [itch.io for more assets](https://itch.io/)
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+No prior game-dev experience required. Install **Unreal Engine 5**; a GPU that can run UE5's editor helps. First project in the Video Games track.
+
+### Skills, Tech Stack & Concepts
+
+UE5 fundamentals in a **2.5D side-scroller**: project setup, a player character (input, movement, camera), **Blueprints and/or C++**, collision detection, object creation/instancing, a basic UI/HUD, level design, and game-loop flow. The statement mandates **event dispatchers** (observer pattern) and forbids tight coupling.
+
+### Suggested implementation milestones
+
+1. Create a blank UE5 project and a separate main-menu level.
+2. Build a player character with input, movement and a side-scroll camera.
+3. Add collisions, collectibles/objects via instancing, and a HUD.
+4. Wire game logic with event dispatchers (no direct coupling).
+5. Design a themed level and the main game loop; package a build.
+
+### Independent test matrix
+
+- [ ] Main menu is a separate level/map.
+- [ ] Player moves and the camera follows in 2.5D.
+- [ ] Event dispatchers decouple systems (no disqualifying coupling).
+- [ ] A playable build is produced and zipped for submission.
+
+### Source and dependency caveats
+
+Pin your UE5 version in the README. Game builds are large — use Git LFS or GitHub for the zip. Asset sources are the learner's choice; respect their licences.
+
+### Learning Resources
+
+- [Unreal Engine 5 documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-0-documentation)
+- [Blueprints visual scripting](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine)
+- [Event Dispatchers / observer pattern](https://dev.epicgames.com/documentation/en-us/unreal-engine/event-dispatchers-in-unreal-engine)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

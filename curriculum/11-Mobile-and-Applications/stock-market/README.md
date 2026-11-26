@@ -33,3 +33,43 @@ Make sure to manage states using one of the following patterns:
 <img src="./resources/stockMarket.01.jpg?raw=true" style = "width: 210px !important; height: 420px !important;"/>
 <img src="./resources/stockMarket.02.jpg?raw=true" style = "width: 210px !important; height: 420px !important;"/>
 </center>
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The Flutter Piscine plus async/streams. A mock data server is bundled in [`resources/mock-stock-data-server/`](./resources/mock-stock-data-server/).
+
+### Skills, Tech Stack & Concepts
+
+**Real-time data and charting**: streaming updates at ≥5 refreshes/second from the bundled mock server, custom live widgets, historical price charts, a simulated portfolio (starting 1,000,000 fake dollars) with buy/sell/hold, auth/authorisation, and state via **BLoC, Provider or MVC**.
+
+### Suggested implementation milestones
+
+1. Run the bundled mock stock server and connect the app to it.
+2. Pick 20 stocks and render live prices updating ≥5×/second.
+3. Implement login/signup and seed the 1,000,000 fake-dollar balance.
+4. Build the wallet/portfolio and buy/sell/hold with balance tracking.
+5. Add historical data and charts per stock.
+
+### Independent test matrix
+
+- [ ] 20 stocks update in real time at the required rate.
+- [ ] Portfolio and balance stay consistent after trades.
+- [ ] Historical charts render for a selected stock.
+- [ ] One of the required state patterns is used throughout.
+
+### Source and dependency caveats
+
+The mock server (including a large `sample-stocks.zip`) ships with the subject — use it rather than a live paid feed. Avoid rebuilding the whole widget tree at 5 Hz; scope rebuilds narrowly.
+
+### Learning Resources
+
+- [Flutter networking & streams](https://docs.flutter.dev/data-and-backend/networking)
+- [Flutter state management options](https://docs.flutter.dev/data-and-backend/state-mgmt/options)
+- [fl_chart package](https://pub.dev/packages/fl_chart)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

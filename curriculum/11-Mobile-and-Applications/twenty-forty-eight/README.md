@@ -31,3 +31,43 @@ To enhance the game, you can consider implementing the following features:
 - Add difficulty levels or additional gameplay options, such as the ability to choose `tile` values (e.g. 2, 4, 8, ...) or customize the grid size (e.g. 4x4, 5x5, 6x6, ...).
 - Incorporate sound effects or background music to improve the gameplay experience.
 - Ensure the game is responsive and supports different devices and screen sizes.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+The [Flutter Piscine](../../00-Piscines/piscine-flutter/QUESTS.md) (Dart, widgets, layout). The gentlest build in this track — a good first one.
+
+### Skills, Tech Stack & Concepts
+
+**Flutter game state and animation**: a 4×4 grid model, swipe gesture handling in four directions, the 2048 merge/slide algorithm, **animated** tile movement, score plus persisted best score, random spawning, and end-of-game detection.
+
+### Suggested implementation milestones
+
+1. Model the 4×4 grid and render tiles; seed 3–4 starting tiles.
+2. Implement slide-and-merge in all four directions from swipe gestures.
+3. Animate tile movement smoothly.
+4. Track current and best score live; spawn a new tile after each move.
+5. Detect game over (no legal moves) and add restart.
+
+### Independent test matrix
+
+- [ ] Equal adjacent tiles merge once per move and update the score.
+- [ ] A new tile appears in an empty slot after every move.
+- [ ] Game over triggers only when no legal move exists.
+- [ ] Best score survives and updates at game end.
+
+### Source and dependency caveats
+
+The classic pitfall is double-merging in one move — settle the merge rule before animating. Pin your Flutter/Dart versions in the README.
+
+### Learning Resources
+
+- [Flutter animations](https://docs.flutter.dev/ui/animations)
+- [Flutter gestures](https://docs.flutter.dev/ui/interactivity/gestures)
+- [Dart language tour](https://dart.dev/language)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

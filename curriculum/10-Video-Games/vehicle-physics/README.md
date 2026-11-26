@@ -49,3 +49,43 @@ As bonus objectives you can:
 - Add a button to open the doors while inside the car without exiting it.
 
 [Here](https://www.youtube.com/playlist?list=PLHyAJ_GrRtf9sxZqgfPVM06PrLk8_CWA-) you can find an instructional playlist on Unreal Engine.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+UE5 Blueprints and class inheritance concepts.
+
+### Skills, Tech Stack & Concepts
+
+UE5 **Blueprint inheritance** and vehicle gameplay: a `BaseCar` parent with realistic driving (accel/brake/handbrake, steering limits), dynamic light materials (head/brake/reverse via Set Material), **Physics Materials** for wet terrain, enter/exit from a third-person character, and a driver-view camera with dashboard (gears/speedometer).
+
+### Suggested implementation milestones
+
+1. Create a `BaseCar` Blueprint with realistic driving physics.
+2. Add dynamic lights (front/brake/reverse) via Set Material nodes.
+3. Implement enter/exit ('E') from a third-person character.
+4. Add camera switch ('C') to a driver view with gauges.
+5. Derive three car models from `BaseCar`.
+
+### Independent test matrix
+
+- [ ] All three cars inherit from `BaseCar`.
+- [ ] Lights behave realistically (headlights, 3 brake lights, reverse).
+- [ ] Physics Materials change grip for wet terrain.
+- [ ] Driver view shows gears and speedometer.
+
+### Source and dependency caveats
+
+Pin the UE5 version. Use only one Animation Blueprint as the statement requires. Model licences are the learner's responsibility.
+
+### Learning Resources
+
+- [UE5 Vehicles (Chaos) documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/vehicles-in-unreal-engine)
+- [Blueprint inheritance](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-class-inheritance-in-unreal-engine)
+- [Physical Materials](https://dev.epicgames.com/documentation/en-us/unreal-engine/physical-materials-in-unreal-engine)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
