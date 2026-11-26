@@ -1,0 +1,397 @@
+{
+ "schema": 1,
+ "title": "Expected graduate competencies",
+ "source": {
+  "kind": "owner-overview-document",
+  "document": "01Edu Curriculum Reconstruction Overview (PDF), section 14 'Expected graduate competencies'",
+  "quote": "Computational thinking; multi-paradigm programming; algorithm design; memory, processes, networking and OS concepts; maintainable architecture; backend APIs; interactive frontend systems; databases; testing; secure engineering; DevOps; Git and collaboration; effective AI tooling and specialization; independent research and delivery.",
+  "establishes": "The fourteen competency names, quoted verbatim as labels below.",
+  "does_not_establish": "Which exercises or projects build which competency. The mapping rules below are editorial inference written for this platform, not 01Edu metadata. Every mapped item records the rule that matched it, so each mapping can be audited and corrected."
+ },
+ "matching": {
+  "fields": "An item matches a keyword when the keyword appears as a whole word or phrase, case-insensitively, in the item's name or in the searched fields of its guide. For Piscine exercises those are the Concepts and Focus fields only: their Tech stack, outcome and note fields repeat boilerplate such as 'runtime and APIs' or 'git and shell'. For track projects, whose guides are written per project, every field except Prerequisites is searched. Prerequisites are never searched, because they describe other work.",
+  "units": "An item also matches when it belongs to one of the listed Piscines or tracks. The Go, JavaScript, Rust, Java and Flutter Piscines map wholesale to multi-paradigm programming, because working through those languages is what builds it. 'Independent research and delivery' also takes every track project, since each is an independently delivered, peer-audited piece of work.",
+  "ambiguity": "URLs are removed before matching. Words with a common unrelated sense are avoided or replaced by a phrase: 'prompt' (a shell prompt), 'pipeline' (a shell pipe), 'polymorphism' (polymorphic malware), 'server', 'search', 'report' and 'hashing'."
+ },
+ "levels": [
+  {
+   "id": "not-started",
+   "label": "Not started",
+   "rule": "No mapped item ticked."
+  },
+  {
+   "id": "developing",
+   "label": "Developing",
+   "rule": "At least one mapped item ticked."
+  },
+  {
+   "id": "practised",
+   "label": "Practised",
+   "rule": "At least 10 mapped items ticked, or at least a quarter of all mapped items."
+  },
+  {
+   "id": "demonstrated",
+   "label": "Demonstrated",
+   "rule": "Practised, and at least one mapped track project ticked. Track projects are the peer-audited work."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "computational-thinking",
+   "label": "Computational thinking",
+   "units": [
+    "piscine-ai-go",
+    "piscine-legacy-beginner"
+   ],
+   "keywords": [
+    "algorithmic reasoning",
+    "decomposition",
+    "pseudocode",
+    "boolean logic",
+    "control flow",
+    "conditionals",
+    "loops"
+   ]
+  },
+  {
+   "id": "multi-paradigm-programming",
+   "label": "Multi-paradigm programming",
+   "units": [
+    "piscine-go",
+    "piscine-js",
+    "piscine-rust",
+    "piscine-java",
+    "piscine-flutter"
+   ],
+   "keywords": [
+    "closure",
+    "closures",
+    "higher-order",
+    "functional",
+    "object-oriented",
+    "oop",
+    "generics",
+    "generic",
+    "trait",
+    "traits",
+    "interface",
+    "interfaces",
+    "currying",
+    "curry",
+    "inheritance",
+    "callback",
+    "callbacks",
+    "lambda",
+    "lambdas",
+    "struct",
+    "structs",
+    "class",
+    "classes",
+    "enum",
+    "enums",
+    "pattern matching"
+   ]
+  },
+  {
+   "id": "algorithm-design",
+   "label": "Algorithm design",
+   "units": [
+    "04-Algorithm",
+    "06-Inner-Ring-Imperative-Algorithm"
+   ],
+   "keywords": [
+    "algorithm",
+    "algorithms",
+    "complexity",
+    "sorting",
+    "sort",
+    "recursion",
+    "recursive",
+    "binary search",
+    "dynamic programming",
+    "graph",
+    "graphs",
+    "backtracking",
+    "big-o",
+    "tree",
+    "trees",
+    "linked list",
+    "combinatorial",
+    "pathfinding",
+    "bfs",
+    "dfs"
+   ]
+  },
+  {
+   "id": "systems-concepts",
+   "label": "Memory, processes, networking and OS concepts",
+   "units": [
+    "05-AdminSys"
+   ],
+   "keywords": [
+    "memory",
+    "pointer",
+    "pointers",
+    "processes",
+    "thread",
+    "threads",
+    "concurrency",
+    "goroutine",
+    "goroutines",
+    "socket",
+    "sockets",
+    "tcp",
+    "udp",
+    "network",
+    "networking",
+    "syscall",
+    "file descriptor",
+    "signals",
+    "operating system",
+    "linux",
+    "ownership",
+    "borrowing",
+    "heap",
+    "permissions",
+    "filesystem",
+    "file system",
+    "dns",
+    "ip"
+   ]
+  },
+  {
+   "id": "maintainable-architecture",
+   "label": "Maintainable architecture",
+   "units": [
+    "02-Architecture-Rust",
+    "07-Architecture-Outer-Branch"
+   ],
+   "keywords": [
+    "architecture",
+    "design pattern",
+    "design patterns",
+    "modular",
+    "modules",
+    "refactor",
+    "refactoring",
+    "separation of concerns",
+    "clean code",
+    "solid",
+    "microservice",
+    "microservices",
+    "dependency injection",
+    "observer pattern",
+    "event dispatchers"
+   ]
+  },
+  {
+   "id": "backend-apis",
+   "label": "Backend APIs",
+   "units": [],
+   "keywords": [
+    "http",
+    "rest",
+    "api",
+    "endpoint",
+    "endpoints",
+    "routing",
+    "net/http",
+    "express",
+    "spring",
+    "spring boot",
+    "graphql",
+    "websocket",
+    "websockets",
+    "json api",
+    "middleware",
+    "web server",
+    "http server"
+   ]
+  },
+  {
+   "id": "interactive-frontend",
+   "label": "Interactive frontend systems",
+   "units": [
+    "piscine-ui"
+   ],
+   "keywords": [
+    "dom",
+    "html",
+    "css",
+    "browser",
+    "react",
+    "angular",
+    "frontend",
+    "front-end",
+    "canvas",
+    "svg",
+    "widget",
+    "widgets",
+    "flexbox",
+    "grid layout",
+    "event listener",
+    "events",
+    "user interface",
+    "ui"
+   ]
+  },
+  {
+   "id": "databases",
+   "label": "Databases",
+   "units": [],
+   "keywords": [
+    "sql",
+    "database",
+    "databases",
+    "sqlite",
+    "postgres",
+    "postgresql",
+    "mysql",
+    "mongodb",
+    "orm",
+    "schema",
+    "migrations",
+    "nosql",
+    "redis",
+    "jpa",
+    "hibernate"
+   ]
+  },
+  {
+   "id": "testing",
+   "label": "Testing",
+   "units": [],
+   "keywords": [
+    "testing",
+    "tests",
+    "unit test",
+    "unit tests",
+    "unit testing",
+    "test-driven",
+    "tdd",
+    "jest",
+    "junit",
+    "httptest",
+    "test suite",
+    "integration tests",
+    "mocking",
+    "testing framework"
+   ]
+  },
+  {
+   "id": "secure-engineering",
+   "label": "Secure engineering",
+   "units": [
+    "12-Cybersecurity"
+   ],
+   "keywords": [
+    "security",
+    "authentication",
+    "authorization",
+    "encryption",
+    "cryptography",
+    "cryptographic",
+    "jwt",
+    "xss",
+    "csrf",
+    "sql injection",
+    "tls",
+    "password",
+    "passwords",
+    "oauth",
+    "secrets",
+    "password hashing"
+   ]
+  },
+  {
+   "id": "devops",
+   "label": "DevOps",
+   "units": [
+    "piscine-devops",
+    "14-Cloud-DevOps"
+   ],
+   "keywords": [
+    "docker",
+    "dockerfile",
+    "kubernetes",
+    "ci/cd",
+    "terraform",
+    "ansible",
+    "deployment",
+    "container",
+    "containers",
+    "vagrant",
+    "infrastructure as code",
+    "monitoring",
+    "ci pipeline",
+    "ci/cd pipeline",
+    "deployment pipeline"
+   ]
+  },
+  {
+   "id": "git-collaboration",
+   "label": "Git and collaboration",
+   "units": [],
+   "keywords": [
+    "git",
+    "github",
+    "gitea",
+    "version control",
+    "pull request",
+    "pull requests",
+    "peer review",
+    "peer",
+    "collaboration",
+    "teamwork",
+    "commit",
+    "commits",
+    "branching"
+   ]
+  },
+  {
+   "id": "ai-and-specialization",
+   "label": "Effective AI tooling and specialization",
+   "units": [
+    "piscine-ai",
+    "09-Artificial-Intelligence"
+   ],
+   "keywords": [
+    "machine learning",
+    "neural network",
+    "neural networks",
+    "deep learning",
+    "llm",
+    "nlp",
+    "computer vision",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "model training",
+    "ai tools",
+    "prompt engineering",
+    "language model",
+    "language models"
+   ]
+  },
+  {
+   "id": "independent-research-delivery",
+   "label": "Independent research and delivery",
+   "units": [
+    "piscine-ux"
+   ],
+   "track_projects": true,
+   "keywords": [
+    "research",
+    "documentation",
+    "presentation",
+    "user research",
+    "interviews"
+   ]
+  }
+ ],
+ "level_thresholds": {
+  "practised_min_items": 10,
+  "practised_min_fraction": 0.25,
+  "demonstrated_min_projects": 1
+ }
+}

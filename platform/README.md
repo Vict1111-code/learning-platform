@@ -30,6 +30,9 @@ work from `file://`, so it must be served over http.
 | `index.html` | The Galaxy view. No framework, no runtime dependency. |
 | `dashboard.html` | Progress against the recommended path. Ticks persist in the browser only. |
 | `data/learning-path.json` | The owner's recommended progression, hand-edited, checked in CI. |
+| `competencies.html` | Competency engine: the overview's 14 graduate competencies, levelled from dashboard ticks. |
+| `data/competencies.json` | Hand-edited. Competency names quoted from the overview, plus the editorial mapping rules and level thresholds. |
+| `data/competency-map.json` | Generated. Which items build which competency, with the rule that matched each. |
 | `library.html` | Knowledge library: search concepts and cited resources across all guides. |
 | `data/library.json` | Generated. Skills and resources extracted from every guide. |
 
@@ -72,7 +75,28 @@ nothing in the library is written separately and it cannot disagree with the gui
 Guides spell their skill fields many ways, such as "Concepts" or "Core skills and concepts". The
 build groups them by keyword for display and keeps the original label beside every value.
 
+## Competency engine
+
+`competencies.html` shows the fourteen graduate competencies from section 14 of the project
+overview, and how far the learner's ticked work has built each one.
+
+- **Names are quoted; the mapping is ours.** The competency names come verbatim from the overview.
+  Which exercises and projects build which competency is editorial inference, written as rules in
+  `data/competencies.json`: whole Piscines or tracks, plus keywords matched in each guide. Every
+  mapped item records the rule that matched it, so any mapping can be audited and corrected.
+- **All 834 items build at least one competency.** One item can build several.
+- **Levels** run Not started, Developing, Practised, Demonstrated. Demonstrated needs a ticked track
+  project, because projects are the peer-audited work. The thresholds live in the JSON.
+- **Next step** for each competency is the first unticked mapped item in the recommended order.
+  Once a competency is Practised, it suggests the next project instead.
+- **Ticks are self-reported.** Nothing is assessed until the assessment module exists, so
+  Demonstrated means a ticked audited project, not a passed audit. The page says so.
+
+CI fails if the map is stale, if a competency name stops matching the overview's wording, if a
+rule names a Piscine or track that does not exist, if any item builds no competency, or if a
+competency could never reach Demonstrated.
+
 ## Not built yet
 
-Competency engine · AI tutor · coding workspace · assessment and peer audits ·
+AI tutor · coding workspace · assessment and peer audits ·
 GitHub integration · portfolio generator · administration.
