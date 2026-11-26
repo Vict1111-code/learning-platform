@@ -1,0 +1,316 @@
+{
+ "schema": 1,
+ "generated": "2026-11-26",
+ "purpose": "Milestone 6 / release-checklist item: for every curriculum unit, record whether Galaxy placement is VERIFIED or explicitly RECONSTRUCTED, and keep evidence separate from inference.",
+ "authoritative_export_available": false,
+ "authoritative_export_requirement": "An official 01edu Galaxy export, campus curriculum node configuration or authenticated API response containing subject identifiers AND placement/edges. None has been obtained, so NO unit may claim placement_status 'verified'.",
+ "status_values": {
+  "verified": "Placement confirmed against an authoritative machine-readable Galaxy source. Currently unused by design.",
+  "partially-evidenced": "Some ordering or prerequisite relationships are backed by evidence (quoted statements, or the user-supplied screenshot for visual order), but official node placement is still not established.",
+  "reconstructed": "Placement and ordering are editorial reconstruction. Explicitly not official."
+ },
+ "evidence_classes": {
+  "official-source-tree": "The pinned 01-edu/public@cf255dd8 subjects/ tree. Proves a subject exists, its authentic bytes, and its upstream folder grouping (e.g. java/projects/*, devops/*). Does NOT encode Galaxy node positions, unlock edges or difficulty.",
+  "source-internal-cross-reference": "One official statement naming another subject as input or predecessor. Proves a real prerequisite relationship between those two subjects. Does NOT prove Galaxy adjacency or unlock conditions.",
+  "user-supplied-galaxy-screenshot": "A Galaxy screenshot supplied by the repository owner. Yields ordering hypotheses and visible grouping. NOT a machine-readable export: no named nodes, edges, conditions or counts.",
+  "community-catalog": "A third-party 01edu-related project list. Weak secondary corroboration that a name exists in an 01edu context. Proves nothing about this curriculum's topology.",
+  "editorial-inference": "A reconstruction decision based on statement content and teaching order. Explicitly NOT evidence of official placement."
+ },
+ "dependency_edges_note": "Each edge is quoted verbatim from an official statement and proves a content prerequisite between those two subjects only. It does NOT imply a Galaxy unlock edge.",
+ "dependency_edges": [
+  {
+   "from": "curriculum/10-Video-Games/widget-factory",
+   "to": "curriculum/10-Video-Games/zombie-ai",
+   "quote": "Migrate your WidgetFactory project to integrate it to this one",
+   "kind": "reuses-artifact"
+  },
+  {
+   "from": "curriculum/14-Cloud-DevOps/crud-master",
+   "to": "curriculum/14-Cloud-DevOps/play-with-containers",
+   "quote": "services described in the `crud-master` project",
+   "kind": "reuses-artifact"
+  },
+  {
+   "from": "curriculum/14-Cloud-DevOps/play-with-containers",
+   "to": "curriculum/14-Cloud-DevOps/orchestrator",
+   "quote": "You can use the Dockerfiles provided",
+   "kind": "reuses-artifact"
+  },
+  {
+   "from": "curriculum/14-Cloud-DevOps/orchestrator",
+   "to": "curriculum/14-Cloud-DevOps/cloud-design",
+   "quote": "By using your solutions in your previous projects `crud-master`,",
+   "kind": "reuses-artifact"
+  },
+  {
+   "from": "curriculum/15-Java/buy-01",
+   "to": "curriculum/15-Java/buy-02",
+   "quote": "components you've developed in previous projects",
+   "kind": "continues"
+  },
+  {
+   "from": "curriculum/15-Java/buy-02",
+   "to": "curriculum/15-Java/nexus",
+   "quote": "Clone buy-02 project repository",
+   "kind": "reuses-artifact"
+  },
+  {
+   "from": "curriculum/15-Java/travel-plan",
+   "to": "curriculum/15-Java/lets-travel",
+   "quote": "enhance the Travel Management System",
+   "kind": "continues"
+  }
+ ],
+ "units": [
+  {
+   "unit": "curriculum/01-Imperative-Go",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree",
+    "source-internal-cross-reference"
+   ],
+   "notes": "Quest order is editorial; QUESTS.md already disclaims official Galaxy unlock order."
+  },
+  {
+   "unit": "curriculum/02-Architecture-Rust",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "QUESTS.md disclaims official unlock sequence."
+  },
+  {
+   "unit": "curriculum/03-Full-Stack-JS",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "QUESTS.md disclaims official unlock order and placements."
+  },
+  {
+   "unit": "curriculum/04-Algorithm",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "No verified Galaxy unlock list."
+  },
+  {
+   "unit": "curriculum/05-AdminSys",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Six source-confirmed projects; the historical count of 17 is unverified and absent subjects must not be invented."
+  },
+  {
+   "unit": "curriculum/06-Inner-Ring-Imperative-Algorithm",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree",
+    "community-catalog",
+    "user-supplied-galaxy-screenshot"
+   ],
+   "notes": "Has a full evidence review: GALAXY-PLACEMENT-REVIEW.md. Five parents verified; the historical count of 22 is unverified."
+  },
+  {
+   "unit": "curriculum/07-Architecture-Outer-Branch",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Has GALAXY-EVIDENCE.md; no node identifiers or prerequisite edges verified."
+  },
+  {
+   "unit": "curriculum/08-Full-Stack-Side-Branch",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "No verified Galaxy node list; absent subjects must not be invented."
+  },
+  {
+   "unit": "curriculum/09-Artificial-Intelligence",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Editorial sequence; requires a node/prerequisite-edge export before being called official. Statements come from the Branch-AI repo, pinned separately in SOURCE-MANIFEST.json."
+  },
+  {
+   "unit": "curriculum/10-Video-Games",
+   "type": "track",
+   "placement_status": "partially-evidenced",
+   "evidence_classes": [
+    "user-supplied-galaxy-screenshot",
+    "source-internal-cross-reference"
+   ],
+   "notes": "QUESTS.md order follows the visible Video Games branch nodes of the user-supplied screenshot (top to bottom) and is enforced by validate_video_games.py; this is a visual hypothesis, not verified unlock order. Ten local snapshots are upstream-unverified; 2-5-d-adventure is official."
+  },
+  {
+   "unit": "curriculum/11-Mobile-and-Applications",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Placement record added 2026-11-26 (previously none). Official subjects/mobile-dev/*. Track mixes Flutter builds with UX/UI design projects, which suggests the upstream grouping is thematic rather than a single skill ladder."
+  },
+  {
+   "unit": "curriculum/12-Cybersecurity",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Placement record added 2026-11-26 (previously none). Official subjects/cybersecurity/*. INDEX order is editorial; image-inspector and inspector-image are two distinct subjects, not a sequence."
+  },
+  {
+   "unit": "curriculum/13-Blockchain-and-Crypto",
+   "type": "track",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree",
+    "source-internal-cross-reference"
+   ],
+   "notes": "Placement record added 2026-11-26 (previously none). node-dashboard's private network is reused by later projects, which is a content dependency, not verified unlock order."
+  },
+  {
+   "unit": "curriculum/14-Cloud-DevOps",
+   "type": "track",
+   "placement_status": "partially-evidenced",
+   "evidence_classes": [
+    "official-source-tree",
+    "source-internal-cross-reference"
+   ],
+   "notes": "Placement record added 2026-11-26 (previously none). A four-project chain is evidence-backed from the statements themselves (see dependency_edges); the rest of the ordering is editorial."
+  },
+  {
+   "unit": "curriculum/15-Java",
+   "type": "track",
+   "placement_status": "partially-evidenced",
+   "evidence_classes": [
+    "official-source-tree",
+    "source-internal-cross-reference"
+   ],
+   "notes": "INDEX.md already states placement is unverified. Two edges are evidence-backed (see dependency_edges); otherwise editorial."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-go",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-js",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-rust",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-ai",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-flutter",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-blockchain",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-ui",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-ux",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-java",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-devops",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-ai-go",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  },
+  {
+   "unit": "curriculum/00-Piscines/piscine-legacy-beginner",
+   "type": "piscine",
+   "placement_status": "reconstructed",
+   "evidence_classes": [
+    "official-source-tree"
+   ],
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+  }
+ ]
+}

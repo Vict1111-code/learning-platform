@@ -201,6 +201,16 @@ New gate `scripts/validate_official_files.py` (in CI, offline) reads the committ
 
 Inventory after this batch: **1,214 present-exact, 6 present-adapted, 13 absent** (out of scope).
 
+### Galaxy placement register (2026-11-26)
+
+New [`GALAXY-PLACEMENT-REGISTER.json`](./GALAXY-PLACEMENT-REGISTER.json) + [`GALAXY-PLACEMENT-REGISTER.md`](./GALAXY-PLACEMENT-REGISTER.md) answer the release-checklist item *"Galaxy placement is verified or explicitly marked as reconstructed"* for **all 27 units** (15 tracks + 12 Piscines).
+
+Result: **0 verified, 3 partially-evidenced, 24 reconstructed.** No authoritative Galaxy export has been obtained, so nothing claims official placement. Four tracks (`11-Mobile-and-Applications`, `12-Cybersecurity`, `13-Blockchain-and-Crypto`, `14-Cloud-DevOps`) previously had **no** placement statement at all; they now do.
+
+Seven **dependency edges** are recorded, each quoted verbatim from an official statement (e.g. `widget-factory` → `zombie-ai`, the `crud-master` → `play-with-containers` → `orchestrator` → `cloud-design` chain, `buy-01` → `buy-02` → `nexus`, `travel-plan` → `lets-travel`). These prove content prerequisites between two subjects only — **not** Galaxy unlock edges.
+
+`scripts/validate_galaxy_placement.py` (in CI) enforces the separation of evidence from inference: every unit must have a record with declared status, evidence classes and notes; **no unit may claim `verified` while no authoritative export is recorded**; and every edge quote must still occur in one of the two statements, so a fabricated edge fails the build. Both guardrails were negative-tested.
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.

@@ -173,6 +173,9 @@ jobs:
       - name: Validate relative links and images in all curriculum Markdown
         run: python3 scripts/validate_relative_links.py
 
+      - name: Validate Galaxy placement register (verified vs reconstructed)
+        run: python3 scripts/validate_galaxy_placement.py
+
       - name: Report Piscine README coverage and local-link findings
         run: |
           set -o pipefail
