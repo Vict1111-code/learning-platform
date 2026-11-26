@@ -176,3 +176,44 @@ In addition to the FAQ on the website explaining functionality as mentioned in t
 - Describe in detail each smart contact function of the smart contract vault.
 
 The README file at the root of the project must specify where to find this documentation.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the exact original 01edu statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority.
+
+### Prerequisites
+
+[`node-dashboard`](../node-dashboard/README.md) (reuse its private network) and Solidity. Capstone of the track, combining contracts, a server/API and a web UI.
+
+### Skills, Tech Stack & Concepts
+
+**Tokenised financial instruments plus a hybrid marketplace**: a private network with ≥3 validators; a **stablecoin** (ERC20, mint/burn by its creator), **shares** per company with proportional **dividend** claims, and **bonds** carrying serial number, principal, interest rate, issuance/maturity dates, owner and repaid flag. The marketplace is deliberately **hybrid** — orders are matched centrally (server + API + database) while assets sit in a **multi-signature vault** contract rather than full custody.
+
+### Suggested implementation milestones
+
+1. Script the ≥3-validator private network deployment (reuse node-dashboard).
+2. Implement the stablecoin (issue/remove) and the shares contract with a dividend payout and pull-based claims.
+3. Implement the bonds contract with per-bond fields and one-year single-payment repayment.
+4. Write the interactive populating script (TRG 4000; CLV and ROO 100 each; GOV 20 × principal 200 at 10%; distributions to Aya and Beatriz).
+5. Build the multisig vault, the API/database and the web interface for listing and ordering.
+
+### Independent test matrix
+
+- [ ] Each instrument is issued by a distinct address that initially owns all units.
+- [ ] Dividend payouts can be claimed proportionally by every share owner.
+- [ ] Bonds expose all required fields and repay correctly at maturity.
+- [ ] The populating script distributes exactly the stated amounts to Aya and Beatriz.
+- [ ] Assets in the vault require multiple signatures to move; the API records listings and orders.
+
+### Source and dependency caveats
+
+**Statement typo (original unchanged):** the stablecoin is defined as ticker **TRG**, but Beatriz's allocation is written as '150 TRV' — treat it as 150 TRG. Prefer **pull-based** dividend claims over looping payouts to every holder, which does not scale and can fail mid-loop. 'Hybrid' is the point: do not take custody of assets in the server. This models financial instruments for learning only — it is not a regulated or production trading system. Everything here runs on a **local or private test network**. Never point these projects at mainnet or use real funds, and never commit seed phrases, keyfiles or private keys — test mnemonics printed by local nodes are public by design and must stay in throwaway wallets.
+
+### Learning Resources
+
+- [Solidity documentation](https://docs.soliditylang.org/)
+- [OpenZeppelin Contracts (ERC20)](https://docs.openzeppelin.com/contracts/5.x/erc20)
+- [Ethereum smart contract security considerations](https://ethereum.org/en/developers/docs/smart-contracts/security/)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

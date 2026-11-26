@@ -938,3 +938,14 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - No recovery manifest covers this track; integrity rests on `validate_official_files.py`, which still verifies every official README as an exact prefix (0 errors).
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 38 recorded upstream relative-link gaps).
 - Remaining track-project guides: 13-Blockchain-and-Crypto (4) — the last track at 0.
+
+### 2026-11-26 — Blockchain & Crypto track (13-Blockchain-and-Crypto) learning guides — ALL TRACKS NOW COVERED
+- Branch `feat/blockchain-track-guides`, stacked on `feat/mobile-track-guides` (PR #20).
+- Added editorial *Reconstruction learning guide* sections to all **4** `13-Blockchain-and-Crypto` projects (was 0/4): node-dashboard, nft-marketplace, payment-channel, financial-instruments.
+- Guides cover: private Ethereum networks under clique with two clients plus benchmarking/fault injection (`benchy`); ERC-721 marketplaces with approve-then-sell and wallet connect; layer-2 payment channels (state machine, signed receipts, nonce-based challenge, 24-block withdraw delay); and tokenised stablecoin/shares/bonds with a hybrid centrally-matched marketplace over a multisig vault.
+- Every guide states that all work runs on a **local/private testnet only** — never mainnet, never real funds, never commit seed phrases or keys.
+- **Statement issues flagged (originals unchanged):** `financial-instruments` defines ticker `TRG` but writes Beatriz's allocation as "150 TRV" (verified line 36); `payment-channel`'s `closing()` parameters appear with French names (`_equilibreA`/`_equilibreB`) and the variable list mixes case (`Nonce`). Also noted the node-dashboard "cancel" scenario is a same-nonce fee replacement whose outcome is a race, and that dividend payouts should be pull-based rather than looped.
+- **Stacking correction:** PR #19 (Video Games) merged into `feat/cloud-devops-track-guides` *after* that branch had already merged to master, so its commits never reached master. PR #20 was retargeted to master and carries **both** the Video Games and Mobile commits, so nothing is lost; this branch is stacked on #20.
+- **Track-project guide coverage is now complete: 135/135.** The only remaining track README without a guide is `01-Imperative-Go/good-practices`, which is the shared reference document (no audit), not a project.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 38 recorded upstream relative-link gaps); official-prefix gate 0 errors.
+- Next: Milestone 5 remaining gates are in place (official files, relative links, external links). Open work: Galaxy placement review (record verified vs reconstructed, never inferred).
