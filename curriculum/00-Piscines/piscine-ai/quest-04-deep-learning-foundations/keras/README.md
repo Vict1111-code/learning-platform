@@ -168,3 +168,7 @@ The goal of this exercise is to learn to train the neural network. Once the arch
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
 
 Additional original exercise resources and audit requirements are retained above.
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [AI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

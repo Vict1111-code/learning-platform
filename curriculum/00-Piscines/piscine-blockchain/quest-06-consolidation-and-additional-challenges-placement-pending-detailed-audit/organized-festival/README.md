@@ -35,3 +35,7 @@ The constructor function might save the address of the deployer of the contract 
 - [OWASP Smart Contract Security](https://scs.owasp.org/)
 
 Original task requirements and resource links above are preserved.
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

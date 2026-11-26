@@ -61,12 +61,12 @@ trackable, since there is nothing to complete.
 ## Knowledge library
 
 `library.html` searches what the guides already say. `build_index.py` reads the
-**Skills, Tech Stack & Concepts** and **Learning Resources** sections of all 740 guided pages, so
+**Skills, Tech Stack & Concepts** and **Learning Resources** sections of all 834 guided pages (699 Piscine exercises and 135 track projects), so
 nothing in the library is written separately and it cannot disagree with the guides.
 
 - **Concepts** finds exercises and projects by what they teach, with their stack, prerequisites,
   difficulty and resources.
-- **Resources** lists the 793 distinct links the guides cite, most-cited first, each with the
+- **Resources** lists the 839 distinct links the guides cite, most-cited first, each with the
   exercises that cite it.
 
 Guides spell their skill fields many ways, such as "Concepts" or "Core skills and concepts". The

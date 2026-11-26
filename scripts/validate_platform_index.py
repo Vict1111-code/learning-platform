@@ -87,6 +87,18 @@ def main() -> int:
     else:
         errors.append("platform/data/learning-path.json is missing")
 
+    # Every exercise and project has a guide. If the index stops seeing one, a heading variant
+    # was missed and the guide silently drops out of the Galaxy, dashboard and library.
+    for p in index["piscines"]:
+        for q in p["quests"]:
+            for e in q["exercises"]:
+                if not e["guide"]:
+                    errors.append(f"index sees no guide in {e['path']}; check the resources heading")
+    for t in index["tracks"]:
+        for x in t["projects"]:
+            if not x["guide"] and not x["reference"]:
+                errors.append(f"index sees no guide in {x['path']}; check the resources heading")
+
     lib = json.loads(rebuilt_lib)
     guided = {e["path"] for p in index["piscines"] for q in p["quests"] for e in q["exercises"] if e["guide"]}
     guided |= {x["path"] for t in index["tracks"] for x in t["projects"] if x["guide"]}

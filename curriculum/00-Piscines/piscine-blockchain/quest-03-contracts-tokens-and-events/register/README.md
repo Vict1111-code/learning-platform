@@ -45,3 +45,7 @@ You may use block.timestamp to retrieve the current block date and a mapping (se
 - [MetaMask developer documentation](https://docs.metamask.io/)
 
 Original instructions and audit material remain intact.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

@@ -23,7 +23,9 @@ VIEW = ROOT / "platform" / "data" / "galaxy-view.json"
 TOPOLOGY = ROOT / "platform" / "data" / "galaxy-topology.json"
 LEARNING_PATH = ROOT / "platform" / "data" / "learning-path.json"
 LIBRARY = ROOT / "platform" / "data" / "library.json"
-GUIDE = re.compile(r"^#{2,3} Learning Resources", re.M)
+# Most guides title the section "Learning Resources"; the AI, Blockchain, Flutter, UI and UX
+# Piscine guides title it "Curated Learning Resources". Both are the same guide section.
+GUIDE = re.compile(r"^#{2,3} (?:Curated )?Learning Resources", re.M)
 # Directories that live beside projects but are shared reference material, not work to complete.
 REFERENCE_DIRS = {"good-practices"}
 
@@ -103,7 +105,7 @@ def build_tracks():
 
 
 SKILLS_HEAD = re.compile(r"^#{2,3} Skills, Tech Stack & Concepts\s*$", re.M)
-RES_HEAD = re.compile(r"^#{2,3} Learning Resources\s*$", re.M)
+RES_HEAD = re.compile(r"^#{2,3} (?:Curated )?Learning Resources\s*$", re.M)
 LABELLED = re.compile(r"^- \*\*(.+?):\*\*\s*(.*)$")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 INLINE_LABEL = re.compile(r"\*\*([^*]{1,40}?):\*\*")

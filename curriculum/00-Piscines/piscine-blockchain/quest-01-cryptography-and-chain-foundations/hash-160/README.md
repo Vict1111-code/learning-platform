@@ -40,3 +40,7 @@ console.log(hash) // expected result : <Buffer de 5b 73 aa 85 84 02 d8 8c 36 d4 
 - [Solidity documentation](https://docs.soliditylang.org/)
 
 Original task links and references are retained above.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

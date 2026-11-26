@@ -1030,3 +1030,10 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - `scripts/validate_platform_index.py` now fails if the library is stale, if a guided page is missing from it, if a page's skills section stops parsing, or if a resource is cited by nothing. Both stale-data and unparseable-section failures were negative-tested.
 - Fixed a defect from the Galaxy and dashboard modules: under the documented run command (serving only `platform/`), every statement link returned 404. The README now serves the repository root; links verified returning 200.
 - Added doctype, UTF-8 charset and viewport declarations to all three pages; Python's server sends no charset, so characters such as "·" and "✓" could garble.
+
+## 2026-11-26 — Fix: 94 guided Piscine exercises were invisible to the platform and navigation gate
+
+- The AI, Blockchain, Flutter, UI and UX Piscine guides title their resources section **"Curated Learning Resources"**. Guide detection in `platform/build_index.py` and `scripts/validate_navigation.py` only matched "Learning Resources", so 94 guided exercises were treated as unguided.
+- Effects: the platform index reported 605 of 699 Piscine exercises as guided; the knowledge library omitted those 94 pages; and the readability pass never gave them a **Navigation** footer, because its gate never checked them.
+- Fixed both detectors, appended the missing footers to the 94 pages in the existing format (original statement bytes untouched), and rebuilt. Now: 699/699 Piscine exercises guided, 834 guided pages with navigation, library 834 items / 839 resources / 2,216 citations. The earlier "740 guided pages" figures in this log were undercounts.
+- `scripts/validate_platform_index.py` now fails if any exercise or project is seen as unguided. With the old detector restored, it reports all 94.

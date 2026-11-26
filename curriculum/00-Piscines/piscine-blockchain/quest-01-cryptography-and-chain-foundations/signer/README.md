@@ -44,3 +44,7 @@ console.log(verifier(message, pubKey, signature))
 - [Solidity documentation](https://docs.soliditylang.org/)
 
 Original task links and references are retained above.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

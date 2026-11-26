@@ -263,3 +263,7 @@ Any design is like a joke …if you have to explain it, it’s bad.
 - [W3C WAI resources](https://www.w3.org/WAI/)
 
 Original assignment links and the audit remain preserved above.
+
+---
+
+**Navigation:** [↑ Quest 2](../README.md) · [UX Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

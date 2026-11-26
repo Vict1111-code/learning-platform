@@ -300,3 +300,7 @@ Prototypes are created for testing purposes, that’s why creating a prototype w
 - [W3C WAI resources](https://www.w3.org/WAI/)
 
 Original assignment links and the audit remain preserved above.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [UX Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

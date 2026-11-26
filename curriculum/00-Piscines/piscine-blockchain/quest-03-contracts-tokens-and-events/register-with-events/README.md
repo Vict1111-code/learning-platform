@@ -35,3 +35,7 @@ As in prior exercises, the file must be named register-with-events.sol while the
 - [Solidity documentation](https://docs.soliditylang.org/)
 
 Original exercise resources remain above.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

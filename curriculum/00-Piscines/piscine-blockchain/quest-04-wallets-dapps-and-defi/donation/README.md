@@ -46,3 +46,7 @@ You will need to send ETH from the default accounts of the node to your random w
 - [MetaMask developer documentation](https://docs.metamask.io/)
 
 Original instructions and audit material remain intact.
+
+---
+
+**Navigation:** [↑ Quest 4](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

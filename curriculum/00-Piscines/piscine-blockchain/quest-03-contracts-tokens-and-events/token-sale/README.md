@@ -38,3 +38,7 @@ One way to distribute our token is to sell it. We will set a fixed price for eac
 - [MetaMask developer documentation](https://docs.metamask.io/)
 
 Original instructions and audit material remain intact.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

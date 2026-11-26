@@ -6,7 +6,7 @@ editorial guide must therefore offer an up-link, so the curriculum can be "navig
 studied independently" (release-checklist item) rather than only read top-down.
 
 Checks:
-- every guided Piscine quest exercise (has a '## Learning Resources' guide section) has a
+- every guided Piscine quest exercise (has a '## Learning Resources' or '## Curated Learning Resources' guide section) has a
   '**Navigation:**' footer linking its quest README and its Piscine roadmap;
 - every guided track project links its track INDEX.md;
 - the learner-facing entry points exist: curriculum/README.md and 00-Piscines/README.md.
@@ -18,7 +18,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CUR = ROOT / "curriculum"
-GUIDE = re.compile(r"^#{2,3} Learning Resources", re.M)
+# Some Piscine guides title the section "Curated Learning Resources"; it is the same section.
+GUIDE = re.compile(r"^#{2,3} (?:Curated )?Learning Resources", re.M)
 NAV = "**Navigation:**"
 
 

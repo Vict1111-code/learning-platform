@@ -23,7 +23,7 @@
       {
        "name": "data-wrangling",
        "path": "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/data-wrangling/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "numpy",
@@ -33,12 +33,12 @@
       {
        "name": "pandas",
        "path": "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/pandas/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "visualizations",
        "path": "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/visualizations/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -49,22 +49,22 @@
       {
        "name": "classification",
        "path": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/classification/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "forest-prediction",
        "path": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/forest-prediction/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "linear-regression",
        "path": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/linear-regression/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "model-selection",
        "path": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/model-selection/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -75,32 +75,32 @@
       {
        "name": "backtesting-sp500",
        "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/backtesting-sp500/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "matrix-factorization",
        "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/matrix-factorization/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "pipeline",
        "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/pipeline/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "spectral-learning",
        "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/spectral-learning/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "time-series",
        "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/time-series/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "training",
        "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/training/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -111,17 +111,17 @@
       {
        "name": "keras",
        "path": "curriculum/00-Piscines/piscine-ai/quest-04-deep-learning-foundations/keras/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "keras-2",
        "path": "curriculum/00-Piscines/piscine-ai/quest-04-deep-learning-foundations/keras-2/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "neural-networks",
        "path": "curriculum/00-Piscines/piscine-ai/quest-04-deep-learning-foundations/neural-networks/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -132,22 +132,22 @@
       {
        "name": "document-categorization",
        "path": "curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/document-categorization/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "nlp",
        "path": "curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/nlp/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "nlp-spacy",
        "path": "curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/nlp-spacy/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "vision-track",
        "path": "curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/vision-track/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     }
@@ -312,17 +312,17 @@
       {
        "name": "exploring-blockchains",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/exploring-blockchains/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "generate-address",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/generate-address/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "hash-160",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/hash-160/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "hash-file",
@@ -332,32 +332,32 @@
       {
        "name": "local-node",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/local-node/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "local-node-info",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/local-node-info/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "random-wallet",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/random-wallet/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "read-secret",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/read-secret/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "signer",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/signer/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "tracking-network",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/tracking-network/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -368,42 +368,42 @@
       {
        "name": "get-account",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/get-account/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "retrieve-block-date",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-block-date/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "retrieve-transaction-in-out",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-transaction-in-out/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "retrieve-transaction-value",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-transaction-value/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "send-eth-transaction",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/send-eth-transaction/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "send-ether",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/send-ether/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "send-transaction",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/send-transaction/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "transfers-history",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/transfers-history/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -414,37 +414,37 @@
       {
        "name": "eventful-token",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/eventful-token/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "increment",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/increment/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "minimal-token",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/minimal-token/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "register",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/register/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "register-with-events",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/register-with-events/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "token-sale",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/token-sale/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "usable-token",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/usable-token/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -455,37 +455,37 @@
       {
        "name": "basic-swap",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/basic-swap/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "basic-wallet",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/basic-wallet/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "buy-tickets",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/buy-tickets/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "connect-to-metamask",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/connect-to-metamask/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "decentralized-finance",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/decentralized-finance/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "donation",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/donation/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "non-fungible-cats",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/non-fungible-cats/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -496,32 +496,32 @@
       {
        "name": "check-document",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/check-document/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "fun-and-profit",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/fun-and-profit/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "semi-brute",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/semi-brute/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "send-hash",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/send-hash/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "send-transaction-to-peer",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/send-transaction-to-peer/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "sign-service",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/sign-service/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -532,32 +532,32 @@
       {
        "name": "artists-do-work",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/artists-do-work/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "lineup",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/lineup/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "named-festival",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/named-festival/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "organized-festival",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/organized-festival/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "time-and-place",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/time-and-place/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "time-is-money",
        "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/time-is-money/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     }
@@ -949,57 +949,57 @@
       {
        "name": "data-structures",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/data-structures/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "intro",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/intro/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "max-num",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/max-num/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "named-optional-sum",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/named-optional-sum/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "named-required-sum",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/named-required-sum/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "optional-sum",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/optional-sum/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "package",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/package/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "person",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/person/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "plain-sum",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/plain-sum/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "student",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/student/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "university",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/university/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "variables",
@@ -1015,27 +1015,27 @@
       {
        "name": "bizz-card",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/bizz-card/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "bouncer",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/bouncer/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "circle",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/circle/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "favorite-images",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/favorite-images/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "movie-list",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/movie-list/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -1046,17 +1046,17 @@
       {
        "name": "bloc-counter",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-03-data-state-and-networking/bloc-counter/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "hacker-news",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-03-data-state-and-networking/hacker-news/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "map-markers",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-03-data-state-and-networking/map-markers/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -1067,12 +1067,12 @@
       {
        "name": "quizz-app",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-04-app-projects-and-security/quizz-app/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "secure-notes",
        "path": "curriculum/00-Piscines/piscine-flutter/quest-04-app-projects-and-security/secure-notes/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     }
@@ -3930,17 +3930,17 @@
       {
        "name": "colors-and-moodboard",
        "path": "curriculum/00-Piscines/piscine-ui/quest-01-ui-heuristics-color-and-hierarchy/colors-and-moodboard/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "heuristics",
        "path": "curriculum/00-Piscines/piscine-ui/quest-01-ui-heuristics-color-and-hierarchy/heuristics/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "rules",
        "path": "curriculum/00-Piscines/piscine-ui/quest-01-ui-heuristics-color-and-hierarchy/rules/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -3962,7 +3962,7 @@
       {
        "name": "building-an-interface",
        "path": "curriculum/00-Piscines/piscine-ui/quest-03-full-interface-design/building-an-interface/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     }
@@ -3988,7 +3988,7 @@
       {
        "name": "teenage-drama",
        "path": "curriculum/00-Piscines/piscine-ux/quest-01-user-discovery-and-requirements/teenage-drama/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -3999,12 +3999,12 @@
       {
        "name": "going-on-holidays",
        "path": "curriculum/00-Piscines/piscine-ux/quest-02-user-journeys-and-information-architecture/going-on-holidays/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "music-on",
        "path": "curriculum/00-Piscines/piscine-ux/quest-02-user-journeys-and-information-architecture/music-on/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -4015,12 +4015,12 @@
       {
        "name": "sunday-night-movie",
        "path": "curriculum/00-Piscines/piscine-ux/quest-03-experience-prototyping-and-evaluation/sunday-night-movie/README.md",
-       "guide": false
+       "guide": true
       },
       {
        "name": "the-olympics",
        "path": "curriculum/00-Piscines/piscine-ux/quest-03-experience-prototyping-and-evaluation/the-olympics/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     },
@@ -4031,7 +4031,7 @@
       {
        "name": "seamstress",
        "path": "curriculum/00-Piscines/piscine-ux/quest-04-consolidation-and-additional-challenges-placement-pending-detailed-audit/seamstress/README.md",
-       "guide": false
+       "guide": true
       }
      ]
     }

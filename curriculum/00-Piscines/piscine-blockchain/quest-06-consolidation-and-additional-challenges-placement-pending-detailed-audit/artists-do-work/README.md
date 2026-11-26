@@ -29,3 +29,7 @@ Artists deserve to be payed too! Along the way, we will learn payments and divis
 - [OWASP Smart Contract Security](https://scs.owasp.org/)
 
 Original task requirements and resource links above are preserved.
+
+---
+
+**Navigation:** [↑ Quest 6](../README.md) · [Blockchain Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

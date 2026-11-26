@@ -83,3 +83,7 @@ These entries are required in order to use the device's location services.
 - [Dart language documentation](https://dart.dev/language)
 
 Original references and audit requirements above remain unchanged.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [Flutter Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

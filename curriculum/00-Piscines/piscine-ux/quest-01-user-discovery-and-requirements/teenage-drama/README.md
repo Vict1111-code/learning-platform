@@ -312,3 +312,7 @@ Then, define 3 KPIs (Key performance Indicators) that will help you measure the 
 - [W3C WAI resources](https://www.w3.org/WAI/)
 
 Original assignment links and the audit remain preserved above.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [UX Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

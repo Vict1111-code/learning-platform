@@ -99,3 +99,7 @@ class Note {
 - [Dart collections](https://dart.dev/language/collections)
 
 Original task references and audits remain preserved above.
+
+---
+
+**Navigation:** [↑ Quest 1](../README.md) · [Flutter Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)

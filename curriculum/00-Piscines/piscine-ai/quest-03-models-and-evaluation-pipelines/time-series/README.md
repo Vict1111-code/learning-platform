@@ -207,3 +207,7 @@ We will backtest a **long only** strategy on Apple Inc. Long only means that we 
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
 
 Additional original exercise resources and audit requirements are retained above.
+
+---
+
+**Navigation:** [↑ Quest 3](../README.md) · [AI Piscine roadmap](../../QUESTS.md) · [All Piscines](../../../README.md)
