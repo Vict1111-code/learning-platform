@@ -211,6 +211,35 @@ Seven **dependency edges** are recorded, each quoted verbatim from an official s
 
 `scripts/validate_galaxy_placement.py` (in CI) enforces the separation of evidence from inference: every unit must have a record with declared status, evidence classes and notes; **no unit may claim `verified` while no authoritative export is recorded**; and every edge quote must still occur in one of the two statements, so a fabricated edge fails the build. Both guardrails were negative-tested.
 
+### AI Branch-AI archive removed; `argsort` reclassified (2026-11-26)
+
+The owner deleted the two archived copies inside the AI Piscine —
+`00-Piscines/piscine-ai/_older-version-Branch-AI-repo` and `00-Piscines/piscine-ai/archived-branch-ai`
+(245 files). The AI Piscine's own five quests (21 exercises) and the `09-Artificial-Intelligence`
+track (22 projects) are untouched.
+
+Reconciliation after the removal:
+
+| Status | Before | After |
+| --- | ---: | ---: |
+| present-exact | 1,214 | **1,213** |
+| present-adapted | 6 | 6 |
+| absent (classified stubs) | 13 | **14** |
+
+The one changed root is `subjects/argsort`, and it is **not** a real coverage loss. Its official
+`README.md` is **1 byte** — a single newline — with no audit, so it carries no instructions. It had only
+ever registered as `present-exact` because a 1-byte newline is a byte prefix of many files; the five
+"matches" were in the deleted archive and were artifacts. It is now classified in
+`OFFICIAL-FILE-EXCEPTIONS.json` alongside the other empty upstream stubs.
+
+**Both matchers were hardened** so this class of false match cannot recur: an official README shorter than
+32 bytes can no longer satisfy a prefix match in either `scripts/validate_official_files.py` or
+`scripts/inventory_official_catalog.py`; such stubs must be classified explicitly. Negative-tested —
+removing `argsort`'s exception now fails the build instead of passing silently. Only four official READMEs
+are that small, and the other three (`firebase-demo`, `nested-loops`, `recursion`) were already classified.
+
+Two entries in `KNOWN-RELATIVE-LINK-GAPS.json` whose source files were deleted are removed (38 → 36).
+
 ## Mandatory procedure for every future track
 
 1. **Pin upstream first.** Record `01-edu/public` commit SHA and obtain a complete recursive tree inventory (`git ls-tree -r --name-only <sha> subjects/` from a trusted checked-out clone, or an equivalent first-party GitHub Git Trees API export). If the endpoint is truncated, paginate or use a full clone; never claim completeness from a partial response.

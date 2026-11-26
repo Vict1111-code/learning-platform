@@ -210,18 +210,6 @@
    "reason": "Live malware sample deliberately not stored (OFFICIAL-FILE-EXCEPTIONS.json)."
   },
   {
-   "source": "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week02/day01/README.md",
-   "target": "w2_day01_linear_regression_video.gif",
-   "reason": "Original Branch-AI statement embeds an 18 MB demo GIF; kept as a single copy rather than duplicated beside each README to avoid ~54 MB of identical bytes.",
-   "local_equivalent": "curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn/w2_day01_linear_regression_video.gif"
-  },
-  {
-   "source": "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week02/day01/ex00/README.md",
-   "target": "w2_day01_linear_regression_video.gif",
-   "reason": "Original Branch-AI statement embeds an 18 MB demo GIF; kept as a single copy rather than duplicated beside each README to avoid ~54 MB of identical bytes.",
-   "local_equivalent": "curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn/w2_day01_linear_regression_video.gif"
-  },
-  {
    "source": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/linear-regression/README.md",
    "target": "w2_day01_linear_regression_video.gif",
    "reason": "Original Branch-AI statement embeds an 18 MB demo GIF; kept as a single copy rather than duplicated beside each README to avoid ~54 MB of identical bytes.",

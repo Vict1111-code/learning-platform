@@ -7,7 +7,8 @@ Inputs (committed):
 
 Rules, for every official subject root (a directory with README.md outside audit/):
   1. its README is present: some local README.md whose first <size> bytes hash to the
-     official blob (original prefix + optional editorial guide), unless the root is
+     official blob, where the official README is long enough to be evidence (>= 32 bytes;
+     shorter stubs must be listed as out of scope instead), unless the root is
      listed as out of scope or as an adapted README;
   2. every other official file of the root (audit, tests, starter assets, images) has a
      byte-identical blob somewhere under curriculum/, unless it is an excluded file
@@ -33,7 +34,12 @@ def blob(data: bytes) -> str:
 def main() -> int:
     manifest = json.loads((CUR / "OFFICIAL-FILE-MANIFEST-cf255dd8.json").read_text(encoding="utf-8"))["files"]
     ex = json.loads((CUR / "OFFICIAL-FILE-EXCEPTIONS.json").read_text(encoding="utf-8"))
-    readme_sizes = {size for p, (_, size) in manifest.items() if p.endswith("README.md")}
+    # A very short official README (e.g. subjects/argsort is a single newline) is a byte prefix of
+    # countless files, so prefix matching would "find" it anywhere. Such stubs carry no instructions
+    # and must be classified in out_of_scope_roots instead of being matched.
+    MIN_EVIDENCE_BYTES = 32
+    readme_sizes = {size for p, (_, size) in manifest.items()
+                    if p.endswith("README.md") and size >= MIN_EVIDENCE_BYTES}
 
     local_blobs, readme_prefixes = {}, set()
     for path in CUR.rglob("*"):

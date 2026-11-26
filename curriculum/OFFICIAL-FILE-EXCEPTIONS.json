@@ -2,6 +2,7 @@
  "schema": 1,
  "description": "Recorded, reviewed exceptions to the rule that every official file of every subject is present byte-identically. Checked by scripts/validate_official_files.py; anything not listed here is an error.",
  "out_of_scope_roots": {
+  "argsort": "Empty upstream stub: subjects/argsort/README.md is 1 byte (a single newline) with no audit. It carries no instructions, so it is not a reconstructable exercise. Until 2026-11-26 it appeared 'present' only because a 1-byte newline is a byte prefix of many files; that match was an artifact.",
   "cloning-vs-copying": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
   "firebase-demo": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
   "frozen-more-about-mutability": "Out-of-scope stub/overview subject (no audit); recorded in OFFICIAL-CATALOG-RECONCILIATION.md",
