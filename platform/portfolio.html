@@ -90,6 +90,7 @@
       <a href="./index.html">Galaxy</a>
       <a href="./dashboard.html">Dashboard</a>
       <a href="./competencies.html">Competencies</a>
+      <a href="./audits.html">Audits</a>
       <a href="./portfolio.html" class="on">Portfolio</a>
       <a href="./library.html">Library</a>
     </nav>
@@ -103,11 +104,12 @@
 </div>
 
 <script type="module">
-import { loadDone, loadData, esc, isProject, assess, levelLabels } from './js/progress.js';
+import { loadDone, loadData, esc, isProject, assess, levelLabels, loadAuditStore, auditEvidence } from './js/progress.js';
 
 const KEY = 'galaxy-portfolio-v1';
 const $ = id => document.getElementById(id);
 const done = loadDone();
+const reviews = loadAuditStore().reviews;
 let S = { name: '', headline: '', link: '', showLevels: true, projects: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch (e) { /* keep defaults */ }
 // A corrupted or older save must not break the page: coerce every field to its expected type.
@@ -143,6 +145,7 @@ function model() {
     path: it.p, title: it.title || it.n, track: it.ctx,
     summary: field(it, ['concepts', 'focus', 'other']),
     comps: compsOf.get(n) || [],
+    audit: auditLine(it.p),
   }));
   levels = MAP.competencies.map(c => ({ label: c.label, level: assess(SPEC, LIB, c, done).level }))
     .filter(x => x.level === 'demonstrated' || x.level === 'practised')
@@ -208,9 +211,18 @@ function hints() {
 const summaryOf = pr => P(pr.path).summary.trim() || pr.summary;
 // Markdown renderers pass raw HTML through, so user text must not be able to open a tag.
 const mdText = s => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// One line of audit evidence: a passed peer audit, else the latest self-check, else nothing.
+function auditLine(path) {
+  const { peer, self } = auditEvidence(reviews, path);
+  const day = r => String(r.date).slice(0, 10);
+  if (peer) return `Peer audit passed, ${day(peer)}${peer.auditor ? `, audited by ${peer.auditor}` : ''} `
+    + `(${peer.verdict.yes}/${peer.verdict.required} required checks)`;
+  if (self) return `Self-checked against the audit, ${day(self)}: ${self.verdict.yes}/${self.verdict.required} required checks met`;
+  return '';
+}
 const shown = () => projects.filter(pr => !P(pr.path).hide);
 const FINE = 'Projects from a reconstruction of the 01Edu software-engineering curriculum. '
-  + 'Completion and competency levels are self-reported.';
+  + 'Completion, audit results and competency levels are self-reported.';
 
 function renderPaper() {
   const paper = $('paper');
@@ -229,6 +241,7 @@ function renderPaper() {
       + (s.note.trim() ? `<p class="note">${esc(s.note)}</p>` : '')
       + `<div class="meta">`
       + (pr.comps.length ? `<div><b>Competencies:</b> ${esc(pr.comps.join(', '))}</div>` : '')
+      + (pr.audit ? `<div><b>Audit:</b> ${esc(pr.audit)}</div>` : '')
       + (repo ? `<div><b>Repository:</b> <a href="${esc(repo)}" rel="noopener">${esc(repo)}</a></div>` : '')
       + `</div></section>`; }).join('') || '<p style="color:var(--p-muted)">No projects selected.</p>')
     + `<p class="fine">${esc(FINE)}</p>`;
@@ -252,6 +265,7 @@ function downloadMarkdown() {
     if (summaryOf(pr)) md.push(mdText(summaryOf(pr)), '');
     if (s.note.trim()) md.push(mdText(s.note.trim()), '');
     if (pr.comps.length) md.push(`- **Competencies:** ${pr.comps.join(', ')}`);
+    if (pr.audit) md.push(`- **Audit:** ${mdText(pr.audit)}`);
     if (repo) md.push(`- **Repository:** <${repo}>`);
     md.push('');
   }

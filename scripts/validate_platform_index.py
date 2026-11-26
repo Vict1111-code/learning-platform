@@ -11,7 +11,9 @@ not rebuilt, the platform silently shows stale content. This gate prevents that:
 - the competency map must be current, use only the overview's own competency names, refer only to
   real Piscines and tracks, and leave every competency reachable at the top level;
 - the knowledge library must be current and cover every guided page with skills, and every
-  resource it lists must be cited by at least one item.
+  resource it lists must be cited by at least one item;
+- the peer-audit data must be current and give every audited track project at least one
+  required check, so no audit form can pass with nothing answered.
 """
 import json
 import pathlib
@@ -25,6 +27,7 @@ PATH_FILE = ROOT / "platform" / "data" / "learning-path.json"
 LIBRARY = ROOT / "platform" / "data" / "library.json"
 COMPETENCIES = ROOT / "platform" / "data" / "competencies.json"
 COMPETENCY_MAP = ROOT / "platform" / "data" / "competency-map.json"
+AUDITS = ROOT / "platform" / "data" / "audits.json"
 
 
 def main() -> int:
@@ -36,6 +39,7 @@ def main() -> int:
     committed = INDEX.read_text(encoding="utf-8")
     committed_lib = LIBRARY.read_text(encoding="utf-8") if LIBRARY.is_file() else None
     committed_cmap = COMPETENCY_MAP.read_text(encoding="utf-8") if COMPETENCY_MAP.is_file() else None
+    committed_audits = AUDITS.read_text(encoding="utf-8") if AUDITS.is_file() else None
     subprocess.run([sys.executable, str(ROOT / "platform" / "build_index.py")],
                    check=True, capture_output=True, cwd=ROOT)
     rebuilt = INDEX.read_text(encoding="utf-8")
@@ -48,6 +52,13 @@ def main() -> int:
     elif committed_lib != rebuilt_lib:
         LIBRARY.write_text(committed_lib, encoding="utf-8")
         errors.append("library.json is stale; run `python3 platform/build_index.py` and commit")
+
+    rebuilt_audits = AUDITS.read_text(encoding="utf-8")
+    if committed_audits is None:
+        errors.append("platform/data/audits.json is missing; run platform/build_index.py and commit")
+    elif committed_audits != rebuilt_audits:
+        AUDITS.write_text(committed_audits, encoding="utf-8")
+        errors.append("audits.json is stale; run `python3 platform/build_index.py` and commit")
 
     index = json.loads(rebuilt)
     nodes = 0
@@ -147,6 +158,24 @@ def main() -> int:
         if r["k"] == "internal" and not (ROOT / r["u"]).exists():
             errors.append(f"library resource points at a missing file: {r['u']}")
 
+    audits = json.loads(rebuilt_audits)
+    audited = {x["path"] for t in index["tracks"] for x in t["projects"] if x["audit"] and not x["reference"]}
+    in_audits = [a["p"] for a in audits["projects"]]
+    for p in sorted(audited - set(in_audits)):
+        errors.append(f"audited project missing from audits.json: {p}")
+    if len(in_audits) != len(set(in_audits)):
+        errors.append("audits.json lists a project more than once")
+    for a in audits["projects"]:
+        if not (ROOT / a["a"]).is_file():
+            errors.append(f"audits.json points at a missing audit file: {a['a']}")
+        required = sum(1 for s in a["sections"] for q in s["q"] if not q.get("b")) + \
+            sum(1 for s in a["sections"] if s.get("x") == 1)
+        if not required:
+            errors.append(f"audit of {a['n']} has no required check, so any review would pass; check its headings")
+        for s in a["sections"]:
+            if any(not q["t"].strip() for q in s["q"]):
+                errors.append(f"audit of {a['n']} has an empty question in section {s['h']!r}")
+
     if VIEW.is_file():
         view = json.loads(VIEW.read_text(encoding="utf-8"))
         if view.get("counts") != index["counts"]:
@@ -162,7 +191,9 @@ def main() -> int:
     print(f"Platform index: {index['counts']['piscines']} Piscines, {index['counts']['tracks']} tracks, "
           f"{nodes} Galaxy nodes resolved, {lib['counts']['items']} library items, "
           f"{lib['counts']['resources']} resources, {len(cmap['competencies'])} competencies "
-          f"({cmap['counts']['mapped']}/{cmap['counts']['items']} items mapped), {len(errors)} errors")
+          f"({cmap['counts']['mapped']}/{cmap['counts']['items']} items mapped), "
+          f"{audits['counts']['projects']} audit forms ({audits['counts']['required']} required questions), "
+          f"{len(errors)} errors")
     return 1 if errors else 0
 
 

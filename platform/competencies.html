@@ -61,6 +61,7 @@
   .unit li .ck { color: var(--accent); font-size: 0.8rem; }
   .unit li .rs { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
   .unit li.proj a::after { content: " · project"; color: var(--warn); font-size: 0.72rem; }
+  .unit li .rs .pa { color: var(--accent); }
   @media (max-width: 560px) { .unit li { grid-template-columns: 1.1rem 1fr; } .unit li .rs { grid-column: 2; } }
   button.mini { background: transparent; border: 1px solid var(--line); color: var(--muted); font: inherit;
                 font-size: 0.8rem; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; margin-top: 0.6rem; }
@@ -74,6 +75,7 @@
     <a href="./index.html">Galaxy</a>
     <a href="./dashboard.html">Dashboard</a>
     <a href="./competencies.html" class="on">Competencies</a>
+    <a href="./audits.html">Audits</a>
     <a href="./portfolio.html">Portfolio</a>
     <a href="./library.html">Library</a>
   </nav>
@@ -87,9 +89,13 @@
 </div>
 
 <script type="module">
-import { loadDone, loadData, esc, href, isProject, unitLabel, assess as assessOne, levelLabels } from './js/progress.js';
+import { loadDone, loadData, esc, href, isProject, unitLabel, assess as assessOne, levelLabels,
+         loadAuditStore, auditEvidence } from './js/progress.js';
 const $ = id => document.getElementById(id);
 const done = loadDone();
+const reviews = loadAuditStore().reviews;
+// Ticked projects with a passed peer audit recorded on the audits page.
+const audited = p => !!(done[p] && auditEvidence(reviews, p).peer);
 let SPEC, MAP, LIB, selected = null, onlyOpen = false;
 const assess = c => assessOne(SPEC, LIB, c, done);
 const LEVEL_LABEL = () => levelLabels(SPEC);
@@ -108,7 +114,8 @@ function render() {
     return `<button class="comp" data-id="${esc(c.id)}" aria-pressed="${selected === c.id}">`
       + `<div class="top"><span class="nm">${esc(c.label)}</span><span class="lv ${a.level}">${esc(LL[a.level])}</span></div>`
       + `<div class="bar"><i style="width:${pct}%"></i></div>`
-      + `<div class="sub">${a.fin}/${a.items.length} items · ${a.projDone}/${a.projects} projects</div>`
+      + `<div class="sub">${a.fin}/${a.items.length} items · ${a.projDone}/${a.projects} projects`
+      + `${a.items.some(x => isProject(x.it) && audited(x.it.p)) ? ` · ${a.items.filter(x => isProject(x.it) && audited(x.it.p)).length} peer-audited` : ''}</div>`
       + `<div class="nx">${nxText}</div></button>`;
   }).join('');
   for (const b of document.querySelectorAll('button.comp')) b.onclick = () => {
@@ -143,7 +150,7 @@ function renderDetail(rows) {
       + xs.map(x => `<li class="${done[x.it.p] ? 'on' : ''}${isProject(x.it) ? ' proj' : ''}">`
         + `<span class="ck">${done[x.it.p] ? '✓' : ''}</span>`
         + `<a href="${href(x.it.p)}" target="_blank" rel="noopener">${esc(x.it.n)}</a>`
-        + `<span class="rs">${esc(x.why)}</span></li>`).join('') + '</ul></div>').join('')
+        + `<span class="rs">${isProject(x.it) && audited(x.it.p) ? '<span class="pa">audit passed</span> ' : ''}${esc(x.why)}</span></li>`).join('') + '</ul></div>').join('')
       || '<p class="why">Every mapped item is ticked.</p>')
     + `<button class="mini" id="close">Close</button>`;
   $('open').onchange = e => { onlyOpen = e.target.checked; render(); };
@@ -159,8 +166,9 @@ loadData(['competencies', 'competency-map', 'library'])
       + `<a href="${href('platform/data/competencies.json')}">competencies.json</a> match each guide's concepts and focus `
       + `(and, for track projects, the whole guide). ${map.counts.mapped} of ${map.counts.items} items are mapped; one item can build several competencies.<br>`
       + `<b>Levels.</b> ${spec.levels.map(l => `${esc(l.label)}: ${esc(l.rule)}`).join(' ')} `
-      + `<b>Ticks are self-reported</b> on the dashboard and stored in this browser only. Nothing here is assessed yet: `
-      + `"Demonstrated" means you ticked an audited project, not that an audit passed.`;
+      + `<b>Ticks are self-reported</b> on the dashboard and stored in this browser only. "Demonstrated" means you ticked `
+      + `an audited project. A project counts as <i>peer-audited</i> once a passed peer audit of it is recorded or imported on the `
+      + `<a href="./audits.html">audits page</a>; self-checks do not count. Those reviews are also kept in this browser only.`;
     render();
   }).catch(e => { $('grid').innerHTML = `<p style="color:var(--muted)">Could not load data (${esc(e.message)}). `
     + 'Serve the repository root over http; see platform/README.md.</p>'; });

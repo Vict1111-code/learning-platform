@@ -35,6 +35,8 @@ work from `file://`, so it must be served over http.
 | `data/competency-map.json` | Generated. Which items build which competency, with the rule that matched each. |
 | `portfolio.html` | Portfolio generator: completed track projects as a printable page or Markdown. |
 | `js/progress.js` | Shared module: reads dashboard ticks and computes competency levels for the pages that show them. |
+| `audits.html` | Peer audits: each track project's audit as a form, with recorded verdicts and review files. |
+| `data/audits.json` | Generated. Every track project's audit questions, split into sections, with bonus flags. |
 | `library.html` | Knowledge library: search concepts and cited resources across all guides. |
 | `data/library.json` | Generated. Skills and resources extracted from every guide. |
 
@@ -91,8 +93,9 @@ overview, and how far the learner's ticked work has built each one.
   project, because projects are the peer-audited work. The thresholds live in the JSON.
 - **Next step** for each competency is the first unticked mapped item in the recommended order.
   Once a competency is Practised, it suggests the next project instead.
-- **Ticks are self-reported.** Nothing is assessed until the assessment module exists, so
-  Demonstrated means a ticked audited project, not a passed audit. The page says so.
+- **Ticks are self-reported.** Demonstrated means a ticked audited project. A project is also
+  marked *peer-audited* once a passed peer audit of it is recorded on the audits page; self-checks
+  never count.
 
 CI fails if the map is stale, if a competency name stops matching the overview's wording, if a
 rule names a Piscine or track that does not exist, if any item builds no competency, or if a
@@ -113,6 +116,39 @@ projects are the peer-audited engineering work; Piscine exercises are practice a
 - Only `http(s)` links are ever rendered, and learner text is escaped in both the page and the
   Markdown. Every output ends with a line saying completion and levels are self-reported.
 
+## Peer audits
+
+`audits.html` turns the audit file of each of the 132 audited track projects into a form. The
+questions are not rewritten: `build_index.py` reads each `audit/README.md` and splits it the way
+01Edu audits are written.
+
+- Level-6 headings are the **questions** (2,449 in all). Level-1 to 4 headings open sections such as
+  Functional or Bonus. Everything above a question (steps, commands, expected output) is shown with
+  it. Code blocks are never read as headings.
+- A question is a **bonus** when it starts with `+` or sits in a section titled Bonus or marked
+  (Optional): 337 are. Bonus answers are recorded but never fail a review.
+- Some audits, mostly in the AI track, state a section's criteria only as text ("The question 1 is
+  validated if ..."). Each such section gets **one check added by the platform**, labelled as such
+  on the form: 76 in all.
+- **Pass rule:** every required check answered Yes. The rule is the platform's, written into
+  `audits.json`, and the page shows it.
+
+A review records its kind, names, date, every answer and note, and the **audit version** (a hash of
+the audit file), so a review is flagged if the audit changes later.
+
+**How a peer audit works without a server.** The auditor opens the page on their own copy, picks
+"I audited another learner", records the review and exports a file. The learner imports it, and it
+becomes a peer audit of their project. On import the verdict is recomputed from the answers, never
+taken from the file, and unknown question ids are dropped. A passed peer audit marks the project
+*peer-audited* on the competencies page and adds an audit line to the portfolio. Self-checks are kept
+but never count as evidence.
+
+Reviews stay in `localStorage` (`galaxy-audits-v1`). The platform cannot confirm who filled a form,
+only that its answers match the audit, and every page that shows a result says so.
+
+CI fails if `audits.json` is stale, if an audited project is missing from it, or if any project's
+form would have no required check (so that any review would pass).
+
 ## Not built yet
 
-AI tutor · coding workspace · assessment and peer audits · GitHub integration · administration.
+AI tutor · coding workspace and automated evaluation · GitHub integration · administration.

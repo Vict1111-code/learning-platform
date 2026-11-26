@@ -5,12 +5,14 @@ Single source of truth: the curriculum tree and its committed manifests. Nothing
 invents content — every field is read from disk, so the index cannot drift from the
 curriculum it describes.
 
-Outputs: platform/data/curriculum-index.json, galaxy-view.json, library.json
+Outputs: platform/data/curriculum-index.json, galaxy-view.json, library.json,
+         competency-map.json, audits.json
 curriculum-index.json:
   piscines[]  slug, label, quests[] with exercise names, exam/raid counts
   tracks[]    slug, label, projects[] with guide/audit flags
   galaxy      the transcribed branch topology, joined to the resolved local paths
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -25,6 +27,7 @@ LEARNING_PATH = ROOT / "platform" / "data" / "learning-path.json"
 LIBRARY = ROOT / "platform" / "data" / "library.json"
 COMPETENCIES = ROOT / "platform" / "data" / "competencies.json"
 COMPETENCY_MAP = ROOT / "platform" / "data" / "competency-map.json"
+AUDITS = ROOT / "platform" / "data" / "audits.json"
 # Piscine guides repeat boilerplate in their stack and outcome fields, so only these are searched.
 PISCINE_FIELDS = {"concepts", "focus"}
 # Most guides title the section "Learning Resources"; the AI, Blockchain, Flutter, UI and UX
@@ -217,6 +220,112 @@ def build_library(piscines, tracks):
     }
 
 
+FENCE = re.compile(r"^\s*(```|~~~)")
+HEADING = re.compile(r"^(#{1,6}) +(.*?)\s*$")
+# Sections titled Bonus, or marked (Optional) as in two AI audits, hold questions that never fail a review.
+OPTIONAL = re.compile(r"bonus|\(optional\)", re.I)
+
+
+def parse_audit(text):
+    """Split an audit file into sections of questions, keeping the text around each question.
+
+    01Edu audits put each question on a level-6 heading and the steps to try (commands,
+    expected output) on level-5 headings, text and code blocks above it. Headings of level
+    1-4 open a section such as Functional or Bonus. Lines inside code blocks are never read
+    as headings, because several audits show Python comments there. A question is a bonus
+    when it starts with '+' or sits in a section titled Bonus or marked (Optional).
+
+    Returns (intro, sections). Each section is {h, q: [{t, c?, b?}], after?}: 'c' is the text
+    before a question, 'after' the text that follows the section's last question. Some audits,
+    mostly in the AI track, state a section's criteria only as text ("The question 1 is
+    validated if ..."); such a section has no questions here and keeps its text in 'after'.
+    """
+    intro, sections, ctx, fenced = "", [], [], False
+    body = lambda: "\n".join(ctx).strip("\n") if "".join(ctx).strip() else ""
+
+    def flush():
+        nonlocal intro
+        if body():
+            if sections:
+                sections[-1]["after"] = body()
+            else:
+                intro = body()
+
+    for line in text.splitlines():
+        if FENCE.match(line):
+            fenced = not fenced
+            ctx.append(line)
+            continue
+        m = None if fenced else HEADING.match(line)
+        if m and len(m.group(1)) <= 4:
+            flush()
+            ctx = []
+            if sections and not sections[-1]["q"] and "after" not in sections[-1]:
+                sections[-1]["h"] = m.group(2)      # an empty section is replaced, not kept
+            else:
+                sections.append({"h": m.group(2), "q": []})
+        elif m and len(m.group(1)) == 6:
+            if not sections:
+                sections.append({"h": "", "q": []})
+            sec = sections[-1]
+            q = m.group(2)
+            item = {"t": q.lstrip("+").strip()}
+            if body():
+                item["c"] = body()
+            if q.startswith("+") or OPTIONAL.search(sec["h"]):
+                item["b"] = 1
+            sec["q"].append(item)
+            ctx = []
+        else:
+            ctx.append(line)
+    flush()
+    sections = [s for s in sections if s["q"] or s.get("after")]
+    for s in sections:
+        # Criteria written as level-5 lines with no question to answer: the platform adds one
+        # check so the section can be recorded. Plain explanatory text gets no check.
+        if not s["q"] and re.search(r"^##### ", s["after"], re.M):
+            s["x"] = 2 if OPTIONAL.search(s["h"]) else 1     # 2: the added check is a bonus
+    return intro, sections
+
+
+def build_audits(tracks, library):
+    """Audit checklists of every track project, as data the peer-audit page turns into forms."""
+    # Titles come from the library, which already reads each statement's own heading.
+    titles = {i["p"]: i["title"] for i in library["items"] if "title" in i}
+    projects = []
+    for t in tracks:
+        for x in t["projects"]:
+            if x["reference"] or not x["audit"]:
+                continue
+            path = CUR.parent / x["path"]
+            audit = path.parent / "audit" / "README.md"
+            raw = audit.read_bytes()
+            intro, sections = parse_audit(raw.decode("utf-8"))
+            entry = {"n": x["name"], "title": titles.get(x["path"], x["name"]),
+                     "track": t["label"], "p": x["path"], "a": str(audit.relative_to(CUR.parent)),
+                     # Results recorded against one version of an audit are flagged if it changes.
+                     "v": hashlib.sha256(raw).hexdigest()[:12], "sections": sections}
+            if intro:
+                entry["intro"] = intro
+            projects.append(entry)
+    qs = [q for p in projects for s in p["sections"] for q in s["q"]]
+    added = sum(1 for p in projects for s in p["sections"] if s.get("x"))
+    return {
+        "schema": 1,
+        "generated_from": "every track project's audit/README.md; see parse_audit() in platform/build_index.py",
+        "pass_rule": "A review passes when every required question is answered Yes. Bonus questions, "
+                     "marked '+' or listed under a Bonus section, are recorded but never fail a review. "
+                     "This is the platform's rule, applied to the questions as written in each audit file. "
+                     "A section that states its criteria only as text, on level-5 lines with no question, "
+                     "gets one required check added by the platform and labelled as such: does the work "
+                     "meet this section's criteria?",
+        "counts": {"projects": len(projects), "questions": len(qs),
+                   "required": sum(1 for q in qs if not q.get("b")), "bonus": sum(1 for q in qs if q.get("b")),
+                   "platform_checks": added},
+        "projects": projects,
+    }
+
+
 def unit_order(lp):
     """Rank Piscines and tracks in the owner's recommended order, specialisations last."""
     order = [pathlib.Path(x["path"]).name for x in lp["core_sequence"] if x["path"]]
@@ -330,9 +439,13 @@ def main() -> int:
     cmap = build_competency_map(library, json.loads(LEARNING_PATH.read_text(encoding="utf-8")))
     COMPETENCY_MAP.write_text(json.dumps(cmap, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
+    audits = build_audits(tracks, library)
+    AUDITS.write_text(json.dumps(audits, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+
     print(json.dumps(index["counts"], indent=1))
     print("competencies:", json.dumps(cmap["counts"]))
     print("library:", json.dumps(library["counts"]))
+    print("audits:", json.dumps(audits["counts"]))
     if unresolved:
         print("Galaxy nodes with no matching project directory:")
         for u in unresolved:
