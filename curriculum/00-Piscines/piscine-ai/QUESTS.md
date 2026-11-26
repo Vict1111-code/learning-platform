@@ -2,6 +2,12 @@
 
 > The sequence is recommended based on educational prerequisites and difficulty, **not alphabetical**. The original specifications and audits remain authoritative. The final quest is provisional for exercises needing deeper audit review.
 
+> **Where this leads.** The AI Piscine is the **exercise stage** of the AI path and comes **before** the
+> [Artificial Intelligence track](../../09-Artificial-Intelligence/QUESTS.md), which is the project stage.
+> Both contain subjects with the same names (NumPy, Pandas, Keras and others) but **no identical files**:
+> these exercises are the byte-exact `01-edu/public` `subjects/ai` statements, while the track holds the
+> fuller `01-edu/Branch-AI` versions that ship peer audits. Work this Piscine first, then the track.
+
 ## [Quest 01 — Python data tooling](./quest-01-python-data-tooling/README.md)
 
 1. [`numpy`](./quest-01-python-data-tooling/numpy/README.md)

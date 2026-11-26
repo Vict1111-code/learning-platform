@@ -14,7 +14,8 @@
   "source-internal-cross-reference": "One official statement naming another subject as input or predecessor. Proves a real prerequisite relationship between those two subjects. Does NOT prove Galaxy adjacency or unlock conditions.",
   "user-supplied-galaxy-screenshot": "A Galaxy screenshot supplied by the repository owner. Yields ordering hypotheses and visible grouping. NOT a machine-readable export: no named nodes, edges, conditions or counts.",
   "community-catalog": "A third-party 01edu-related project list. Weak secondary corroboration that a name exists in an 01edu context. Proves nothing about this curriculum's topology.",
-  "editorial-inference": "A reconstruction decision based on statement content and teaching order. Explicitly NOT evidence of official placement."
+  "editorial-inference": "A reconstruction decision based on statement content and teaching order. Explicitly NOT evidence of official placement.",
+  "repository-owner-statement": "An ordering or grouping decision stated by the repository owner. It is authoritative for how THIS reconstruction is meant to be studied, and is recorded as such. It is NOT evidence of official 01edu Galaxy placement, so it never raises a unit to 'verified'."
  },
  "dependency_edges_note": "Each edge is quoted verbatim from an official statement and proves a content prerequisite between those two subjects only. It does NOT imply a Galaxy unlock edge.",
  "dependency_edges": [
@@ -142,9 +143,10 @@
    "type": "track",
    "placement_status": "reconstructed",
    "evidence_classes": [
-    "official-source-tree"
+    "official-source-tree",
+    "repository-owner-statement"
    ],
-   "notes": "Editorial sequence; requires a node/prerequisite-edge export before being called official. Statements come from the Branch-AI repo, pinned separately in SOURCE-MANIFEST.json."
+   "notes": "Editorial sequence; requires a node/prerequisite-edge export before being called official. Statements come from the Branch-AI repo, pinned separately in SOURCE-MANIFEST.json. Study order: the AI Piscine precedes the 09-Artificial-Intelligence track (repository owner, 2026-11-26). The two hold overlapping subject names from two different official upstreams — the Piscine from 01-edu/public subjects/ai (byte-exact), the track from 01-edu/Branch-AI (fuller, with peer audits) — so the overlap is an exercise pass followed by a project pass, not duplication."
   },
   {
    "unit": "curriculum/10-Video-Games",
@@ -236,9 +238,10 @@
    "type": "piscine",
    "placement_status": "reconstructed",
    "evidence_classes": [
-    "official-source-tree"
+    "official-source-tree",
+    "repository-owner-statement"
    ],
-   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified."
+   "notes": "Quest grouping and order are editorial, derived from statement content and prerequisites. No official Piscine-internal Galaxy ordering has been verified. Study order: the AI Piscine precedes the 09-Artificial-Intelligence track (repository owner, 2026-11-26). The two hold overlapping subject names from two different official upstreams — the Piscine from 01-edu/public subjects/ai (byte-exact), the track from 01-edu/Branch-AI (fuller, with peer audits) — so the overlap is an exercise pass followed by a project pass, not duplication."
   },
   {
    "unit": "curriculum/00-Piscines/piscine-flutter",
