@@ -5,7 +5,8 @@ Single source of truth: the curriculum tree and its committed manifests. Nothing
 invents content — every field is read from disk, so the index cannot drift from the
 curriculum it describes.
 
-Output: platform/data/curriculum-index.json
+Outputs: platform/data/curriculum-index.json, galaxy-view.json, library.json
+curriculum-index.json:
   piscines[]  slug, label, quests[] with exercise names, exam/raid counts
   tracks[]    slug, label, projects[] with guide/audit flags
   galaxy      the transcribed branch topology, joined to the resolved local paths
@@ -21,6 +22,7 @@ OUT = ROOT / "platform" / "data" / "curriculum-index.json"
 VIEW = ROOT / "platform" / "data" / "galaxy-view.json"
 TOPOLOGY = ROOT / "platform" / "data" / "galaxy-topology.json"
 LEARNING_PATH = ROOT / "platform" / "data" / "learning-path.json"
+LIBRARY = ROOT / "platform" / "data" / "library.json"
 GUIDE = re.compile(r"^#{2,3} Learning Resources", re.M)
 # Directories that live beside projects but are shared reference material, not work to complete.
 REFERENCE_DIRS = {"good-practices"}
@@ -100,6 +102,109 @@ def build_tracks():
     return out
 
 
+SKILLS_HEAD = re.compile(r"^#{2,3} Skills, Tech Stack & Concepts\s*$", re.M)
+RES_HEAD = re.compile(r"^#{2,3} Learning Resources\s*$", re.M)
+LABELLED = re.compile(r"^- \*\*(.+?):\*\*\s*(.*)$")
+LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+INLINE_LABEL = re.compile(r"\*\*([^*]{1,40}?):\*\*")
+# Guides spell the same field many ways ("Concepts", "Core skills and concepts", ...).
+# Grouping is by keyword only; the original label is kept next to every value.
+GROUPS = (("stack", "stack"), ("prerequisite", "prereq"), ("difficulty", "level"), ("level", "level"),
+          ("concept", "concepts"), ("skill", "concepts"), ("outcome", "outcome"),
+          ("objective", "outcome"), ("expected learning", "outcome"), ("focus", "focus"))
+
+
+def group_of(label):
+    low = label.lower()
+    return next((g for k, g in GROUPS if k in low), "other")
+
+
+def section(text, head):
+    """Body under a guide heading, up to the next heading of any level or a rule."""
+    m = head.search(text)
+    if not m:
+        return ""
+    body = text[m.end():]
+    end = re.search(r"^(#{1,6} |---\s*$)", body, re.M)
+    return body[:end.start()] if end else body
+
+
+def build_library(piscines, tracks):
+    """Index what the guides already say: skills per item, and every cited resource."""
+    items, resources, by_key = [], [], {}
+    targets = []
+    for p in piscines:
+        for qi, q in enumerate(p["quests"], 1):
+            for e in q["exercises"]:
+                targets.append((e, f"{p['label']} Piscine · Quest {qi}", "piscine-" + p["slug"]))
+    for t in tracks:
+        for x in t["projects"]:
+            targets.append((x, t["label"], t["slug"]))
+
+    for entry, ctx, unit in targets:
+        if not entry["guide"]:
+            continue
+        path = ROOT / entry["path"]
+        text = path.read_text(encoding="utf-8", errors="replace")
+        skills = []
+        for line in section(text, SKILLS_HEAD).splitlines():
+            line = line.strip()
+            m = LABELLED.match(line)
+            if m:
+                if m.group(2):
+                    skills.append([group_of(m.group(1)), m.group(1), m.group(2)])
+                continue
+            if not line or line.startswith(("- ", "|", ">")):
+                continue
+            # Prose style: "Go, iteration and testing. **Focus:** Count letters ..." — the
+            # text before the first inline label is the overview, each label its own field.
+            parts = INLINE_LABEL.split(line)
+            if parts[0].strip():
+                skills.append(["concepts", "Overview", parts[0].strip()])
+            for label, value in zip(parts[1::2], parts[2::2]):
+                if value.strip():
+                    skills.append([group_of(label), label, value.strip()])
+        res_ids = []
+        for line in section(text, RES_HEAD).splitlines():
+            if not line.lstrip().startswith("- "):
+                continue
+            m = LINK.search(line)
+            if not m:
+                continue
+            title, url = m.group(1).strip(), m.group(2)
+            if re.match(r"https?://", url):
+                kind, key = "external", url.rstrip("/")
+            else:
+                target = (path.parent / url.split("#", 1)[0]).resolve()
+                if not target.exists():
+                    continue  # broken relative links are reported by validate_relative_links.py
+                url = str(target.relative_to(ROOT))
+                kind, key = "internal", url
+            if key not in by_key:
+                host = re.sub(r"^www\.", "", url.split("/")[2]) if kind == "external" else "this repository"
+                by_key[key] = len(resources)
+                resources.append({"u": url, "titles": {}, "host": host, "k": kind, "by": []})
+            r = resources[by_key[key]]
+            r["titles"][title] = r["titles"].get(title, 0) + 1
+            if len(items) not in r["by"]:
+                r["by"].append(len(items))
+                res_ids.append(by_key[key])
+        items.append({"n": path.parent.name, "p": entry["path"], "ctx": ctx, "unit": unit,
+                      "skills": skills, "res": res_ids})
+
+    for r in resources:
+        # Most-used link text wins; ties go to the alphabetically first, so builds are stable.
+        r["t"] = sorted(r.pop("titles").items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    return {
+        "generated": "from platform/build_index.py — extracted from the guides' own sections",
+        "counts": {"items": len(items), "resources": len(resources),
+                   "external": sum(r["k"] == "external" for r in resources),
+                   "internal": sum(r["k"] == "internal" for r in resources),
+                   "citations": sum(len(r["by"]) for r in resources)},
+        "items": items, "resources": resources,
+    }
+
+
 def main() -> int:
     topo = json.loads(TOPOLOGY.read_text(encoding="utf-8"))
     piscines = build_piscines()
@@ -158,7 +263,11 @@ def main() -> int:
     }
     VIEW.write_text(json.dumps(view, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
+    library = build_library(piscines, tracks)
+    LIBRARY.write_text(json.dumps(library, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+
     print(json.dumps(index["counts"], indent=1))
+    print("library:", json.dumps(library["counts"]))
     if unresolved:
         print("Galaxy nodes with no matching project directory:")
         for u in unresolved:
