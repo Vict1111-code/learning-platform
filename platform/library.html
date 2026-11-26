@@ -60,6 +60,10 @@
   button.mini:hover { color: var(--accent); border-color: var(--accent-dim); }
   .empty { color: var(--muted); font-size: 0.86rem; padding: 1rem 0; }
   .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+  nav a[data-sync]::after, .topnav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
+  nav a[data-sync="ok"]::after { color: var(--accent); }
+  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: #e2b45f; }
+  nav a[data-sync="off"]::after { content: ""; }
 </style>
 
 <div class="wrap">
@@ -70,6 +74,7 @@
     <a href="./audits.html">Audits</a>
     <a href="./portfolio.html">Portfolio</a>
     <a href="./library.html" class="on">Library</a>
+    <a href="./account.html">Account</a>
   </nav>
   <h1>Knowledge library</h1>
   <p style="color:var(--muted);font-size:0.88rem;margin:0.3rem 0 0">
@@ -197,3 +202,4 @@ fetch('./data/library.json').then(r => r.json()).then(data => {
 }).catch(e => { $('list').innerHTML = `<div class="empty">Could not load data/library.json (${esc(e.message)}). `
   + 'Serve the repository root over http; see platform/README.md.</div>'; });
 </script>
+<script type="module" src="./js/sync.js"></script>

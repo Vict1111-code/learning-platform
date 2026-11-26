@@ -73,6 +73,10 @@
   button.mini:hover { color: var(--accent); border-color: var(--accent-dim); }
   .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
   .foot button.mini { margin-right: 0.4rem; }
+  nav a[data-sync]::after, .topnav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
+  nav a[data-sync="ok"]::after { color: var(--accent); }
+  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: #e2b45f; }
+  nav a[data-sync="off"]::after { content: ""; }
 </style>
 
 <div class="wrap">
@@ -83,6 +87,7 @@
     <a href="./audits.html">Audits</a>
     <a href="./portfolio.html">Portfolio</a>
     <a href="./library.html">Library</a>
+    <a href="./account.html">Account</a>
   </nav>
   <h1>Learner dashboard</h1>
   <p style="color:var(--muted);font-size:0.88rem;margin:0.3rem 0 0">
@@ -242,3 +247,4 @@ function refresh() {
 const card = (v, k, bar) => `<div class="card"><b>${v}</b><span>${k}</span>`
   + (bar === undefined ? '' : `<span class="bar"><i style="width:${bar}%"></i></span>`) + `</div>`;
 </script>
+<script type="module" src="./js/sync.js"></script>
