@@ -8,7 +8,8 @@
 // When the same value changed on both sides, this device wins.
 import { BACKEND } from './backend.js';
 
-export const STORES = { progress: 'galaxy-progress-v1', portfolio: 'galaxy-portfolio-v1', audits: 'galaxy-audits-v1' };
+export const STORES = { progress: 'galaxy-progress-v1', portfolio: 'galaxy-portfolio-v1', audits: 'galaxy-audits-v1',
+                         workspace: 'galaxy-workspace-v1' };
 const SESSION_KEY = 'galaxy-session-v1';
 const BASE_KEY = 'galaxy-sync-base-v1';
 const RELOAD_KEY = 'galaxy-sync-reloaded';

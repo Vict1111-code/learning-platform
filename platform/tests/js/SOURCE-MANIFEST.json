@@ -1,0 +1,1005 @@
+{
+ "source": {
+  "repository": "https://github.com/01-edu/public",
+  "commit": "cf255dd85e85da3dfd55aee4873c89b25c14b04c",
+  "directory": "js/tests"
+ },
+ "note": "Official 01Edu JavaScript tests, copied byte for byte from the pinned commit. Each file's git blob hash was checked against the upstream tree when copied. Only tests for exercises present in this curriculum's JS, Legacy Beginner and AI.GO Piscines are included. The upstream runner, js/tests/test.mjs, runs under Node with Puppeteer; platform/js/runner.js re-implements its function and inline modes for the browser.",
+ "files": {
+  "3-directions.json": {
+   "source": "js/tests/3-directions.json",
+   "git_blob": "72d74a9fba8f4906891dc59707b898a2df459340",
+   "sha256": "b3f4b373a7f3987b85af4684a2c08a1007b2dc81af80d90e2cc54cc01731d97e"
+  },
+  "a-new-purpose.json": {
+   "source": "js/tests/a-new-purpose.json",
+   "git_blob": "41e079024438019f6afafdae13b5268fef4a3a26",
+   "sha256": "474b1f95abf870d628123732d3cea66b8bea38948c8899049c0ba794190d9005"
+  },
+  "a-string-of-number.json": {
+   "source": "js/tests/a-string-of-number.json",
+   "git_blob": "b1de95efde5a82d14c3abdf74962ef5de0e1bf15",
+   "sha256": "887377be195e0d5189811551428832ce487fcb8cfb9776f0f8290275a62ac14a"
+  },
+  "a-winning-argument.json": {
+   "source": "js/tests/a-winning-argument.json",
+   "git_blob": "f59736a94ce98d3e4d7a76f99368d439a6e84e33",
+   "sha256": "25578a576eaa4e16ca666f15e8bfee48d49a18853f80c16721a4784776d65835"
+  },
+  "about-time.json": {
+   "source": "js/tests/about-time.json",
+   "git_blob": "15e68844531cb4b49789a760d251eea16107257b",
+   "sha256": "d2e1b8415a3b561b5094cca2adab7b88cd901a9103a0c89f9ece8cbd6e5f0f8d"
+  },
+  "abs_test.js": {
+   "source": "js/tests/abs_test.js",
+   "git_blob": "c5c055a3635aeb8560503f2c09ba385e24157ebb",
+   "sha256": "2e83deb55d194e4378f0d3c23e2ee026325f4ad108f6932e4afa1f92bb73de4a"
+  },
+  "access.json": {
+   "source": "js/tests/access.json",
+   "git_blob": "25565e9705625269907667172b321015f10f6dff",
+   "sha256": "cdc67fb7863539326c93acbb276403f32f418580a757a244e55b574bbfa2d81e"
+  },
+  "action-reaction-dom_test.mjs": {
+   "source": "js/tests/action-reaction-dom_test.mjs",
+   "git_blob": "e18277827b3cc8327983f45b40b29dae158ce0c7",
+   "sha256": "fb36a63db9d6bd869f18af9bcd1ee14a55cf12a56ce27fdbbe7a1dbf4efe6593"
+  },
+  "all-caps.json": {
+   "source": "js/tests/all-caps.json",
+   "git_blob": "36cb0d0c9e6f82ad30c0a2d2e32a533095344ae4",
+   "sha256": "d9afb700e14a3b21810f0ee071b7f3148eec74e9fea5e5ee8de5ee627212430a"
+  },
+  "all_test.js": {
+   "source": "js/tests/all_test.js",
+   "git_blob": "eabf1b25739981557ce6e82105cdf29bfc66fae9",
+   "sha256": "79eaaf28f6b5729dba454fcac6a3d3579be9633bd40e983c8c40d638d24ef96f"
+  },
+  "alter-ego.json": {
+   "source": "js/tests/alter-ego.json",
+   "git_blob": "651c5b158ca904ce47fada50bca702e552da4204",
+   "sha256": "6db38583e55d7ceeab9f255bb06a0aa18e009dd749f571bf11dfba13cd647f54"
+  },
+  "an-undefined-future.json": {
+   "source": "js/tests/an-undefined-future.json",
+   "git_blob": "d0697d5bce1f534e2c16f5d2bdb68c45ec80ed03",
+   "sha256": "1a4dfc7b564eb8b921285a074e34c9ad1a02d376aac5438a97daaf5f892bb7d2"
+  },
+  "animals_test.js": {
+   "source": "js/tests/animals_test.js",
+   "git_blob": "7ec0ec1dbdf2095f117fa7c7d53a6adc1d7f8477",
+   "sha256": "1da53242da8c7f8e7d19dadfd9f074027732ec39bfd51d9a5e661e605c7b21d7"
+  },
+  "anything-to-declare.json": {
+   "source": "js/tests/anything-to-declare.json",
+   "git_blob": "e27965a7274d07b1bc5db0b617d0bd258f3c73db",
+   "sha256": "08b4e78bab18f4f2e30e8d71bf756883c5ffc08e90614ea25570d75bf16139cb"
+  },
+  "average.json": {
+   "source": "js/tests/average.json",
+   "git_blob": "a2896be113491952d07e74132d08dfe2d1a09b79",
+   "sha256": "4c45dea6534db30716302b5405a65eb99f79b5b9a0bcee2fc360a15d83447faa"
+  },
+  "biggie-smalls_test.js": {
+   "source": "js/tests/biggie-smalls_test.js",
+   "git_blob": "104957bd60350457cb6ef28efb641dec1085afd7",
+   "sha256": "1e3fa28816f20dadcb2af99c19dfb6bfeb17d1a7b7aaec9b63fd8602fbfb28ee"
+  },
+  "block-chain_test.js": {
+   "source": "js/tests/block-chain_test.js",
+   "git_blob": "84c3c82a8f0caa261679fa64ff16dedd56b00aaa",
+   "sha256": "9b1d947d190f5cf6dc27cafa8e57b3bf80802c7ec7904d444e56b7e934a14d8f"
+  },
+  "broken-promise_test.js": {
+   "source": "js/tests/broken-promise_test.js",
+   "git_blob": "c6385a476ef9e46d556da0a976b42171f7fd742c",
+   "sha256": "e7c0a43e1f71d95fc8b23b6fceb334f628eca58ff450fabde56ec5ad108c7f6b"
+  },
+  "capitalized.json": {
+   "source": "js/tests/capitalized.json",
+   "git_blob": "1eb73df1fa87abc7d58649bfe8fc2b7ded268570",
+   "sha256": "bce73819b23aaa06e5a2de3abdecfffb14394e5803d1a694804858f7d4bd33d0"
+  },
+  "change_test.js": {
+   "source": "js/tests/change_test.js",
+   "git_blob": "f3feccabe0317ce25144aba8cd625753b1458f9c",
+   "sha256": "d314f28f655aa9cd14bcce782bc74813b674a591c6b5fd36cae7de9904ce026f"
+  },
+  "chunky_test.js": {
+   "source": "js/tests/chunky_test.js",
+   "git_blob": "00dcfde131beef6adfa2f1c8a9c3805225f4f0f7",
+   "sha256": "79baa78b76aeba259e98197af76a1af7403480b642b2a43cfef0b35b4775b3f6"
+  },
+  "circular_test.js": {
+   "source": "js/tests/circular_test.js",
+   "git_blob": "3e2e7fe80af6908153b8ecc57bd4e2575f4a2cfe",
+   "sha256": "6d017bbecb8318a90ecfc027ace07ab806bf2bfb0eb19c2afb3f6b15bb748e10"
+  },
+  "collections_test.js": {
+   "source": "js/tests/collections_test.js",
+   "git_blob": "5a7a4f2cc45577c3e1333492be37d3fa9c9d6aaa",
+   "sha256": "e54ccd919eeb4338b9f3c1dc4f9d0cdb4784cd5d0485efc549faf9d3d7b34349"
+  },
+  "concat-str_test.js": {
+   "source": "js/tests/concat-str_test.js",
+   "git_blob": "43641828b8725ddb1de00b2fa7a03864cc6e6afa",
+   "sha256": "519dcf3b68382e5e7c19c39d352a4093a18eab84ef3282a52c053c251d07fb4c"
+  },
+  "count-from-10.json": {
+   "source": "js/tests/count-from-10.json",
+   "git_blob": "5f945a38c6f209222f92364e86da71cbb4209350",
+   "sha256": "6c5a10503f203d6c8e1cbcec68ef61819c41b0346d893da12b172481a45fcee2"
+  },
+  "count-leap-years_test.js": {
+   "source": "js/tests/count-leap-years_test.js",
+   "git_blob": "2a598edf997bc621a5fb0718d62cb0368703b8cb",
+   "sha256": "08c1e1f8e183880199bacdc72cda41b2ff5fb23e48b1c736fcc2700aaf5437d8"
+  },
+  "count-up-to.json": {
+   "source": "js/tests/count-up-to.json",
+   "git_blob": "15e2afcece893ea5e2c46d55bcccfacf926fa6d3",
+   "sha256": "2105dc5130c3a8f334e32ad344870e8cd38dc024d9ce6fec14fa800bcde92130"
+  },
+  "cultural-shift.json": {
+   "source": "js/tests/cultural-shift.json",
+   "git_blob": "8bd638e0641f61c045a28d27ada5c25da3bb3fed",
+   "sha256": "36f2b2665e831cefcab78cac84ba3f3741ad475d0e25ed1be7141a909ab66b93"
+  },
+  "currify_test.js": {
+   "source": "js/tests/currify_test.js",
+   "git_blob": "b52857efd419d655026be505820c9c9686519d39",
+   "sha256": "b0774d2cdf5d8eb4bcce193c79807222f146d5467c917f233a5371c35e82855b"
+  },
+  "curry-entries_test.js": {
+   "source": "js/tests/curry-entries_test.js",
+   "git_blob": "0fc0011f743991d4b12d408cf25b99b5580c2e55",
+   "sha256": "424940fad5d5040c7aa0d60da36c58b19ad1764b567f8985e8f7d82dc9eff8f2"
+  },
+  "cut-corners_test.js": {
+   "source": "js/tests/cut-corners_test.js",
+   "git_blob": "b82b885d2b23250f2962f8fcd091166cd054223b",
+   "sha256": "f6c5b7b8e5752bc9871321553231fdf58268ccb372efd731b204a55685261f0c"
+  },
+  "cut.json": {
+   "source": "js/tests/cut.json",
+   "git_blob": "34fd8e35790f04e87759acfc3f80970a03051eee",
+   "sha256": "8e83967b1fa2aa45ced9a67daed8ee572803ffa60e99f8754406003046f86a49"
+  },
+  "date-is_test.js": {
+   "source": "js/tests/date-is_test.js",
+   "git_blob": "1d13717cff75cc9aeeee0ec1fbc3eba368610b0b",
+   "sha256": "0754d80c2509a10f26f994852055c3b73eb04f5f711c8d0aeb21fa851c1a3101"
+  },
+  "day-of-the-year_test.js": {
+   "source": "js/tests/day-of-the-year_test.js",
+   "git_blob": "98247c37d752547c20c6d92c835ef1b64245b639",
+   "sha256": "ed6f94f52bb3d35ab94c888c4f9ebbfd50bc8eb3c161f29882368d9a0cf6e577"
+  },
+  "debounce_test.js": {
+   "source": "js/tests/debounce_test.js",
+   "git_blob": "46364513b2dac91799fd2fa275fc5c8ac9430316",
+   "sha256": "b96b1262506a2375acaf15d75a9f7c1f0c02180ad83a7fe30a84dc1ad17f14bf"
+  },
+  "declarations_test.js": {
+   "source": "js/tests/declarations_test.js",
+   "git_blob": "26dfc78a1b6eb46b9f12f56c88f431a2109d4aed",
+   "sha256": "69263bb07bf60aaf0ccadcab4928d98cf0027d012dfe0acd2e794a4ed775c1b1"
+  },
+  "declare-everything.json": {
+   "source": "js/tests/declare-everything.json",
+   "git_blob": "cb85b76fca5e75a40e713ce9673463bb2aa96b41",
+   "sha256": "b68f814ba21da02ec473caa4955efdd6ee0a68a083b355ef7ef9769edaee56b5"
+  },
+  "deep-copy_test.js": {
+   "source": "js/tests/deep-copy_test.js",
+   "git_blob": "8370e2d0945251ec76f9c20aee833da6cc7b12d5",
+   "sha256": "99cc4de4b20cf8c3b4bc3ee1498517de00381aaad4c7f8a06bc2ce8826db18a2"
+  },
+  "diamon_test.js": {
+   "source": "js/tests/diamon_test.js",
+   "git_blob": "696094dbd8faee18b6a80eb46747440b438a3ea4",
+   "sha256": "4e4591417aecfbaad11de1aa6225a6e6e5ca118aeeadf35a2c45ac4719d3ce91"
+  },
+  "dog-years_test.js": {
+   "source": "js/tests/dog-years_test.js",
+   "git_blob": "ed11c50aa657520aa3fffb2c44d6cbd2a1399230",
+   "sha256": "f7043f482e2b1b74d0137be5879af63039314a7d2c71ef6b886f4178e895d55d"
+  },
+  "dr-strange_test.js": {
+   "source": "js/tests/dr-strange_test.js",
+   "git_blob": "f1d6008ca2ed59e10007de166025a5e96ef7f086",
+   "sha256": "c777d062c4d38d6a42ff5c7087ac9e4e5d8935f9a2a201aa93fd101c5d74f225"
+  },
+  "duplicate.json": {
+   "source": "js/tests/duplicate.json",
+   "git_blob": "70d0dbcf3bd076e1fa4de58b27ae8901e3d94a0a",
+   "sha256": "2eaef9b03c609285b8a7489983516ff3846ccb72c253e3fb84804aa36fe7b030"
+  },
+  "elementary_test.js": {
+   "source": "js/tests/elementary_test.js",
+   "git_blob": "e67daa11a09017e576a7815e8876be947dc489a8",
+   "sha256": "6135e7f9655326eb981b9fc7beca2bb8a0bd9db462bbb7a3a96cc879f594f72d"
+  },
+  "extremes.json": {
+   "source": "js/tests/extremes.json",
+   "git_blob": "9a2cd870416a1a795c86317b135af911b1a89853",
+   "sha256": "3869ab3c617e28495ef20f4774fffa21cf69518af74c814632db67b51d859933"
+  },
+  "fikbuk.json": {
+   "source": "js/tests/fikbuk.json",
+   "git_blob": "3491c6aea4b00fe1b6210a16f4d8e24412308ac5",
+   "sha256": "0203ffc166fa785262a7c12582e9e72b50176fb6c3827f987f9a210d3deba582"
+  },
+  "filter_test.js": {
+   "source": "js/tests/filter_test.js",
+   "git_blob": "a98708af3c4b39f3e02c2b3b2997289b702fe5b1",
+   "sha256": "b771f7a39407000846746e2db3b492fea744def0bc81f9927d8da5d292d64ab5"
+  },
+  "find-expression_test.js": {
+   "source": "js/tests/find-expression_test.js",
+   "git_blob": "422cd60d168b14b503f225318f77b8384c0352fe",
+   "sha256": "2e83d5104fba9e473c6c92b1fa4df014f5daa30df56831d7d912a2049014a94a"
+  },
+  "first-function.json": {
+   "source": "js/tests/first-function.json",
+   "git_blob": "68d7ade4bebb374dc7bef041e83b53b87922e102",
+   "sha256": "b549513e3cc7ff3beaff332a6b1fad6da2d173c65a13bf53d2204f8801fa9d56"
+  },
+  "first-words-dom_test.mjs": {
+   "source": "js/tests/first-words-dom_test.mjs",
+   "git_blob": "c0895bc06f004a886d2eece78d1cb0dc3d3cbf77",
+   "sha256": "2574988eee09af2637d4a56a0a6d21fd5982769e23d322598598f0253002d358"
+  },
+  "flagger_test.js": {
+   "source": "js/tests/flagger_test.js",
+   "git_blob": "df5e4249f3734f1bae35870e22b1fbad5a236064",
+   "sha256": "0054c5ec6c25c8749e1a69fe5ce928a1b98271be1c7903d05f272b8741e5f956"
+  },
+  "flat_test.js": {
+   "source": "js/tests/flat_test.js",
+   "git_blob": "fb6d3f3275ac553ee9eaa0b96a99efe2faf9a7c5",
+   "sha256": "9ca368cad251e99e44ad63d7c58179e81cc1174a7c134a4eed38cf2b497b45ea"
+  },
+  "flow_test.js": {
+   "source": "js/tests/flow_test.js",
+   "git_blob": "f416bac03b568fc6f77800713a64570ad484f324",
+   "sha256": "7cb1a5a8eea43eae67b510c8c2e164ced86da7070b790ec65ed08fd52106d164"
+  },
+  "for-each_test.js": {
+   "source": "js/tests/for-each_test.js",
+   "git_blob": "52e8d3fd5557802b4fd1c204b647e867ae98269a",
+   "sha256": "6e5bf9fbb51211402e82ab452bbe8e894b1aa7414df23dd53eb572803c15ada8"
+  },
+  "friend-support_test.mjs": {
+   "source": "js/tests/friend-support_test.mjs",
+   "git_blob": "5d26035689c44e9ea984ec93718e8558996672b2",
+   "sha256": "5107fd71bbbab73bb978edf5427de2605c74753c45a31d3bccd2e7f107b50a38"
+  },
+  "funfunfunction.json": {
+   "source": "js/tests/funfunfunction.json",
+   "git_blob": "b0765ba1aba8434e5f19f1a026ec43820fb8a1b4",
+   "sha256": "fcd7a7fba4704e9dc5b21500929d69a0691cb0c7fbec054f98c5314d53d500c5"
+  },
+  "fusion_test.js": {
+   "source": "js/tests/fusion_test.js",
+   "git_blob": "0473710b80b1933ddb8897c31c1b53358789513d",
+   "sha256": "72a766a061913afe76d7d5ab920f9f8986951afeb212d655ad1b4bea8e28cfc1"
+  },
+  "gatecrashers_test.mjs": {
+   "source": "js/tests/gatecrashers_test.mjs",
+   "git_blob": "c788ac88cf7313469eb746e0c89f997177031377",
+   "sha256": "19041667723a2d799b9560cc33f396619bb8cb36300f31fe21f9f98a50005c44"
+  },
+  "get-json_test.js": {
+   "source": "js/tests/get-json_test.js",
+   "git_blob": "7b3a7145701bbe084fd23d69840c2bbb62c5b2d6",
+   "sha256": "67c59febaaa0dbbf6f06459b6f429d12c822d6c98d984a190c8b7b63fb34be37"
+  },
+  "get-some-time_test.js": {
+   "source": "js/tests/get-some-time_test.js",
+   "git_blob": "6df16aa8e72cf351b9ec894a1b48f3f5e755b63e",
+   "sha256": "3d15678b304f33ef4ff05a808132a8a04c89a70b9ea762c9d9fe7e4382221d03"
+  },
+  "get_test.js": {
+   "source": "js/tests/get_test.js",
+   "git_blob": "9ca830a96e33ac22799cb985add3affd644a59f4",
+   "sha256": "cf720371b3f5f3b650c33a66bfab6086e37ab4014f4c1c38cfaa6b4d229db41a"
+  },
+  "give-back.json": {
+   "source": "js/tests/give-back.json",
+   "git_blob": "036edce9720fd889030747935993d43b02e4feff",
+   "sha256": "be834e7020ba59bc7b7a3da4656f34f872becfbd0b908e7f829483d7322000fe"
+  },
+  "give-it-a-rest.json": {
+   "source": "js/tests/give-it-a-rest.json",
+   "git_blob": "ada05758732f186fbfa9e2a5246eee4a20cf3a98",
+   "sha256": "1ff65006bdab6a04681df85f3e8c02328cd11257b3ff27087ae31080224a9cb6"
+  },
+  "give-me-the-code.json": {
+   "source": "js/tests/give-me-the-code.json",
+   "git_blob": "2e5558c0603e337254839f186eb3d899f12cfa75",
+   "sha256": "ad2bb9d51249aa1669ee0bad432b9f2af9c08ab36399d2bd7f643efdf4d48071"
+  },
+  "glance-on-power.json": {
+   "source": "js/tests/glance-on-power.json",
+   "git_blob": "c4797bb0622962a8c1a6206300dc2f3d7f7af6ea",
+   "sha256": "331fc36a814448ebe4096ee29e5db2698e335de3187c76cad72cd68cabba12b6"
+  },
+  "go-to-11.json": {
+   "source": "js/tests/go-to-11.json",
+   "git_blob": "5b4eaa700e27873f1360eebe9a475710891a1d00",
+   "sha256": "43b0086f5fba40fdfded0007f9224196d1dd75e389c8cd948a370db2ac316602"
+  },
+  "good-recipe.json": {
+   "source": "js/tests/good-recipe.json",
+   "git_blob": "ead81dd8192b05d1bcf422572bccd7feacf4de41",
+   "sha256": "4607f6a064d563631a5e41e5f7288f5f6e72a6cfa5492cfe03ee46fde4d46997"
+  },
+  "gougle-search_test.js": {
+   "source": "js/tests/gougle-search_test.js",
+   "git_blob": "d7167a7c5eec9ece16843413d58e17f232f50937",
+   "sha256": "60da77622cab188af53f6b826727d12706cd23e1f8c33515dfd03e1108516b5d"
+  },
+  "greedy-url_test.js": {
+   "source": "js/tests/greedy-url_test.js",
+   "git_blob": "e6a140f3923d8eb2081cb6e1d33a8fd2578568bd",
+   "sha256": "88dde3c4b33b9748d89c8d18d4bbadbc1acbd3f86e301471ade36812ada18525"
+  },
+  "griswold-the-blacksmith.json": {
+   "source": "js/tests/griswold-the-blacksmith.json",
+   "git_blob": "e69cbf090b91c2dcb33581c481d641203de498d0",
+   "sha256": "315bd6de7a31436422c4992e872182f1524a26ad2a245ec69094b521d76a0e67"
+  },
+  "group-price_test.js": {
+   "source": "js/tests/group-price_test.js",
+   "git_blob": "bcad64ce20c782325519db621eed91019892d6c0",
+   "sha256": "f2cf7d79d3d7efb545aa41a97914e26eba70e66e1e7154469867972ed9a89d45"
+  },
+  "half-a-million.json": {
+   "source": "js/tests/half-a-million.json",
+   "git_blob": "b08ce09f481a954c59af0e73374c02158d1a7006",
+   "sha256": "ea1f5401c1465a889621a798b381b9c12afcc3ed108469090c2d4b7d506832d8"
+  },
+  "happiness-manager_test.mjs": {
+   "source": "js/tests/happiness-manager_test.mjs",
+   "git_blob": "f651cdc6bf80481b42e7c2c0ea1e74883b55fafe",
+   "sha256": "1c492e0135799b32d8e503b08e46a21a0eeaa75df1be654a3397e089ffdbb7dd"
+  },
+  "happy.json": {
+   "source": "js/tests/happy.json",
+   "git_blob": "4c192b03e48065b42a07ac66d621fdf1a82e110c",
+   "sha256": "fd704f0c1166fb69d168cc4ef75f4c9531294a08c3506c224826468adcbdee27"
+  },
+  "has-city_test.js": {
+   "source": "js/tests/has-city_test.js",
+   "git_blob": "2a5d2a80fb7ef476698658ce9107cef4d9447aad",
+   "sha256": "43bfac78e0b52578593a3b5bee565d6d32e413dc16f24b19188be24d4000dd10"
+  },
+  "hello-there-editor.json": {
+   "source": "js/tests/hello-there-editor.json",
+   "git_blob": "0a42329bc44c60e28532a7abc7f89803bf85fdb0",
+   "sha256": "5f03533e747a4e28a6388b417a96037e1aae9bdfb97d2048d3e76869d9af0659"
+  },
+  "hello-there.json": {
+   "source": "js/tests/hello-there.json",
+   "git_blob": "0a42329bc44c60e28532a7abc7f89803bf85fdb0",
+   "sha256": "5f03533e747a4e28a6388b417a96037e1aae9bdfb97d2048d3e76869d9af0659"
+  },
+  "how-2-js_test.js": {
+   "source": "js/tests/how-2-js_test.js",
+   "git_blob": "377c41eb91249bce56211f1b06c3963074189847",
+   "sha256": "18ca99d954f27c81c86815d2a93cfb132116aca8451c0e3bfd2bebd787140a1b"
+  },
+  "i-win-arguments.json": {
+   "source": "js/tests/i-win-arguments.json",
+   "git_blob": "3aa9a1a04cdf65483d0bb68b346946f704165289",
+   "sha256": "2bb4737876c7c5f801b81cf24c9d6be344d5e0ce00f81203caa527cecca7953f"
+  },
+  "index-of_test.js": {
+   "source": "js/tests/index-of_test.js",
+   "git_blob": "8195677ca922796a7aaedf79bcc9bcf0006d893b",
+   "sha256": "0bdb966886c19851d2e0d8f23f29d8588efa8f54071e0336a1099aaf41bdc12c"
+  },
+  "inequality.json": {
+   "source": "js/tests/inequality.json",
+   "git_blob": "5f2e17924301a8d9775ccddd3d380f5244aae995",
+   "sha256": "69228755461bec42589b204a12e03947f3b0685fb0e7c2006392ba95b28e87cf"
+  },
+  "interpolation_test.js": {
+   "source": "js/tests/interpolation_test.js",
+   "git_blob": "801f936d30f4a4c6ae53f70b8f9acc0bd25ee394",
+   "sha256": "258b1e699cb6785ffd5c2140538800d7c0cae6bd9bdd2c30110e829cfec47de3"
+  },
+  "invert_test.js": {
+   "source": "js/tests/invert_test.js",
+   "git_blob": "6fa3f93b32977792f05ea1f440442833b7ccc32d",
+   "sha256": "74526e7e3aa3b0faeda69883957339498d17395e0b0bb37f404ba74c72763541"
+  },
+  "ion-out_test.js": {
+   "source": "js/tests/ion-out_test.js",
+   "git_blob": "d745f8c1d56f950f3cb17891062af6c3d2942722",
+   "sha256": "277ead2b2b0192bda781e726914ab275b56ff446a7d6056149f41d20f1963b9e"
+  },
+  "is-winner_test.js": {
+   "source": "js/tests/is-winner_test.js",
+   "git_blob": "a0f4b3bf48e820234e9ba63f79f0381af9289d9f",
+   "sha256": "861b0db577f0828d9be71ace19a511882733ea0d7abf34bf606ab8e8d0dace5b"
+  },
+  "is_test.js": {
+   "source": "js/tests/is_test.js",
+   "git_blob": "85014197ccb3c7967c2061c508fb734f592a2113",
+   "sha256": "a2e6b71d624bf8aff69f86a87b99cb13e5c0eede4e7f520cb43231cab035bf96"
+  },
+  "its-a-match_test.js": {
+   "source": "js/tests/its-a-match_test.js",
+   "git_blob": "f50198f025742471719dabbf8ccc885113fae261",
+   "sha256": "8541d134ff0a13c8bf7620d3f00c361ad24baae13da9c241344d67dd0172f930"
+  },
+  "jaden-case.json": {
+   "source": "js/tests/jaden-case.json",
+   "git_blob": "1394dfda183c9c05c72bf1650e4d55ab55b32262",
+   "sha256": "89b2a44d8bed77b67d25d7e989a37699e0040490f326185db3e5c1869eba7c4c"
+  },
+  "keep-cut_test.js": {
+   "source": "js/tests/keep-cut_test.js",
+   "git_blob": "03063be9ea00a077d9b07e8dc43380c3ac2aea5b",
+   "sha256": "ecdb8c9d0d38772685edf036daf5fa8c06120b77d280215f9bc0deb6f0cc7e59"
+  },
+  "keep-trying-or-giveup_test.js": {
+   "source": "js/tests/keep-trying-or-giveup_test.js",
+   "git_blob": "dfb64f2dacb8284ff7f222fd52b7057dc6b8c635",
+   "sha256": "d46243535ef98ec8a7c3c70d0977e209d8c295587c9b5e3b058872c52f3d300e"
+  },
+  "keep.json": {
+   "source": "js/tests/keep.json",
+   "git_blob": "6d841bf91e4c5234b65ba3a69cce2e894b5945bd",
+   "sha256": "3757e65ca73a389458e45aacd398286fb76050f9efc46462fff45b589e7d9d8b"
+  },
+  "kept-promise_test.js": {
+   "source": "js/tests/kept-promise_test.js",
+   "git_blob": "6ba5a6db8008c83e013d71400d8854ee4c441d1b",
+   "sha256": "7213172e8d8bcb405dbf47070c1ef0cb3f266c8fd4fe24412c5e97cf9d58cab1"
+  },
+  "keymaker.json": {
+   "source": "js/tests/keymaker.json",
+   "git_blob": "bd0707a8baa0cfcb31d502181f40378872149808",
+   "sha256": "4a3acacf4627521a10ec93d8db45207c585627b541e6ddb458bf8b9d12b92780"
+  },
+  "last-first-kiss_test.js": {
+   "source": "js/tests/last-first-kiss_test.js",
+   "git_blob": "dcf8d7aa5482181c6c66ef279709ebe31308ed2b",
+   "sha256": "807d1755600688051521d672a8649d544ef0384f7dae2871e00f56376c05fd1c"
+  },
+  "letter-space-number_test.js": {
+   "source": "js/tests/letter-space-number_test.js",
+   "git_blob": "e82122d2fc1007557e4dc70ee5a2cd91bf9b660b",
+   "sha256": "c9c04e6e8da598bde51d7a839aefc03199998b8e3ee4c661afa4a36ad38ce058"
+  },
+  "level-up.json": {
+   "source": "js/tests/level-up.json",
+   "git_blob": "636b271f13e68c1357accc9699d67aa0e95a2753",
+   "sha256": "dbdf60c9b8150df72c8309294cf12870fa992b6665fed70f6dc4cc4d90c74397"
+  },
+  "lines.json": {
+   "source": "js/tests/lines.json",
+   "git_blob": "667b8f49968b02aa5571e88d6d54cbe2c7ce5013",
+   "sha256": "64eca1c9697ce4a537df052bb1de017874b87567ec6bf920846a9d43138e25c2"
+  },
+  "listed.json": {
+   "source": "js/tests/listed.json",
+   "git_blob": "0b0bb7bd7be4575f7b8c36eb5b899c412fb32062",
+   "sha256": "4c63488ab1992b3b2d4b395cdecbab5aa0ca1afbb58e7ccde9a66f0d36108980"
+  },
+  "long-words_test.js": {
+   "source": "js/tests/long-words_test.js",
+   "git_blob": "4d3ad868caf2cb77ab9524ba1cab642daa6e618a",
+   "sha256": "06f6de5db75830a2c9f6f7e186e124255dce2149739bfa32fc70b65c5cdb14e0"
+  },
+  "manipulate-entries_test.js": {
+   "source": "js/tests/manipulate-entries_test.js",
+   "git_blob": "c2332732a0743dc2b6ebd00dc9c84425912430ef",
+   "sha256": "d49391b46b38e35bac3d507d07e80d519de7a144641fd106cdd1d5e6de8fc1ff"
+  },
+  "manipulate-keys_test.js": {
+   "source": "js/tests/manipulate-keys_test.js",
+   "git_blob": "186686c66b1df4ad75ab7f548958a627cae32a2c",
+   "sha256": "c5f7198efca090adca53e8fcffe652bc5c74fc019c1b224235b47f5e18c4a15f"
+  },
+  "manipulate-values_test.js": {
+   "source": "js/tests/manipulate-values_test.js",
+   "git_blob": "910d899c6214c26a3a8daaf29b907fc5d8cfcbc8",
+   "sha256": "c8971d81381afad6b529b08a7bb8c072bef244a9c940b9d7f7cf9e19d5deef37"
+  },
+  "mapper_test.js": {
+   "source": "js/tests/mapper_test.js",
+   "git_blob": "2392ef5e48edebbe8c3233e307e267790be07575",
+   "sha256": "0ff1d2f2dc71d7d3e0f7f0de76ab5c33f36fbcb559b1c37aa52fbde7c2b4fcd0"
+  },
+  "match-cron_test.js": {
+   "source": "js/tests/match-cron_test.js",
+   "git_blob": "1ee5f8e96cc5c087c3feaff520f9df1abd5cff6c",
+   "sha256": "3ab760fb1966cabcdc138e6348d0dc05eb64572360cc8f46a831f7e95a364cd9"
+  },
+  "maximus.json": {
+   "source": "js/tests/maximus.json",
+   "git_blob": "8107aa83e084b5cb69161fa9e897e1e1d2d701bc",
+   "sha256": "afd522a1d9ff27ee245d9c1d43f7d119ebc5a94b077881e2bc432e57085324c7"
+  },
+  "method-man_test.js": {
+   "source": "js/tests/method-man_test.js",
+   "git_blob": "0f605eb1ecbaa9081fb0e736334891d38769d3f0",
+   "sha256": "dc01575236e56ba83e9b2ff90bff8e0cda1a681f4492d5ca6f46861f6d18e32f"
+  },
+  "min-max_test.js": {
+   "source": "js/tests/min-max_test.js",
+   "git_blob": "92f2ef11507db00a1e8d3acd382619759c637650",
+   "sha256": "8ded789afa567af1682275e409075983f8a50c82d8817a4694cdd478f1a2c739"
+  },
+  "mirror.json": {
+   "source": "js/tests/mirror.json",
+   "git_blob": "50a8ad4a1f823a1ae4a2eb911d42e57af4a90e64",
+   "sha256": "21275614e4074f7271c0fc75864b60302c997a44c98ed3481462bbacfc8b90e1"
+  },
+  "mixed-feelings.json": {
+   "source": "js/tests/mixed-feelings.json",
+   "git_blob": "bafe69e61ee119e6d3074c99ee5f1de9951300d9",
+   "sha256": "3680198865d43432af325a455ee8c1c118e1d6cd4cbc7463830d9434c2b97d60"
+  },
+  "molecules-cells_test.js": {
+   "source": "js/tests/molecules-cells_test.js",
+   "git_blob": "cca507a9fa6734e8fa2db6ab429aed1b2f67114e",
+   "sha256": "7bbe6663aaea682d580a26f7f72b6b7d04381fdd95c68c1bb02b69e4630ac516"
+  },
+  "more-or-less_test.js": {
+   "source": "js/tests/more-or-less_test.js",
+   "git_blob": "a03dd06e5726ed143568896043272fb88be81a5c",
+   "sha256": "6be56c0cfc68e6f262686bc1bebdcfe2caf3688a919c9066a0671637a6553425"
+  },
+  "mutability_test.js": {
+   "source": "js/tests/mutability_test.js",
+   "git_blob": "dfd93a1868daf7dd31d4fe3d70d270afc101bdbf",
+   "sha256": "2eece66250da2c3029aa556d1adb823c29c4fbf533228ece631f85c4b5d2e449"
+  },
+  "my-house.json": {
+   "source": "js/tests/my-house.json",
+   "git_blob": "476f2e21754b99311247694b1d01f39a79ce0848",
+   "sha256": "68b6a43f47e245a1974e6489808819652f592fb299a65174add24a41a5960560"
+  },
+  "names-plz.json": {
+   "source": "js/tests/names-plz.json",
+   "git_blob": "140e23febd73e46551720bb1340903331b461037",
+   "sha256": "b32a7f6840d101f5a935bb4a651883c5357e15df0806240244ac908538436646"
+  },
+  "nasa_test.js": {
+   "source": "js/tests/nasa_test.js",
+   "git_blob": "2f5185495edd828d77a252b3f38e7ac8db5326d9",
+   "sha256": "2fe6a78c6e8ae7a1754fec36d4c209ecbaa5bee593d88398db7b6563ecb45e2e"
+  },
+  "nested-objects.json": {
+   "source": "js/tests/nested-objects.json",
+   "git_blob": "382e9552b009806e91e05527f18aa9da7258e666",
+   "sha256": "25f055cf70eebe9421eaba7d449974f97715588b60636a2322bf89c8f14233e6"
+  },
+  "neuron_test.js": {
+   "source": "js/tests/neuron_test.js",
+   "git_blob": "4f05e342c3fefdf98185c3c5f9b5ab105aebcd75",
+   "sha256": "fe45f1c37dcdc0d3d7c19a645faf5fa180aaecdd95a78fc3f46ce478d360f72b"
+  },
+  "no-adults-wanted.json": {
+   "source": "js/tests/no-adults-wanted.json",
+   "git_blob": "e6100505a25399735acd772010a5b5f6c65fa53f",
+   "sha256": "0042e42f4d5c2ffca68f13f3d0407d3c430aafff4661f658df3cfaaa94c90307"
+  },
+  "notorious.json": {
+   "source": "js/tests/notorious.json",
+   "git_blob": "ca074c2a9d8dfa0f624959952ea6ba34977b9ff4",
+   "sha256": "e22abbdd3c283989e6a6adb92271bf1f52fd72b9d5b5229d5a5e138194295971"
+  },
+  "object.json": {
+   "source": "js/tests/object.json",
+   "git_blob": "332f345d983ee9c48bd880a7efb67b44871cffe6",
+   "sha256": "4b9f1baec7f00ae2b85d6d8dd655fc3b215aedf29e1d7e01a40e4b67d583e197"
+  },
+  "objects-around.json": {
+   "source": "js/tests/objects-around.json",
+   "git_blob": "6e03cc4d91c297c5c56e0c8e910b361afb48d5fa",
+   "sha256": "b3edbe5a5fbb745b8f5bb5a8a454cb2dbd394bf65b1d8cc7bb5efb904fe50166"
+  },
+  "olympic.json": {
+   "source": "js/tests/olympic.json",
+   "git_blob": "d856bf2097dd4880d62e4aef92163f03ad6fddaa",
+   "sha256": "45b8b7875b8c24b6daf5358a4cd99ee5ae9d5049f700f88f538d21a1fcbc9969"
+  },
+  "only-if.json": {
+   "source": "js/tests/only-if.json",
+   "git_blob": "28a88354b631c8f517ef7c2598f67641573f3665",
+   "sha256": "11b3195afce12a495c9f10ac1892773005b15bcec7b4e83df44f474e60c5c897"
+  },
+  "parenting.json": {
+   "source": "js/tests/parenting.json",
+   "git_blob": "d565df4d5eff82b7faa3e1d6be386047394c4283",
+   "sha256": "b9ef3f8483385b2b0bb626b185d89df4d632e001e5a90ada0a38dfca30383bbf"
+  },
+  "personal-shopper_test.mjs": {
+   "source": "js/tests/personal-shopper_test.mjs",
+   "git_blob": "1c0cf42188c5332d361f4280c6fef5986da4b254",
+   "sha256": "cd1ec5d2ecd3b5668f3b3d8ac3c3faeaa28bdb93a73ff83fb7851a3082aa6083"
+  },
+  "phant0m-writ3r.json": {
+   "source": "js/tests/phant0m-writ3r.json",
+   "git_blob": "c12fde3af263fcc084abcf556952907631d55355",
+   "sha256": "1820b41d67f0564a812d5b8f05f977d0bfd21c5b8801451e6ffb5d025ecef0a4"
+  },
+  "physics_test.js": {
+   "source": "js/tests/physics_test.js",
+   "git_blob": "2f8618656ef40d265904785d49e02267636b5c07",
+   "sha256": "e7a3d96bcb6c2aded8fc3cbb65d9a2bb153ce3e370aa28320c2f12e6b7eb6da4"
+  },
+  "pick-omit_test.js": {
+   "source": "js/tests/pick-omit_test.js",
+   "git_blob": "2c74cf69e7030a2fed80cadd1c3a311b79dfe53d",
+   "sha256": "90af1ca366030623a798add476e40f9fe3d8e6d443c9b005b198b3eea227c9b7"
+  },
+  "placeholders.json": {
+   "source": "js/tests/placeholders.json",
+   "git_blob": "72864ede2440cbc94090f78b4120a86c5140fbd9",
+   "sha256": "a0358d10e7d19e6dae766c3742d0142cfc6786ad1e9651523596adad79b320f4"
+  },
+  "play-with-variables.json": {
+   "source": "js/tests/play-with-variables.json",
+   "git_blob": "a15ebf9223f3a111309d51086c402aa3b4b1df99",
+   "sha256": "ca05e5b20c37acb7638331ccfdb4749ea6a34547fce239353bbb292e96f3def2"
+  },
+  "pop-art.json": {
+   "source": "js/tests/pop-art.json",
+   "git_blob": "1fc0816ee66801884ecfbb744342c8cca0da6c63",
+   "sha256": "0bacdef3c9b0e34706f0e8952dc136013e5fceee5152eb30f465270c9ef45448"
+  },
+  "power-ranger.json": {
+   "source": "js/tests/power-ranger.json",
+   "git_blob": "aaceee969e210e55a56388e5b7bde5c02ed3c0e6",
+   "sha256": "bce7121924453b9d376ef89daee8f2594a70129322c7203185d5d6d73481e4ff"
+  },
+  "primitives_test.js": {
+   "source": "js/tests/primitives_test.js",
+   "git_blob": "4a4dd9ed9fc1c1e8a7080da574f51178d20db57d",
+   "sha256": "0d5657192c939692d04d4861a882cadf45d663c01524f36ca43f5f18d270482d"
+  },
+  "pronoun_test.js": {
+   "source": "js/tests/pronoun_test.js",
+   "git_blob": "9de2d93fb2ac8f4d278e795564c374736aad9e59",
+   "sha256": "b26fb6a9d6de40ecf833db1b3640885e63e988f98835bfbc6805a1893af28437"
+  },
+  "pyramid_test.js": {
+   "source": "js/tests/pyramid_test.js",
+   "git_blob": "6b9341e0efdfeb3375e092846549f3a4674a8693",
+   "sha256": "8bb153bafb63c1a74aaa2a1fb37bc7ff39e3edf5f4ac1a7fecb36e80244cb5e7"
+  },
+  "quantifiers_test.js": {
+   "source": "js/tests/quantifiers_test.js",
+   "git_blob": "8ff1b43cef37865a9c8f5251f71b03458f4c9329",
+   "sha256": "2c6cb01f751ac410c10be6fec9e410ebe47136a9439c6a7545fb498cc642a683"
+  },
+  "race_test.js": {
+   "source": "js/tests/race_test.js",
+   "git_blob": "b42888b4599f4a1d159f6e29439d31ce010d3c52",
+   "sha256": "baf57295d6bdfe16a0f3191b86ff91fb4ee0fa8d0c5ccf481b68b963fbb75410"
+  },
+  "ratchet-clap.json": {
+   "source": "js/tests/ratchet-clap.json",
+   "git_blob": "3395b84f8379d2bfd5a17dd1d4fcb62998d16be0",
+   "sha256": "7a6a4ec8eb9ca00a02d2fb457e34e6ed361d98fa6429b271f85a4ad9a0ee0305"
+  },
+  "rebecca-black_test.js": {
+   "source": "js/tests/rebecca-black_test.js",
+   "git_blob": "8abca6675217ac52b258004956899dbc76d58b33",
+   "sha256": "705c0fb0618db546e4ab806b4fea1103d75bc84dd72bb2e16b6d5f998c1c2fe2"
+  },
+  "redeclaration-of-love.json": {
+   "source": "js/tests/redeclaration-of-love.json",
+   "git_blob": "e882cdb6e30c58cc2c36956ba2f4f6db24facf8b",
+   "sha256": "368b054ceefc14daf1e4d5f7aa99da3d5d2429163cec1f37695692fff51b9c70"
+  },
+  "reduce_test.js": {
+   "source": "js/tests/reduce_test.js",
+   "git_blob": "7529aaeb3fde9e48d9709509ab67585b2f0b5718",
+   "sha256": "ee9158b5bd86737f7ee1c029ebd2cdf661a6721d89e6dc8e4792bfed9456c92a"
+  },
+  "repeat_test.js": {
+   "source": "js/tests/repeat_test.js",
+   "git_blob": "13ce92ac8f79726e901d70a4b6f506e5ad02be15",
+   "sha256": "a35bee038c285fe82baf330f36d74c659d83ec057def743097d902c03825a1df"
+  },
+  "replica_test.js": {
+   "source": "js/tests/replica_test.js",
+   "git_blob": "1d554eecafc7293985d2f3642902db982772d1b2",
+   "sha256": "ce7d32257680e71c1b650e9a7389ccaa17c318e17084a768c3ef77aa656b4315"
+  },
+  "rest-in-peace.json": {
+   "source": "js/tests/rest-in-peace.json",
+   "git_blob": "f15cd5867d8133e5f84ce119d7adf48f4005baec",
+   "sha256": "58c71253f14e9ab8c2189ec373a38fe30a0d8888f6d17bc9272e1aa4731a2dc2"
+  },
+  "returns_test.js": {
+   "source": "js/tests/returns_test.js",
+   "git_blob": "6797a03ca6a3ce39df83ee9112a0902ae072d673",
+   "sha256": "eed8fad1ed5a2d877d3217f09c8d01ea2761b64966a97817bacb6689964c5206"
+  },
+  "reverser_test.js": {
+   "source": "js/tests/reverser_test.js",
+   "git_blob": "ace794f9efb1e7ed6cf0412b46f358ded86ff846",
+   "sha256": "146aef3c2269533014fb7d22000d83f78a75b1926d891d9d9faec93a9bbdd936"
+  },
+  "same-amount_test.js": {
+   "source": "js/tests/same-amount_test.js",
+   "git_blob": "09eb22597bee896056e32fa60404c1e7de9d150a",
+   "sha256": "ae209501464f3814d789505fe847f830c536233ab3bd83521ef9309f7fc5a7e4"
+  },
+  "security.json": {
+   "source": "js/tests/security.json",
+   "git_blob": "28290857aded6134be41a7b4d974fa2f94a812f0",
+   "sha256": "523eccae28a12c82dd58beb57d15a0f9f3dd3f812e659d4386500c526b1814e4"
+  },
+  "seeker-of-truth.json": {
+   "source": "js/tests/seeker-of-truth.json",
+   "git_blob": "8a0c4045905438530d82dabf67b4787ba508e0cb",
+   "sha256": "6d7e01d1eea07260d5642b85e55819dec6e2841bd2e1a79d3490bb6f923f7ace"
+  },
+  "series_test.js": {
+   "source": "js/tests/series_test.js",
+   "git_blob": "5dadce66528913451fa4caa6991920636bf9a74d",
+   "sha256": "857b89abaf024dd3f7f4ba0f507d9563af938202cb77502cfd75f262376be339"
+  },
+  "sign_test.js": {
+   "source": "js/tests/sign_test.js",
+   "git_blob": "fb64358a06b829fed5123f878bf502af51995fad",
+   "sha256": "0741a729243e41e2394f6795a3766d7726f9c080929fb0793209be55d798ae94"
+  },
+  "slicer_test.js": {
+   "source": "js/tests/slicer_test.js",
+   "git_blob": "8c1be78cac271c162f4747aac597d92413f0c070",
+   "sha256": "f5f629a7a84d51abc153d36d6807284c4bbe6458939188f99972aedc8350f215"
+  },
+  "smooth-operator.json": {
+   "source": "js/tests/smooth-operator.json",
+   "git_blob": "3331dd53af9d2e2866bde4cb4b1856b405b5800c",
+   "sha256": "053736c005fccd18198cdb8b26fba766f7a8c90c4372e788b3134090dd802626"
+  },
+  "special-promo.json": {
+   "source": "js/tests/special-promo.json",
+   "git_blob": "f0507c28cd12a9eaf29fe4b78db514ae5c555dfb",
+   "sha256": "593effa6d3c1c9e0cd204be6b4f8b8debc8c57b2f9b89f1e7ad8854fa31073f5"
+  },
+  "speed-run.json": {
+   "source": "js/tests/speed-run.json",
+   "git_blob": "6b6b9898ebca3cc209357c5cd083fd9fcd03f4a0",
+   "sha256": "b30a31f57810a0a241bb7f086230c05b5afb82b33a6c18b7c8559ab041e080ee"
+  },
+  "spread-the-word.json": {
+   "source": "js/tests/spread-the-word.json",
+   "git_blob": "d3ed7419cdba30330b2e8ea15bc9d12ad1f9ab8c",
+   "sha256": "56b9e73ec563869cc95729fc80b277fb2574da4fc95279bd321248cefbd107da"
+  },
+  "squared.json": {
+   "source": "js/tests/squared.json",
+   "git_blob": "a05e299284b58c2be2de14860667c43ba8dd439b",
+   "sha256": "05f10b37525aaa953c2cc23b4b41b20518dd1b10b41877c0055c1725f27b7ff3"
+  },
+  "star-forge.json": {
+   "source": "js/tests/star-forge.json",
+   "git_blob": "7382b1e8d464f7c79a159ed17fdb17c293a0ef9c",
+   "sha256": "2ddcb303502bdda324f74bce96e82e0f43fd1acf1f3df162d8c42e2f8ed15411"
+  },
+  "sums_test.js": {
+   "source": "js/tests/sums_test.js",
+   "git_blob": "7e94f1b69d42f1e6474858c51f0a2b0815e1f664",
+   "sha256": "e458bcde7dd331b43c041f25416d00b00e0c4b4c3ece05a405d70631cfe3fe8b"
+  },
+  "sunny-sunday_test.js": {
+   "source": "js/tests/sunny-sunday_test.js",
+   "git_blob": "34588f9e08f6336b16780b277f4351600c283cdb",
+   "sha256": "5544e48826f57935fc6a1092b0c422f08ec2bf482d7d04ee5c5325cd41d73cb0"
+  },
+  "swapy.json": {
+   "source": "js/tests/swapy.json",
+   "git_blob": "9954d8b368c77a6cb27cd0432fd903a5a3096471",
+   "sha256": "cd66164fb83fbc96981839787de15ed0be9786a402775e0329bbd0d5517d1c55"
+  },
+  "sweet-curry_test.js": {
+   "source": "js/tests/sweet-curry_test.js",
+   "git_blob": "a04928b11e85cc8c3f74ebd1646f81f5eab4dd03",
+   "sha256": "756a1b9949f936dd8f91ad9f33d11652ae9e439348142577c4fc04dabc82038e"
+  },
+  "tell-it-cypher_test.mjs": {
+   "source": "js/tests/tell-it-cypher_test.mjs",
+   "git_blob": "c3ef327bc7ce737f05a923c65ad1e33660e46b10",
+   "sha256": "b0526cac71d0f0dbfd5960ae6d704a6294c34d17dacda534537f33f0bbc6fe0a"
+  },
+  "tell-me-how-many_test.mjs": {
+   "source": "js/tests/tell-me-how-many_test.mjs",
+   "git_blob": "7f93471d882b076c5729d1c9e0219ae3c6974143",
+   "sha256": "074bd306be0b7d2e2c2c661dfeb07942c29baa007b437bd6ef2f4c31665d81d1"
+  },
+  "tell-me-vip_test.mjs": {
+   "source": "js/tests/tell-me-vip_test.mjs",
+   "git_blob": "68ce1dff3879c7160503e8d77253dfc07ed135da",
+   "sha256": "07015aa2266ef1086511f6634563833ac539dd2492ce9f96f5a8c2f4791ea6f0"
+  },
+  "tell-me-who_test.mjs": {
+   "source": "js/tests/tell-me-who_test.mjs",
+   "git_blob": "89ff2fcca62fd435cf02a84ebd15a7d7b94d0cd1",
+   "sha256": "c6bc83fad64547906f2204a2456505e5a809dfaa902f539baed4b8ac81a9166b"
+  },
+  "the-four-seasons.json": {
+   "source": "js/tests/the-four-seasons.json",
+   "git_blob": "0e25ea2a287cf90e45bb1f2261fa7e9c4e05c9bc",
+   "sha256": "1d0f83805a73376c66f3894a1a47b292d7dbe9740c47cb83654be9884d18a0a8"
+  },
+  "the-great-escape.json": {
+   "source": "js/tests/the-great-escape.json",
+   "git_blob": "0bc486e055a19d1eccc6fb9e72aef290a6bffda9",
+   "sha256": "c3095703700310506eb91aaf848dc3ac4ac37d998f23b036cf26f074c1f11d47"
+  },
+  "the-smooth-operator.json": {
+   "source": "js/tests/the-smooth-operator.json",
+   "git_blob": "b0a98fcc83b01031b72c68740b3e07ed13c5fb3f",
+   "sha256": "bf59edae6421fa1e83d21d06236b6d4082a4d66f55e8169ce7b4dbce3c35a92a"
+  },
+  "the-true-king.json": {
+   "source": "js/tests/the-true-king.json",
+   "git_blob": "1668779eec67a977a0a89afa7676ecd0be1b30a3",
+   "sha256": "adf699529e9fa2b78dbdbda1d632d6189b3a538778ae7b59de8a70b8cda6fa23"
+  },
+  "throttle_test.js": {
+   "source": "js/tests/throttle_test.js",
+   "git_blob": "67731e1d726e546426513901664e8e984dc655e2",
+   "sha256": "e861ca1139b3c6892e571c210db02fa100b423d1162e7ff328d2cf5321b609ea"
+  },
+  "time-to-pay.json": {
+   "source": "js/tests/time-to-pay.json",
+   "git_blob": "bdf2d10188e3e1e7ba6f84b248459e7c9c30ac10",
+   "sha256": "113549e247158c5f6c6c5506efdc363ca9b60168348ad1883401c526bb5b30bb"
+  },
+  "to-infinity-and-beyond.json": {
+   "source": "js/tests/to-infinity-and-beyond.json",
+   "git_blob": "ebcad321210bf2ae37a1635bf3a38d7f69e6f66c",
+   "sha256": "1897c3dcbdcc7a8672f9a1eb36bd633de4c0c00fbfe2af9bd7f1638e9321c5d4"
+  },
+  "total.json": {
+   "source": "js/tests/total.json",
+   "git_blob": "ff24b9ae4ebf9e059969202068a3bc91bd32062f",
+   "sha256": "3d1c3434530a9961eb5ce2db1999202330b46e8c6810adeaac4b6e55b354edb9"
+  },
+  "transform-objects.json": {
+   "source": "js/tests/transform-objects.json",
+   "git_blob": "819818cfb303442103a16b13445b38d7b2c66464",
+   "sha256": "ea1897a23f7a553d349c1707147c55b30afa7563c583c97c0c90a10e5afa15cf"
+  },
+  "triangle_test.js": {
+   "source": "js/tests/triangle_test.js",
+   "git_blob": "1c6ad0c8b7007f8efd4000af4ab4cda84e184828",
+   "sha256": "5565334ab800a1ba02cc832b7e9702893244da5a2ccb82d08c9583f961d86af3"
+  },
+  "two-can-play-that-game.json": {
+   "source": "js/tests/two-can-play-that-game.json",
+   "git_blob": "f095197b47f993ee0553c7afe00ae634f46d272e",
+   "sha256": "21143929d8dfbc8059c99aad3e6e487e9c910fd1f92dce40143fb153fc4b513a"
+  },
+  "ultra-venom-speed-control-system-rgb.json": {
+   "source": "js/tests/ultra-venom-speed-control-system-rgb.json",
+   "git_blob": "3bb64a0ed677af7002db048eab43b72e6366ae3f",
+   "sha256": "4b61f79e468814383686ee62d013e7d85647e06a418ec37435aa38fd40e95e96"
+  },
+  "unbreakable_test.js": {
+   "source": "js/tests/unbreakable_test.js",
+   "git_blob": "1789c870edb479b730382237693565a5e73f67ec",
+   "sha256": "2b262cbdc62102a5d2b002173cb7fde84ccf401103b21ef3821a7363038a6c9d"
+  },
+  "unchanging.json": {
+   "source": "js/tests/unchanging.json",
+   "git_blob": "1a2c77bc0bd927bbf70e8655473b1c9503609d32",
+   "sha256": "f236174694032454b25ec9af6b728a69fa80f25f8dcf26aaebf28539e258be63"
+  },
+  "unicode-technical-report-35_test.js": {
+   "source": "js/tests/unicode-technical-report-35_test.js",
+   "git_blob": "ee2d6fc54c6077ca49d1dc67bb2cb6f28b1b0f6a",
+   "sha256": "3196b23e67544ec1fadd7258e497f049a5520f7f62460874bac017694780c39c"
+  },
+  "uninvited_test.mjs": {
+   "source": "js/tests/uninvited_test.mjs",
+   "git_blob": "8ddab97608259b24f246d86a5031cc23af9f02ba",
+   "sha256": "a528bbf0853f7d0fd0f5305c435f5d41617ac70991478b72feee5b9a0223af41"
+  },
+  "using-filter_test.js": {
+   "source": "js/tests/using-filter_test.js",
+   "git_blob": "b82047ac451e3aa5be70bb8a317f868b9b8ca648",
+   "sha256": "3661ea8152dd00654fd375449f26309a39b7e3898cbd0c3e5d62f264e7442a3c"
+  },
+  "using-map_test.js": {
+   "source": "js/tests/using-map_test.js",
+   "git_blob": "2bf3871a929f522f9e934f661db1f1ce5e7cea75",
+   "sha256": "e135f4db362e0d2faac1234956e9e6dc6443ec776fa46d80adf72a2330e1e4c7"
+  },
+  "using-reduce_test.js": {
+   "source": "js/tests/using-reduce_test.js",
+   "git_blob": "cb286b0397bec82773e4b955db169f95bb726a8e",
+   "sha256": "5e2cacdee710bae6e8c4486089a374925235f274d15b2b73e6b3987557f9e3a1"
+  },
+  "valid-ip_test.js": {
+   "source": "js/tests/valid-ip_test.js",
+   "git_blob": "c57ccb9423a2d1c00a11bc0b8ac08ddb6fb3ee3a",
+   "sha256": "4194c51db96b4cc7cc48641ed23b1b7b243693e180dad15bc50535240f3162cf"
+  },
+  "verydisco-forever_test.mjs": {
+   "source": "js/tests/verydisco-forever_test.mjs",
+   "git_blob": "cb2c59f21c649ac8cec89817001858a1ef7f4a49",
+   "sha256": "6476a002075eff0cb66699ca48be1926591fa378e4044eecc1ca5cb7b9a22fdb"
+  },
+  "verydisco-reverso_test.mjs": {
+   "source": "js/tests/verydisco-reverso_test.mjs",
+   "git_blob": "2ef4c2dc26cb0220469f65e0ea47ea54070e3e5e",
+   "sha256": "9650102444aa8ff5f4b5515367474edd1d025b8362649618292d55792f88b9c2"
+  },
+  "verydisco_test.mjs": {
+   "source": "js/tests/verydisco_test.mjs",
+   "git_blob": "5bb426a63c64c1605779af9b68cdaf12c2166e2e",
+   "sha256": "ee20fa15b25bbf3998fbba723e6ac89f52a6976aa9835e8f17d992e2ba6531d0"
+  },
+  "veterinary_test.js": {
+   "source": "js/tests/veterinary_test.js",
+   "git_blob": "aef3a17ee9ff838df19b14404923cf15323aadf4",
+   "sha256": "d778602503a68c1f60245cbfe46223478eadb953f1921827f6a7bbc8e001d7be"
+  },
+  "virus19.json": {
+   "source": "js/tests/virus19.json",
+   "git_blob": "c9be11596d0471c85e047660e5411ea8d2dae058",
+   "sha256": "0f6adcfebd4f0551fdfedff0cd6da025982fb9002321c61933532b2e107abc57"
+  },
+  "vowel-dots_test.js": {
+   "source": "js/tests/vowel-dots_test.js",
+   "git_blob": "34367417cdbadc7eda5781741239fe9536fe1e18",
+   "sha256": "acec3fc2f61ac169cbd212d0e1f0b3d8dafb8e944eca34c6461d2a49ac3e464d"
+  },
+  "what-9000.json": {
+   "source": "js/tests/what-9000.json",
+   "git_blob": "114eb4457c2ba1ebd77a8facf9c08b8437612039",
+   "sha256": "7284bf7adf9e7a48240ff412e511a776220ce5729d6d0cfdc8ba6e9a7a4ecae7"
+  },
+  "what-else.json": {
+   "source": "js/tests/what-else.json",
+   "git_blob": "80010fa641883c4111dbcba928a69858c9c788b4",
+   "sha256": "25f593dd2078fab9cc5103299dc34caaac88bf4e58f281da1bd5efc918c658d8"
+  },
+  "what-is-my-purpose.json": {
+   "source": "js/tests/what-is-my-purpose.json",
+   "git_blob": "68d7ade4bebb374dc7bef041e83b53b87922e102",
+   "sha256": "b549513e3cc7ff3beaff332a6b1fad6da2d173c65a13bf53d2204f8801fa9d56"
+  },
+  "wololo.json": {
+   "source": "js/tests/wololo.json",
+   "git_blob": "464a7ff21f784c42f8ca4b41e7cb25387927f9de",
+   "sha256": "85f94fd8b614dafaba0b795c5209d9516e42a19a162ccf9d5e44c18d052b546e"
+  },
+  "words.json": {
+   "source": "js/tests/words.json",
+   "git_blob": "72065b300a251f54305d01359ccdd02e93854736",
+   "sha256": "bea3adbeb87f09430b33d95037055e5e30cad2e5a7e2a7f3ab6b25f938018b74"
+  },
+  "you-pass-butter.json": {
+   "source": "js/tests/you-pass-butter.json",
+   "git_blob": "bb62d695370dda989df949d9ca6c6bf9e282d6a8",
+   "sha256": "9837eaa3cd29e2eac4a2109d151ef1adee09b6d44730d0b9553db10ed3b66020"
+  },
+  "you-spin-me-round.json": {
+   "source": "js/tests/you-spin-me-round.json",
+   "git_blob": "02029bdd9cb824ec664ed5931a8d0fff2278a2e7",
+   "sha256": "74c34a784c8bd137a04bd5d79bd334604688e744d8af3f832f90ff4292210710"
+  },
+  "\u4f55_test.js": {
+   "source": "js/tests/\u4f55_test.js",
+   "git_blob": "1c9ea484a80f1276bc33bc46013d5a18c3d35e7f",
+   "sha256": "6587ce7ac2d93b1ad2e668b5cf63dbcd70311a3de66de125c655741043015353"
+  }
+ }
+}

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: exercise picker, then the statement beside an editor with the test results under it. */
+  :root {
+    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
+    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f; --bad: #f07178; --bad-dim: #5a2a2e;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: Inter, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    color-scheme: dark;
+  }
+  [hidden] { display: none !important; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
+  .wrap {
+    max-width: 78rem; margin: 0 auto; padding-block: 1.6rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+  h1 { font-size: 1.4rem; font-weight: 700; }
+  h2 { font-size: 1.05rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
+  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
+  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
+  nav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
+  nav a[data-sync="ok"]::after { color: var(--accent); }
+  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: var(--warn); }
+  nav a[data-sync="off"]::after { content: ""; }
+  a { color: var(--accent); }
+  .lede { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; max-width: 48rem; }
+  .pick { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; margin-top: 1rem; }
+  .pick label { display: grid; gap: 0.2rem; color: var(--muted); font-size: 0.78rem; flex: 1 1 22rem; min-width: 0; }
+  select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px;
+           font: inherit; font-size: 0.88rem; padding: 0.42rem 0.55rem; min-width: 0; max-width: 100%; }
+  :is(select, textarea, button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1rem; margin-top: 1rem; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 1rem; min-width: 0; }
+  .meta { color: var(--muted); font-size: 0.8rem; margin-top: 0.2rem; overflow-wrap: anywhere; }
+  .statement { max-height: 75vh; overflow: auto; }
+  .md { font-size: 0.88rem; color: #c7cdda; overflow-wrap: anywhere; }
+  .md .mdh { font-family: var(--font-display); color: var(--ink); margin: 1rem 0 0.3rem; font-size: 0.98rem; }
+  .md h3.mdh { font-size: 1.1rem; margin-top: 0.4rem; }
+  .md p { margin: 0.35rem 0; }
+  .md p.step { color: var(--ink); }
+  .md pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; overflow: auto;
+            font-size: 0.78rem; line-height: 1.4; }
+  .md code { font-family: var(--font-mono); font-size: 0.82em; }
+  .md :not(pre) > code { background: #0a0c10; border: 1px solid var(--line); border-radius: 4px; padding: 0 0.25rem; }
+  .md blockquote { margin: 0.35rem 0; padding-left: 0.7rem; border-left: 3px solid var(--line); color: var(--muted); }
+  .md ul, .md ol { padding-left: 1.3rem; }
+  .file { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+  .file code { font-family: var(--font-mono); font-size: 0.85rem; }
+  .hint { color: var(--muted); font-size: 0.74rem; }
+  textarea { display: block; width: 100%; box-sizing: border-box; min-height: 22rem; margin-top: 0.5rem; resize: vertical;
+             background: #0a0c10; color: var(--ink); border: 1px solid var(--line); border-radius: 7px;
+             font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.5; padding: 0.7rem; tab-size: 2; }
+  .btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.7rem; align-items: center; }
+  button { background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 0.84rem;
+           padding: 0.42rem 0.85rem; border-radius: 7px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent-dim); color: var(--accent); }
+  button.primary { background: var(--accent); color: #062417; border-color: var(--accent); font-weight: 600; }
+  button.primary:hover:not(:disabled) { color: #062417; filter: brightness(1.08); }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  .badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.06rem 0.5rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.pass { color: var(--accent); border-color: var(--accent-dim); }
+  .badge.fail { color: var(--bad); border-color: var(--bad-dim); }
+  .badge.node { color: var(--warn); border-color: #4a3c1c; }
+  .out { margin-top: 0.9rem; border-top: 1px solid var(--line); padding-top: 0.7rem; font-size: 0.84rem; }
+  .out ol { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.15rem; }
+  .out li { font-family: var(--font-mono); font-size: 0.78rem; overflow-wrap: anywhere; }
+  .out li.ok::before { content: "✓ "; color: var(--accent); }
+  .out li.bad::before { content: "✗ "; color: var(--bad); }
+  .out pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; overflow: auto;
+             font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.4; max-height: 18rem; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.4rem 0; }
+  .out pre.err { border-color: var(--bad-dim); color: #ffc3c6; }
+  .out h3 { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin: 0.7rem 0 0; font-family: var(--font-mono); }
+  .msg { font-size: 0.84rem; margin-top: 0.5rem; color: var(--muted); }
+  .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
+  .local { margin-top: 0.8rem; font-size: 0.84rem; color: #c7cdda; }
+  .local pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; overflow: auto; font-size: 0.78rem; }
+  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; max-width: 60rem; }
+  /* Code must show exactly what was typed: no => or != ligatures. */
+  textarea, code, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+</style>
+
+<div class="wrap">
+  <nav>
+    <a href="./index.html">Galaxy</a>
+    <a href="./dashboard.html">Dashboard</a>
+    <a href="./workspace.html" class="on">Workspace</a>
+    <a href="./competencies.html">Competencies</a>
+    <a href="./audits.html">Audits</a>
+    <a href="./portfolio.html">Portfolio</a>
+    <a href="./library.html">Library</a>
+    <a href="./account.html">Account</a>
+  </nav>
+  <h1>Workspace</h1>
+  <p class="lede">Write a JavaScript exercise and run its official 01Edu tests in your browser.</p>
+  <div class="pick"><label>Exercise<select id="ex"></select></label></div>
+  <div id="main"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script type="module">
+import { loadDone, loadData, esc, href, PROGRESS_KEY } from './js/progress.js';
+import { md } from './js/markdown.js';
+const $ = id => document.getElementById(id);
+const KEY = 'galaxy-workspace-v1';
+const TIME_LIMIT = 20000;
+const done = loadDone();
+let W, byPath, cur = null, worker = null;
+
+function loadStore() {
+  let s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
+  if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
+  for (const k of ['code', 'passed']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+  return s;
+}
+let store = loadStore();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { say('Could not save: browser storage is full or disabled.', 'err'); } };
+function say(t, k = '') { const m = $('msg'); if (m) { m.textContent = t; m.className = 'msg ' + k; } }
+
+function renderPicker() {
+  const groups = new Map();
+  for (const e of W.exercises) {
+    const g = `${e.piscine} Piscine · ${e.quest}`;
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(e);
+  }
+  $('ex').innerHTML = '<option value="">Choose an exercise…</option>' + [...groups].map(([g, es]) =>
+    `<optgroup label="${esc(g)}">${es.map(e => `<option value="${esc(e.p)}">${esc(e.n)}`
+      + `${store.passed[e.p] ? ' ✓' : ''}${e.mode === 'node' ? ' (run locally)' : ''}</option>`).join('')}</optgroup>`).join('');
+  $('ex').value = cur ? cur.p : '';
+}
+
+// Show the statement only. Every editorial guide starts at one of these level-2 headings (checked
+// across all exercises with tests); the guide is one click away.
+const GUIDE = /^## (?:Overview|Learning Objectives|Prerequisites|Skills, Tech Stack|Reconstruction learning guide|(?:Curated )?Learning Resources)/m;
+async function loadStatement(e) {
+  const box = $('statement');
+  try {
+    const r = await fetch(href(e.p));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    let text = await r.text();
+    const cut = text.search(GUIDE);
+    if (cut > 0) text = text.slice(0, cut);
+    if (cur !== e) return;
+    box.innerHTML = md(text, new URL(href(e.p), location.href).href, { headings: true });
+  } catch (err) {
+    box.innerHTML = `<p class="hint">Could not load the statement (${esc(err.message)}).</p>`;
+  }
+}
+
+function render() {
+  renderPicker();
+  if (!cur) {
+    $('main').innerHTML = `<div class="panel" style="margin-top:1rem"><p class="hint" style="font-size:0.86rem;margin:0">Choose an exercise.
+      ${W.counts.browser} of the ${W.counts.exercises} exercises with official tests run here; the others need Node and are run locally.</p></div>`;
+    return;
+  }
+  const e = cur, file = `${e.n}.js`, node = e.mode === 'node';
+  $('main').innerHTML = `<div class="grid">
+    <section class="panel"><h2>${esc(e.n)}</h2>
+      <div class="meta">${esc(e.piscine)} Piscine · ${esc(e.quest)} ·
+        <a href="${href(e.p)}" target="_blank" rel="noopener">statement and guide</a> ·
+        <a href="${href(e.test)}" target="_blank" rel="noopener">test file</a></div>
+      <div class="statement md" id="statement"><p class="hint">Loading the statement…</p></div></section>
+    <section class="panel">
+      <div class="file"><code>${esc(file)}</code>
+        <span>${node ? '<span class="badge node">run locally</span>' : store.passed[e.p] ? `<span class="badge pass">passed ${esc(String(store.passed[e.p]).slice(0, 10))}</span>` : ''}</span></div>
+      <label for="code" class="hint">Your solution. Tab indents; press Esc, then Tab, to leave the editor. Ctrl+Enter runs the tests.</label>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">${esc(store.code[e.p] || '')}</textarea>
+      <div class="btns">
+        ${node ? '' : '<button class="primary" id="run">Run tests</button>'}
+        <button id="reset">Clear</button>
+        ${node ? '' : '<span class="hint" id="state"></span>'}
+      </div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      ${node ? `<div class="local"><p>${esc(e.why)} Run them with the official tester:</p>
+<pre>git clone https://github.com/01-edu/public.git
+cd public/js/tests &amp;&amp; npm install puppeteer
+# put ${esc(file.replace(/\.js$/, e.test.endsWith('.mjs') ? '.mjs' : '.js'))} in a folder, then:
+node test.mjs /path/to/that/folder ${esc(e.n)}</pre></div>` : '<div class="out" id="out" hidden></div>'}
+    </section></div>`;
+  wire();
+  loadStatement(e);
+}
+
+function wire() {
+  const ta = $('code');
+  let escaped = false, timer = null;
+  ta.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape') { escaped = true; return; }
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && $('run')) { ev.preventDefault(); run(); return; }
+    if (ev.key === 'Tab' && !ev.shiftKey && !escaped) {
+      ev.preventDefault();
+      const s = ta.selectionStart, end = ta.selectionEnd;
+      ta.setRangeText('  ', s, end, 'end');
+      ta.dispatchEvent(new Event('input'));
+    }
+    if (ev.key !== 'Tab') escaped = false;
+  });
+  ta.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (ta.value) store.code[cur.p] = ta.value.slice(0, 200000); else delete store.code[cur.p];
+      save();
+    }, 300);
+  });
+  if ($('run')) $('run').onclick = run;
+  $('reset').onclick = () => {
+    if (ta.value && !confirm('Clear your code for this exercise?')) return;
+    ta.value = ''; delete store.code[cur.p]; save(); ta.focus();
+  };
+}
+
+function run() {
+  const e = cur, code = $('code').value;
+  store.code[e.p] = code; save();
+  if (worker) worker.terminate();
+  const out = $('out'), btn = $('run');
+  out.hidden = false;
+  out.innerHTML = '<div><span class="badge">running</span></div><ol id="res"></ol><div id="fail"></div><h3 hidden id="logh">console</h3><pre hidden id="logs"></pre>';
+  btn.disabled = true; say('');
+  const logs = [];
+  let finished = false;
+  const finish = () => { finished = true; btn.disabled = false; clearTimeout(limit); worker && worker.terminate(); worker = null; };
+  const limit = setTimeout(() => {
+    if (finished) return;
+    finish();
+    out.querySelector('.badge').outerHTML = '<span class="badge fail">stopped</span>';
+    $('fail').innerHTML = `<pre class="err">Stopped after ${TIME_LIMIT / 1000} seconds. Is there an infinite loop, or a promise that never settles?</pre>`;
+  }, TIME_LIMIT);
+  fetch(href(e.test)).then(r => { if (!r.ok) throw new Error('could not load the test file'); return r.text(); }).then(test => {
+    worker = new Worker('./js/runner.js', { type: 'module' });
+    worker.onerror = err => { if (finished) return; finish(); $('fail').innerHTML = `<pre class="err">${esc(err.message || 'The test runner crashed.')}</pre>`; };
+    worker.onmessage = ({ data: m }) => {
+      if (finished) return;
+      if (m.type === 'log') {
+        logs.push(m.text);
+        $('logh').hidden = $('logs').hidden = false;
+        $('logs').textContent = logs.slice(-200).join('\n');
+      } else if (m.type === 'result') {
+        $('res').insertAdjacentHTML('beforeend', `<li class="${m.ok ? 'ok' : 'bad'}">${esc(m.desc || `test #${m.i + 1}`)}</li>`);
+        if (!m.ok) $('fail').innerHTML = `<pre class="err">${esc(m.error)}</pre>`
+          + `<h3>failing test</h3><pre>${esc(m.source)}</pre>`;
+      } else if (m.type === 'done') {
+        finish();
+        const ok = m.ok;
+        out.querySelector('.badge').outerHTML = ok ? `<span class="badge pass">passed ${m.total}/${m.total}</span>`
+          : `<span class="badge fail">${m.total ? `failed · ${m.passed}/${m.total} passed` : 'failed'}</span>`;
+        if (m.error) $('fail').innerHTML = `<pre class="err">${esc(m.error)}</pre>`;
+        if (ok) passed(e);
+      }
+    };
+    worker.postMessage({ mode: e.mode, name: e.n, test, code });
+  }).catch(err => { finish(); $('fail').innerHTML = `<pre class="err">${esc(err.message)}</pre>`; });
+}
+
+function passed(e) {
+  const first = !store.passed[e.p];
+  store.passed[e.p] = new Date().toISOString(); save();
+  renderPicker();
+  if (!done[e.p]) {
+    const m = $('msg'); m.className = 'msg ok';
+    m.innerHTML = 'All tests pass. This exercise is not ticked on your dashboard yet. <button id="tick">Tick it</button>';
+    $('tick').onclick = () => {
+      done[e.p] = true;
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(done)); say('Ticked on your dashboard.', 'ok'); }
+      catch (err) { say('Could not save the tick.', 'err'); }
+    };
+  } else say(first ? 'All tests pass.' : 'All tests pass again.', 'ok');
+}
+
+$('ex').onchange = ev => {
+  if (worker) { worker.terminate(); worker = null; }
+  cur = byPath.get(ev.target.value) || null;
+  history.replaceState(null, '', cur ? '?p=' + encodeURIComponent(cur.p) : location.pathname);
+  render();
+};
+
+loadData(['workspace']).then(([w]) => {
+  W = w; byPath = new Map(w.exercises.map(e => [e.p, e]));
+  cur = byPath.get(new URLSearchParams(location.search).get('p')) || null;
+  $('foot').innerHTML = `<b>Where the tests come from.</b> They are the official 01Edu tests, copied byte for byte from `
+    + `<a href="${esc(w.source.repository)}" target="_blank" rel="noopener">01-edu/public</a> at commit <code>${esc(w.source.commit.slice(0, 7))}</code> `
+    + `(<a href="${href('platform/tests/js/SOURCE-MANIFEST.json')}">manifest</a>). ${w.counts.exercises} exercises in the JS, `
+    + `Legacy Beginner and AI.GO Piscines have one.<br>`
+    + `<b>How they run.</b> The upstream tester runs under Node. This page re-implements its two modes that work without Node, `
+    + `in a background worker with a ${TIME_LIMIT / 1000}-second limit: ${w.counts.browser} exercises run here. Like the official tester, `
+    + `a run stops at the first failing test and refuses code containing the word <code>import</code>. `
+    + `The other ${w.counts.node_only} need Node (file access or a headless browser) and show how to run them locally.<br>`
+    + `<b>Your code</b> is saved in this browser as you type. Passing every test is not the same as a peer audit: the tests check behaviour, not how the code is written.`;
+  render();
+}).catch(err => { $('main').innerHTML = `<div class="panel" style="margin-top:1rem">Could not load data (${esc(err.message)}). `
+  + 'Serve the repository root over http; see platform/README.md.</div>'; });
+</script>
+<script type="module" src="./js/sync.js"></script>

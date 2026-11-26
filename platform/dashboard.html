@@ -64,6 +64,7 @@
   .it input { accent-color: var(--accent); width: 0.95rem; height: 0.95rem; cursor: pointer; }
   .it a { color: var(--muted); font-size: 0.7rem; font-family: var(--font-mono); text-decoration: none; }
   .it a:hover { color: var(--accent); }
+  .it .lk { display: flex; gap: 0.6rem; }
   .it.on label { color: var(--muted); text-decoration: line-through; }
   .rowbtns { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
   button.mini {
@@ -83,6 +84,7 @@
   <nav>
     <a href="./index.html">Galaxy</a>
     <a href="./dashboard.html" class="on">Dashboard</a>
+    <a href="./workspace.html">Workspace</a>
     <a href="./competencies.html">Competencies</a>
     <a href="./audits.html">Audits</a>
     <a href="./portfolio.html">Portfolio</a>
@@ -109,10 +111,13 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
+// Exercises the workspace can test get a "code" link; the dashboard still works if this file is missing.
+let WS = new Map();
 Promise.all([
   fetch('./data/curriculum-index.json').then(r => r.json()),
   fetch('./data/learning-path.json').then(r => r.json()),
-]).then(([idx, lp]) => render(idx, lp)).catch(() => {
+  fetch('./data/workspace.json').then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([idx, lp, ws]) => { if (ws) WS = new Map(ws.exercises.map(e => [e.p, e])); render(idx, lp); }).catch(() => {
   document.getElementById('core').innerHTML =
     '<p style="color:var(--warn)">Could not load the index. Run <code>python3 platform/build_index.py</code> and serve this directory over http.</p>';
 });
@@ -142,7 +147,8 @@ function stepEl(s, items, label, tags) {
     const on = !!done[i.p];
     rows += `<div class="it ${on ? 'on' : ''}"><input type="checkbox" id="${esc(i.p)}" data-p="${esc(i.p)}" ${on ? 'checked' : ''}>`
       + `<label for="${esc(i.p)}">${esc(i.n)}</label>`
-      + `<a href="../${esc(i.p)}" title="open statement">open</a></div>`;
+      + `<span class="lk">${WS.has(i.p) ? `<a href="./workspace.html?p=${encodeURIComponent(i.p)}" title="${WS.get(i.p).mode === 'node' ? 'write it here; its tests run locally' : 'write it and run the official tests'}">code</a> ` : ''}`
+      + `<a href="../${esc(i.p)}" title="open statement">open</a></span></div>`;
   }
   d.innerHTML = `<summary><span class="sn">${esc(s)}</span>`
     + `<span class="nm">${esc(label)}${tags}<small>${items.length} items</small></span>`
