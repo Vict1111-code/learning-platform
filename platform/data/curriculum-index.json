@@ -5,7 +5,7 @@
   "piscines": 12,
   "piscine_exercises": 699,
   "tracks": 15,
-  "track_projects": 136,
+  "track_projects": 135,
   "galaxy_branches": 14,
   "galaxy_nodes": 88,
   "galaxy_nodes_unresolved": 0
@@ -4051,52 +4051,61 @@
      "name": "ascii-art",
      "path": "curriculum/01-Imperative-Go/ascii-art/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "ascii-art-web",
      "path": "curriculum/01-Imperative-Go/ascii-art-web/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "forum",
      "path": "curriculum/01-Imperative-Go/forum/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "go-reloaded",
      "path": "curriculum/01-Imperative-Go/go-reloaded/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "good-practices",
      "path": "curriculum/01-Imperative-Go/good-practices/README.md",
      "guide": false,
-     "audit": false
+     "audit": false,
+     "reference": true
     },
     {
      "name": "groupie-tracker",
      "path": "curriculum/01-Imperative-Go/groupie-tracker/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "lem-in",
      "path": "curriculum/01-Imperative-Go/lem-in/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "my-ls",
      "path": "curriculum/01-Imperative-Go/my-ls/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 8
+   "project_count": 7,
+   "reference_count": 1
   },
   {
    "slug": "02-Architecture-Rust",
@@ -4107,40 +4116,47 @@
      "name": "0-shell",
      "path": "curriculum/02-Architecture-Rust/0-shell/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "filler",
      "path": "curriculum/02-Architecture-Rust/filler/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "localhost",
      "path": "curriculum/02-Architecture-Rust/localhost/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "multiplayer-fps",
      "path": "curriculum/02-Architecture-Rust/multiplayer-fps/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "rt",
      "path": "curriculum/02-Architecture-Rust/rt/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "smart-road",
      "path": "curriculum/02-Architecture-Rust/smart-road/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 6
+   "project_count": 6,
+   "reference_count": 0
   },
   {
    "slug": "03-Full-Stack-JS",
@@ -4151,40 +4167,47 @@
      "name": "bomberman-dom",
      "path": "curriculum/03-Full-Stack-JS/bomberman-dom/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "graphql",
      "path": "curriculum/03-Full-Stack-JS/graphql/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "make-your-game",
      "path": "curriculum/03-Full-Stack-JS/make-your-game/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "mini-framework",
      "path": "curriculum/03-Full-Stack-JS/mini-framework/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "real-time-forum",
      "path": "curriculum/03-Full-Stack-JS/real-time-forum/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "social-network",
      "path": "curriculum/03-Full-Stack-JS/social-network/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 6
+   "project_count": 6,
+   "reference_count": 0
   },
   {
    "slug": "04-Algorithm",
@@ -4195,28 +4218,33 @@
      "name": "guess-it-1",
      "path": "curriculum/04-Algorithm/guess-it-1/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "guess-it-2",
      "path": "curriculum/04-Algorithm/guess-it-2/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "linear-stats",
      "path": "curriculum/04-Algorithm/linear-stats/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "math-skills",
      "path": "curriculum/04-Algorithm/math-skills/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 4
+   "project_count": 4,
+   "reference_count": 0
   },
   {
    "slug": "05-AdminSys",
@@ -4227,40 +4255,47 @@
      "name": "add-vm",
      "path": "curriculum/05-AdminSys/add-vm/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "connect",
      "path": "curriculum/05-AdminSys/connect/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "linux",
      "path": "curriculum/05-AdminSys/linux/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "login",
      "path": "curriculum/05-AdminSys/login/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "remote",
      "path": "curriculum/05-AdminSys/remote/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "scan",
      "path": "curriculum/05-AdminSys/scan/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 6
+   "project_count": 6,
+   "reference_count": 0
   },
   {
    "slug": "06-Inner-Ring-Imperative-Algorithm",
@@ -4271,34 +4306,40 @@
      "name": "atm-management-system",
      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/atm-management-system/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "my-ls-1",
      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/my-ls-1/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "net-cat",
      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/net-cat/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "push-swap",
      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/push-swap/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "tetris-optimizer",
      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/tetris-optimizer/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 5
+   "project_count": 5,
+   "reference_count": 0
   },
   {
    "slug": "07-Architecture-Outer-Branch",
@@ -4309,28 +4350,33 @@
      "name": "corewar",
      "path": "curriculum/07-Architecture-Outer-Branch/corewar/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "system-monitor",
      "path": "curriculum/07-Architecture-Outer-Branch/system-monitor/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "wget",
      "path": "curriculum/07-Architecture-Outer-Branch/wget/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "zappy",
      "path": "curriculum/07-Architecture-Outer-Branch/zappy/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 4
+   "project_count": 4,
+   "reference_count": 0
   },
   {
    "slug": "08-Full-Stack-Side-Branch",
@@ -4341,28 +4387,33 @@
      "name": "mister-quiz",
      "path": "curriculum/08-Full-Stack-Side-Branch/mister-quiz/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "netfix",
      "path": "curriculum/08-Full-Stack-Side-Branch/netfix/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "shop",
      "path": "curriculum/08-Full-Stack-Side-Branch/shop/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "stock-exchange-sim",
      "path": "curriculum/08-Full-Stack-Side-Branch/stock-exchange-sim/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 4
+   "project_count": 4,
+   "reference_count": 0
   },
   {
    "slug": "09-Artificial-Intelligence",
@@ -4373,136 +4424,159 @@
      "name": "backtesting-on-the-sp500",
      "path": "curriculum/09-Artificial-Intelligence/backtesting-on-the-sp500/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "classification-with-scikit-learn",
      "path": "curriculum/09-Artificial-Intelligence/classification-with-scikit-learn/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "credit-scoring",
      "path": "curriculum/09-Artificial-Intelligence/credit-scoring/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "data-wrangling-with-pandas",
      "path": "curriculum/09-Artificial-Intelligence/data-wrangling-with-pandas/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "emotions-detector",
      "path": "curriculum/09-Artificial-Intelligence/emotions-detector/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "forest-cover-type-prediction",
      "path": "curriculum/09-Artificial-Intelligence/forest-cover-type-prediction/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "kaggle-titanic",
      "path": "curriculum/09-Artificial-Intelligence/kaggle-titanic/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "keras",
      "path": "curriculum/09-Artificial-Intelligence/keras/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "keras-2",
      "path": "curriculum/09-Artificial-Intelligence/keras-2/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "linear-regression-with-scikit-learn",
      "path": "curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "machine-learning-pipeline",
      "path": "curriculum/09-Artificial-Intelligence/machine-learning-pipeline/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "model-selection-methodology",
      "path": "curriculum/09-Artificial-Intelligence/model-selection-methodology/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "natural-language-processing",
      "path": "curriculum/09-Artificial-Intelligence/natural-language-processing/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "natural-language-processing-with-spacy",
      "path": "curriculum/09-Artificial-Intelligence/natural-language-processing-with-spacy/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "neural-networks",
      "path": "curriculum/09-Artificial-Intelligence/neural-networks/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "nlp-scraper",
      "path": "curriculum/09-Artificial-Intelligence/nlp-scraper/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "numpy",
      "path": "curriculum/09-Artificial-Intelligence/numpy/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "pandas",
      "path": "curriculum/09-Artificial-Intelligence/pandas/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "sp500-strategies",
      "path": "curriculum/09-Artificial-Intelligence/sp500-strategies/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "time-series-with-pandas",
      "path": "curriculum/09-Artificial-Intelligence/time-series-with-pandas/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "train-and-evalute-machine-learning-models",
      "path": "curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "visualizations",
      "path": "curriculum/09-Artificial-Intelligence/visualizations/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 22
+   "project_count": 22,
+   "reference_count": 0
   },
   {
    "slug": "10-Video-Games",
@@ -4513,70 +4587,82 @@
      "name": "2-5-d-adventure",
      "path": "curriculum/10-Video-Games/2-5-d-adventure/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "army-of-one",
      "path": "curriculum/10-Video-Games/army-of-one/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "firing-range",
      "path": "curriculum/10-Video-Games/firing-range/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "jumpo",
      "path": "curriculum/10-Video-Games/jumpo/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "mouse-vr",
      "path": "curriculum/10-Video-Games/mouse-vr/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "nascar-online-alpha",
      "path": "curriculum/10-Video-Games/nascar-online-alpha/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "stealth-boom",
      "path": "curriculum/10-Video-Games/stealth-boom/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "the-pages",
      "path": "curriculum/10-Video-Games/the-pages/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "vehicle-physics",
      "path": "curriculum/10-Video-Games/vehicle-physics/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "widget-factory",
      "path": "curriculum/10-Video-Games/widget-factory/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "zombie-ai",
      "path": "curriculum/10-Video-Games/zombie-ai/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 11
+   "project_count": 11,
+   "reference_count": 0
   },
   {
    "slug": "11-Mobile-and-Applications",
@@ -4587,64 +4673,75 @@
      "name": "a-table",
      "path": "curriculum/11-Mobile-and-Applications/a-table/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "chess",
      "path": "curriculum/11-Mobile-and-Applications/chess/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "get-a-room",
      "path": "curriculum/11-Mobile-and-Applications/get-a-room/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "kaquiz",
      "path": "curriculum/11-Mobile-and-Applications/kaquiz/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "lets-do-some-sports",
      "path": "curriculum/11-Mobile-and-Applications/lets-do-some-sports/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "lets-fair-trade",
      "path": "curriculum/11-Mobile-and-Applications/lets-fair-trade/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "secure-messenger",
      "path": "curriculum/11-Mobile-and-Applications/secure-messenger/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "sky-map",
      "path": "curriculum/11-Mobile-and-Applications/sky-map/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "stock-market",
      "path": "curriculum/11-Mobile-and-Applications/stock-market/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "twenty-forty-eight",
      "path": "curriculum/11-Mobile-and-Applications/twenty-forty-eight/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 10
+   "project_count": 10,
+   "reference_count": 0
   },
   {
    "slug": "12-Cybersecurity",
@@ -4655,124 +4752,145 @@
      "name": "active",
      "path": "curriculum/12-Cybersecurity/active/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "defuse",
      "path": "curriculum/12-Cybersecurity/defuse/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "escalator",
      "path": "curriculum/12-Cybersecurity/escalator/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "evasion",
      "path": "curriculum/12-Cybersecurity/evasion/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "hidden-bytes",
      "path": "curriculum/12-Cybersecurity/hidden-bytes/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "hole-in-bin",
      "path": "curriculum/12-Cybersecurity/hole-in-bin/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "image-inspector",
      "path": "curriculum/12-Cybersecurity/image-inspector/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "injector",
      "path": "curriculum/12-Cybersecurity/injector/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "inspector-image",
      "path": "curriculum/12-Cybersecurity/inspector-image/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "local",
      "path": "curriculum/12-Cybersecurity/local/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "mal-track",
      "path": "curriculum/12-Cybersecurity/mal-track/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "malware",
      "path": "curriculum/12-Cybersecurity/malware/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "merge",
      "path": "curriculum/12-Cybersecurity/merge/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "obfuscator",
      "path": "curriculum/12-Cybersecurity/obfuscator/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "osint-master",
      "path": "curriculum/12-Cybersecurity/osint-master/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "passive",
      "path": "curriculum/12-Cybersecurity/passive/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "pentest-kit",
      "path": "curriculum/12-Cybersecurity/pentest-kit/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "ransomware-lab",
      "path": "curriculum/12-Cybersecurity/ransomware-lab/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "vuln-hunter",
      "path": "curriculum/12-Cybersecurity/vuln-hunter/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "web-hack",
      "path": "curriculum/12-Cybersecurity/web-hack/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 20
+   "project_count": 20,
+   "reference_count": 0
   },
   {
    "slug": "13-Blockchain-and-Crypto",
@@ -4783,28 +4901,33 @@
      "name": "financial-instruments",
      "path": "curriculum/13-Blockchain-and-Crypto/financial-instruments/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "nft-marketplace",
      "path": "curriculum/13-Blockchain-and-Crypto/nft-marketplace/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "node-dashboard",
      "path": "curriculum/13-Blockchain-and-Crypto/node-dashboard/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "payment-channel",
      "path": "curriculum/13-Blockchain-and-Crypto/payment-channel/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 4
+   "project_count": 4,
+   "reference_count": 0
   },
   {
    "slug": "14-Cloud-DevOps",
@@ -4815,94 +4938,110 @@
      "name": "cloud-design",
      "path": "curriculum/14-Cloud-DevOps/cloud-design/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "cloud-kube",
      "path": "curriculum/14-Cloud-DevOps/cloud-kube/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "cloud-press",
      "path": "curriculum/14-Cloud-DevOps/cloud-press/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "code-keeper",
      "path": "curriculum/14-Cloud-DevOps/code-keeper/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "crud-master",
      "path": "curriculum/14-Cloud-DevOps/crud-master/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "crud-master-py",
      "path": "curriculum/14-Cloud-DevOps/crud-master-py/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "deep-in-net",
      "path": "curriculum/14-Cloud-DevOps/deep-in-net/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "deep-in-system",
      "path": "curriculum/14-Cloud-DevOps/deep-in-system/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "easy-cloud",
      "path": "curriculum/14-Cloud-DevOps/easy-cloud/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "orchestrator",
      "path": "curriculum/14-Cloud-DevOps/orchestrator/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "play-with-containers",
      "path": "curriculum/14-Cloud-DevOps/play-with-containers/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "road-to-ccp",
      "path": "curriculum/14-Cloud-DevOps/road-to-ccp/README.md",
      "guide": true,
-     "audit": false
+     "audit": false,
+     "reference": false
     },
     {
      "name": "road-to-dofd",
      "path": "curriculum/14-Cloud-DevOps/road-to-dofd/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "serverless",
      "path": "curriculum/14-Cloud-DevOps/serverless/README.md",
      "guide": true,
-     "audit": false
+     "audit": false,
+     "reference": false
     },
     {
      "name": "technical-file",
      "path": "curriculum/14-Cloud-DevOps/technical-file/README.md",
      "guide": true,
-     "audit": false
+     "audit": false,
+     "reference": false
     }
    ],
-   "project_count": 15
+   "project_count": 15,
+   "reference_count": 0
   },
   {
    "slug": "15-Java",
@@ -4913,70 +5052,82 @@
      "name": "angul-it",
      "path": "curriculum/15-Java/angul-it/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "buy-01",
      "path": "curriculum/15-Java/buy-01/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "buy-02",
      "path": "curriculum/15-Java/buy-02/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "lets-play",
      "path": "curriculum/15-Java/lets-play/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "lets-travel",
      "path": "curriculum/15-Java/lets-travel/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "mr-jenk",
      "path": "curriculum/15-Java/mr-jenk/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "neo4flix",
      "path": "curriculum/15-Java/neo4flix/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "nexus",
      "path": "curriculum/15-Java/nexus/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "safe-zone",
      "path": "curriculum/15-Java/safe-zone/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "sharpen-it",
      "path": "curriculum/15-Java/sharpen-it/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     },
     {
      "name": "travel-plan",
      "path": "curriculum/15-Java/travel-plan/README.md",
      "guide": true,
-     "audit": true
+     "audit": true,
+     "reference": false
     }
    ],
-   "project_count": 11
+   "project_count": 11,
+   "reference_count": 0
   }
  ],
  "galaxy": {
