@@ -9,7 +9,7 @@
  },
  "local": {
   "repo": "Vict1111-code/learning-platform",
-  "commit": "8b5512a4018a5effdf5a2ce03269ec13d5de106a"
+  "commit": "67d1d78c547cb87a3a819a8ae43e0584b9ad1d0e"
  },
  "method": "Content-based inventory of pinned official 01-edu/public subjects vs curriculum/.\n\nUnlike the 2026-11-06 name diff (801 top-level directory names only), this\ninventory enumerates every official subject root (any directory under\nsubjects/ holding a README.md outside audit/, including nested roots such as\njava/piscine/<x> or devops/<x>) and matches each one by CONTENT:\n\n  present-exact    official README bytes are a byte prefix of a local README\n                   (the repo's \"original prefix + editorial guide\" convention)\n  present-adapted  whitespace-normalised official README text is contained in a\n                   local README, or another original non-image file of the root\n                   (audit, runner, asset) has an identical Git blob in curriculum/\n  name-collision   a local directory has the same slug but no original content\n                   matches; treat as a DIFFERENT subject until reviewed\n  absent           no name and no content match anywhere in curriculum/\n\nAbsent and name-collision roots get a `candidate_group` (heuristic: parent\nfolder, official js/dom/sh test membership, code-fence language, audit/\npresence). These are review queues, NOT certified Galaxy omissions.",
  "counts": {
@@ -26,12 +26,12 @@
    "user-experience"
   ],
   "by_status": {
-   "present-exact": 1214,
+   "present-exact": 1213,
    "present-adapted": 6,
-   "absent": 13
+   "absent": 14
   },
   "review_queue_by_candidate_group": {
-   "unresolved": 13
+   "unresolved": 14
   }
  },
  "subjects": [
@@ -703,14 +703,10 @@
   {
    "official_path": "subjects/argsort",
    "readme_blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
-   "status": "present-exact",
-   "local_paths": [
-    "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week01/day01/ex08",
-    "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week02/day01/ex05",
-    "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week02/day02/ex01",
-    "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week02/day02/ex04",
-    "curriculum/00-Piscines/piscine-ai/_older-version-Branch-AI-repo/week02/day02/ex06"
-   ]
+   "status": "absent",
+   "local_paths": [],
+   "candidate_group": "unresolved",
+   "has_official_audit": false
   },
   {
    "official_path": "subjects/armstrong_number",

@@ -5,7 +5,7 @@
 | `piscine-go` | Piscine Go | Your zip | 118 |
 | `piscine-js` | Piscine JS | Your zip (+ recovered subjects; Quest 09 Node.js added 2026-11-25) | 98 |
 | `piscine-rust` | Piscine Rust | Your zip | 88 |
-| `piscine-ai` | Piscine AI | Repo `subjects/ai` (all AI folders except the 5 map projects) + older `Branch-AI` piscine (weeks 1-3, raids) in `_older-version-Branch-AI-repo` | 22 |
+| `piscine-ai` | Piscine AI | Repo `subjects/ai` (all AI folders except the 5 map projects). The older `Branch-AI` piscine archive (`_older-version-Branch-AI-repo`, `archived-branch-ai`) was removed on 2026-11-26 | 22 |
 | `piscine-ux` | Piscine UX | Repo `subjects/user-experience/piscine-ux` | 7 |
 | `piscine-ui` | Piscine UI | Repo `subjects/user-experience/piscine-ui` | 5 |
 | `piscine-flutter` | Piscine Flutter | Repo `subjects/mobile-dev` (all except the 6 map projects). Matched by location, not by an official list | 22 |

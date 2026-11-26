@@ -31,8 +31,8 @@ All figures below are produced by the validators in CI, not inherited from plann
 | Metric | Verified value |
 |---|---:|
 | Official subject roots upstream (pinned `cf255dd8`) | 1,233 |
-| Present in this repository | **1,220** (1,214 byte-exact + 6 adapted) |
-| Absent | 13 — recorded out-of-scope stubs/overviews |
+| Present in this repository | **1,219** (1,213 byte-exact + 6 adapted) |
+| Absent | 14 — recorded out-of-scope stubs/overviews |
 | Official files verified present or recorded as exceptions | **1,968 / 1,968** (0 errors) |
 | Piscines | 12 |
 | Piscine quest exercises — all with learning guides | **699 / 699** |
@@ -44,7 +44,7 @@ All figures below are produced by the validators in CI, not inherited from plann
 | Automated CI checks | 53, all passing |
 
 The upstream snapshot is [01-edu/public at cf255dd8](https://github.com/01-edu/public/tree/cf255dd85e85da3dfd55aee4873c89b25c14b04c/subjects).
-The 13 absent roots are classified stubs, **not** unrecovered exercises; see
+The 14 absent roots are classified stubs, **not** unrecovered exercises; see
 [catalog reconciliation](./curriculum/OFFICIAL-CATALOG-RECONCILIATION.md).
 
 ## Maintainer workflow

@@ -141,7 +141,10 @@ def main():
         has_audit = any("/audit/" in "/" + p[len(r):] for p in own)
         text = otext.get(r + "/README.md", b"")
         on = norm(text)
-        prefix = sorted(p for p, b in local_readmes.items() if text and b.startswith(text))
+        # Degenerate official READMEs (< 32 bytes, e.g. the 1-byte subjects/argsort) prefix-match
+        # almost any file; treat them as stubs rather than claiming a content match.
+        prefix = sorted(p for p, b in local_readmes.items()
+                        if len(text) >= 32 and b.startswith(text))
         contained = [] if prefix else sorted(p for p, b in local_norm.items() if len(on) > 80 and on in b)
         # A shared image alone does not identify a subject (cybersecurity/image-inspector
         # shares one sample image with the different inspector-image subject).
