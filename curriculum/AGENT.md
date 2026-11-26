@@ -949,3 +949,14 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - **Track-project guide coverage is now complete: 135/135.** The only remaining track README without a guide is `01-Imperative-Go/good-practices`, which is the shared reference document (no audit), not a project.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 38 recorded upstream relative-link gaps); official-prefix gate 0 errors.
 - Next: Milestone 5 remaining gates are in place (official files, relative links, external links). Open work: Galaxy placement review (record verified vs reconstructed, never inferred).
+
+### 2026-11-26 — Galaxy placement register (Milestone 6 / release-checklist item)
+- PRs #20 and #21 merged on user instruction; master `9dbc6ef`. Track-project guide coverage confirmed on master: **135/135** (the 136th README is the shared `good-practices` reference doc, not a project).
+- Branch `feat/galaxy-placement-register`. Added `curriculum/GALAXY-PLACEMENT-REGISTER.json` + `.md` covering **all 27 units** (15 tracks + 12 Piscines): **0 verified, 3 partially-evidenced, 24 reconstructed**.
+- No authoritative Galaxy export exists, so **nothing claims `verified`** — the register states what would be required (official export/node config/authenticated API with identifiers AND placement/edges).
+- Filled a real gap: `11-Mobile-and-Applications`, `12-Cybersecurity`, `13-Blockchain-and-Crypto` and `14-Cloud-DevOps` previously had **no** Galaxy placement statement anywhere. `10-Video-Games` and `14`/`15` are `partially-evidenced`.
+- Recorded 5 evidence classes with explicit "what this does NOT prove" scope (official source tree, source-internal cross-reference, user-supplied screenshot, community catalog, editorial inference).
+- Recorded **7 dependency edges**, each quoted verbatim from an official statement and verified present: widget-factory→zombie-ai; crud-master→play-with-containers→orchestrator→cloud-design; buy-01→buy-02→nexus; travel-plan→lets-travel. Two of my initial quotes were wrong (the originals line-wrap) and the validator caught them — corrected to exact substrings.
+- New CI gate `scripts/validate_galaxy_placement.py`: every unit must have a record; no unit may claim `verified` without a recorded export; every edge quote must still occur in a statement. **Both guardrails negative-tested** (a false `verified` and a fabricated edge each fail).
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links.
+- Release-checklist status: catalog/classification, original preservation, exercise + quest documentation (699/699 Piscine exercises, 135/135 track projects), prerequisites, Galaxy placement, external resources, automated validation and AGENT/indexes are all now addressed. Remaining judgement items: licensing/attribution review and the independent-study readability pass.
