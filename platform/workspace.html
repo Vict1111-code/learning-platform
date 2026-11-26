@@ -302,7 +302,9 @@ function passed(e) {
 // ---- AI tutor: hints from the "tutor" Edge Function, which holds the model key server-side ----
 function tutorHtml() {
   const head = `<h2 id="tutor-h">Ask the tutor</h2><p class="hint" style="margin:0.2rem 0 0">Hints and explanations, not answers.
-    It sees the statement, and your code and last test result only if you tick the box.</p>`;
+    It sees the statement, and your code and last test result only if you tick the box.
+    It runs on Google Gemini's free tier, where Google may use and have people review what is sent to improve its products,
+    so do not include personal information.</p>`;
   if (!syncEnabled) return head + '<p class="hint">The tutor needs the platform backend, which is turned off in this copy.</p>';
   if (!session()) return head + '<p class="tmsg">Sign in on the <a href="./account.html">Account page</a> to ask the tutor (20 questions a day).</p>';
   return head + `<div class="chat" id="chat" aria-live="polite"></div>
@@ -375,9 +377,12 @@ loadData(['workspace']).then(([w]) => {
     + `a run stops at the first failing test and refuses code containing the word <code>import</code>. `
     + `The other ${w.counts.node_only} need Node (file access or a headless browser) and show how to run them locally.<br>`
     + `<b>Your code</b> is saved in this browser as you type. Passing every test is not the same as a peer audit: the tests check behaviour, not how the code is written.<br>`
-    + `<b>The tutor</b> is an AI model (OpenAI), reached through the platform's server so no key is in this page. It is told to give hints, `
-    + `not solutions, and can still be wrong. It receives the statement and your question, plus your code and last test result only `
-    + `when you tick the box. Signed-in learners get 20 questions a day; conversations are not stored.`;
+    + `<b>The tutor</b> is an AI model (Google Gemini, free tier), reached through the platform's server so no key is in this page. `
+    + `It is told to give hints, not solutions, and the server removes any code that defines what the exercise asks you to write; `
+    + `it can still be wrong. It receives the statement and your question, plus your code and last test result only when you tick `
+    + `the box. Under the free tier's <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">terms</a>, `
+    + `Google may use and review that content to improve its products. Signed-in learners get 20 questions a day; the platform `
+    + `does not store conversations.`;
   render();
 }).catch(err => { $('main').innerHTML = `<div class="panel" style="margin-top:1rem">Could not load data (${esc(err.message)}). `
   + 'Serve the repository root over http; see platform/README.md.</div>'; });

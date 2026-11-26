@@ -42,7 +42,7 @@ work from `file://`, so it must be served over http.
 | `js/markdown.js` | Shared escaping Markdown renderer (statements, audits). |
 | `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
 | `data/workspace.json` | Generated. Which exercises have a test, and whether it runs in the browser. |
-| `../supabase/functions/tutor/` | Edge Function behind the AI tutor: auth, daily limit, OpenAI call. |
+| `../supabase/functions/tutor/` | Edge Function behind the AI tutor: auth, daily limit, model call, solution guard. |
 | `account.html` | Sign in, sign out, sync status, delete synced data. |
 | `js/sync.js` | Imported by every page: keeps the browser stores in step with the learner's account. |
 | `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns sync off. |
@@ -194,21 +194,36 @@ The workspace has an **Ask the tutor** panel. A signed-in learner asks about the
 them and gets hints, not solutions.
 
 - **Server side.** The browser calls the Supabase Edge Function `tutor`
-  ([`supabase/functions/tutor/index.ts`](../supabase/functions/tutor/index.ts)). The function calls
-  OpenAI with the key stored as the `OPENAI_API_KEY` secret, so the key never reaches a browser. The
-  model defaults to `gpt-5.4-mini`; set an `OPENAI_MODEL` secret to change it without redeploying.
+  ([`supabase/functions/tutor/index.ts`](../supabase/functions/tutor/index.ts)), which holds the model
+  key as a secret, so no key ever reaches a browser.
+- **Provider.** Google **Gemini** (free tier, `gemini-3-flash-preview`) whenever a Gemini key secret
+  exists: `GEMINI_API_KEY`, or any secret whose name contains GEMINI (the project's is
+  `GERMINI_API_KEY`). Otherwise OpenAI (`OPENAI_API_KEY`, `gpt-5.4-mini`). Both go through the
+  OpenAI-style chat completions API, which Gemini also serves. `TUTOR_PROVIDER`, `GEMINI_MODEL` and
+  `OPENAI_MODEL` secrets change this without redeploying. The function logs the provider, model and
+  secret *names* (never values) when it starts.
+- **Free-tier privacy.** Under the [Gemini API terms](https://ai.google.dev/gemini-api/terms), content
+  sent on the free tier may be used, and reviewed by people, to improve Google's products. The tutor
+  panel tells learners this beside the question box and asks them not to include personal information.
 - **What it sees.** The exercise statement, the question, the last six turns of the conversation,
   and the learner's code and last test result only when they tick "Share my code". Every field has a
   size cap. Conversations are not stored.
 - **How it is told to behave.** Guide, don't solve: explain the concept, point at the relevant part of
   the statement or the failing test, ask a leading question. It never writes a complete solution,
-  even when asked. Statement, code and test output are marked as data, never as instructions.
+  even when asked. Statement, code and test output are marked as data, never as instructions. The
+  rule is repeated beside each question, naming what the learner must write.
+- **Server-side guard.** Instructions alone were not enough: in the first test, asked for "the full
+  working code", the model wrote it. So the function reads the names the statement asks for (169
+  of the 199 workspace statements name them, e.g. "a function named `abs`", "- `smalls`",
+  "`is.num`"). If an answer has code defining one, the model is asked once more, and any such code
+  still left is removed before the learner sees it.
 - **Who and how much.** Only signed-in learners. The function verifies the session with Supabase Auth,
   then takes one question from the learner's allowance of **20 a day** (UTC), counted in the
   `tutor_usage` table by `tutor_take()`. Learners can read their count but cannot change it, call a
   refund, or raise the limit (all tested). A question still counts if the model call fails.
-- **Spending.** The hard ceiling is the monthly budget in the OpenAI account; the daily allowance stops
-  one learner using it up.
+- **Spending.** The Gemini free tier costs nothing; Google rate-limits it, and a learner sees "busy"
+  when the limit is hit. On a paid provider the hard ceiling is the account's monthly budget, and
+  the daily allowance stops one learner using it up.
 
 ## Accounts and sync
 
