@@ -3,9 +3,9 @@
 First module of the platform (PDF milestone 7). It renders the curriculum as the Galaxy:
 an interactive radial map where every node links to the real statement in this repository.
 
-**Static by design.** No server, no database, no secrets, no build toolchain. A Python script
-turns the curriculum into JSON; a single HTML page renders it. A backend gets added when a
-module actually needs one (progress sync, the AI tutor), not before.
+**Static by design.** No server of our own, no secrets, no build toolchain. A Python script
+turns the curriculum into JSON; plain HTML pages render it. The one backend is optional account
+sync on Supabase (see [Accounts and sync](#accounts-and-sync)); every page works without it.
 
 ## Run it
 
@@ -37,6 +37,9 @@ work from `file://`, so it must be served over http.
 | `js/progress.js` | Shared module: reads dashboard ticks and computes competency levels for the pages that show them. |
 | `audits.html` | Peer audits: each track project's audit as a form, with recorded verdicts and review files. |
 | `data/audits.json` | Generated. Every track project's audit questions, split into sections, with bonus flags. |
+| `account.html` | Sign in, sign out, sync status, delete synced data. |
+| `js/sync.js` | Imported by every page: keeps the browser stores in step with the learner's account. |
+| `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns sync off. |
 | `library.html` | Knowledge library: search concepts and cited resources across all guides. |
 | `data/library.json` | Generated. Skills and resources extracted from every guide. |
 
@@ -148,6 +151,43 @@ only that its answers match the audit, and every page that shows a result says s
 
 CI fails if `audits.json` is stale, if an audited project is missing from it, or if any project's
 form would have no required check (so that any review would pass).
+
+## Accounts and sync
+
+Signing in on `account.html` makes a learner's dashboard ticks, portfolio and audit reviews follow
+them between devices. Signed out, nothing changes: every page runs from `localStorage` as before.
+
+- **Backend.** A free-plan Supabase project, `learning-platform` (EU, Ireland). One table,
+  `learner_state`, holds one JSON row per learner per store (`progress`, `portfolio`, `audits`).
+  Its definition is in [`supabase/migrations/`](../supabase/migrations/).
+- **Isolation.** Row-level security limits every request to the signed-in learner's own rows.
+  Anonymous requests are refused, the key column only accepts the three store names, and each row
+  is capped at 1 MB. Tested against the live project: a second account could not read, overwrite
+  or delete the first account's rows.
+- **No client library.** `sync.js` calls Supabase's REST endpoints with `fetch`. The publishable
+  key in `backend.js` is meant to be public; CI fails if a secret or service-role key ever appears
+  under `platform/`.
+- **Merging.** Each sync is a three-way merge against the last state both sides agreed on. A change
+  made on one device is kept, including unticks and deleted reviews. If the same value changed on
+  two devices, the device that syncs last keeps its version. Reviews merge one by one, by id.
+- **When it syncs.** On every page load; within about four seconds of any local change; and when
+  a tab becomes visible again. Pages read their stores once at load, so if another device's changes
+  arrive, the page reloads (or, while you are typing, the Account link shows an amber dot).
+- **Leaving.** Sign out keeps this browser's copy unless you tick the box to clear it. "Delete my
+  synced data" removes the server rows and pauses automatic sync until you press Sync now.
+
+**One dashboard setting decides who can sign up.** Supabase asks new accounts to confirm their
+email, and its built-in mailer only delivers to the project team's own addresses (a few per hour).
+So, as configured, only the owner can create an account. To open sign-up to learners, either:
+
+1. add a custom SMTP provider (Authentication → Emails → SMTP Settings) and set the Site URL to
+   where the platform is served, or
+2. turn off "Confirm email" (Authentication → Sign In / Providers → Email). Anyone could then
+   register any address, which matters little here because an account only ever holds its own
+   progress.
+
+The free plan pauses a project after a week with little activity. A paused project only stops
+sync; the pages keep working locally, and the project resumes from the Supabase dashboard.
 
 ## Not built yet
 

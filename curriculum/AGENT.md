@@ -1070,3 +1070,13 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Competencies now mark ticked projects with a passed peer audit as *peer-audited*, and the portfolio shows an audit line per project. Self-checks never count as evidence. The level rules are unchanged.
 - `scripts/validate_platform_index.py` fails on a stale `audits.json`, a missing audited project, or a form with no required check; the last two were negative-tested (making every ascii-art question a bonus was caught).
 - Verified in headless Chrome: all 132 forms render with the expected number of checks and no horizontal overflow at 390px; HTML in names is escaped on the audits, competencies and portfolio pages; duplicate and malformed imports are refused.
+
+## 2026-11-26 — Platform: accounts and progress sync (first backend)
+
+- Owner chose Supabase on the free plan. The org already had two active free projects, the plan's limit; on the owner's instruction `task-reminder` was paused (resumable for 90 days) and a new free project `learning-platform` (ref `cxwwkwmmuktcloqgxzwt`, eu-west-1) was created.
+- Schema: one table, `public.learner_state` (user, store key, JSON value), with row-level security for select/insert/update/delete by `auth.uid()`, anonymous access revoked, a check on the three store names and a 1 MB row cap. The SQL is committed in `supabase/migrations/`. Security advisor: no findings.
+- `platform/js/sync.js` (imported by every page) and `platform/account.html`: email/password sign-in over Supabase's REST endpoints, no client library. Sync is a three-way merge against the last agreed state, so unticks and deletions propagate. It runs on load, after local changes and on tab focus. "Delete my synced data" pauses auto-sync until Sync now.
+- Tested against the live project: RLS isolation between two accounts (read, cross-user insert and delete all refused; anonymous read refused); a two-profile headless-Chrome run covering upload, cross-device union, untick propagation, sign-out with clear, and delete-then-pause. A bug found in testing was fixed: reads were sent as POST.
+- The two test accounts (`sync-test-a@platform-test.dev`, `sync-test-b@platform-test.dev`) were created by SQL because the built-in mailer cannot deliver to them. They remain in the project until the owner approves deleting them.
+- **Open, owner's decision:** sign-up for learners needs either custom SMTP or turning off email confirmation in the Supabase dashboard; until then only the owner's own address can register. Documented in `platform/README.md`.
+- CI: `validate_platform_index.py` now fails if a secret or service-role key appears under `platform/`, or if `backend.js` holds anything but a publishable key (negative-tested).

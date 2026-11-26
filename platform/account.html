@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one panel that is either the sign-in form or the signed-in sync status. */
+  :root {
+    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
+    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f; --bad: #f07178;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: Inter, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
+  .wrap {
+    max-width: 60rem; margin: 0 auto; padding-block: 1.6rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+  h1 { font-size: 1.4rem; font-weight: 700; }
+  h2 { font-size: 1.05rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
+  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
+  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
+  nav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
+  nav a[data-sync="ok"]::after { color: var(--accent); }
+  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: var(--warn); }
+  nav a[data-sync="off"]::after { content: ""; }
+  .lede { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; max-width: 44rem; }
+  a { color: var(--accent); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 1.1rem; margin-top: 1.1rem; max-width: 30rem; }
+  form { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+  label { display: grid; gap: 0.25rem; color: var(--muted); font-size: 0.8rem; }
+  label.inline { display: flex; gap: 0.45rem; align-items: center; cursor: pointer; }
+  input[type=email], input[type=password] {
+    background: #0f1219; color: var(--ink); border: 1px solid var(--line); border-radius: 7px;
+    font: inherit; font-size: 0.9rem; padding: 0.5rem 0.6rem; min-width: 0; }
+  :is(input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.3rem; }
+  button { background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 0.85rem;
+           padding: 0.45rem 0.85rem; border-radius: 7px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent-dim); color: var(--accent); }
+  button.primary { background: var(--accent); color: #062417; border-color: var(--accent); font-weight: 600; }
+  button.primary:hover:not(:disabled) { color: #062417; filter: brightness(1.08); }
+  button.danger:hover:not(:disabled) { border-color: var(--bad); color: var(--bad); }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0.8rem 0 0; font-size: 0.88rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .msg { font-size: 0.84rem; margin-top: 0.8rem; min-height: 1.2em; color: var(--muted); }
+  .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
+  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; max-width: 46rem; }
+</style>
+
+<div class="wrap">
+  <nav>
+    <a href="./index.html">Galaxy</a>
+    <a href="./dashboard.html">Dashboard</a>
+    <a href="./competencies.html">Competencies</a>
+    <a href="./audits.html">Audits</a>
+    <a href="./portfolio.html">Portfolio</a>
+    <a href="./library.html">Library</a>
+    <a href="./account.html" class="on">Account</a>
+  </nav>
+  <h1>Account</h1>
+  <p class="lede">Sign in to keep your dashboard ticks, portfolio and audit reviews in step across devices.
+    Without an account, everything still works and stays in this browser.</p>
+  <div class="panel" id="panel"></div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div class="foot">
+    <b>What is stored.</b> One copy of each of your three browser stores: dashboard ticks, portfolio details,
+    and audit reviews and drafts. Nothing else: no analytics, no copy of the curriculum.<br>
+    <b>Who can read it.</b> Only you. The database refuses any request for another learner's rows.<br>
+    <b>Where.</b> A Supabase database in the EU (Ireland). Your password goes straight to Supabase Auth
+    and is never stored by the platform.<br>
+    <b>Conflicts.</b> A change made on one device is kept. If the same item changed on two devices
+    before they synced, the device that syncs last keeps its version.<br>
+    <b>Leaving.</b> "Delete my synced data" removes your rows from the server and leaves this browser's copy alone.
+  </div>
+</div>
+
+<script type="module">
+import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, paused, STORES } from './js/sync.js';
+import { esc } from './js/progress.js';
+const $ = id => document.getElementById(id);
+const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+function say(t, k = '') { $('msg').textContent = t; $('msg').className = 'msg ' + k; }
+const count = () => {
+  const j = k => { try { return JSON.parse(localStorage.getItem(STORES[k]) || 'null'); } catch (e) { return null; } };
+  const p = j('progress'), a = j('audits'), f = j('portfolio');
+  return { ticks: p && typeof p === 'object' ? Object.keys(p).length : 0,
+           reviews: a && Array.isArray(a.reviews) ? a.reviews.length : 0,
+           portfolio: !!(f && (f.name || (f.projects && Object.keys(f.projects).length))) };
+};
+async function busy(fn) {
+  const bs = [...document.querySelectorAll('#panel button')];
+  bs.forEach(b => b.disabled = true);
+  try { await fn(); } catch (e) { say(e.message, 'err'); }
+  finally { bs.forEach(b => { if (b.isConnected) b.disabled = false; }); }
+}
+
+function render() {
+  const s = session();
+  if (!enabled) {
+    $('panel').innerHTML = '<p>Sync is turned off in this copy of the platform (no backend in <code>js/backend.js</code>).</p>';
+    return;
+  }
+  if (!s) {
+    $('panel').innerHTML = `<h2>Sign in</h2>
+      <form id="f" novalidate>
+        <label>Email<input type="email" id="email" autocomplete="email" required></label>
+        <label>Password<input type="password" id="pw" autocomplete="current-password" minlength="8" required></label>
+        <div class="btns"><button class="primary" id="in" type="submit">Sign in</button>
+          <button type="button" id="up">Create account</button></div>
+      </form>`;
+    const creds = () => {
+      const email = $('email').value.trim(), pw = $('pw').value;
+      if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('Enter a valid email address.');
+      if (pw.length < 8) throw new Error('Use a password of at least 8 characters.');
+      return [email, pw];
+    };
+    $('f').onsubmit = e => { e.preventDefault(); busy(async () => {
+      const [email, pw] = creds(); await signIn(email, pw);
+      say('Signed in. Syncing…'); const r = await syncNow(); render();
+      say(r.changedLocal ? 'Signed in. Progress from your account was merged into this browser.' : 'Signed in and synced.', 'ok');
+    }); };
+    $('up').onclick = () => busy(async () => {
+      const [email, pw] = creds(); const r = await signUp(email, pw);
+      if (r.signedIn) { await syncNow(); render(); say('Account created and synced.', 'ok'); }
+      else say('Account created. Follow the link in the confirmation email, then sign in here.', 'ok');
+    });
+    return;
+  }
+  const c = count(), at = lastSync();
+  $('panel').innerHTML = `<h2>Signed in</h2>
+    <dl><dt>Email</dt><dd>${esc(s.email || '')}</dd>
+      <dt>Last sync</dt><dd id="at">${paused() ? 'paused: your synced data was deleted' : at ? esc(new Date(at).toLocaleString()) : 'not yet'}</dd>
+      <dt>In this browser</dt><dd>${n(c.ticks, 'ticked item')} · ${n(c.reviews, 'audit review')} · portfolio ${c.portfolio ? 'started' : 'empty'}</dd></dl>
+    <div class="btns" style="margin-top:0.9rem"><button class="primary" id="sync">Sync now</button>
+      <button id="out">Sign out</button></div>
+    <label class="inline" style="margin-top:0.6rem"><input type="checkbox" id="clear"> When signing out, also clear this browser's progress</label>
+    <hr><button class="danger" id="del">Delete my synced data</button>`;
+  $('sync').onclick = () => busy(async () => {
+    const r = await syncNow(); render();
+    say(r.changedLocal ? 'Synced. Changes from another device were merged in.' : 'Synced.', 'ok');
+  });
+  $('out').onclick = () => busy(async () => {
+    const clear = $('clear').checked;
+    await syncNow().catch(() => {});      // push anything unsynced before leaving
+    await signOut({ clearLocal: clear }); render();
+    say(clear ? 'Signed out and cleared this browser.' : 'Signed out. Your progress stays in this browser too.', 'ok');
+  });
+  $('del').onclick = () => {
+    if (!confirm('Delete your synced data from the server? This browser keeps its copy, but other devices will no longer receive it.')) return;
+    busy(async () => { await deleteCloudData(); render(); say('Your synced data was deleted from the server. You are still signed in; sync again to upload this browser’s copy.', 'ok'); });
+  };
+}
+document.addEventListener('galaxy-sync', () => { const a = $('at'), t = lastSync(); if (a && t) a.textContent = new Date(t).toLocaleString(); });
+render();
+</script>

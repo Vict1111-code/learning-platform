@@ -1,0 +1,185 @@
+// Account sync. Every page imports this module. When a learner is signed in, it keeps the
+// browser stores (dashboard ticks, portfolio, audit reviews) in step with their Supabase row,
+// so progress follows them between devices. Signed out, it does nothing and the pages stay
+// fully local, exactly as before.
+//
+// Sync is a three-way merge against the last state both sides agreed on (the "base"): a change
+// made on only one side wins, so ticking on one device and unticking on another both survive.
+// When the same value changed on both sides, this device wins.
+import { BACKEND } from './backend.js';
+
+export const STORES = { progress: 'galaxy-progress-v1', portfolio: 'galaxy-portfolio-v1', audits: 'galaxy-audits-v1' };
+const SESSION_KEY = 'galaxy-session-v1';
+const BASE_KEY = 'galaxy-sync-base-v1';
+const RELOAD_KEY = 'galaxy-sync-reloaded';
+export const enabled = !!BACKEND.url;
+
+// ---- Small helpers ----
+const readJson = (store, k) => { try { const v = store.getItem(k); return v == null ? undefined : JSON.parse(v); } catch (e) { return undefined; } };
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+// Key order differs between devices, so compare a canonical form.
+function canon(v) {
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  if (isObj(v)) return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+  return v === undefined ? 'undefined' : JSON.stringify(v);
+}
+const same = (a, b) => canon(a) === canon(b);
+
+export function merge3(base, local, server) {
+  if (same(local, server)) return local;
+  if (same(local, base)) return server;
+  if (same(server, base)) return local;
+  if (isObj(local) && isObj(server)) {
+    const out = {}, b = isObj(base) ? base : {};
+    for (const k of new Set([...Object.keys(local), ...Object.keys(server)])) {
+      const v = merge3(b[k], local[k], server[k]);
+      if (v !== undefined) out[k] = v;
+    }
+    return out;
+  }
+  return local;
+}
+// Reviews are a list; merge them as a map keyed by review id so each review merges on its own.
+const toMergeable = (key, v) => key === 'audits' && isObj(v) && Array.isArray(v.reviews)
+  ? { ...v, reviews: Object.fromEntries(v.reviews.filter(r => r && r.id).map(r => [r.id, r])) } : v;
+const fromMergeable = (key, v) => key === 'audits' && isObj(v) && isObj(v.reviews)
+  ? { ...v, reviews: Object.values(v.reviews).sort((a, b) => String(a.date).localeCompare(String(b.date))) } : v;
+
+// ---- Auth, over Supabase's REST endpoints (no client library needed) ----
+async function call(path, { method = 'POST', body, token, headers = {} } = {}) {
+  const r = await fetch(BACKEND.url + path, {
+    method,
+    headers: { apikey: BACKEND.key, 'Content-Type': 'application/json',
+               ...(token ? { Authorization: `Bearer ${token}` } : {}), ...headers },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await r.text();
+  let j = null; try { j = text ? JSON.parse(text) : null; } catch (e) { /* not JSON */ }
+  if (!r.ok) {
+    const e = new Error((j && (j.msg || j.error_description || j.message)) || `HTTP ${r.status}`);
+    e.status = r.status; e.code = j && (j.error_code || j.code);
+    throw e;
+  }
+  return j;
+}
+
+export const session = () => { const s = readJson(localStorage, SESSION_KEY); return s && s.access && s.refresh ? s : null; };
+function keepSession(j) {
+  const s = { access: j.access_token, refresh: j.refresh_token, expires: Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
+              email: j.user && j.user.email, id: j.user && j.user.id };
+  localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+  return s;
+}
+
+export async function signUp(email, password) {
+  const j = await call('/auth/v1/signup', { body: { email, password } });
+  // With email confirmation on, Supabase returns the user but no session until the link is followed.
+  if (j && j.access_token) { keepSession(j); return { signedIn: true }; }
+  return { signedIn: false };
+}
+export async function signIn(email, password) {
+  keepSession(await call('/auth/v1/token?grant_type=password', { body: { email, password } }));
+}
+export async function signOut({ clearLocal = false } = {}) {
+  const s = session();
+  if (s) { try { await call('/auth/v1/logout', { token: s.access }); } catch (e) { /* already invalid */ } }
+  localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(BASE_KEY);
+  if (clearLocal) for (const k of Object.values(STORES)) localStorage.removeItem(k);
+}
+async function accessToken() {
+  let s = session();
+  if (!s) throw Object.assign(new Error('not signed in'), { status: 401 });
+  if (s.expires - 60 < Date.now() / 1000) {
+    try { s = keepSession(await call('/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: s.refresh } })); }
+    catch (e) {
+      if (e.status >= 400 && e.status < 500) { localStorage.removeItem(SESSION_KEY); localStorage.removeItem(BASE_KEY); }
+      throw e;
+    }
+  }
+  return s.access;
+}
+
+// ---- Data ----
+const rest = async (path, opts = {}) => call('/rest/v1/' + path, { ...opts, token: await accessToken() });
+
+export async function deleteCloudData() {
+  await rest(`learner_state?key=in.(${Object.keys(STORES).join(',')})`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+  // Pause automatic sync, or the next check would upload this browser's copy straight back.
+  localStorage.setItem(BASE_KEY, JSON.stringify({ user: session().id, paused: true }));
+}
+
+let running = null;
+// Automatic syncs pass { auto: true }; they stop after the learner deletes their synced data,
+// until the learner presses Sync now.
+export function syncNow(opts = {}) { return running || (running = doSync(opts).finally(() => { running = null; })); }
+export const paused = () => { const b = readJson(localStorage, BASE_KEY); const s = session(); return !!(b && b.paused && s && b.user === s.id); };
+
+async function doSync({ auto = false } = {}) {
+  const s = session();
+  if (!enabled || !s) return { state: 'signed-out', changedLocal: false };
+  if (auto && paused()) return { state: 'paused', changedLocal: false };
+  const rows = await rest('learner_state?select=key,value,updated_at', { method: 'GET' });
+  const server = Object.fromEntries((rows || []).map(r => [r.key, r.value]));
+  const saved = readJson(localStorage, BASE_KEY);
+  // The base belongs to one account: on first sync for an account, the two sides are unioned.
+  const base = saved && saved.user === s.id && isObj(saved.stores) ? saved.stores : {};
+  const next = {};
+  let changedLocal = false;
+  for (const [key, lsKey] of Object.entries(STORES)) {
+    const local = readJson(localStorage, lsKey);
+    const merged = fromMergeable(key, merge3(toMergeable(key, base[key]), toMergeable(key, local), toMergeable(key, server[key])));
+    if (!same(merged, local)) {
+      if (merged === undefined) localStorage.removeItem(lsKey); else localStorage.setItem(lsKey, JSON.stringify(merged));
+      changedLocal = true;
+    }
+    if (merged !== undefined && !same(merged, server[key])) {
+      await rest('learner_state?on_conflict=user_id,key', { body: { key, value: merged },
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+    }
+    if (merged !== undefined) next[key] = merged;
+  }
+  localStorage.setItem(BASE_KEY, JSON.stringify({ user: s.id, at: new Date().toISOString(), stores: next }));
+  return { state: 'synced', changedLocal };
+}
+
+export const lastSync = () => { const b = readJson(localStorage, BASE_KEY); return b && b.at ? b.at : null; };
+const localChanged = () => {
+  if (paused()) return false;
+  const b = readJson(localStorage, BASE_KEY), stores = (b && b.stores) || {};
+  return Object.entries(STORES).some(([k, ls]) => !same(readJson(localStorage, ls), stores[k]));
+};
+
+// ---- Automatic sync on every page ----
+function mark(state, title) {
+  const a = document.querySelector('nav a[href="./account.html"]');
+  if (a) { a.dataset.sync = state; a.title = title; }
+  document.dispatchEvent(new CustomEvent('galaxy-sync', { detail: { state, title } }));
+}
+const typing = () => { const e = document.activeElement; return !!e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName); };
+
+async function tick(initial) {
+  if (!session()) { mark('off', 'Not signed in: progress is kept in this browser only'); return; }
+  try {
+    const r = await syncNow({ auto: true });
+    if (r.state === 'paused') { mark('stale', 'Sync paused after you deleted your synced data'); return; }
+    mark('ok', `Synced ${new Date().toLocaleTimeString()}`);
+    if (!r.changedLocal) return;
+    // Pages read their stores once at load, so changes from another device need a reload.
+    const last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+    if (Date.now() - last > 10000 && (initial || !typing())) {
+      sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+      location.reload();
+    } else {
+      mark('stale', 'Changes arrived from another device: reload to see them');
+    }
+  } catch (e) {
+    mark(session() ? 'error' : 'off', session() ? `Sync failed: ${e.message}` : 'Signed out: the session expired');
+  }
+}
+
+if (enabled && typeof document !== 'undefined') {
+  tick(true);
+  setInterval(() => { if (session() && localChanged()) tick(false); }, 4000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(false); });
+}

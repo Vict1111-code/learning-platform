@@ -68,6 +68,10 @@
   button.mini:hover { color: var(--accent); border-color: var(--accent-dim); }
   .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
   .foot a { color: var(--accent); }
+  nav a[data-sync]::after, .topnav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
+  nav a[data-sync="ok"]::after { color: var(--accent); }
+  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: #e2b45f; }
+  nav a[data-sync="off"]::after { content: ""; }
 </style>
 
 <div class="wrap">
@@ -78,6 +82,7 @@
     <a href="./audits.html">Audits</a>
     <a href="./portfolio.html">Portfolio</a>
     <a href="./library.html">Library</a>
+    <a href="./account.html">Account</a>
   </nav>
   <h1>Competencies</h1>
   <p style="color:var(--muted);font-size:0.88rem;margin:0.3rem 0 0">
@@ -173,3 +178,4 @@ loadData(['competencies', 'competency-map', 'library'])
   }).catch(e => { $('grid').innerHTML = `<p style="color:var(--muted)">Could not load data (${esc(e.message)}). `
     + 'Serve the repository root over http; see platform/README.md.</p>'; });
 </script>
+<script type="module" src="./js/sync.js"></script>

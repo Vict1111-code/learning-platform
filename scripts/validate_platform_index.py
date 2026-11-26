@@ -12,6 +12,7 @@ not rebuilt, the platform silently shows stale content. This gate prevents that:
   real Piscines and tracks, and leave every competency reachable at the top level;
 - the knowledge library must be current and cover every guided page with skills, and every
   resource it lists must be cited by at least one item;
+- the browser backend config may hold only a publishable key, never a secret or service-role key;
 - the peer-audit data must be current and give every audited track project at least one
   required check, so no audit form can pass with nothing answered.
 """
@@ -28,6 +29,7 @@ LIBRARY = ROOT / "platform" / "data" / "library.json"
 COMPETENCIES = ROOT / "platform" / "data" / "competencies.json"
 COMPETENCY_MAP = ROOT / "platform" / "data" / "competency-map.json"
 AUDITS = ROOT / "platform" / "data" / "audits.json"
+BACKEND = ROOT / "platform" / "js" / "backend.js"
 
 
 def main() -> int:
@@ -175,6 +177,19 @@ def main() -> int:
         for s in a["sections"]:
             if any(not q["t"].strip() for q in s["q"]):
                 errors.append(f"audit of {a['n']} has an empty question in section {s['h']!r}")
+
+    # Everything under platform/ is served to browsers. A secret key there would give anyone
+    # full access to the database, bypassing row-level security.
+    for f in sorted((ROOT / "platform").rglob("*")):
+        if f.suffix in {".js", ".html", ".json"} and f.is_file():
+            text = f.read_text(encoding="utf-8", errors="replace")
+            if "sb_secret_" in text or '"role":"service_role"' in text or "service_role" in text and "eyJ" in text:
+                errors.append(f"{f.relative_to(ROOT)} contains a secret Supabase key; only the publishable key may ship")
+    if BACKEND.is_file():
+        import re as _re
+        key = _re.search(r"key:\s*'([^']*)'", BACKEND.read_text(encoding="utf-8"))
+        if key and key.group(1) and not key.group(1).startswith("sb_publishable_"):
+            errors.append("platform/js/backend.js: key must be a publishable key (sb_publishable_...)")
 
     if VIEW.is_file():
         view = json.loads(VIEW.read_text(encoding="utf-8"))
