@@ -1,0 +1,325 @@
+{
+ "schema": 1,
+ "source": {
+  "kind": "user-supplied-galaxy-screenshot",
+  "supplied": "2026-11-26",
+  "what_it_establishes": "Visible grouping of subjects into branches, and their visual order along each branch.",
+  "what_it_does_not_establish": "Machine-readable node identifiers, unlock edges, prerequisite conditions, difficulty or completeness. Node names are TRANSCRIBED BY EYE from the image and may contain reading errors.",
+  "cross_check": "88 of 89 transcribed node names resolve to real directories in curriculum/. The exception is make-your-own, already recorded as absent from the upstream public repo."
+ },
+ "layout_note": "angle_start/angle_end are degrees, 0 = east, increasing counter-clockwise, matching the screenshot's arrangement. radius is a unit fraction of the canvas radius. These are presentation values, not curriculum data.",
+ "core": {
+  "label": "Galaxy core",
+  "radius": 0.0
+ },
+ "branches": [
+  {
+   "id": "imperative",
+   "label": "Imperative",
+   "ring": "inner",
+   "piscine": "piscine-go",
+   "track": "01-Imperative-Go",
+   "angle_start": 62,
+   "angle_end": 124,
+   "radius": 0.3,
+   "nodes": [
+    "go-reloaded",
+    "ascii-art",
+    "ascii-art-web",
+    "groupie-tracker",
+    "lem-in",
+    "forum"
+   ]
+  },
+  {
+   "id": "algorithm",
+   "label": "Algorithm",
+   "ring": "inner",
+   "track": "04-Algorithm",
+   "angle_start": 146,
+   "angle_end": 190,
+   "radius": 0.3,
+   "nodes": [
+    "math-skills",
+    "guess-it-1",
+    "guess-it-2",
+    "linear-stats"
+   ]
+  },
+  {
+   "id": "architecture",
+   "label": "Architecture",
+   "ring": "inner",
+   "piscine": "piscine-rust",
+   "track": "02-Architecture-Rust",
+   "angle_start": 196,
+   "angle_end": 262,
+   "radius": 0.3,
+   "nodes": [
+    "0-shell",
+    "multiplayer-fps",
+    "localhost",
+    "rt",
+    "filler",
+    "smart-road"
+   ]
+  },
+  {
+   "id": "full-stack",
+   "label": "Full-Stack",
+   "ring": "inner",
+   "piscine": "piscine-js",
+   "track": "03-Full-Stack-JS",
+   "angle_start": 330,
+   "angle_end": 392,
+   "radius": 0.3,
+   "nodes": [
+    "make-your-game",
+    "real-time-forum",
+    "graphql",
+    "social-network",
+    "mini-framework",
+    "bomberman-dom"
+   ]
+  },
+  {
+   "id": "adminsys",
+   "label": "AdminSys",
+   "ring": "inner",
+   "track": "05-AdminSys",
+   "angle_start": 264,
+   "angle_end": 300,
+   "radius": 0.44,
+   "nodes": [
+    "linux",
+    "login",
+    "add-vm",
+    "connect",
+    "remote",
+    "scan"
+   ]
+  },
+  {
+   "id": "inner-ring",
+   "label": "Inner ring",
+   "ring": "mid",
+   "track": "06-Inner-Ring-Imperative-Algorithm",
+   "angle_start": 96,
+   "angle_end": 150,
+   "radius": 0.48,
+   "nodes": [
+    "atm-management-system",
+    "push-swap",
+    "my-ls-1",
+    "net-cat",
+    "tetris-optimizer"
+   ]
+  },
+  {
+   "id": "full-stack-side",
+   "label": "Full-Stack side branch",
+   "ring": "mid",
+   "track": "08-Full-Stack-Side-Branch",
+   "angle_start": 300,
+   "angle_end": 330,
+   "radius": 0.52,
+   "nodes": [
+    "netfix",
+    "shop",
+    "mister-quiz",
+    "stock-exchange-sim"
+   ]
+  },
+  {
+   "id": "artificial-intelligence",
+   "label": "Artificial Intelligence",
+   "ring": "outer",
+   "piscine": "piscine-ai",
+   "track": "09-Artificial-Intelligence",
+   "angle_start": 104,
+   "angle_end": 158,
+   "radius": 0.8,
+   "nodes": [
+    "kaggle-titanic",
+    "nlp-scraper",
+    "emotions-detector",
+    "sp500-strategies",
+    "credit-scoring"
+   ]
+  },
+  {
+   "id": "cloud-devops",
+   "label": "Cloud DevOps",
+   "ring": "outer",
+   "piscine": "piscine-devops",
+   "track": "14-Cloud-DevOps",
+   "angle_start": 158,
+   "angle_end": 205,
+   "radius": 0.8,
+   "nodes": [
+    "code-keeper",
+    "cloud-design",
+    "orchestrator",
+    "play-with-containers",
+    "crud-master",
+    "deep-in-system",
+    "deep-in-net"
+   ]
+  },
+  {
+   "id": "blockchain-crypto",
+   "label": "Blockchain & Crypto",
+   "ring": "outer",
+   "piscine": "piscine-blockchain",
+   "track": "13-Blockchain-and-Crypto",
+   "angle_start": 205,
+   "angle_end": 243,
+   "radius": 0.8,
+   "nodes": [
+    "financial-instruments",
+    "node-dashboard",
+    "payment-channel",
+    "nft-marketplace"
+   ]
+  },
+  {
+   "id": "cybersecurity",
+   "label": "Cybersecurity",
+   "ring": "outer",
+   "track": "12-Cybersecurity",
+   "angle_start": 243,
+   "angle_end": 300,
+   "radius": 0.8,
+   "nodes": [
+    "malware",
+    "obfuscator",
+    "evasion",
+    "mal-track",
+    "hole-in-bin",
+    "injector",
+    "web-hack",
+    "local",
+    "active",
+    "inspector-image",
+    "passive"
+   ]
+  },
+  {
+   "id": "mobile-applications",
+   "label": "Mobile & Applications",
+   "ring": "outer",
+   "piscine": "piscine-flutter",
+   "track": "11-Mobile-and-Applications",
+   "angle_start": 300,
+   "angle_end": 352,
+   "radius": 0.8,
+   "nodes": [
+    "twenty-forty-eight",
+    "sky-map",
+    "chess",
+    "kaquiz",
+    "stock-market",
+    "secure-messenger",
+    "lets-do-some-sports",
+    "lets-fair-trade",
+    "get-a-room",
+    "a-table"
+   ]
+  },
+  {
+   "id": "video-games",
+   "label": "Video Games",
+   "ring": "outer",
+   "track": "10-Video-Games",
+   "angle_start": 16,
+   "angle_end": 80,
+   "radius": 0.8,
+   "nodes": [
+    "firing-range",
+    "widget-factory",
+    "army-of-one",
+    "vehicle-physics",
+    "zombie-ai",
+    "nascar-online-alpha",
+    "mouse-vr",
+    "the-pages",
+    "stealth-boom",
+    "jumpo"
+   ]
+  },
+  {
+   "id": "architecture-outer",
+   "label": "Architecture outer branch",
+   "ring": "mid",
+   "track": "07-Architecture-Outer-Branch",
+   "angle_start": 232,
+   "angle_end": 286,
+   "radius": 0.6,
+   "nodes": [
+    "corewar",
+    "zappy",
+    "wget",
+    "system-monitor"
+   ]
+  }
+ ],
+ "piscine_nodes": [
+  {
+   "piscine": "piscine-go",
+   "label": "Piscine Go",
+   "angle": 93,
+   "radius": 0.14
+  },
+  {
+   "piscine": "piscine-rust",
+   "label": "Piscine Rust",
+   "angle": 228,
+   "radius": 0.14
+  },
+  {
+   "piscine": "piscine-js",
+   "label": "Piscine JS",
+   "angle": 338,
+   "radius": 0.14
+  },
+  {
+   "piscine": "piscine-ai",
+   "label": "Piscine AI",
+   "angle": 140,
+   "radius": 0.62
+  },
+  {
+   "piscine": "piscine-devops",
+   "label": "Piscine DevOps",
+   "angle": 178,
+   "radius": 0.62
+  },
+  {
+   "piscine": "piscine-blockchain",
+   "label": "Piscine Blockchain",
+   "angle": 224,
+   "radius": 0.62
+  },
+  {
+   "piscine": "piscine-flutter",
+   "label": "Piscine Flutter",
+   "angle": 322,
+   "radius": 0.62
+  },
+  {
+   "piscine": "piscine-ui",
+   "label": "Piscine UI",
+   "angle": 10,
+   "radius": 0.46
+  },
+  {
+   "piscine": "piscine-ux",
+   "label": "Piscine UX",
+   "angle": 24,
+   "radius": 0.46
+  }
+ ],
+ "absent_from_repository": {
+  "make-your-own": "Visible on the Galaxy but not present in the pinned upstream public repo; recorded as not included."
+ }
+}

@@ -1,0 +1,5863 @@
+{
+ "schema": 1,
+ "generated_from": "curriculum/ tree and committed manifests; see platform/build_index.py",
+ "counts": {
+  "piscines": 12,
+  "piscine_exercises": 699,
+  "tracks": 15,
+  "track_projects": 136,
+  "galaxy_branches": 14,
+  "galaxy_nodes": 88,
+  "galaxy_nodes_unresolved": 0
+ },
+ "piscines": [
+  {
+   "slug": "ai",
+   "label": "AI",
+   "path": "curriculum/00-Piscines/piscine-ai",
+   "quests": [
+    {
+     "dir": "quest-01-python-data-tooling",
+     "title": "Quest 01 — Python data tooling",
+     "exercises": [
+      {
+       "name": "data-wrangling",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/data-wrangling/README.md",
+       "guide": false
+      },
+      {
+       "name": "numpy",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/numpy/README.md",
+       "guide": true
+      },
+      {
+       "name": "pandas",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/pandas/README.md",
+       "guide": false
+      },
+      {
+       "name": "visualizations",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/visualizations/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-statistical-learning-fundamentals",
+     "title": "Quest 02 — Statistical learning fundamentals",
+     "exercises": [
+      {
+       "name": "classification",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/classification/README.md",
+       "guide": false
+      },
+      {
+       "name": "forest-prediction",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/forest-prediction/README.md",
+       "guide": false
+      },
+      {
+       "name": "linear-regression",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/linear-regression/README.md",
+       "guide": false
+      },
+      {
+       "name": "model-selection",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-02-statistical-learning-fundamentals/model-selection/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-models-and-evaluation-pipelines",
+     "title": "Quest 03 — Models and evaluation pipelines",
+     "exercises": [
+      {
+       "name": "backtesting-sp500",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/backtesting-sp500/README.md",
+       "guide": false
+      },
+      {
+       "name": "matrix-factorization",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/matrix-factorization/README.md",
+       "guide": false
+      },
+      {
+       "name": "pipeline",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/pipeline/README.md",
+       "guide": false
+      },
+      {
+       "name": "spectral-learning",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/spectral-learning/README.md",
+       "guide": false
+      },
+      {
+       "name": "time-series",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/time-series/README.md",
+       "guide": false
+      },
+      {
+       "name": "training",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/training/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-deep-learning-foundations",
+     "title": "Quest 04 — Deep learning foundations",
+     "exercises": [
+      {
+       "name": "keras",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-04-deep-learning-foundations/keras/README.md",
+       "guide": false
+      },
+      {
+       "name": "keras-2",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-04-deep-learning-foundations/keras-2/README.md",
+       "guide": false
+      },
+      {
+       "name": "neural-networks",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-04-deep-learning-foundations/neural-networks/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-05-nlp-and-computer-vision",
+     "title": "Quest 05 — NLP and computer vision",
+     "exercises": [
+      {
+       "name": "document-categorization",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/document-categorization/README.md",
+       "guide": false
+      },
+      {
+       "name": "nlp",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/nlp/README.md",
+       "guide": false
+      },
+      {
+       "name": "nlp-spacy",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/nlp-spacy/README.md",
+       "guide": false
+      },
+      {
+       "name": "vision-track",
+       "path": "curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/vision-track/README.md",
+       "guide": false
+      }
+     ]
+    }
+   ],
+   "exercise_count": 21,
+   "exams": 0,
+   "raids": 0
+  },
+  {
+   "slug": "ai-go",
+   "label": "AI.GO",
+   "path": "curriculum/00-Piscines/piscine-ai-go",
+   "quests": [
+    {
+     "dir": "quest-01-robot-shape-html-and-css",
+     "title": "Quest 1 — Robot shape: HTML and CSS",
+     "exercises": [
+      {
+       "name": "call-it",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/call-it/README.md",
+       "guide": true
+      },
+      {
+       "name": "class-it",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/class-it/README.md",
+       "guide": true
+      },
+      {
+       "name": "embedded-organs",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/embedded-organs/README.md",
+       "guide": true
+      },
+      {
+       "name": "first-move",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/first-move/README.md",
+       "guide": true
+      },
+      {
+       "name": "select-then-style",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/select-then-style/README.md",
+       "guide": true
+      },
+      {
+       "name": "the-skeleton",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/the-skeleton/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-robot-power-values-and-data",
+     "title": "Quest 2 — Robot power: values and data",
+     "exercises": [
+      {
+       "name": "declare-everything",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/declare-everything/README.md",
+       "guide": true
+      },
+      {
+       "name": "glance-on-power",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/glance-on-power/README.md",
+       "guide": true
+      },
+      {
+       "name": "listed",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/listed/README.md",
+       "guide": true
+      },
+      {
+       "name": "objects-around",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/objects-around/README.md",
+       "guide": true
+      },
+      {
+       "name": "only-if",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/only-if/README.md",
+       "guide": true
+      },
+      {
+       "name": "play-with-variables",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/play-with-variables/README.md",
+       "guide": true
+      },
+      {
+       "name": "star-forge",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/star-forge/README.md",
+       "guide": true
+      },
+      {
+       "name": "the-smooth-operator",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/the-smooth-operator/README.md",
+       "guide": true
+      },
+      {
+       "name": "transform-objects",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-02-robot-power-values-and-data/transform-objects/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-robot-power-methods-and-functions",
+     "title": "Quest 3 — Robot power: methods and functions",
+     "exercises": [
+      {
+       "name": "first-function",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-power-methods-and-functions/first-function/README.md",
+       "guide": true
+      },
+      {
+       "name": "good-recipe",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-power-methods-and-functions/good-recipe/README.md",
+       "guide": true
+      },
+      {
+       "name": "i-win-arguments",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-03-robot-power-methods-and-functions/i-win-arguments/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-robot-life-dom-and-events",
+     "title": "Quest 4 — Robot life: DOM and events",
+     "exercises": [
+      {
+       "name": "colorful-arms",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-04-robot-life-dom-and-events/colorful-arms/README.md",
+       "guide": true
+      },
+      {
+       "name": "colorful-legs",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-04-robot-life-dom-and-events/colorful-legs/README.md",
+       "guide": true
+      },
+      {
+       "name": "first-hello",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-04-robot-life-dom-and-events/first-hello/README.md",
+       "guide": true
+      },
+      {
+       "name": "first-wink",
+       "path": "curriculum/00-Piscines/piscine-ai-go/quest-04-robot-life-dom-and-events/first-wink/README.md",
+       "guide": true
+      }
+     ]
+    }
+   ],
+   "exercise_count": 22,
+   "exams": 0,
+   "raids": 1
+  },
+  {
+   "slug": "blockchain",
+   "label": "Blockchain",
+   "path": "curriculum/00-Piscines/piscine-blockchain",
+   "quests": [
+    {
+     "dir": "quest-01-cryptography-and-chain-foundations",
+     "title": "Quest 1 — Cryptography and chain foundations",
+     "exercises": [
+      {
+       "name": "exploring-blockchains",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/exploring-blockchains/README.md",
+       "guide": false
+      },
+      {
+       "name": "generate-address",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/generate-address/README.md",
+       "guide": false
+      },
+      {
+       "name": "hash-160",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/hash-160/README.md",
+       "guide": false
+      },
+      {
+       "name": "hash-file",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/hash-file/README.md",
+       "guide": true
+      },
+      {
+       "name": "local-node",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/local-node/README.md",
+       "guide": false
+      },
+      {
+       "name": "local-node-info",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/local-node-info/README.md",
+       "guide": false
+      },
+      {
+       "name": "random-wallet",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/random-wallet/README.md",
+       "guide": false
+      },
+      {
+       "name": "read-secret",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/read-secret/README.md",
+       "guide": false
+      },
+      {
+       "name": "signer",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/signer/README.md",
+       "guide": false
+      },
+      {
+       "name": "tracking-network",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/tracking-network/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-accounts-and-transaction-flows",
+     "title": "Quest 2 — Accounts and transaction flows",
+     "exercises": [
+      {
+       "name": "get-account",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/get-account/README.md",
+       "guide": false
+      },
+      {
+       "name": "retrieve-block-date",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-block-date/README.md",
+       "guide": false
+      },
+      {
+       "name": "retrieve-transaction-in-out",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-transaction-in-out/README.md",
+       "guide": false
+      },
+      {
+       "name": "retrieve-transaction-value",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-transaction-value/README.md",
+       "guide": false
+      },
+      {
+       "name": "send-eth-transaction",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/send-eth-transaction/README.md",
+       "guide": false
+      },
+      {
+       "name": "send-ether",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/send-ether/README.md",
+       "guide": false
+      },
+      {
+       "name": "send-transaction",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/send-transaction/README.md",
+       "guide": false
+      },
+      {
+       "name": "transfers-history",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/transfers-history/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-contracts-tokens-and-events",
+     "title": "Quest 3 — Contracts, tokens and events",
+     "exercises": [
+      {
+       "name": "eventful-token",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/eventful-token/README.md",
+       "guide": false
+      },
+      {
+       "name": "increment",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/increment/README.md",
+       "guide": false
+      },
+      {
+       "name": "minimal-token",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/minimal-token/README.md",
+       "guide": false
+      },
+      {
+       "name": "register",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/register/README.md",
+       "guide": false
+      },
+      {
+       "name": "register-with-events",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/register-with-events/README.md",
+       "guide": false
+      },
+      {
+       "name": "token-sale",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/token-sale/README.md",
+       "guide": false
+      },
+      {
+       "name": "usable-token",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/usable-token/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-wallets-dapps-and-defi",
+     "title": "Quest 4 — Wallets, DApps and DeFi",
+     "exercises": [
+      {
+       "name": "basic-swap",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/basic-swap/README.md",
+       "guide": false
+      },
+      {
+       "name": "basic-wallet",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/basic-wallet/README.md",
+       "guide": false
+      },
+      {
+       "name": "buy-tickets",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/buy-tickets/README.md",
+       "guide": false
+      },
+      {
+       "name": "connect-to-metamask",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/connect-to-metamask/README.md",
+       "guide": false
+      },
+      {
+       "name": "decentralized-finance",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/decentralized-finance/README.md",
+       "guide": false
+      },
+      {
+       "name": "donation",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/donation/README.md",
+       "guide": false
+      },
+      {
+       "name": "non-fungible-cats",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-04-wallets-dapps-and-defi/non-fungible-cats/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-05-advanced-security-and-integration",
+     "title": "Quest 5 — Advanced security and integration",
+     "exercises": [
+      {
+       "name": "check-document",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/check-document/README.md",
+       "guide": false
+      },
+      {
+       "name": "fun-and-profit",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/fun-and-profit/README.md",
+       "guide": false
+      },
+      {
+       "name": "semi-brute",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/semi-brute/README.md",
+       "guide": false
+      },
+      {
+       "name": "send-hash",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/send-hash/README.md",
+       "guide": false
+      },
+      {
+       "name": "send-transaction-to-peer",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/send-transaction-to-peer/README.md",
+       "guide": false
+      },
+      {
+       "name": "sign-service",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/sign-service/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit",
+     "title": "Quest 6 — Consolidation and additional challenges (placement pending detailed audit)",
+     "exercises": [
+      {
+       "name": "artists-do-work",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/artists-do-work/README.md",
+       "guide": false
+      },
+      {
+       "name": "lineup",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/lineup/README.md",
+       "guide": false
+      },
+      {
+       "name": "named-festival",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/named-festival/README.md",
+       "guide": false
+      },
+      {
+       "name": "organized-festival",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/organized-festival/README.md",
+       "guide": false
+      },
+      {
+       "name": "time-and-place",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/time-and-place/README.md",
+       "guide": false
+      },
+      {
+       "name": "time-is-money",
+       "path": "curriculum/00-Piscines/piscine-blockchain/quest-06-consolidation-and-additional-challenges-placement-pending-detailed-audit/time-is-money/README.md",
+       "guide": false
+      }
+     ]
+    }
+   ],
+   "exercise_count": 44,
+   "exams": 0,
+   "raids": 0
+  },
+  {
+   "slug": "devops",
+   "label": "DevOps",
+   "path": "curriculum/00-Piscines/piscine-devops",
+   "quests": [
+    {
+     "dir": "quest-01-shell-files-and-navigation",
+     "title": "Quest 1 — Shell, files and navigation",
+     "exercises": [
+      {
+       "name": "append-output",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/append-output/README.md",
+       "guide": true
+      },
+      {
+       "name": "better-cat",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/better-cat/README.md",
+       "guide": true
+      },
+      {
+       "name": "change-struct",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/change-struct/README.md",
+       "guide": true
+      },
+      {
+       "name": "count-files",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/count-files/README.md",
+       "guide": true
+      },
+      {
+       "name": "custom-ls",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/custom-ls/README.md",
+       "guide": true
+      },
+      {
+       "name": "file-researcher",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/file-researcher/README.md",
+       "guide": true
+      },
+      {
+       "name": "file-struct",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/file-struct/README.md",
+       "guide": true
+      },
+      {
+       "name": "find-files",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/find-files/README.md",
+       "guide": true
+      },
+      {
+       "name": "find-files-extension",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/find-files-extension/README.md",
+       "guide": true
+      },
+      {
+       "name": "head-and-tail",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/head-and-tail/README.md",
+       "guide": true
+      },
+      {
+       "name": "hello-devops",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/hello-devops/README.md",
+       "guide": true
+      },
+      {
+       "name": "input-redirection",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/input-redirection/README.md",
+       "guide": true
+      },
+      {
+       "name": "json-researcher",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/json-researcher/README.md",
+       "guide": true
+      },
+      {
+       "name": "largest",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/largest/README.md",
+       "guide": true
+      },
+      {
+       "name": "left",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/left/README.md",
+       "guide": true
+      },
+      {
+       "name": "master-the-ls",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/master-the-ls/README.md",
+       "guide": true
+      },
+      {
+       "name": "remake",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/remake/README.md",
+       "guide": true
+      },
+      {
+       "name": "right",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/right/README.md",
+       "guide": true
+      },
+      {
+       "name": "skip-lines",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/skip-lines/README.md",
+       "guide": true
+      },
+      {
+       "name": "strange-files",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/strange-files/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-permissions-and-environment",
+     "title": "Quest 2 — Permissions, users and environment",
+     "exercises": [
+      {
+       "name": "auto-exec-bin",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/auto-exec-bin/README.md",
+       "guide": true
+      },
+      {
+       "name": "check-user",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/check-user/README.md",
+       "guide": true
+      },
+      {
+       "name": "details",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/details/README.md",
+       "guide": true
+      },
+      {
+       "name": "dir-info",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/dir-info/README.md",
+       "guide": true
+      },
+      {
+       "name": "easy-perm",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/easy-perm/README.md",
+       "guide": true
+      },
+      {
+       "name": "env-format",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/env-format/README.md",
+       "guide": true
+      },
+      {
+       "name": "file-details",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/file-details/README.md",
+       "guide": true
+      },
+      {
+       "name": "hard-perm",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/hard-perm/README.md",
+       "guide": true
+      },
+      {
+       "name": "set-env-vars",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/set-env-vars/README.md",
+       "guide": true
+      },
+      {
+       "name": "set-internal-vars",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/set-internal-vars/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-shell-logic-and-scripts",
+     "title": "Quest 3 — Conditions, arithmetic and scripts",
+     "exercises": [
+      {
+       "name": "array-selector",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/array-selector/README.md",
+       "guide": true
+      },
+      {
+       "name": "bin-status",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/bin-status/README.md",
+       "guide": true
+      },
+      {
+       "name": "calculator",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/calculator/README.md",
+       "guide": true
+      },
+      {
+       "name": "comparator",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/comparator/README.md",
+       "guide": true
+      },
+      {
+       "name": "division",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/division/README.md",
+       "guide": true
+      },
+      {
+       "name": "easy-conditions",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/easy-conditions/README.md",
+       "guide": true
+      },
+      {
+       "name": "file-checker",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/file-checker/README.md",
+       "guide": true
+      },
+      {
+       "name": "grades",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/grades/README.md",
+       "guide": true
+      },
+      {
+       "name": "greatest-of-all",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/greatest-of-all/README.md",
+       "guide": true
+      },
+      {
+       "name": "hard-conditions",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/hard-conditions/README.md",
+       "guide": true
+      },
+      {
+       "name": "joker-num",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/joker-num/README.md",
+       "guide": true
+      },
+      {
+       "name": "plus",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-03-shell-logic-and-scripts/plus/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-jobs-and-processes",
+     "title": "Quest 4 — Jobs and processes",
+     "exercises": [
+      {
+       "name": "auto-jobs",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/auto-jobs/README.md",
+       "guide": true
+      },
+      {
+       "name": "burial",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/burial/README.md",
+       "guide": true
+      },
+      {
+       "name": "in-back-ground",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/in-back-ground/README.md",
+       "guide": true
+      },
+      {
+       "name": "in-the-dark",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/in-the-dark/README.md",
+       "guide": true
+      },
+      {
+       "name": "job-regist",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/job-regist/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-05-python-fundamentals",
+     "title": "Quest 5 — Python fundamentals",
+     "exercises": [
+      {
+       "name": "candidates-checker",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/candidates-checker/README.md",
+       "guide": true
+      },
+      {
+       "name": "clean-the-list",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/clean-the-list/README.md",
+       "guide": true
+      },
+      {
+       "name": "concat-string",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/concat-string/README.md",
+       "guide": true
+      },
+      {
+       "name": "custom-calendar",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/custom-calendar/README.md",
+       "guide": true
+      },
+      {
+       "name": "flex-function",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/flex-function/README.md",
+       "guide": true
+      },
+      {
+       "name": "hello-python",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/hello-python/README.md",
+       "guide": true
+      },
+      {
+       "name": "merge-two",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/merge-two/README.md",
+       "guide": true
+      },
+      {
+       "name": "numerical-operations",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/numerical-operations/README.md",
+       "guide": true
+      },
+      {
+       "name": "numerical-operations-the-return",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/numerical-operations-the-return/README.md",
+       "guide": true
+      },
+      {
+       "name": "punishment",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/punishment/README.md",
+       "guide": true
+      },
+      {
+       "name": "shopping",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/shopping/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-06-python-data-and-files",
+     "title": "Quest 6 — Python text, JSON and files",
+     "exercises": [
+      {
+       "name": "credentials-searches",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/credentials-searches/README.md",
+       "guide": true
+      },
+      {
+       "name": "object-to-json",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/object-to-json/README.md",
+       "guide": true
+      },
+      {
+       "name": "read-file",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/read-file/README.md",
+       "guide": true
+      },
+      {
+       "name": "skip-secrets",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/skip-secrets/README.md",
+       "guide": true
+      },
+      {
+       "name": "string-processing",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/string-processing/README.md",
+       "guide": true
+      },
+      {
+       "name": "string-tokenizer-count",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/string-tokenizer-count/README.md",
+       "guide": true
+      },
+      {
+       "name": "write-file",
+       "path": "curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/write-file/README.md",
+       "guide": true
+      }
+     ]
+    }
+   ],
+   "exercise_count": 65,
+   "exams": 6,
+   "raids": 1
+  },
+  {
+   "slug": "flutter",
+   "label": "Flutter",
+   "path": "curriculum/00-Piscines/piscine-flutter",
+   "quests": [
+    {
+     "dir": "quest-01-dart-language-essentials",
+     "title": "Quest 1 — Dart language essentials",
+     "exercises": [
+      {
+       "name": "data-structures",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/data-structures/README.md",
+       "guide": false
+      },
+      {
+       "name": "intro",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/intro/README.md",
+       "guide": false
+      },
+      {
+       "name": "max-num",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/max-num/README.md",
+       "guide": false
+      },
+      {
+       "name": "named-optional-sum",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/named-optional-sum/README.md",
+       "guide": false
+      },
+      {
+       "name": "named-required-sum",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/named-required-sum/README.md",
+       "guide": false
+      },
+      {
+       "name": "optional-sum",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/optional-sum/README.md",
+       "guide": false
+      },
+      {
+       "name": "package",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/package/README.md",
+       "guide": false
+      },
+      {
+       "name": "person",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/person/README.md",
+       "guide": false
+      },
+      {
+       "name": "plain-sum",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/plain-sum/README.md",
+       "guide": false
+      },
+      {
+       "name": "student",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/student/README.md",
+       "guide": false
+      },
+      {
+       "name": "university",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/university/README.md",
+       "guide": false
+      },
+      {
+       "name": "variables",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-01-dart-language-essentials/variables/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-flutter-widgets-and-layout",
+     "title": "Quest 2 — Flutter widgets and layout",
+     "exercises": [
+      {
+       "name": "bizz-card",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/bizz-card/README.md",
+       "guide": false
+      },
+      {
+       "name": "bouncer",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/bouncer/README.md",
+       "guide": false
+      },
+      {
+       "name": "circle",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/circle/README.md",
+       "guide": false
+      },
+      {
+       "name": "favorite-images",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/favorite-images/README.md",
+       "guide": false
+      },
+      {
+       "name": "movie-list",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-02-flutter-widgets-and-layout/movie-list/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-data-state-and-networking",
+     "title": "Quest 3 — Data, state and networking",
+     "exercises": [
+      {
+       "name": "bloc-counter",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-03-data-state-and-networking/bloc-counter/README.md",
+       "guide": false
+      },
+      {
+       "name": "hacker-news",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-03-data-state-and-networking/hacker-news/README.md",
+       "guide": false
+      },
+      {
+       "name": "map-markers",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-03-data-state-and-networking/map-markers/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-app-projects-and-security",
+     "title": "Quest 4 — App projects and security",
+     "exercises": [
+      {
+       "name": "quizz-app",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-04-app-projects-and-security/quizz-app/README.md",
+       "guide": false
+      },
+      {
+       "name": "secure-notes",
+       "path": "curriculum/00-Piscines/piscine-flutter/quest-04-app-projects-and-security/secure-notes/README.md",
+       "guide": false
+      }
+     ]
+    }
+   ],
+   "exercise_count": 22,
+   "exams": 0,
+   "raids": 0
+  },
+  {
+   "slug": "go",
+   "label": "Go",
+   "path": "curriculum/00-Piscines/piscine-go",
+   "quests": [
+    {
+     "dir": "quest-01-tooling-and-first-programs",
+     "title": "Quest 1 — Tooling and first programs",
+     "exercises": [
+      {
+       "name": "cl-camp1",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/cl-camp1/README.md",
+       "guide": true
+      },
+      {
+       "name": "cl-camp2",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/cl-camp2/README.md",
+       "guide": true
+      },
+      {
+       "name": "cl-camp3",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/cl-camp3/README.md",
+       "guide": true
+      },
+      {
+       "name": "cl-camp4",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/cl-camp4/README.md",
+       "guide": true
+      },
+      {
+       "name": "cl-camp5",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/cl-camp5/README.md",
+       "guide": true
+      },
+      {
+       "name": "cl-camp6",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/cl-camp6/README.md",
+       "guide": true
+      },
+      {
+       "name": "cl-camp7",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/cl-camp7/README.md",
+       "guide": true
+      },
+      {
+       "name": "cl-camp8",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/cl-camp8/README.md",
+       "guide": true
+      },
+      {
+       "name": "explain",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/explain/README.md",
+       "guide": true
+      },
+      {
+       "name": "git",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/git/README.md",
+       "guide": true
+      },
+      {
+       "name": "introduction",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/introduction/README.md",
+       "guide": true
+      },
+      {
+       "name": "make-it-better",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/make-it-better/README.md",
+       "guide": true
+      },
+      {
+       "name": "now-get-to-work",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/now-get-to-work/README.md",
+       "guide": true
+      },
+      {
+       "name": "printalphabet",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/printalphabet/README.md",
+       "guide": true
+      },
+      {
+       "name": "printdigits",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/printdigits/README.md",
+       "guide": true
+      },
+      {
+       "name": "printnbr",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/printnbr/README.md",
+       "guide": true
+      },
+      {
+       "name": "printprogramname",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/printprogramname/README.md",
+       "guide": true
+      },
+      {
+       "name": "printreversealphabet",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/printreversealphabet/README.md",
+       "guide": true
+      },
+      {
+       "name": "printstr",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/printstr/README.md",
+       "guide": true
+      },
+      {
+       "name": "teacher",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/teacher/README.md",
+       "guide": true
+      },
+      {
+       "name": "to-git-or-not-to-git",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/to-git-or-not-to-git/README.md",
+       "guide": true
+      },
+      {
+       "name": "who-are-you",
+       "path": "curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/who-are-you/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-expressions-functions-and-control-flow",
+     "title": "Quest 2 — Expressions, functions and control flow",
+     "exercises": [
+      {
+       "name": "atoi",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/atoi/README.md",
+       "guide": true
+      },
+      {
+       "name": "basicatoi",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/basicatoi/README.md",
+       "guide": true
+      },
+      {
+       "name": "basicatoi2",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/basicatoi2/README.md",
+       "guide": true
+      },
+      {
+       "name": "boolean",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/boolean/README.md",
+       "guide": true
+      },
+      {
+       "name": "divmod",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/divmod/README.md",
+       "guide": true
+      },
+      {
+       "name": "findnextprime",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/findnextprime/README.md",
+       "guide": true
+      },
+      {
+       "name": "isnegative",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/isnegative/README.md",
+       "guide": true
+      },
+      {
+       "name": "isprime",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/isprime/README.md",
+       "guide": true
+      },
+      {
+       "name": "iterativefactorial",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/iterativefactorial/README.md",
+       "guide": true
+      },
+      {
+       "name": "iterativepower",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/iterativepower/README.md",
+       "guide": true
+      },
+      {
+       "name": "pilot",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/pilot/README.md",
+       "guide": true
+      },
+      {
+       "name": "point",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/point/README.md",
+       "guide": true
+      },
+      {
+       "name": "pointone",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/pointone/README.md",
+       "guide": true
+      },
+      {
+       "name": "printcomb",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/printcomb/README.md",
+       "guide": true
+      },
+      {
+       "name": "printcomb2",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/printcomb2/README.md",
+       "guide": true
+      },
+      {
+       "name": "printcombn",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/printcombn/README.md",
+       "guide": true
+      },
+      {
+       "name": "recursivefactorial",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/recursivefactorial/README.md",
+       "guide": true
+      },
+      {
+       "name": "recursivepower",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/recursivepower/README.md",
+       "guide": true
+      },
+      {
+       "name": "sqrt",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/sqrt/README.md",
+       "guide": true
+      },
+      {
+       "name": "swap",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/swap/README.md",
+       "guide": true
+      },
+      {
+       "name": "ultimatedivmod",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/ultimatedivmod/README.md",
+       "guide": true
+      },
+      {
+       "name": "ultimatepointone",
+       "path": "curriculum/00-Piscines/piscine-go/quest-02-expressions-functions-and-control-flow/ultimatepointone/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-runes-and-strings",
+     "title": "Quest 3 — Runes and strings",
+     "exercises": [
+      {
+       "name": "alphacount",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/alphacount/README.md",
+       "guide": true
+      },
+      {
+       "name": "basicjoin",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/basicjoin/README.md",
+       "guide": true
+      },
+      {
+       "name": "cameltosnakecase",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/cameltosnakecase/README.md",
+       "guide": true
+      },
+      {
+       "name": "capitalize",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/capitalize/README.md",
+       "guide": true
+      },
+      {
+       "name": "checknumber",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/checknumber/README.md",
+       "guide": true
+      },
+      {
+       "name": "compare",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/compare/README.md",
+       "guide": true
+      },
+      {
+       "name": "concat",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/concat/README.md",
+       "guide": true
+      },
+      {
+       "name": "countalpha",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/countalpha/README.md",
+       "guide": true
+      },
+      {
+       "name": "countcharacter",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/countcharacter/README.md",
+       "guide": true
+      },
+      {
+       "name": "firstrune",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/firstrune/README.md",
+       "guide": true
+      },
+      {
+       "name": "index",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/index/README.md",
+       "guide": true
+      },
+      {
+       "name": "isalpha",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/isalpha/README.md",
+       "guide": true
+      },
+      {
+       "name": "islower",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/islower/README.md",
+       "guide": true
+      },
+      {
+       "name": "isnumeric",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/isnumeric/README.md",
+       "guide": true
+      },
+      {
+       "name": "isprintable",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/isprintable/README.md",
+       "guide": true
+      },
+      {
+       "name": "isupper",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/isupper/README.md",
+       "guide": true
+      },
+      {
+       "name": "join",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/join/README.md",
+       "guide": true
+      },
+      {
+       "name": "lastrune",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/lastrune/README.md",
+       "guide": true
+      },
+      {
+       "name": "nrune",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/nrune/README.md",
+       "guide": true
+      },
+      {
+       "name": "rot14",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/rot14/README.md",
+       "guide": true
+      },
+      {
+       "name": "split",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/split/README.md",
+       "guide": true
+      },
+      {
+       "name": "splitwhitespaces",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/splitwhitespaces/README.md",
+       "guide": true
+      },
+      {
+       "name": "strlen",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/strlen/README.md",
+       "guide": true
+      },
+      {
+       "name": "strrev",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/strrev/README.md",
+       "guide": true
+      },
+      {
+       "name": "tolower",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/tolower/README.md",
+       "guide": true
+      },
+      {
+       "name": "toupper",
+       "path": "curriculum/00-Piscines/piscine-go/quest-03-runes-and-strings/toupper/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-slices-and-higher-order-operations",
+     "title": "Quest 4 — Slices and higher-order operations",
+     "exercises": [
+      {
+       "name": "addfront",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/addfront/README.md",
+       "guide": true
+      },
+      {
+       "name": "any",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/any/README.md",
+       "guide": true
+      },
+      {
+       "name": "appendrange",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/appendrange/README.md",
+       "guide": true
+      },
+      {
+       "name": "chunk",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/chunk/README.md",
+       "guide": true
+      },
+      {
+       "name": "compact",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/compact/README.md",
+       "guide": true
+      },
+      {
+       "name": "countif",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/countif/README.md",
+       "guide": true
+      },
+      {
+       "name": "countnegative",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/countnegative/README.md",
+       "guide": true
+      },
+      {
+       "name": "foreach",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/foreach/README.md",
+       "guide": true
+      },
+      {
+       "name": "issorted",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/issorted/README.md",
+       "guide": true
+      },
+      {
+       "name": "makerange",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/makerange/README.md",
+       "guide": true
+      },
+      {
+       "name": "map",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/map/README.md",
+       "guide": true
+      },
+      {
+       "name": "max",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/max/README.md",
+       "guide": true
+      },
+      {
+       "name": "sortintegertable",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/sortintegertable/README.md",
+       "guide": true
+      },
+      {
+       "name": "unmatch",
+       "path": "curriculum/00-Piscines/piscine-go/quest-04-slices-and-higher-order-operations/unmatch/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-05-linked-lists-and-trees",
+     "title": "Quest 05 — Linked Lists and Trees",
+     "exercises": [
+      {
+       "name": "btreeapplybylevel",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeapplybylevel/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreeapplyinorder",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeapplyinorder/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreeapplypostorder",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeapplypostorder/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreeapplypreorder",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeapplypreorder/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreedeletenode",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreedeletenode/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreeinsertdata",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeinsertdata/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreeisbinary",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreeisbinary/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreelevelcount",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreelevelcount/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreemax",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreemax/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreemin",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreemin/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreesearchitem",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreesearchitem/README.md",
+       "guide": true
+      },
+      {
+       "name": "btreetransplant",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/btreetransplant/README.md",
+       "guide": true
+      },
+      {
+       "name": "listat",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listat/README.md",
+       "guide": true
+      },
+      {
+       "name": "listclear",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listclear/README.md",
+       "guide": true
+      },
+      {
+       "name": "listfind",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listfind/README.md",
+       "guide": true
+      },
+      {
+       "name": "listforeach",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listforeach/README.md",
+       "guide": true
+      },
+      {
+       "name": "listforeachif",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listforeachif/README.md",
+       "guide": true
+      },
+      {
+       "name": "listlast",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listlast/README.md",
+       "guide": true
+      },
+      {
+       "name": "listmerge",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listmerge/README.md",
+       "guide": true
+      },
+      {
+       "name": "listpushback",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listpushback/README.md",
+       "guide": true
+      },
+      {
+       "name": "listpushfront",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listpushfront/README.md",
+       "guide": true
+      },
+      {
+       "name": "listremoveif",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listremoveif/README.md",
+       "guide": true
+      },
+      {
+       "name": "listreverse",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listreverse/README.md",
+       "guide": true
+      },
+      {
+       "name": "listsize",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listsize/README.md",
+       "guide": true
+      },
+      {
+       "name": "listsort",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/listsort/README.md",
+       "guide": true
+      },
+      {
+       "name": "sortedlistmerge",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/sortedlistmerge/README.md",
+       "guide": true
+      },
+      {
+       "name": "sortlistinsert",
+       "path": "curriculum/00-Piscines/piscine-go/quest-05-linked-lists-and-trees/sortlistinsert/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-06-algorithms-and-problem-solving",
+     "title": "Quest 06 — Algorithms and Problem Solving",
+     "exercises": [
+      {
+       "name": "activebits",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/activebits/README.md",
+       "guide": true
+      },
+      {
+       "name": "atoibase",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/atoibase/README.md",
+       "guide": true
+      },
+      {
+       "name": "canjump",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/canjump/README.md",
+       "guide": true
+      },
+      {
+       "name": "collatzcountdown",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/collatzcountdown/README.md",
+       "guide": true
+      },
+      {
+       "name": "comcheck",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/comcheck/README.md",
+       "guide": true
+      },
+      {
+       "name": "convertbase",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/convertbase/README.md",
+       "guide": true
+      },
+      {
+       "name": "digitlen",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/digitlen/README.md",
+       "guide": true
+      },
+      {
+       "name": "doop",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/doop/README.md",
+       "guide": true
+      },
+      {
+       "name": "eightqueens",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/eightqueens/README.md",
+       "guide": true
+      },
+      {
+       "name": "enigma",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/enigma/README.md",
+       "guide": true
+      },
+      {
+       "name": "printnbrbase",
+       "path": "curriculum/00-Piscines/piscine-go/quest-06-algorithms-and-problem-solving/printnbrbase/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-07-files-cli-and-integration",
+     "title": "Quest 07 — Files, CLI and Integration",
+     "exercises": [
+      {
+       "name": "cat",
+       "path": "curriculum/00-Piscines/piscine-go/quest-07-files-cli-and-integration/cat/README.md",
+       "guide": true
+      },
+      {
+       "name": "concatparams",
+       "path": "curriculum/00-Piscines/piscine-go/quest-07-files-cli-and-integration/concatparams/README.md",
+       "guide": true
+      },
+      {
+       "name": "displayfile",
+       "path": "curriculum/00-Piscines/piscine-go/quest-07-files-cli-and-integration/displayfile/README.md",
+       "guide": true
+      },
+      {
+       "name": "fixthemain",
+       "path": "curriculum/00-Piscines/piscine-go/quest-07-files-cli-and-integration/fixthemain/README.md",
+       "guide": true
+      },
+      {
+       "name": "printparams",
+       "path": "curriculum/00-Piscines/piscine-go/quest-07-files-cli-and-integration/printparams/README.md",
+       "guide": true
+      },
+      {
+       "name": "revparams",
+       "path": "curriculum/00-Piscines/piscine-go/quest-07-files-cli-and-integration/revparams/README.md",
+       "guide": true
+      },
+      {
+       "name": "sortparams",
+       "path": "curriculum/00-Piscines/piscine-go/quest-07-files-cli-and-integration/sortparams/README.md",
+       "guide": true
+      },
+      {
+       "name": "ztail",
+       "path": "curriculum/00-Piscines/piscine-go/quest-07-files-cli-and-integration/ztail/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit",
+     "title": "Quest 08 — Consolidation and Additional Challenges",
+     "exercises": [
+      {
+       "name": "abort",
+       "path": "curriculum/00-Piscines/piscine-go/quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/abort/README.md",
+       "guide": true
+      },
+      {
+       "name": "advancedsortwordarr",
+       "path": "curriculum/00-Piscines/piscine-go/quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/advancedsortwordarr/README.md",
+       "guide": true
+      },
+      {
+       "name": "printwordstables",
+       "path": "curriculum/00-Piscines/piscine-go/quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/printwordstables/README.md",
+       "guide": true
+      },
+      {
+       "name": "sortwordarr",
+       "path": "curriculum/00-Piscines/piscine-go/quest-08-consolidation-and-additional-challenges-placement-pending-detailed-audit/sortwordarr/README.md",
+       "guide": true
+      }
+     ]
+    }
+   ],
+   "exercise_count": 134,
+   "exams": 186,
+   "raids": 3
+  },
+  {
+   "slug": "java",
+   "label": "Java",
+   "path": "curriculum/00-Piscines/piscine-java",
+   "quests": [
+    {
+     "dir": "quest-01-setup-and-fundamentals",
+     "title": "Quest 1 — Setup and Java fundamentals",
+     "exercises": [
+      {
+       "name": "CleanExtract",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/CleanExtract/README.md",
+       "guide": true
+      },
+      {
+       "name": "ComputeArray",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/ComputeArray/README.md",
+       "guide": true
+      },
+      {
+       "name": "DoOp",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/DoOp/README.md",
+       "guide": true
+      },
+      {
+       "name": "FloatOperations",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/FloatOperations/README.md",
+       "guide": true
+      },
+      {
+       "name": "HelloWorld",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/HelloWorld/README.md",
+       "guide": true
+      },
+      {
+       "name": "IntOperations",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/IntOperations/README.md",
+       "guide": true
+      },
+      {
+       "name": "IsEven",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/IsEven/README.md",
+       "guide": true
+      },
+      {
+       "name": "Palindrome",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/Palindrome/README.md",
+       "guide": true
+      },
+      {
+       "name": "SortArgs",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/SortArgs/README.md",
+       "guide": true
+      },
+      {
+       "name": "StringConcat",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/StringConcat/README.md",
+       "guide": true
+      },
+      {
+       "name": "StringContains",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/StringContains/README.md",
+       "guide": true
+      },
+      {
+       "name": "StringLength",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/StringLength/README.md",
+       "guide": true
+      },
+      {
+       "name": "StringReplace",
+       "path": "curriculum/00-Piscines/piscine-java/quest-01-setup-and-fundamentals/StringReplace/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-classes-and-encapsulation",
+     "title": "Quest 2 — Classes and encapsulation (Star series)",
+     "exercises": [
+      {
+       "name": "StarConstructors",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarConstructors/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarGalaxy",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarGalaxy/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarGetters",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarGetters/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarInheritance",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarInheritance/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarMass",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarMass/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarOverride",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarOverride/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarPlanet",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarPlanet/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarProperties",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarProperties/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarStatic",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarStatic/README.md",
+       "guide": true
+      },
+      {
+       "name": "StarUtils",
+       "path": "curriculum/00-Piscines/piscine-java/quest-02-classes-and-encapsulation/StarUtils/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-inheritance-interfaces-and-exceptions",
+     "title": "Quest 3 — Inheritance, interfaces and exceptions (Adventure series)",
+     "exercises": [
+      {
+       "name": "AdventureAbstract",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureAbstract/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureCatch",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureCatch/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureCharacter",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureCharacter/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureException",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureException/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureInterface",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureInterface/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureMonster",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureMonster/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureSorcerer",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureSorcerer/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureTemplar",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureTemplar/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureUtils",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureUtils/README.md",
+       "guide": true
+      },
+      {
+       "name": "AdventureWeapon",
+       "path": "curriculum/00-Piscines/piscine-java/quest-03-inheritance-interfaces-and-exceptions/AdventureWeapon/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-collections-and-streams",
+     "title": "Quest 4 — Collections, enums and streams",
+     "exercises": [
+      {
+       "name": "Chifoumi",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/Chifoumi/README.md",
+       "guide": true
+      },
+      {
+       "name": "KeepTheChange",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/KeepTheChange/README.md",
+       "guide": true
+      },
+      {
+       "name": "ListContains",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/ListContains/README.md",
+       "guide": true
+      },
+      {
+       "name": "ListEquals",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/ListEquals/README.md",
+       "guide": true
+      },
+      {
+       "name": "ListSearchIndex",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/ListSearchIndex/README.md",
+       "guide": true
+      },
+      {
+       "name": "MapEquals",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/MapEquals/README.md",
+       "guide": true
+      },
+      {
+       "name": "MapInventory",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/MapInventory/README.md",
+       "guide": true
+      },
+      {
+       "name": "SetEquals",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/SetEquals/README.md",
+       "guide": true
+      },
+      {
+       "name": "SetOperations",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/SetOperations/README.md",
+       "guide": true
+      },
+      {
+       "name": "SortList",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/SortList/README.md",
+       "guide": true
+      },
+      {
+       "name": "StreamCollect",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/StreamCollect/README.md",
+       "guide": true
+      },
+      {
+       "name": "StreamMap",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/StreamMap/README.md",
+       "guide": true
+      },
+      {
+       "name": "StreamReduce",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/StreamReduce/README.md",
+       "guide": true
+      },
+      {
+       "name": "Wedding",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/Wedding/README.md",
+       "guide": true
+      },
+      {
+       "name": "WeddingComplex",
+       "path": "curriculum/00-Piscines/piscine-java/quest-04-collections-and-streams/WeddingComplex/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-05-files-regex-and-dates",
+     "title": "Quest 5 — Files, regular expressions and dates",
+     "exercises": [
+      {
+       "name": "Capitalize",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/Capitalize/README.md",
+       "guide": true
+      },
+      {
+       "name": "Cat",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/Cat/README.md",
+       "guide": true
+      },
+      {
+       "name": "CatInFile",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/CatInFile/README.md",
+       "guide": true
+      },
+      {
+       "name": "DifferenceBetweenDate",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/DifferenceBetweenDate/README.md",
+       "guide": true
+      },
+      {
+       "name": "FileManager",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/FileManager/README.md",
+       "guide": true
+      },
+      {
+       "name": "FileSearch",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/FileSearch/README.md",
+       "guide": true
+      },
+      {
+       "name": "FormatDate",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/FormatDate/README.md",
+       "guide": true
+      },
+      {
+       "name": "ParseDate",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/ParseDate/README.md",
+       "guide": true
+      },
+      {
+       "name": "RegexMatch",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/RegexMatch/README.md",
+       "guide": true
+      },
+      {
+       "name": "RegexReplace",
+       "path": "curriculum/00-Piscines/piscine-java/quest-05-files-regex-and-dates/RegexReplace/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-06-design-patterns",
+     "title": "Quest 6 — Design patterns",
+     "exercises": [
+      {
+       "name": "Builder",
+       "path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Builder/README.md",
+       "guide": true
+      },
+      {
+       "name": "Decorator",
+       "path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Decorator/README.md",
+       "guide": true
+      },
+      {
+       "name": "Factory",
+       "path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Factory/README.md",
+       "guide": true
+      },
+      {
+       "name": "Observer",
+       "path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Observer/README.md",
+       "guide": true
+      },
+      {
+       "name": "Singleton",
+       "path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Singleton/README.md",
+       "guide": true
+      },
+      {
+       "name": "Strategy",
+       "path": "curriculum/00-Piscines/piscine-java/quest-06-design-patterns/Strategy/README.md",
+       "guide": true
+      }
+     ]
+    }
+   ],
+   "exercise_count": 64,
+   "exams": 45,
+   "raids": 3
+  },
+  {
+   "slug": "js",
+   "label": "JavaScript",
+   "path": "curriculum/00-Piscines/piscine-js",
+   "quests": [
+    {
+     "dir": "quest-01-javascript-syntax-and-primitives",
+     "title": "Quest 01 — JavaScript syntax and primitives",
+     "exercises": [
+      {
+       "name": "abs",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/abs/README.md",
+       "guide": true
+      },
+      {
+       "name": "biggie-smalls",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/biggie-smalls/README.md",
+       "guide": true
+      },
+      {
+       "name": "change",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/change/README.md",
+       "guide": true
+      },
+      {
+       "name": "circular",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/circular/README.md",
+       "guide": true
+      },
+      {
+       "name": "concat",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/concat/README.md",
+       "guide": true
+      },
+      {
+       "name": "cut-corners",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/cut-corners/README.md",
+       "guide": true
+      },
+      {
+       "name": "declarations",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/declarations/README.md",
+       "guide": true
+      },
+      {
+       "name": "elementary",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/elementary/README.md",
+       "guide": true
+      },
+      {
+       "name": "how-2-js",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/how-2-js/README.md",
+       "guide": true
+      },
+      {
+       "name": "is",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/is/README.md",
+       "guide": true
+      },
+      {
+       "name": "min-max",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/min-max/README.md",
+       "guide": true
+      },
+      {
+       "name": "more-or-less",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/more-or-less/README.md",
+       "guide": true
+      },
+      {
+       "name": "mutability",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/mutability/README.md",
+       "guide": true
+      },
+      {
+       "name": "primitives",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/primitives/README.md",
+       "guide": true
+      },
+      {
+       "name": "returns",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/returns/README.md",
+       "guide": true
+      },
+      {
+       "name": "sums",
+       "path": "curriculum/00-Piscines/piscine-js/quest-01-javascript-syntax-and-primitives/sums/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-branches-loops-and-collections",
+     "title": "Quest 02 — Control flow, strings and collections",
+     "exercises": [
+      {
+       "name": "all",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/all/README.md",
+       "guide": true
+      },
+      {
+       "name": "blood_types_s",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/blood_types_s/README.md",
+       "guide": true
+      },
+      {
+       "name": "chunky",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/chunky/README.md",
+       "guide": true
+      },
+      {
+       "name": "collections",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/collections/README.md",
+       "guide": true
+      },
+      {
+       "name": "count-leap-years",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/count-leap-years/README.md",
+       "guide": true
+      },
+      {
+       "name": "dog-years",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/dog-years/README.md",
+       "guide": true
+      },
+      {
+       "name": "index",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/index/README.md",
+       "guide": true
+      },
+      {
+       "name": "index-of",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/index-of/README.md",
+       "guide": true
+      },
+      {
+       "name": "js-bubble-sort-analyzer",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/js-bubble-sort-analyzer/README.md",
+       "guide": true
+      },
+      {
+       "name": "js-insertion-sort-analyzer",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/js-insertion-sort-analyzer/README.md",
+       "guide": true
+      },
+      {
+       "name": "js-nested-array-reverser",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/js-nested-array-reverser/README.md",
+       "guide": true
+      },
+      {
+       "name": "keep-cut",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/keep-cut/README.md",
+       "guide": true
+      },
+      {
+       "name": "last-first-kiss",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/last-first-kiss/README.md",
+       "guide": true
+      },
+      {
+       "name": "method-man",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/method-man/README.md",
+       "guide": true
+      },
+      {
+       "name": "molecules-cells",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/molecules-cells/README.md",
+       "guide": true
+      },
+      {
+       "name": "pyramid",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/pyramid/README.md",
+       "guide": true
+      },
+      {
+       "name": "quantifiers",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/quantifiers/README.md",
+       "guide": true
+      },
+      {
+       "name": "repeat",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/repeat/README.md",
+       "guide": true
+      },
+      {
+       "name": "reverser",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/reverser/README.md",
+       "guide": true
+      },
+      {
+       "name": "slicer",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/slicer/README.md",
+       "guide": true
+      },
+      {
+       "name": "triangle",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/triangle/README.md",
+       "guide": true
+      },
+      {
+       "name": "unbreakable",
+       "path": "curriculum/00-Piscines/piscine-js/quest-02-branches-loops-and-collections/unbreakable/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-higher-order-and-functional-javascript",
+     "title": "Quest 03 — Higher-order functions and objects",
+     "exercises": [
+      {
+       "name": "currify",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/currify/README.md",
+       "guide": true
+      },
+      {
+       "name": "curry-entries",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/curry-entries/README.md",
+       "guide": true
+      },
+      {
+       "name": "deep-copy",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/deep-copy/README.md",
+       "guide": true
+      },
+      {
+       "name": "filter",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/filter/README.md",
+       "guide": true
+      },
+      {
+       "name": "flagger",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/flagger/README.md",
+       "guide": true
+      },
+      {
+       "name": "flat",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/flat/README.md",
+       "guide": true
+      },
+      {
+       "name": "flow",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/flow/README.md",
+       "guide": true
+      },
+      {
+       "name": "for-each",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/for-each/README.md",
+       "guide": true
+      },
+      {
+       "name": "fusion",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/fusion/README.md",
+       "guide": true
+      },
+      {
+       "name": "has-city",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/has-city/README.md",
+       "guide": true
+      },
+      {
+       "name": "invert",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/invert/README.md",
+       "guide": true
+      },
+      {
+       "name": "manipulate-entries",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/manipulate-entries/README.md",
+       "guide": true
+      },
+      {
+       "name": "manipulate-keys",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/manipulate-keys/README.md",
+       "guide": true
+      },
+      {
+       "name": "manipulate-values",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/manipulate-values/README.md",
+       "guide": true
+      },
+      {
+       "name": "mapper",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/mapper/README.md",
+       "guide": true
+      },
+      {
+       "name": "pick-omit",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/pick-omit/README.md",
+       "guide": true
+      },
+      {
+       "name": "reduce",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/reduce/README.md",
+       "guide": true
+      },
+      {
+       "name": "replica",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/replica/README.md",
+       "guide": true
+      },
+      {
+       "name": "sweet-curry",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/sweet-curry/README.md",
+       "guide": true
+      },
+      {
+       "name": "using-filter",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/using-filter/README.md",
+       "guide": true
+      },
+      {
+       "name": "using-map",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/using-map/README.md",
+       "guide": true
+      },
+      {
+       "name": "using-reduce",
+       "path": "curriculum/00-Piscines/piscine-js/quest-03-higher-order-and-functional-javascript/using-reduce/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-text-regex-and-validation",
+     "title": "Quest 04 — Text processing, regex and validation",
+     "exercises": [
+      {
+       "name": "group-price",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/group-price/README.md",
+       "guide": true
+      },
+      {
+       "name": "ion-out",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/ion-out/README.md",
+       "guide": true
+      },
+      {
+       "name": "its-a-match",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/its-a-match/README.md",
+       "guide": true
+      },
+      {
+       "name": "letter-space-number",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/letter-space-number/README.md",
+       "guide": true
+      },
+      {
+       "name": "long-words",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/long-words/README.md",
+       "guide": true
+      },
+      {
+       "name": "pronoun",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/pronoun/README.md",
+       "guide": true
+      },
+      {
+       "name": "same-amount",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/same-amount/README.md",
+       "guide": true
+      },
+      {
+       "name": "valid-ip",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/valid-ip/README.md",
+       "guide": true
+      },
+      {
+       "name": "vowel-dots",
+       "path": "curriculum/00-Piscines/piscine-js/quest-04-text-regex-and-validation/vowel-dots/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-05-asynchronous-javascript-and-apis",
+     "title": "Quest 05 — Asynchronous JavaScript and APIs",
+     "exercises": [
+      {
+       "name": "debounce",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/debounce/README.md",
+       "guide": true
+      },
+      {
+       "name": "get-json",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/get-json/README.md",
+       "guide": true
+      },
+      {
+       "name": "gougle-search",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/gougle-search/README.md",
+       "guide": true
+      },
+      {
+       "name": "is-winner",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/is-winner/README.md",
+       "guide": true
+      },
+      {
+       "name": "keep-trying-or-giveup",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/keep-trying-or-giveup/README.md",
+       "guide": true
+      },
+      {
+       "name": "nasa",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/nasa/README.md",
+       "guide": true
+      },
+      {
+       "name": "race",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/race/README.md",
+       "guide": true
+      },
+      {
+       "name": "series",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/series/README.md",
+       "guide": true
+      },
+      {
+       "name": "throttle",
+       "path": "curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/throttle/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-06-browser-dom-and-interaction",
+     "title": "Quest 06 — Browser DOM, events and interaction",
+     "exercises": [
+      {
+       "name": "action-reaction-dom",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/action-reaction-dom/README.md",
+       "guide": true
+      },
+      {
+       "name": "build-brick-and-break",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/build-brick-and-break/README.md",
+       "guide": true
+      },
+      {
+       "name": "fifty-shades-of-cold",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/fifty-shades-of-cold/README.md",
+       "guide": true
+      },
+      {
+       "name": "first-words-dom",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/first-words-dom/README.md",
+       "guide": true
+      },
+      {
+       "name": "get-them-all",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/get-them-all/README.md",
+       "guide": true
+      },
+      {
+       "name": "gossip-grid",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/gossip-grid/README.md",
+       "guide": true
+      },
+      {
+       "name": "harder-bigger-bolder-stronger",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/harder-bigger-bolder-stronger/README.md",
+       "guide": true
+      },
+      {
+       "name": "interpolation",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/interpolation/README.md",
+       "guide": true
+      },
+      {
+       "name": "keycodes-symphony",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/keycodes-symphony/README.md",
+       "guide": true
+      },
+      {
+       "name": "mouse-trap",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/mouse-trap/README.md",
+       "guide": true
+      },
+      {
+       "name": "physics",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/physics/README.md",
+       "guide": true
+      },
+      {
+       "name": "pick-and-click",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/pick-and-click/README.md",
+       "guide": true
+      },
+      {
+       "name": "pimp-my-style",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/pimp-my-style/README.md",
+       "guide": true
+      },
+      {
+       "name": "where-do-we-go",
+       "path": "curriculum/00-Piscines/piscine-js/quest-06-browser-dom-and-interaction/where-do-we-go/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-07-date-time-and-scheduling",
+     "title": "Quest 07 — Dates, calendars and scheduling",
+     "exercises": [
+      {
+       "name": "date-is",
+       "path": "curriculum/00-Piscines/piscine-js/quest-07-date-time-and-scheduling/date-is/README.md",
+       "guide": true
+      },
+      {
+       "name": "day-of-the-year",
+       "path": "curriculum/00-Piscines/piscine-js/quest-07-date-time-and-scheduling/day-of-the-year/README.md",
+       "guide": true
+      },
+      {
+       "name": "dr-strange",
+       "path": "curriculum/00-Piscines/piscine-js/quest-07-date-time-and-scheduling/dr-strange/README.md",
+       "guide": true
+      },
+      {
+       "name": "get-some-time",
+       "path": "curriculum/00-Piscines/piscine-js/quest-07-date-time-and-scheduling/get-some-time/README.md",
+       "guide": true
+      },
+      {
+       "name": "match-cron",
+       "path": "curriculum/00-Piscines/piscine-js/quest-07-date-time-and-scheduling/match-cron/README.md",
+       "guide": true
+      },
+      {
+       "name": "rebecca-black",
+       "path": "curriculum/00-Piscines/piscine-js/quest-07-date-time-and-scheduling/rebecca-black/README.md",
+       "guide": true
+      },
+      {
+       "name": "unicode-technical-report-35",
+       "path": "curriculum/00-Piscines/piscine-js/quest-07-date-time-and-scheduling/unicode-technical-report-35/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-08-applied-algorithms-and-capstones",
+     "title": "Quest 08 — Advanced algorithms and applied challenges",
+     "exercises": [
+      {
+       "name": "block-chain",
+       "path": "curriculum/00-Piscines/piscine-js/quest-08-applied-algorithms-and-capstones/block-chain/README.md",
+       "guide": true
+      },
+      {
+       "name": "filler",
+       "path": "curriculum/00-Piscines/piscine-js/quest-08-applied-algorithms-and-capstones/filler/README.md",
+       "guide": true
+      },
+      {
+       "name": "find-expression",
+       "path": "curriculum/00-Piscines/piscine-js/quest-08-applied-algorithms-and-capstones/find-expression/README.md",
+       "guide": true
+      },
+      {
+       "name": "neuron",
+       "path": "curriculum/00-Piscines/piscine-js/quest-08-applied-algorithms-and-capstones/neuron/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-09-nodejs-scripts-files-and-http",
+     "title": "Quest 09 — Node.js scripts, files and HTTP",
+     "exercises": [
+      {
+       "name": "friend-support",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/friend-support/README.md",
+       "guide": true
+      },
+      {
+       "name": "gatecrashers",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/gatecrashers/README.md",
+       "guide": true
+      },
+      {
+       "name": "happiness-manager",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/happiness-manager/README.md",
+       "guide": true
+      },
+      {
+       "name": "personal-shopper",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/personal-shopper/README.md",
+       "guide": true
+      },
+      {
+       "name": "tell-it-cypher",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/tell-it-cypher/README.md",
+       "guide": true
+      },
+      {
+       "name": "tell-me-how-many",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/tell-me-how-many/README.md",
+       "guide": true
+      },
+      {
+       "name": "tell-me-vip",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/tell-me-vip/README.md",
+       "guide": true
+      },
+      {
+       "name": "tell-me-who",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/tell-me-who/README.md",
+       "guide": true
+      },
+      {
+       "name": "uninvited",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/uninvited/README.md",
+       "guide": true
+      },
+      {
+       "name": "verydisco",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/verydisco/README.md",
+       "guide": true
+      },
+      {
+       "name": "verydisco-forever",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/verydisco-forever/README.md",
+       "guide": true
+      },
+      {
+       "name": "verydisco-reverso",
+       "path": "curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http/verydisco-reverso/README.md",
+       "guide": true
+      }
+     ]
+    }
+   ],
+   "exercise_count": 115,
+   "exams": 28,
+   "raids": 5
+  },
+  {
+   "slug": "legacy-beginner",
+   "label": "Legacy Beginner",
+   "path": "curriculum/00-Piscines/piscine-legacy-beginner",
+   "quests": [
+    {
+     "dir": "quest-01-getting-started",
+     "title": "Quest 1 — Getting started",
+     "exercises": [
+      {
+       "name": "commandments",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-01-getting-started/commandments/README.md",
+       "guide": true
+      },
+      {
+       "name": "hello-there",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-01-getting-started/hello-there/README.md",
+       "guide": true
+      },
+      {
+       "name": "hello-there-editor",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-01-getting-started/hello-there-editor/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-values-and-variables",
+     "title": "Quest 2 — Values, variables and operators",
+     "exercises": [
+      {
+       "name": "a-string-of-number",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/a-string-of-number/README.md",
+       "guide": true
+      },
+      {
+       "name": "an-undefined-future",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/an-undefined-future/README.md",
+       "guide": true
+      },
+      {
+       "name": "anything-to-declare",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/anything-to-declare/README.md",
+       "guide": true
+      },
+      {
+       "name": "notorious",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/notorious/README.md",
+       "guide": true
+      },
+      {
+       "name": "placeholders",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/placeholders/README.md",
+       "guide": true
+      },
+      {
+       "name": "redeclaration-of-love",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/redeclaration-of-love/README.md",
+       "guide": true
+      },
+      {
+       "name": "smooth-operator",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/smooth-operator/README.md",
+       "guide": true
+      },
+      {
+       "name": "the-great-escape",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/the-great-escape/README.md",
+       "guide": true
+      },
+      {
+       "name": "unchanging",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/unchanging/README.md",
+       "guide": true
+      },
+      {
+       "name": "wololo",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-02-values-and-variables/wololo/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-objects-and-arrays",
+     "title": "Quest 3 — Objects and arrays",
+     "exercises": [
+      {
+       "name": "3-directions",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/3-directions/README.md",
+       "guide": true
+      },
+      {
+       "name": "access",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/access/README.md",
+       "guide": true
+      },
+      {
+       "name": "alter-ego",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/alter-ego/README.md",
+       "guide": true
+      },
+      {
+       "name": "cultural-shift",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/cultural-shift/README.md",
+       "guide": true
+      },
+      {
+       "name": "half-a-million",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/half-a-million/README.md",
+       "guide": true
+      },
+      {
+       "name": "keymaker",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/keymaker/README.md",
+       "guide": true
+      },
+      {
+       "name": "mixed-feelings",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/mixed-feelings/README.md",
+       "guide": true
+      },
+      {
+       "name": "my-house",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/my-house/README.md",
+       "guide": true
+      },
+      {
+       "name": "nested-objects",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/nested-objects/README.md",
+       "guide": true
+      },
+      {
+       "name": "object",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/object/README.md",
+       "guide": true
+      },
+      {
+       "name": "parenting",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/parenting/README.md",
+       "guide": true
+      },
+      {
+       "name": "pop-art",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/pop-art/README.md",
+       "guide": true
+      },
+      {
+       "name": "swapy",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/swapy/README.md",
+       "guide": true
+      },
+      {
+       "name": "the-four-seasons",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/the-four-seasons/README.md",
+       "guide": true
+      },
+      {
+       "name": "virus19",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-03-objects-and-arrays/virus19/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-strings-and-methods",
+     "title": "Quest 4 — Strings and methods",
+     "exercises": [
+      {
+       "name": "all-caps",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/all-caps/README.md",
+       "guide": true
+      },
+      {
+       "name": "capitalized",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/capitalized/README.md",
+       "guide": true
+      },
+      {
+       "name": "cut",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/cut/README.md",
+       "guide": true
+      },
+      {
+       "name": "duplicate",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/duplicate/README.md",
+       "guide": true
+      },
+      {
+       "name": "keep",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/keep/README.md",
+       "guide": true
+      },
+      {
+       "name": "lines",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/lines/README.md",
+       "guide": true
+      },
+      {
+       "name": "mirror",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/mirror/README.md",
+       "guide": true
+      },
+      {
+       "name": "ratchet-clap",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/ratchet-clap/README.md",
+       "guide": true
+      },
+      {
+       "name": "words",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-04-strings-and-methods/words/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-05-conditions",
+     "title": "Quest 5 — Conditions",
+     "exercises": [
+      {
+       "name": "griswold-the-blacksmith",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/griswold-the-blacksmith/README.md",
+       "guide": true
+      },
+      {
+       "name": "inequality",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/inequality/README.md",
+       "guide": true
+      },
+      {
+       "name": "phant0m-writ3r",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/phant0m-writ3r/README.md",
+       "guide": true
+      },
+      {
+       "name": "security",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/security/README.md",
+       "guide": true
+      },
+      {
+       "name": "seeker-of-truth",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/seeker-of-truth/README.md",
+       "guide": true
+      },
+      {
+       "name": "special-promo",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/special-promo/README.md",
+       "guide": true
+      },
+      {
+       "name": "the-true-king",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/the-true-king/README.md",
+       "guide": true
+      },
+      {
+       "name": "time-to-pay",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/time-to-pay/README.md",
+       "guide": true
+      },
+      {
+       "name": "to-infinity-and-beyond",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/to-infinity-and-beyond/README.md",
+       "guide": true
+      },
+      {
+       "name": "ultra-venom-speed-control-system-rgb",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/ultra-venom-speed-control-system-rgb/README.md",
+       "guide": true
+      },
+      {
+       "name": "what-9000",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/what-9000/README.md",
+       "guide": true
+      },
+      {
+       "name": "what-else",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/what-else/README.md",
+       "guide": true
+      },
+      {
+       "name": "何",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-05-conditions/何/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-06-functions",
+     "title": "Quest 6 — Functions",
+     "exercises": [
+      {
+       "name": "a-new-purpose",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/a-new-purpose/README.md",
+       "guide": true
+      },
+      {
+       "name": "a-winning-argument",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/a-winning-argument/README.md",
+       "guide": true
+      },
+      {
+       "name": "funfunfunction",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/funfunfunction/README.md",
+       "guide": true
+      },
+      {
+       "name": "give-back",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/give-back/README.md",
+       "guide": true
+      },
+      {
+       "name": "give-it-a-rest",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/give-it-a-rest/README.md",
+       "guide": true
+      },
+      {
+       "name": "happy",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/happy/README.md",
+       "guide": true
+      },
+      {
+       "name": "jaden-case",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/jaden-case/README.md",
+       "guide": true
+      },
+      {
+       "name": "level-up",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/level-up/README.md",
+       "guide": true
+      },
+      {
+       "name": "maximus",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/maximus/README.md",
+       "guide": true
+      },
+      {
+       "name": "names-plz",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/names-plz/README.md",
+       "guide": true
+      },
+      {
+       "name": "rest-in-peace",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/rest-in-peace/README.md",
+       "guide": true
+      },
+      {
+       "name": "spread-the-word",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/spread-the-word/README.md",
+       "guide": true
+      },
+      {
+       "name": "two-can-play-that-game",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/two-can-play-that-game/README.md",
+       "guide": true
+      },
+      {
+       "name": "what-is-my-purpose",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/what-is-my-purpose/README.md",
+       "guide": true
+      },
+      {
+       "name": "you-pass-butter",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/you-pass-butter/README.md",
+       "guide": true
+      },
+      {
+       "name": "you-spin-me-round",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-06-functions/you-spin-me-round/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-07-loops-and-array-processing",
+     "title": "Quest 7 — Loops and array processing",
+     "exercises": [
+      {
+       "name": "about-time",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/about-time/README.md",
+       "guide": true
+      },
+      {
+       "name": "average",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/average/README.md",
+       "guide": true
+      },
+      {
+       "name": "concat-str",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/concat-str/README.md",
+       "guide": true
+      },
+      {
+       "name": "count-from-10",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/count-from-10/README.md",
+       "guide": true
+      },
+      {
+       "name": "count-up-to",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/count-up-to/README.md",
+       "guide": true
+      },
+      {
+       "name": "diamon",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/diamon/README.md",
+       "guide": true
+      },
+      {
+       "name": "extremes",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/extremes/README.md",
+       "guide": true
+      },
+      {
+       "name": "fikbuk",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/fikbuk/README.md",
+       "guide": true
+      },
+      {
+       "name": "get",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/get/README.md",
+       "guide": true
+      },
+      {
+       "name": "give-me-the-code",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/give-me-the-code/README.md",
+       "guide": true
+      },
+      {
+       "name": "go-to-11",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/go-to-11/README.md",
+       "guide": true
+      },
+      {
+       "name": "greedy-url",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/greedy-url/README.md",
+       "guide": true
+      },
+      {
+       "name": "no-adults-wanted",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/no-adults-wanted/README.md",
+       "guide": true
+      },
+      {
+       "name": "olympic",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/olympic/README.md",
+       "guide": true
+      },
+      {
+       "name": "power-ranger",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/power-ranger/README.md",
+       "guide": true
+      },
+      {
+       "name": "sign",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/sign/README.md",
+       "guide": true
+      },
+      {
+       "name": "speed-run",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/speed-run/README.md",
+       "guide": true
+      },
+      {
+       "name": "squared",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/squared/README.md",
+       "guide": true
+      },
+      {
+       "name": "sunny-sunday",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/sunny-sunday/README.md",
+       "guide": true
+      },
+      {
+       "name": "total",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-07-loops-and-array-processing/total/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-08-classes-and-asynchronous-code",
+     "title": "Quest 8 — Classes, `this` and asynchronous code",
+     "exercises": [
+      {
+       "name": "animals",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-08-classes-and-asynchronous-code/animals/README.md",
+       "guide": true
+      },
+      {
+       "name": "broken-promise",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-08-classes-and-asynchronous-code/broken-promise/README.md",
+       "guide": true
+      },
+      {
+       "name": "kept-promise",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-08-classes-and-asynchronous-code/kept-promise/README.md",
+       "guide": true
+      },
+      {
+       "name": "veterinary",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-08-classes-and-asynchronous-code/veterinary/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-09-web-pages-and-dom",
+     "title": "Quest 9 — Web pages and the DOM",
+     "exercises": [
+      {
+       "name": "action-reaction",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/action-reaction/README.md",
+       "guide": true
+      },
+      {
+       "name": "baby-shower",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/baby-shower/README.md",
+       "guide": true
+      },
+      {
+       "name": "bring-it-to-life",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/bring-it-to-life/README.md",
+       "guide": true
+      },
+      {
+       "name": "class-that",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/class-that/README.md",
+       "guide": true
+      },
+      {
+       "name": "nesting-organs",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/nesting-organs/README.md",
+       "guide": true
+      },
+      {
+       "name": "select-and-style",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/select-and-style/README.md",
+       "guide": true
+      },
+      {
+       "name": "skeleton",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/skeleton/README.md",
+       "guide": true
+      },
+      {
+       "name": "the-calling",
+       "path": "curriculum/00-Piscines/piscine-legacy-beginner/quest-09-web-pages-and-dom/the-calling/README.md",
+       "guide": true
+      }
+     ]
+    }
+   ],
+   "exercise_count": 98,
+   "exams": 0,
+   "raids": 3
+  },
+  {
+   "slug": "rust",
+   "label": "Rust",
+   "path": "curriculum/00-Piscines/piscine-rust",
+   "quests": [
+    {
+     "dir": "quest-01-syntax-values-and-control-flow",
+     "title": "Quest 01 — Rust syntax, values and control flow",
+     "exercises": [
+      {
+       "name": "adding",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/adding/README.md",
+       "guide": true
+      },
+      {
+       "name": "adding_twice",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/adding_twice/README.md",
+       "guide": true
+      },
+      {
+       "name": "arrays",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/arrays/README.md",
+       "guide": true
+      },
+      {
+       "name": "bigger",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/bigger/README.md",
+       "guide": true
+      },
+      {
+       "name": "division_and_remainder",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/division_and_remainder/README.md",
+       "guide": true
+      },
+      {
+       "name": "doubtful",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/doubtful/README.md",
+       "guide": true
+      },
+      {
+       "name": "expected_variable",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/expected_variable/README.md",
+       "guide": true
+      },
+      {
+       "name": "fibonacci2",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/fibonacci2/README.md",
+       "guide": true
+      },
+      {
+       "name": "find_factorial",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/find_factorial/README.md",
+       "guide": true
+      },
+      {
+       "name": "logic_number",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/logic_number/README.md",
+       "guide": true
+      },
+      {
+       "name": "looping",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/looping/README.md",
+       "guide": true
+      },
+      {
+       "name": "ordinal",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/ordinal/README.md",
+       "guide": true
+      },
+      {
+       "name": "speed_transformation",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/speed_transformation/README.md",
+       "guide": true
+      },
+      {
+       "name": "stars",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/stars/README.md",
+       "guide": true
+      },
+      {
+       "name": "string_literals",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/string_literals/README.md",
+       "guide": true
+      },
+      {
+       "name": "strings",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/strings/README.md",
+       "guide": true
+      },
+      {
+       "name": "talking",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/talking/README.md",
+       "guide": true
+      },
+      {
+       "name": "temperature_conv",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/temperature_conv/README.md",
+       "guide": true
+      },
+      {
+       "name": "tuples_refs",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-01-syntax-values-and-control-flow/tuples_refs/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-ownership-borrowing-and-error-handling",
+     "title": "Quest 02 — Ownership, borrowing and error handling",
+     "exercises": [
+      {
+       "name": "borrow",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/borrow/README.md",
+       "guide": true
+      },
+      {
+       "name": "borrow_box",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/borrow_box/README.md",
+       "guide": true
+      },
+      {
+       "name": "borrow_me_the_reference",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/borrow_me_the_reference/README.md",
+       "guide": true
+      },
+      {
+       "name": "copy",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/copy/README.md",
+       "guide": true
+      },
+      {
+       "name": "delete_prefix",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/delete_prefix/README.md",
+       "guide": true
+      },
+      {
+       "name": "error_types",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/error_types/README.md",
+       "guide": true
+      },
+      {
+       "name": "handling",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/handling/README.md",
+       "guide": true
+      },
+      {
+       "name": "how_many_references",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/how_many_references/README.md",
+       "guide": true
+      },
+      {
+       "name": "lifetimes",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/lifetimes/README.md",
+       "guide": true
+      },
+      {
+       "name": "ownership",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/ownership/README.md",
+       "guide": true
+      },
+      {
+       "name": "panic",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/panic/README.md",
+       "guide": true
+      },
+      {
+       "name": "profanity_filter",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/profanity_filter/README.md",
+       "guide": true
+      },
+      {
+       "name": "question_mark",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/question_mark/README.md",
+       "guide": true
+      },
+      {
+       "name": "unwrap_or_expect",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-02-ownership-borrowing-and-error-handling/unwrap_or_expect/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-collections-iteration-and-algorithms",
+     "title": "Quest 03 — Collections, iteration and algorithms",
+     "exercises": [
+      {
+       "name": "arrange_it",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/arrange_it/README.md",
+       "guide": true
+      },
+      {
+       "name": "binary_search",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/binary_search/README.md",
+       "guide": true
+      },
+      {
+       "name": "capitalizing",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/capitalizing/README.md",
+       "guide": true
+      },
+      {
+       "name": "collect",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/collect/README.md",
+       "guide": true
+      },
+      {
+       "name": "diamond_creation",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/diamond_creation/README.md",
+       "guide": true
+      },
+      {
+       "name": "edit_distance",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/edit_distance/README.md",
+       "guide": true
+      },
+      {
+       "name": "flat_tree",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/flat_tree/README.md",
+       "guide": true
+      },
+      {
+       "name": "get_products",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/get_products/README.md",
+       "guide": true
+      },
+      {
+       "name": "groceries",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/groceries/README.md",
+       "guide": true
+      },
+      {
+       "name": "hashing",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/hashing/README.md",
+       "guide": true
+      },
+      {
+       "name": "highest",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/highest/README.md",
+       "guide": true
+      },
+      {
+       "name": "insertion_sort",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/insertion_sort/README.md",
+       "guide": true
+      },
+      {
+       "name": "is_anagram",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/is_anagram/README.md",
+       "guide": true
+      },
+      {
+       "name": "iterators",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/iterators/README.md",
+       "guide": true
+      },
+      {
+       "name": "lalgebra_scalar",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/lalgebra_scalar/README.md",
+       "guide": true
+      },
+      {
+       "name": "lalgebra_vector",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/lalgebra_vector/README.md",
+       "guide": true
+      },
+      {
+       "name": "matrix",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/matrix/README.md",
+       "guide": true
+      },
+      {
+       "name": "matrix_determinant",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/matrix_determinant/README.md",
+       "guide": true
+      },
+      {
+       "name": "matrix_mult",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/matrix_mult/README.md",
+       "guide": true
+      },
+      {
+       "name": "matrix_multiplication",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/matrix_multiplication/README.md",
+       "guide": true
+      },
+      {
+       "name": "matrix_ops",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/matrix_ops/README.md",
+       "guide": true
+      },
+      {
+       "name": "matrix_transposition",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/matrix_transposition/README.md",
+       "guide": true
+      },
+      {
+       "name": "matrix_transposition_4by3",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/matrix_transposition_4by3/README.md",
+       "guide": true
+      },
+      {
+       "name": "name_initials",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/name_initials/README.md",
+       "guide": true
+      },
+      {
+       "name": "pangram",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/pangram/README.md",
+       "guide": true
+      },
+      {
+       "name": "pig_latin",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/pig_latin/README.md",
+       "guide": true
+      },
+      {
+       "name": "reverse_it",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/reverse_it/README.md",
+       "guide": true
+      },
+      {
+       "name": "reverse_string",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/reverse_string/README.md",
+       "guide": true
+      },
+      {
+       "name": "rot",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/rot/README.md",
+       "guide": true
+      },
+      {
+       "name": "scores",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/scores/README.md",
+       "guide": true
+      },
+      {
+       "name": "searching",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/searching/README.md",
+       "guide": true
+      },
+      {
+       "name": "simple_hash",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/simple_hash/README.md",
+       "guide": true
+      },
+      {
+       "name": "slices_to_map",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/slices_to_map/README.md",
+       "guide": true
+      },
+      {
+       "name": "spelling",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/spelling/README.md",
+       "guide": true
+      },
+      {
+       "name": "string_permutation",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/string_permutation/README.md",
+       "guide": true
+      },
+      {
+       "name": "to_url",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/to_url/README.md",
+       "guide": true
+      },
+      {
+       "name": "vector_operations",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-03-collections-iteration-and-algorithms/vector_operations/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-abstractions-generic-code-and-traits",
+     "title": "Quest 04 — Traits, generics and reusable abstractions",
+     "exercises": [
+      {
+       "name": "changes",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/changes/README.md",
+       "guide": true
+      },
+      {
+       "name": "circle",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/circle/README.md",
+       "guide": true
+      },
+      {
+       "name": "closures",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/closures/README.md",
+       "guide": true
+      },
+      {
+       "name": "easy_traits",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/easy_traits/README.md",
+       "guide": true
+      },
+      {
+       "name": "generics",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/generics/README.md",
+       "guide": true
+      },
+      {
+       "name": "generics_list",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/generics_list/README.md",
+       "guide": true
+      },
+      {
+       "name": "macro_calculator",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/macro_calculator/README.md",
+       "guide": true
+      },
+      {
+       "name": "macro_map",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/macro_map/README.md",
+       "guide": true
+      },
+      {
+       "name": "matrix_display",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/matrix_display/README.md",
+       "guide": true
+      },
+      {
+       "name": "rgb_match",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/rgb_match/README.md",
+       "guide": true
+      },
+      {
+       "name": "roman_numbers",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/roman_numbers/README.md",
+       "guide": true
+      },
+      {
+       "name": "roman_numbers_iter",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/roman_numbers_iter/README.md",
+       "guide": true
+      },
+      {
+       "name": "step_iterator",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/step_iterator/README.md",
+       "guide": true
+      },
+      {
+       "name": "traits",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-04-abstractions-generic-code-and-traits/traits/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-05-applied-systems-challenges",
+     "title": "Quest 05 — Advanced applied systems challenges",
+     "exercises": [
+      {
+       "name": "banner",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/banner/README.md",
+       "guide": true
+      },
+      {
+       "name": "blood_types",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/blood_types/README.md",
+       "guide": true
+      },
+      {
+       "name": "border_cross",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/border_cross/README.md",
+       "guide": true
+      },
+      {
+       "name": "box_it",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/box_it/README.md",
+       "guide": true
+      },
+      {
+       "name": "box_recursion",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/box_recursion/README.md",
+       "guide": true
+      },
+      {
+       "name": "boxing_todo",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/boxing_todo/README.md",
+       "guide": true
+      },
+      {
+       "name": "card_deck",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/card_deck/README.md",
+       "guide": true
+      },
+      {
+       "name": "cipher",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/cipher/README.md",
+       "guide": true
+      },
+      {
+       "name": "commits_stats",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/commits_stats/README.md",
+       "guide": true
+      },
+      {
+       "name": "does_it_fit",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/does_it_fit/README.md",
+       "guide": true
+      },
+      {
+       "name": "events",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/events/README.md",
+       "guide": true
+      },
+      {
+       "name": "middle_day",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/middle_day/README.md",
+       "guide": true
+      },
+      {
+       "name": "mobs",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/mobs/README.md",
+       "guide": true
+      },
+      {
+       "name": "ref_cell",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/ref_cell/README.md",
+       "guide": true
+      },
+      {
+       "name": "sales",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/sales/README.md",
+       "guide": true
+      },
+      {
+       "name": "scytale_cipher",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/scytale_cipher/README.md",
+       "guide": true
+      },
+      {
+       "name": "shopping_mall",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/shopping_mall/README.md",
+       "guide": true
+      },
+      {
+       "name": "tic_tac_toe",
+       "path": "curriculum/00-Piscines/piscine-rust/quest-05-applied-systems-challenges/tic_tac_toe/README.md",
+       "guide": true
+      }
+     ]
+    }
+   ],
+   "exercise_count": 102,
+   "exams": 44,
+   "raids": 3
+  },
+  {
+   "slug": "ui",
+   "label": "UI",
+   "path": "curriculum/00-Piscines/piscine-ui",
+   "quests": [
+    {
+     "dir": "quest-01-ui-heuristics-color-and-hierarchy",
+     "title": "Quest 1 — UI heuristics, color and hierarchy",
+     "exercises": [
+      {
+       "name": "colors-and-moodboard",
+       "path": "curriculum/00-Piscines/piscine-ui/quest-01-ui-heuristics-color-and-hierarchy/colors-and-moodboard/README.md",
+       "guide": false
+      },
+      {
+       "name": "heuristics",
+       "path": "curriculum/00-Piscines/piscine-ui/quest-01-ui-heuristics-color-and-hierarchy/heuristics/README.md",
+       "guide": false
+      },
+      {
+       "name": "rules",
+       "path": "curriculum/00-Piscines/piscine-ui/quest-01-ui-heuristics-color-and-hierarchy/rules/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-component-architecture-and-design-systems",
+     "title": "Quest 2 — Component architecture and design systems",
+     "exercises": [
+      {
+       "name": "atomic-design",
+       "path": "curriculum/00-Piscines/piscine-ui/quest-02-component-architecture-and-design-systems/atomic-design/README.md",
+       "guide": true
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-full-interface-design",
+     "title": "Quest 3 — Full interface design",
+     "exercises": [
+      {
+       "name": "building-an-interface",
+       "path": "curriculum/00-Piscines/piscine-ui/quest-03-full-interface-design/building-an-interface/README.md",
+       "guide": false
+      }
+     ]
+    }
+   ],
+   "exercise_count": 5,
+   "exams": 0,
+   "raids": 0
+  },
+  {
+   "slug": "ux",
+   "label": "UX",
+   "path": "curriculum/00-Piscines/piscine-ux",
+   "quests": [
+    {
+     "dir": "quest-01-user-discovery-and-requirements",
+     "title": "Quest 1 — User discovery and requirements",
+     "exercises": [
+      {
+       "name": "athlete-keep-hydrated",
+       "path": "curriculum/00-Piscines/piscine-ux/quest-01-user-discovery-and-requirements/athlete-keep-hydrated/README.md",
+       "guide": true
+      },
+      {
+       "name": "teenage-drama",
+       "path": "curriculum/00-Piscines/piscine-ux/quest-01-user-discovery-and-requirements/teenage-drama/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-02-user-journeys-and-information-architecture",
+     "title": "Quest 2 — User journeys and information architecture",
+     "exercises": [
+      {
+       "name": "going-on-holidays",
+       "path": "curriculum/00-Piscines/piscine-ux/quest-02-user-journeys-and-information-architecture/going-on-holidays/README.md",
+       "guide": false
+      },
+      {
+       "name": "music-on",
+       "path": "curriculum/00-Piscines/piscine-ux/quest-02-user-journeys-and-information-architecture/music-on/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-03-experience-prototyping-and-evaluation",
+     "title": "Quest 3 — Experience prototyping and evaluation",
+     "exercises": [
+      {
+       "name": "sunday-night-movie",
+       "path": "curriculum/00-Piscines/piscine-ux/quest-03-experience-prototyping-and-evaluation/sunday-night-movie/README.md",
+       "guide": false
+      },
+      {
+       "name": "the-olympics",
+       "path": "curriculum/00-Piscines/piscine-ux/quest-03-experience-prototyping-and-evaluation/the-olympics/README.md",
+       "guide": false
+      }
+     ]
+    },
+    {
+     "dir": "quest-04-consolidation-and-additional-challenges-placement-pending-detailed-audit",
+     "title": "Quest 4 — Consolidation and additional challenges (placement pending detailed audit)",
+     "exercises": [
+      {
+       "name": "seamstress",
+       "path": "curriculum/00-Piscines/piscine-ux/quest-04-consolidation-and-additional-challenges-placement-pending-detailed-audit/seamstress/README.md",
+       "guide": false
+      }
+     ]
+    }
+   ],
+   "exercise_count": 7,
+   "exams": 0,
+   "raids": 0
+  }
+ ],
+ "tracks": [
+  {
+   "slug": "01-Imperative-Go",
+   "label": "Imperative Go",
+   "path": "curriculum/01-Imperative-Go",
+   "projects": [
+    {
+     "name": "ascii-art",
+     "path": "curriculum/01-Imperative-Go/ascii-art/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "ascii-art-web",
+     "path": "curriculum/01-Imperative-Go/ascii-art-web/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "forum",
+     "path": "curriculum/01-Imperative-Go/forum/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "go-reloaded",
+     "path": "curriculum/01-Imperative-Go/go-reloaded/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "good-practices",
+     "path": "curriculum/01-Imperative-Go/good-practices/README.md",
+     "guide": false,
+     "audit": false
+    },
+    {
+     "name": "groupie-tracker",
+     "path": "curriculum/01-Imperative-Go/groupie-tracker/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "lem-in",
+     "path": "curriculum/01-Imperative-Go/lem-in/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "my-ls",
+     "path": "curriculum/01-Imperative-Go/my-ls/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 8
+  },
+  {
+   "slug": "02-Architecture-Rust",
+   "label": "Architecture Rust",
+   "path": "curriculum/02-Architecture-Rust",
+   "projects": [
+    {
+     "name": "0-shell",
+     "path": "curriculum/02-Architecture-Rust/0-shell/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "filler",
+     "path": "curriculum/02-Architecture-Rust/filler/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "localhost",
+     "path": "curriculum/02-Architecture-Rust/localhost/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "multiplayer-fps",
+     "path": "curriculum/02-Architecture-Rust/multiplayer-fps/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "rt",
+     "path": "curriculum/02-Architecture-Rust/rt/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "smart-road",
+     "path": "curriculum/02-Architecture-Rust/smart-road/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 6
+  },
+  {
+   "slug": "03-Full-Stack-JS",
+   "label": "Full Stack JS",
+   "path": "curriculum/03-Full-Stack-JS",
+   "projects": [
+    {
+     "name": "bomberman-dom",
+     "path": "curriculum/03-Full-Stack-JS/bomberman-dom/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "graphql",
+     "path": "curriculum/03-Full-Stack-JS/graphql/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "make-your-game",
+     "path": "curriculum/03-Full-Stack-JS/make-your-game/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "mini-framework",
+     "path": "curriculum/03-Full-Stack-JS/mini-framework/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "real-time-forum",
+     "path": "curriculum/03-Full-Stack-JS/real-time-forum/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "social-network",
+     "path": "curriculum/03-Full-Stack-JS/social-network/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 6
+  },
+  {
+   "slug": "04-Algorithm",
+   "label": "Algorithm",
+   "path": "curriculum/04-Algorithm",
+   "projects": [
+    {
+     "name": "guess-it-1",
+     "path": "curriculum/04-Algorithm/guess-it-1/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "guess-it-2",
+     "path": "curriculum/04-Algorithm/guess-it-2/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "linear-stats",
+     "path": "curriculum/04-Algorithm/linear-stats/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "math-skills",
+     "path": "curriculum/04-Algorithm/math-skills/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 4
+  },
+  {
+   "slug": "05-AdminSys",
+   "label": "AdminSys",
+   "path": "curriculum/05-AdminSys",
+   "projects": [
+    {
+     "name": "add-vm",
+     "path": "curriculum/05-AdminSys/add-vm/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "connect",
+     "path": "curriculum/05-AdminSys/connect/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "linux",
+     "path": "curriculum/05-AdminSys/linux/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "login",
+     "path": "curriculum/05-AdminSys/login/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "remote",
+     "path": "curriculum/05-AdminSys/remote/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "scan",
+     "path": "curriculum/05-AdminSys/scan/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 6
+  },
+  {
+   "slug": "06-Inner-Ring-Imperative-Algorithm",
+   "label": "Inner Ring Imperative Algorithm",
+   "path": "curriculum/06-Inner-Ring-Imperative-Algorithm",
+   "projects": [
+    {
+     "name": "atm-management-system",
+     "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/atm-management-system/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "my-ls-1",
+     "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/my-ls-1/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "net-cat",
+     "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/net-cat/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "push-swap",
+     "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/push-swap/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "tetris-optimizer",
+     "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/tetris-optimizer/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 5
+  },
+  {
+   "slug": "07-Architecture-Outer-Branch",
+   "label": "Architecture Outer Branch",
+   "path": "curriculum/07-Architecture-Outer-Branch",
+   "projects": [
+    {
+     "name": "corewar",
+     "path": "curriculum/07-Architecture-Outer-Branch/corewar/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "system-monitor",
+     "path": "curriculum/07-Architecture-Outer-Branch/system-monitor/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "wget",
+     "path": "curriculum/07-Architecture-Outer-Branch/wget/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "zappy",
+     "path": "curriculum/07-Architecture-Outer-Branch/zappy/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 4
+  },
+  {
+   "slug": "08-Full-Stack-Side-Branch",
+   "label": "Full Stack Side Branch",
+   "path": "curriculum/08-Full-Stack-Side-Branch",
+   "projects": [
+    {
+     "name": "mister-quiz",
+     "path": "curriculum/08-Full-Stack-Side-Branch/mister-quiz/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "netfix",
+     "path": "curriculum/08-Full-Stack-Side-Branch/netfix/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "shop",
+     "path": "curriculum/08-Full-Stack-Side-Branch/shop/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "stock-exchange-sim",
+     "path": "curriculum/08-Full-Stack-Side-Branch/stock-exchange-sim/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 4
+  },
+  {
+   "slug": "09-Artificial-Intelligence",
+   "label": "Artificial Intelligence",
+   "path": "curriculum/09-Artificial-Intelligence",
+   "projects": [
+    {
+     "name": "backtesting-on-the-sp500",
+     "path": "curriculum/09-Artificial-Intelligence/backtesting-on-the-sp500/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "classification-with-scikit-learn",
+     "path": "curriculum/09-Artificial-Intelligence/classification-with-scikit-learn/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "credit-scoring",
+     "path": "curriculum/09-Artificial-Intelligence/credit-scoring/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "data-wrangling-with-pandas",
+     "path": "curriculum/09-Artificial-Intelligence/data-wrangling-with-pandas/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "emotions-detector",
+     "path": "curriculum/09-Artificial-Intelligence/emotions-detector/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "forest-cover-type-prediction",
+     "path": "curriculum/09-Artificial-Intelligence/forest-cover-type-prediction/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "kaggle-titanic",
+     "path": "curriculum/09-Artificial-Intelligence/kaggle-titanic/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "keras",
+     "path": "curriculum/09-Artificial-Intelligence/keras/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "keras-2",
+     "path": "curriculum/09-Artificial-Intelligence/keras-2/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "linear-regression-with-scikit-learn",
+     "path": "curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "machine-learning-pipeline",
+     "path": "curriculum/09-Artificial-Intelligence/machine-learning-pipeline/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "model-selection-methodology",
+     "path": "curriculum/09-Artificial-Intelligence/model-selection-methodology/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "natural-language-processing",
+     "path": "curriculum/09-Artificial-Intelligence/natural-language-processing/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "natural-language-processing-with-spacy",
+     "path": "curriculum/09-Artificial-Intelligence/natural-language-processing-with-spacy/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "neural-networks",
+     "path": "curriculum/09-Artificial-Intelligence/neural-networks/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "nlp-scraper",
+     "path": "curriculum/09-Artificial-Intelligence/nlp-scraper/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "numpy",
+     "path": "curriculum/09-Artificial-Intelligence/numpy/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "pandas",
+     "path": "curriculum/09-Artificial-Intelligence/pandas/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "sp500-strategies",
+     "path": "curriculum/09-Artificial-Intelligence/sp500-strategies/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "time-series-with-pandas",
+     "path": "curriculum/09-Artificial-Intelligence/time-series-with-pandas/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "train-and-evalute-machine-learning-models",
+     "path": "curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "visualizations",
+     "path": "curriculum/09-Artificial-Intelligence/visualizations/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 22
+  },
+  {
+   "slug": "10-Video-Games",
+   "label": "Video Games",
+   "path": "curriculum/10-Video-Games",
+   "projects": [
+    {
+     "name": "2-5-d-adventure",
+     "path": "curriculum/10-Video-Games/2-5-d-adventure/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "army-of-one",
+     "path": "curriculum/10-Video-Games/army-of-one/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "firing-range",
+     "path": "curriculum/10-Video-Games/firing-range/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "jumpo",
+     "path": "curriculum/10-Video-Games/jumpo/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "mouse-vr",
+     "path": "curriculum/10-Video-Games/mouse-vr/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "nascar-online-alpha",
+     "path": "curriculum/10-Video-Games/nascar-online-alpha/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "stealth-boom",
+     "path": "curriculum/10-Video-Games/stealth-boom/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "the-pages",
+     "path": "curriculum/10-Video-Games/the-pages/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "vehicle-physics",
+     "path": "curriculum/10-Video-Games/vehicle-physics/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "widget-factory",
+     "path": "curriculum/10-Video-Games/widget-factory/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "zombie-ai",
+     "path": "curriculum/10-Video-Games/zombie-ai/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 11
+  },
+  {
+   "slug": "11-Mobile-and-Applications",
+   "label": "Mobile and Applications",
+   "path": "curriculum/11-Mobile-and-Applications",
+   "projects": [
+    {
+     "name": "a-table",
+     "path": "curriculum/11-Mobile-and-Applications/a-table/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "chess",
+     "path": "curriculum/11-Mobile-and-Applications/chess/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "get-a-room",
+     "path": "curriculum/11-Mobile-and-Applications/get-a-room/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "kaquiz",
+     "path": "curriculum/11-Mobile-and-Applications/kaquiz/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "lets-do-some-sports",
+     "path": "curriculum/11-Mobile-and-Applications/lets-do-some-sports/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "lets-fair-trade",
+     "path": "curriculum/11-Mobile-and-Applications/lets-fair-trade/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "secure-messenger",
+     "path": "curriculum/11-Mobile-and-Applications/secure-messenger/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "sky-map",
+     "path": "curriculum/11-Mobile-and-Applications/sky-map/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "stock-market",
+     "path": "curriculum/11-Mobile-and-Applications/stock-market/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "twenty-forty-eight",
+     "path": "curriculum/11-Mobile-and-Applications/twenty-forty-eight/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 10
+  },
+  {
+   "slug": "12-Cybersecurity",
+   "label": "Cybersecurity",
+   "path": "curriculum/12-Cybersecurity",
+   "projects": [
+    {
+     "name": "active",
+     "path": "curriculum/12-Cybersecurity/active/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "defuse",
+     "path": "curriculum/12-Cybersecurity/defuse/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "escalator",
+     "path": "curriculum/12-Cybersecurity/escalator/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "evasion",
+     "path": "curriculum/12-Cybersecurity/evasion/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "hidden-bytes",
+     "path": "curriculum/12-Cybersecurity/hidden-bytes/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "hole-in-bin",
+     "path": "curriculum/12-Cybersecurity/hole-in-bin/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "image-inspector",
+     "path": "curriculum/12-Cybersecurity/image-inspector/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "injector",
+     "path": "curriculum/12-Cybersecurity/injector/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "inspector-image",
+     "path": "curriculum/12-Cybersecurity/inspector-image/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "local",
+     "path": "curriculum/12-Cybersecurity/local/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "mal-track",
+     "path": "curriculum/12-Cybersecurity/mal-track/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "malware",
+     "path": "curriculum/12-Cybersecurity/malware/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "merge",
+     "path": "curriculum/12-Cybersecurity/merge/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "obfuscator",
+     "path": "curriculum/12-Cybersecurity/obfuscator/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "osint-master",
+     "path": "curriculum/12-Cybersecurity/osint-master/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "passive",
+     "path": "curriculum/12-Cybersecurity/passive/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "pentest-kit",
+     "path": "curriculum/12-Cybersecurity/pentest-kit/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "ransomware-lab",
+     "path": "curriculum/12-Cybersecurity/ransomware-lab/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "vuln-hunter",
+     "path": "curriculum/12-Cybersecurity/vuln-hunter/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "web-hack",
+     "path": "curriculum/12-Cybersecurity/web-hack/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 20
+  },
+  {
+   "slug": "13-Blockchain-and-Crypto",
+   "label": "Blockchain and Crypto",
+   "path": "curriculum/13-Blockchain-and-Crypto",
+   "projects": [
+    {
+     "name": "financial-instruments",
+     "path": "curriculum/13-Blockchain-and-Crypto/financial-instruments/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "nft-marketplace",
+     "path": "curriculum/13-Blockchain-and-Crypto/nft-marketplace/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "node-dashboard",
+     "path": "curriculum/13-Blockchain-and-Crypto/node-dashboard/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "payment-channel",
+     "path": "curriculum/13-Blockchain-and-Crypto/payment-channel/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 4
+  },
+  {
+   "slug": "14-Cloud-DevOps",
+   "label": "Cloud DevOps",
+   "path": "curriculum/14-Cloud-DevOps",
+   "projects": [
+    {
+     "name": "cloud-design",
+     "path": "curriculum/14-Cloud-DevOps/cloud-design/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "cloud-kube",
+     "path": "curriculum/14-Cloud-DevOps/cloud-kube/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "cloud-press",
+     "path": "curriculum/14-Cloud-DevOps/cloud-press/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "code-keeper",
+     "path": "curriculum/14-Cloud-DevOps/code-keeper/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "crud-master",
+     "path": "curriculum/14-Cloud-DevOps/crud-master/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "crud-master-py",
+     "path": "curriculum/14-Cloud-DevOps/crud-master-py/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "deep-in-net",
+     "path": "curriculum/14-Cloud-DevOps/deep-in-net/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "deep-in-system",
+     "path": "curriculum/14-Cloud-DevOps/deep-in-system/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "easy-cloud",
+     "path": "curriculum/14-Cloud-DevOps/easy-cloud/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "orchestrator",
+     "path": "curriculum/14-Cloud-DevOps/orchestrator/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "play-with-containers",
+     "path": "curriculum/14-Cloud-DevOps/play-with-containers/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "road-to-ccp",
+     "path": "curriculum/14-Cloud-DevOps/road-to-ccp/README.md",
+     "guide": true,
+     "audit": false
+    },
+    {
+     "name": "road-to-dofd",
+     "path": "curriculum/14-Cloud-DevOps/road-to-dofd/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "serverless",
+     "path": "curriculum/14-Cloud-DevOps/serverless/README.md",
+     "guide": true,
+     "audit": false
+    },
+    {
+     "name": "technical-file",
+     "path": "curriculum/14-Cloud-DevOps/technical-file/README.md",
+     "guide": true,
+     "audit": false
+    }
+   ],
+   "project_count": 15
+  },
+  {
+   "slug": "15-Java",
+   "label": "Java",
+   "path": "curriculum/15-Java",
+   "projects": [
+    {
+     "name": "angul-it",
+     "path": "curriculum/15-Java/angul-it/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "buy-01",
+     "path": "curriculum/15-Java/buy-01/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "buy-02",
+     "path": "curriculum/15-Java/buy-02/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "lets-play",
+     "path": "curriculum/15-Java/lets-play/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "lets-travel",
+     "path": "curriculum/15-Java/lets-travel/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "mr-jenk",
+     "path": "curriculum/15-Java/mr-jenk/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "neo4flix",
+     "path": "curriculum/15-Java/neo4flix/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "nexus",
+     "path": "curriculum/15-Java/nexus/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "safe-zone",
+     "path": "curriculum/15-Java/safe-zone/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "sharpen-it",
+     "path": "curriculum/15-Java/sharpen-it/README.md",
+     "guide": true,
+     "audit": true
+    },
+    {
+     "name": "travel-plan",
+     "path": "curriculum/15-Java/travel-plan/README.md",
+     "guide": true,
+     "audit": true
+    }
+   ],
+   "project_count": 11
+  }
+ ],
+ "galaxy": {
+  "schema": 1,
+  "source": {
+   "kind": "user-supplied-galaxy-screenshot",
+   "supplied": "2026-11-26",
+   "what_it_establishes": "Visible grouping of subjects into branches, and their visual order along each branch.",
+   "what_it_does_not_establish": "Machine-readable node identifiers, unlock edges, prerequisite conditions, difficulty or completeness. Node names are TRANSCRIBED BY EYE from the image and may contain reading errors.",
+   "cross_check": "88 of 89 transcribed node names resolve to real directories in curriculum/. The exception is make-your-own, already recorded as absent from the upstream public repo."
+  },
+  "layout_note": "angle_start/angle_end are degrees, 0 = east, increasing counter-clockwise, matching the screenshot's arrangement. radius is a unit fraction of the canvas radius. These are presentation values, not curriculum data.",
+  "core": {
+   "label": "Galaxy core",
+   "radius": 0.0
+  },
+  "branches": [
+   {
+    "id": "imperative",
+    "label": "Imperative",
+    "ring": "inner",
+    "piscine": "piscine-go",
+    "track": "01-Imperative-Go",
+    "angle_start": 62,
+    "angle_end": 124,
+    "radius": 0.3,
+    "nodes": [
+     "go-reloaded",
+     "ascii-art",
+     "ascii-art-web",
+     "groupie-tracker",
+     "lem-in",
+     "forum"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "go-reloaded",
+      "path": "curriculum/01-Imperative-Go/go-reloaded/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "ascii-art",
+      "path": "curriculum/01-Imperative-Go/ascii-art/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "ascii-art-web",
+      "path": "curriculum/01-Imperative-Go/ascii-art-web/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "groupie-tracker",
+      "path": "curriculum/01-Imperative-Go/groupie-tracker/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "lem-in",
+      "path": "curriculum/01-Imperative-Go/lem-in/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "forum",
+      "path": "curriculum/01-Imperative-Go/forum/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "algorithm",
+    "label": "Algorithm",
+    "ring": "inner",
+    "track": "04-Algorithm",
+    "angle_start": 146,
+    "angle_end": 190,
+    "radius": 0.3,
+    "nodes": [
+     "math-skills",
+     "guess-it-1",
+     "guess-it-2",
+     "linear-stats"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "math-skills",
+      "path": "curriculum/04-Algorithm/math-skills/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "guess-it-1",
+      "path": "curriculum/04-Algorithm/guess-it-1/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "guess-it-2",
+      "path": "curriculum/04-Algorithm/guess-it-2/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "linear-stats",
+      "path": "curriculum/04-Algorithm/linear-stats/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "architecture",
+    "label": "Architecture",
+    "ring": "inner",
+    "piscine": "piscine-rust",
+    "track": "02-Architecture-Rust",
+    "angle_start": 196,
+    "angle_end": 262,
+    "radius": 0.3,
+    "nodes": [
+     "0-shell",
+     "multiplayer-fps",
+     "localhost",
+     "rt",
+     "filler",
+     "smart-road"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "0-shell",
+      "path": "curriculum/02-Architecture-Rust/0-shell/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "multiplayer-fps",
+      "path": "curriculum/02-Architecture-Rust/multiplayer-fps/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "localhost",
+      "path": "curriculum/02-Architecture-Rust/localhost/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "rt",
+      "path": "curriculum/02-Architecture-Rust/rt/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "filler",
+      "path": "curriculum/02-Architecture-Rust/filler/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "smart-road",
+      "path": "curriculum/02-Architecture-Rust/smart-road/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "full-stack",
+    "label": "Full-Stack",
+    "ring": "inner",
+    "piscine": "piscine-js",
+    "track": "03-Full-Stack-JS",
+    "angle_start": 330,
+    "angle_end": 392,
+    "radius": 0.3,
+    "nodes": [
+     "make-your-game",
+     "real-time-forum",
+     "graphql",
+     "social-network",
+     "mini-framework",
+     "bomberman-dom"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "make-your-game",
+      "path": "curriculum/03-Full-Stack-JS/make-your-game/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "real-time-forum",
+      "path": "curriculum/03-Full-Stack-JS/real-time-forum/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "graphql",
+      "path": "curriculum/03-Full-Stack-JS/graphql/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "social-network",
+      "path": "curriculum/03-Full-Stack-JS/social-network/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "mini-framework",
+      "path": "curriculum/03-Full-Stack-JS/mini-framework/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "bomberman-dom",
+      "path": "curriculum/03-Full-Stack-JS/bomberman-dom/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "adminsys",
+    "label": "AdminSys",
+    "ring": "inner",
+    "track": "05-AdminSys",
+    "angle_start": 264,
+    "angle_end": 300,
+    "radius": 0.44,
+    "nodes": [
+     "linux",
+     "login",
+     "add-vm",
+     "connect",
+     "remote",
+     "scan"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "linux",
+      "path": "curriculum/05-AdminSys/linux/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "login",
+      "path": "curriculum/05-AdminSys/login/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "add-vm",
+      "path": "curriculum/05-AdminSys/add-vm/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "connect",
+      "path": "curriculum/05-AdminSys/connect/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "remote",
+      "path": "curriculum/05-AdminSys/remote/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "scan",
+      "path": "curriculum/05-AdminSys/scan/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "inner-ring",
+    "label": "Inner ring",
+    "ring": "mid",
+    "track": "06-Inner-Ring-Imperative-Algorithm",
+    "angle_start": 96,
+    "angle_end": 150,
+    "radius": 0.48,
+    "nodes": [
+     "atm-management-system",
+     "push-swap",
+     "my-ls-1",
+     "net-cat",
+     "tetris-optimizer"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "atm-management-system",
+      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/atm-management-system/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "push-swap",
+      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/push-swap/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "my-ls-1",
+      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/my-ls-1/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "net-cat",
+      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/net-cat/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "tetris-optimizer",
+      "path": "curriculum/06-Inner-Ring-Imperative-Algorithm/tetris-optimizer/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "full-stack-side",
+    "label": "Full-Stack side branch",
+    "ring": "mid",
+    "track": "08-Full-Stack-Side-Branch",
+    "angle_start": 300,
+    "angle_end": 330,
+    "radius": 0.52,
+    "nodes": [
+     "netfix",
+     "shop",
+     "mister-quiz",
+     "stock-exchange-sim"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "netfix",
+      "path": "curriculum/08-Full-Stack-Side-Branch/netfix/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "shop",
+      "path": "curriculum/08-Full-Stack-Side-Branch/shop/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "mister-quiz",
+      "path": "curriculum/08-Full-Stack-Side-Branch/mister-quiz/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "stock-exchange-sim",
+      "path": "curriculum/08-Full-Stack-Side-Branch/stock-exchange-sim/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "artificial-intelligence",
+    "label": "Artificial Intelligence",
+    "ring": "outer",
+    "piscine": "piscine-ai",
+    "track": "09-Artificial-Intelligence",
+    "angle_start": 104,
+    "angle_end": 158,
+    "radius": 0.8,
+    "nodes": [
+     "kaggle-titanic",
+     "nlp-scraper",
+     "emotions-detector",
+     "sp500-strategies",
+     "credit-scoring"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "kaggle-titanic",
+      "path": "curriculum/09-Artificial-Intelligence/kaggle-titanic/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "nlp-scraper",
+      "path": "curriculum/09-Artificial-Intelligence/nlp-scraper/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "emotions-detector",
+      "path": "curriculum/09-Artificial-Intelligence/emotions-detector/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "sp500-strategies",
+      "path": "curriculum/09-Artificial-Intelligence/sp500-strategies/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "credit-scoring",
+      "path": "curriculum/09-Artificial-Intelligence/credit-scoring/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "cloud-devops",
+    "label": "Cloud DevOps",
+    "ring": "outer",
+    "piscine": "piscine-devops",
+    "track": "14-Cloud-DevOps",
+    "angle_start": 158,
+    "angle_end": 205,
+    "radius": 0.8,
+    "nodes": [
+     "code-keeper",
+     "cloud-design",
+     "orchestrator",
+     "play-with-containers",
+     "crud-master",
+     "deep-in-system",
+     "deep-in-net"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "code-keeper",
+      "path": "curriculum/14-Cloud-DevOps/code-keeper/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "cloud-design",
+      "path": "curriculum/14-Cloud-DevOps/cloud-design/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "orchestrator",
+      "path": "curriculum/14-Cloud-DevOps/orchestrator/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "play-with-containers",
+      "path": "curriculum/14-Cloud-DevOps/play-with-containers/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "crud-master",
+      "path": "curriculum/14-Cloud-DevOps/crud-master/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "deep-in-system",
+      "path": "curriculum/14-Cloud-DevOps/deep-in-system/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "deep-in-net",
+      "path": "curriculum/14-Cloud-DevOps/deep-in-net/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "blockchain-crypto",
+    "label": "Blockchain & Crypto",
+    "ring": "outer",
+    "piscine": "piscine-blockchain",
+    "track": "13-Blockchain-and-Crypto",
+    "angle_start": 205,
+    "angle_end": 243,
+    "radius": 0.8,
+    "nodes": [
+     "financial-instruments",
+     "node-dashboard",
+     "payment-channel",
+     "nft-marketplace"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "financial-instruments",
+      "path": "curriculum/13-Blockchain-and-Crypto/financial-instruments/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "node-dashboard",
+      "path": "curriculum/13-Blockchain-and-Crypto/node-dashboard/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "payment-channel",
+      "path": "curriculum/13-Blockchain-and-Crypto/payment-channel/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "nft-marketplace",
+      "path": "curriculum/13-Blockchain-and-Crypto/nft-marketplace/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "cybersecurity",
+    "label": "Cybersecurity",
+    "ring": "outer",
+    "track": "12-Cybersecurity",
+    "angle_start": 243,
+    "angle_end": 300,
+    "radius": 0.8,
+    "nodes": [
+     "malware",
+     "obfuscator",
+     "evasion",
+     "mal-track",
+     "hole-in-bin",
+     "injector",
+     "web-hack",
+     "local",
+     "active",
+     "inspector-image",
+     "passive"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "malware",
+      "path": "curriculum/12-Cybersecurity/malware/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "obfuscator",
+      "path": "curriculum/12-Cybersecurity/obfuscator/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "evasion",
+      "path": "curriculum/12-Cybersecurity/evasion/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "mal-track",
+      "path": "curriculum/12-Cybersecurity/mal-track/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "hole-in-bin",
+      "path": "curriculum/12-Cybersecurity/hole-in-bin/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "injector",
+      "path": "curriculum/12-Cybersecurity/injector/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "web-hack",
+      "path": "curriculum/12-Cybersecurity/web-hack/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "local",
+      "path": "curriculum/12-Cybersecurity/local/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "active",
+      "path": "curriculum/12-Cybersecurity/active/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "inspector-image",
+      "path": "curriculum/12-Cybersecurity/inspector-image/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "passive",
+      "path": "curriculum/12-Cybersecurity/passive/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "mobile-applications",
+    "label": "Mobile & Applications",
+    "ring": "outer",
+    "piscine": "piscine-flutter",
+    "track": "11-Mobile-and-Applications",
+    "angle_start": 300,
+    "angle_end": 352,
+    "radius": 0.8,
+    "nodes": [
+     "twenty-forty-eight",
+     "sky-map",
+     "chess",
+     "kaquiz",
+     "stock-market",
+     "secure-messenger",
+     "lets-do-some-sports",
+     "lets-fair-trade",
+     "get-a-room",
+     "a-table"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "twenty-forty-eight",
+      "path": "curriculum/11-Mobile-and-Applications/twenty-forty-eight/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "sky-map",
+      "path": "curriculum/11-Mobile-and-Applications/sky-map/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "chess",
+      "path": "curriculum/11-Mobile-and-Applications/chess/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "kaquiz",
+      "path": "curriculum/11-Mobile-and-Applications/kaquiz/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "stock-market",
+      "path": "curriculum/11-Mobile-and-Applications/stock-market/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "secure-messenger",
+      "path": "curriculum/11-Mobile-and-Applications/secure-messenger/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "lets-do-some-sports",
+      "path": "curriculum/11-Mobile-and-Applications/lets-do-some-sports/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "lets-fair-trade",
+      "path": "curriculum/11-Mobile-and-Applications/lets-fair-trade/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "get-a-room",
+      "path": "curriculum/11-Mobile-and-Applications/get-a-room/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "a-table",
+      "path": "curriculum/11-Mobile-and-Applications/a-table/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "video-games",
+    "label": "Video Games",
+    "ring": "outer",
+    "track": "10-Video-Games",
+    "angle_start": 16,
+    "angle_end": 80,
+    "radius": 0.8,
+    "nodes": [
+     "firing-range",
+     "widget-factory",
+     "army-of-one",
+     "vehicle-physics",
+     "zombie-ai",
+     "nascar-online-alpha",
+     "mouse-vr",
+     "the-pages",
+     "stealth-boom",
+     "jumpo"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "firing-range",
+      "path": "curriculum/10-Video-Games/firing-range/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "widget-factory",
+      "path": "curriculum/10-Video-Games/widget-factory/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "army-of-one",
+      "path": "curriculum/10-Video-Games/army-of-one/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "vehicle-physics",
+      "path": "curriculum/10-Video-Games/vehicle-physics/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "zombie-ai",
+      "path": "curriculum/10-Video-Games/zombie-ai/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "nascar-online-alpha",
+      "path": "curriculum/10-Video-Games/nascar-online-alpha/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "mouse-vr",
+      "path": "curriculum/10-Video-Games/mouse-vr/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "the-pages",
+      "path": "curriculum/10-Video-Games/the-pages/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "stealth-boom",
+      "path": "curriculum/10-Video-Games/stealth-boom/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "jumpo",
+      "path": "curriculum/10-Video-Games/jumpo/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   },
+   {
+    "id": "architecture-outer",
+    "label": "Architecture outer branch",
+    "ring": "mid",
+    "track": "07-Architecture-Outer-Branch",
+    "angle_start": 232,
+    "angle_end": 286,
+    "radius": 0.6,
+    "nodes": [
+     "corewar",
+     "zappy",
+     "wget",
+     "system-monitor"
+    ],
+    "resolved_nodes": [
+     {
+      "name": "corewar",
+      "path": "curriculum/07-Architecture-Outer-Branch/corewar/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "zappy",
+      "path": "curriculum/07-Architecture-Outer-Branch/zappy/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "wget",
+      "path": "curriculum/07-Architecture-Outer-Branch/wget/README.md",
+      "guide": true,
+      "audit": true
+     },
+     {
+      "name": "system-monitor",
+      "path": "curriculum/07-Architecture-Outer-Branch/system-monitor/README.md",
+      "guide": true,
+      "audit": true
+     }
+    ]
+   }
+  ],
+  "piscine_nodes": [
+   {
+    "piscine": "piscine-go",
+    "label": "Piscine Go",
+    "angle": 93,
+    "radius": 0.14
+   },
+   {
+    "piscine": "piscine-rust",
+    "label": "Piscine Rust",
+    "angle": 228,
+    "radius": 0.14
+   },
+   {
+    "piscine": "piscine-js",
+    "label": "Piscine JS",
+    "angle": 338,
+    "radius": 0.14
+   },
+   {
+    "piscine": "piscine-ai",
+    "label": "Piscine AI",
+    "angle": 140,
+    "radius": 0.62
+   },
+   {
+    "piscine": "piscine-devops",
+    "label": "Piscine DevOps",
+    "angle": 178,
+    "radius": 0.62
+   },
+   {
+    "piscine": "piscine-blockchain",
+    "label": "Piscine Blockchain",
+    "angle": 224,
+    "radius": 0.62
+   },
+   {
+    "piscine": "piscine-flutter",
+    "label": "Piscine Flutter",
+    "angle": 322,
+    "radius": 0.62
+   },
+   {
+    "piscine": "piscine-ui",
+    "label": "Piscine UI",
+    "angle": 10,
+    "radius": 0.46
+   },
+   {
+    "piscine": "piscine-ux",
+    "label": "Piscine UX",
+    "angle": 24,
+    "radius": 0.46
+   }
+  ],
+  "absent_from_repository": {
+   "make-your-own": "Visible on the Galaxy but not present in the pinned upstream public repo; recorded as not included."
+  }
+ }
+}
