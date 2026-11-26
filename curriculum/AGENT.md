@@ -918,3 +918,12 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Fixed guide links for the 3 certification/doc subjects that ship **no** `audit/` (road-to-ccp, serverless, technical-file): guide no longer references a non-existent audit.
 - Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 38 recorded upstream relative-link gaps).
 - Remaining track-project guides (0 guides each): 10-Video-Games 11, 11-Mobile 10, 13-Blockchain 4.
+
+### 2026-11-25 — Video Games track (10-Video-Games) learning guides
+- Branch `feat/video-games-track-guides`, stacked on `feat/cloud-devops-track-guides` (PR #18, unmerged).
+- Added editorial *Reconstruction learning guide* sections to all **11** `10-Video-Games` projects (was 0/11): 2-5-d-adventure, firing-range, widget-factory, army-of-one, vehicle-physics, zombie-ai, nascar-online-alpha, mouse-vr, the-pages, stealth-boom, jumpo.
+- All are Unreal Engine 5 projects (Blueprints/C++); guides cover UMG widgets, Animation Blueprints/Aim Offset/Blend Spaces, Behavior-Tree AI, vehicle physics + Blueprint inheritance, multiplayer sessions, Paper2D + Android packaging, Scene Capture materials, foliage/landscape. Each cross-links dependencies (widget-factory → zombie-ai).
+- **Validator change:** `validate_video_games.py` pinned the whole statement README; it now verifies the ORIGINAL statement bytes as a **prefix before the guide boundary** (audit stays whole-file). The 5 existing unit tests still pass (their fixtures have no boundary). The ten local snapshots stay `first_party_upstream_verified:false`.
+- `2-5-d-adventure` is the official recovered subject (RECOVERED-AUDITED-PROJECTS, `editorial_guide_appended`→true, official README prefix verified). The other ten are pre-existing local snapshots guarded only by `validate_video_games.py`.
+- Validation: all `validate-curriculum.yml` commands locally: 0 failures, 0 broken links (699 Piscine exercises; 38 recorded upstream relative-link gaps); video-games unit test OK.
+- Remaining track-project guides (0 guides each): 11-Mobile 10, 13-Blockchain 4.

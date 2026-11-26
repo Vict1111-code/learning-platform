@@ -66,3 +66,43 @@ As bonuses you can:
   Automatically set the default screen resolution to get the best computer performance.
 
 [Here](https://www.youtube.com/playlist?list=PLHyAJ_GrRtf9sxZqgfPVM06PrLk8_CWA-) you can find an instructional playlist on Unreal Engine.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+Basic UE5 input and a blank project with Starter Content. Blueprints.
+
+### Skills, Tech Stack & Concepts
+
+UE5 **UMG widgets / UI**: a pause/start menu (Escape), buttons (resume, quit, external profile links), a graphics-settings widget (resolution scale slider, resolution dropdown, fullscreen checkbox, quality dropdowns via *Execute Console Command*, AA buttons), and an always-on coordinate HUD. Emphasises clean widget state (≤25 string variables).
+
+### Suggested implementation milestones
+
+1. Create a first-person pawn with movement and mouse look.
+2. Build the Escape pause menu that frees the mouse and shows buttons.
+3. Build the graphics-settings widget with the required controls.
+4. Apply settings via Execute Console Command nodes.
+5. Add the live X/Y/Z coordinate widget.
+
+### Independent test matrix
+
+- [ ] Pause menu appears on Escape and pauses the game.
+- [ ] Resolution scale, resolution and fullscreen apply correctly.
+- [ ] Quality settings run through console commands.
+- [ ] The graphics widget uses no more than 25 string variables.
+
+### Source and dependency caveats
+
+Reused by [`zombie-ai`](../zombie-ai/README.md) (migrate the settings menu). Pin the UE5 version; use GitHub for the build.
+
+### Learning Resources
+
+- [UMG UI Designer](https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-for-unreal-engine)
+- [Set console variables / Execute Console Command](https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-reference-for-unreal-engine)
+- [Unreal Engine beginner playlist (YouTube)](https://www.youtube.com/playlist?list=PLHyAJ_GrRtf9sxZqgfPVM06PrLk8_CWA-)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

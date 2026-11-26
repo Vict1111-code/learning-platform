@@ -307,7 +307,7 @@
    "local_path": "curriculum/10-Video-Games/2-5-d-adventure",
    "kind": "video-games project",
    "navigation": "curriculum/10-Video-Games/INDEX.md",
-   "editorial_guide_appended": false,
+   "editorial_guide_appended": true,
    "files": {
     "README.md": "718af17173285118d7c0679e90d5f8f400eec4c8",
     "audit/README.md": "c370d859d516ab05cb580d2ab171ad6a3ea620fb",

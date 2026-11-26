@@ -54,3 +54,43 @@ The following are the bonuses for this project:
 [Here](https://www.youtube.com/playlist?list=PLHyAJ_GrRtf9sxZqgfPVM06PrLk8_CWA-) you can find an instructional playlist on Unreal Engine.
 
 Ah! I made you look.
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+Basic UE5 Blueprints and materials. Provided content folder.
+
+### Skills, Tech Stack & Concepts
+
+UE5 **Blueprint Interfaces** and material tricks: a mouse-as-head 'VR' feel using **Scene Capture** 360° screenshots mapped onto an inside-out sphere, a mouse-look pawn, interaction points (Blur/Focus/Active via a Blueprint Interface), and smooth teleport transitions.
+
+### Suggested implementation milestones
+
+1. Scene Capture a 360° shot and build an inside-out sphere material.
+2. Create a pawn that looks around with the mouse only.
+3. Build interaction points with labels and a Blueprint Interface.
+4. Handle Blur/Focus/Active states and smooth teleport transitions.
+5. Always keep a visible 'quit' interaction point.
+
+### Independent test matrix
+
+- [ ] The sphere shows the 360° world convincingly.
+- [ ] Play uses the mouse only, no keyboard.
+- [ ] Interaction points teleport with no jarring transition.
+- [ ] A quit interaction is always reachable.
+
+### Source and dependency caveats
+
+Pin the UE5 version. The provided content folder's assets carry their own licences.
+
+### Learning Resources
+
+- [Blueprint Interfaces](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-interface-in-unreal-engine)
+- [Scene Capture / Scene Capture Cube](https://dev.epicgames.com/documentation/en-us/unreal-engine/scene-capture-in-unreal-engine)
+- [Materials](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials)
+- [Original statement](./README.md) and [original audit](./audit/README.md)

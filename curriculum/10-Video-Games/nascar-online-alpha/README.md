@@ -68,3 +68,43 @@ As bonus for this exercise you can:
 - Create a restart race button when all players crossed the finish line.
 - Display the winner on every player screen when crossing the finish line.
 - Make players join a server by IP address, from another LAN network (two players connected to different networks for example).
+
+---
+
+## Reconstruction learning guide
+
+> Editorial teaching supplement only; the original statement above and [canonical audit](./audit/README.md) are preserved and retain assessment authority. This is a **local snapshot** whose upstream origin and Galaxy placement are not independently verified (see the track's `LOCAL-SNAPSHOT-MANIFEST.json`).
+
+### Prerequisites
+
+UE5 and basic networking concepts. Starts from Epic's downloadable Vehicle Game project.
+
+### Skills, Tech Stack & Concepts
+
+UE5 **multiplayer/networking**: sessions (host/join, LAN vs online), a lobby, player-count limits (2–4), a session browser with refresh, and name entry — layered onto an existing vehicle game you must read and extend.
+
+### Suggested implementation milestones
+
+1. Download and run the base Vehicle Game project.
+2. Add a name-entry prompt at start.
+3. Build host flow (server name, player count, LAN/online).
+4. Build join flow with a refreshable session list.
+5. Launch players into a multiplayer lobby.
+
+### Independent test matrix
+
+- [ ] Hosting validates the server name and respects 2–4 players.
+- [ ] The join list shows sessions and refreshes.
+- [ ] LAN and online options are both offered.
+- [ ] Players reach the lobby from a found session.
+
+### Source and dependency caveats
+
+Builds on a third-party base project — read and credit it; its marketplace availability may change. Pin the UE5 version.
+
+### Learning Resources
+
+- [Networking and Multiplayer overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine)
+- [Online Subsystem Sessions](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-in-unreal-engine)
+- [Replication](https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-and-multiplayer-in-unreal-engine)
+- [Original statement](./README.md) and [original audit](./audit/README.md)
