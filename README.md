@@ -4,9 +4,9 @@ A source-backed reconstruction of the 01Edu Galaxy into navigable, progressive l
 subject statements and public peer audits are preserved **byte-for-byte**; editorial prerequisites, skills,
 resources and quest sequencing are added alongside them and always clearly separated.
 
-**Status (2026-11-26):** all reconstruction and validation milestones are met; **v1.0 is not yet tagged.**
-Guide coverage is complete and every automated gate passes. Two acceptance items remain open by choice:
-a licensing/attribution review, and tagging the release itself.
+**Status (2026-11-26):** **v1.0 is tagged.** All reconstruction and validation milestones are met, guide
+coverage is complete and every automated gate passes. One acceptance item remains open by choice: a
+licensing/attribution review.
 
 ## Start learning
 
@@ -52,7 +52,7 @@ The 14 absent roots are classified stubs, **not** unrecovered exercises; see
 - Read the [agent handoff](./curriculum/AGENT.md), [catalog reconciliation](./curriculum/OFFICIAL-CATALOG-RECONCILIATION.md) and [pinned diff](./curriculum/OFFICIAL-SUBJECT-DIFF-REFRESH-2026-11-06.json).
 - Work on a fresh branch from master; preserve original README/audit/asset bytes and clearly separate editorial guidance.
 - Update indexes, source manifests, validators and the agent handoff in each batch. Verify actual CI results before merging via pull request.
-- Remaining acceptance items: licensing/attribution review, and tagging the v1.0 release. All validation gates (official-file completeness, relative links, external links, Galaxy placement register) are implemented and passing.
+- v1.0 tagged on 2026-11-26. Remaining acceptance item: licensing/attribution review. All validation gates (official-file completeness, relative links, external links, Galaxy placement register) are implemented and passing.
 
 ## Historical category inventory
 
@@ -91,4 +91,4 @@ The `Projects` and `Files` columns in the historical table above use **different
 
 [Explore the twelve Piscines and their numbered quest sequences](./curriculum/00-Piscines/README.md).
 
-> **Not yet a tagged v1.0 release.** Every relative link and image reference in the curriculum is now checked in CI (38 unresolvable links inside preserved original text are individually recorded as upstream gaps). See [the handover](./curriculum/AGENT.md) for the remaining acceptance items.
+> **Tagged v1.0.** Every relative link and image reference in the curriculum is now checked in CI (38 unresolvable links inside preserved original text are individually recorded as upstream gaps). See [the handover](./curriculum/AGENT.md) for the remaining acceptance items.

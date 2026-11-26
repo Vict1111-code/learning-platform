@@ -37,3 +37,59 @@ export function assess(spec, lib, c, done) {
 }
 
 export const levelLabels = spec => Object.fromEntries(spec.levels.map(l => [l.id, l.label]));
+
+// Peer audits. Reviews live in this browser only. Each one records the audit version it was
+// made against, so a review is flagged when the audit file changes after it.
+export const AUDIT_KEY = 'galaxy-audits-v1';
+// received: a peer audited my project · self: I checked my own project · given: I audited someone else.
+export const REVIEW_KINDS = {
+  received: 'Peer audit of my project',
+  self: 'Self-check of my project',
+  given: 'I audited another learner',
+};
+
+export function loadAuditStore() {
+  let s;
+  try { s = JSON.parse(localStorage.getItem(AUDIT_KEY) || '{}'); } catch (e) { s = {}; }
+  if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
+  s.reviews = Array.isArray(s.reviews) ? s.reviews.filter(r => r && typeof r === 'object' && typeof r.p === 'string') : [];
+  if (!s.drafts || typeof s.drafts !== 'object' || Array.isArray(s.drafts)) s.drafts = {};
+  return s;
+}
+
+export function saveAuditStore(s) {
+  try { localStorage.setItem(AUDIT_KEY, JSON.stringify(s)); return true; } catch (e) { return false; }
+}
+
+// Every answerable check of a project, in order. Ids are positional: s<section>q<question>, or
+// s<section>x for the one check the platform adds to a section that states criteria only as text.
+export function auditChecks(project) {
+  const out = [];
+  project.sections.forEach((s, si) => {
+    s.q.forEach((q, qi) => out.push({ id: `s${si}q${qi}`, bonus: !!q.b, added: false }));
+    if (s.x) out.push({ id: `s${si}x`, bonus: s.x === 2, added: true });
+  });
+  return out;
+}
+
+// Pass when every required check is Yes; incomplete while any required check is unanswered.
+export function auditVerdict(project, answers) {
+  const checks = auditChecks(project);
+  const req = checks.filter(c => !c.bonus), bon = checks.filter(c => c.bonus);
+  const yes = req.filter(c => answers[c.id] === 'y').length;
+  const no = req.filter(c => answers[c.id] === 'n').length;
+  const status = no ? 'fail' : yes === req.length ? 'pass' : 'incomplete';
+  return { status, required: req.length, yes, no, open: req.length - yes - no,
+           bonus: bon.length, bonusYes: bon.filter(c => answers[c.id] === 'y').length };
+}
+
+// The review that best evidences a project of mine: a passed peer audit, newest first.
+// Self-checks never count as evidence; they are reported separately.
+export function auditEvidence(reviews, path) {
+  const mine = reviews.filter(r => r.p === path && r.kind !== 'given' && r.verdict)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return {
+    peer: mine.find(r => r.kind === 'received' && r.verdict.status === 'pass') || null,
+    self: mine.find(r => r.kind === 'self') || null,
+  };
+}

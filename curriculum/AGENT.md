@@ -1055,3 +1055,18 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - `build_index.py` records each track project's statement title in `library.json` (one statement's leading "Project Title:" label is stripped).
 - Tested in headless Chrome with hostile saved state: an HTML-injection name is escaped on the page and in the Markdown, a `javascript:` profile link is refused with a hint, a corrupted project entry recovers, a hidden project stays out, and the page fits a phone width. Print-to-PDF output contains only the portfolio.
 - Every output ends with a line saying the projects come from a reconstruction of the 01Edu curriculum and that completion and levels are self-reported.
+
+## 2026-11-26 — v1.0 tagged
+
+- Tagged `v1.0` (annotated) at `16148ca`, the merge of PR #30, on the owner's instruction. CI was green on that commit. The tag message records the one open checklist item: source attribution and licensing, deferred by the owner. Galaxy placement remains *reconstructed*, not verified. No GitHub release was created.
+
+## 2026-11-26 — Platform: peer audits
+
+- Added `platform/audits.html`, the sixth platform module and the peer-audit half of the overview's "Assessment and peer audits". Automated evaluation still needs the coding workspace.
+- `build_index.py` now emits `platform/data/audits.json` from the `audit/README.md` of all 132 audited track projects (`road-to-ccp`, `serverless` and `technical-file` have no audit). Level-6 headings are questions (2,449); level-1 to 4 headings are sections; text and code above a question are kept with it; fenced code is never parsed as headings (several AI audits have Python `#` comments in code). Bonus: a `+` prefix or a section titled Bonus or marked (Optional); 337 bonus questions, 2,112 required.
+- Some audits, mostly in the AI track, give criteria as level-5 text with no question. Those 76 sections get one platform-added check each, labelled on the form. Sections with explanation only and no level-5 criteria get no check.
+- The pass rule (every required check Yes; bonus never fails) is written into `audits.json` as the platform's rule, not presented as 01Edu's.
+- Reviews are stored in `localStorage` (`galaxy-audits-v1`) with the audit file's hash, so they are flagged if the audit changes. Peer flow without a server: the auditor exports a review file and the learner imports it. Import recomputes the verdict and drops unknown question ids; tested with a file claiming "pass" while containing a No, which was recorded as a fail.
+- Competencies now mark ticked projects with a passed peer audit as *peer-audited*, and the portfolio shows an audit line per project. Self-checks never count as evidence. The level rules are unchanged.
+- `scripts/validate_platform_index.py` fails on a stale `audits.json`, a missing audited project, or a form with no required check; the last two were negative-tested (making every ascii-art question a bonus was caught).
+- Verified in headless Chrome: all 132 forms render with the expected number of checks and no horizontal overflow at 390px; HTML in names is escaped on the audits, competencies and portfolio pages; duplicate and malformed imports are refused.
