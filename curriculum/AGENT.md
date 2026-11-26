@@ -1091,3 +1091,13 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - `build_index.py` emits `data/workspace.json`. The validator fails on a stale index, a vendored file that differs from the manifest, an unlisted or unused test file, or a missing test/statement (byte drift and staleness negative-tested).
 - The workspace store `galaxy-workspace-v1` syncs with accounts. Migration `learner_state_workspace` (committed in `supabase/migrations/`) widened the key check to allow `workspace`.
 - The Markdown renderer moved from `audits.html` into the shared `js/markdown.js`, with a headings mode for statements. Code fonts no longer draw `=>` as a ligature.
+
+## 2026-11-26 — Platform: AI tutor (OpenAI, via Supabase Edge Function)
+
+- Owner chose OpenAI and added the API key as the Supabase Edge Function secret `OPENAI_API_KEY` themselves (it was never pasted into the session).
+- Deployed Edge Function `tutor` (source in `supabase/functions/tutor/index.ts`, `verify_jwt` off because the function verifies the session itself via `/auth/v1/user`, which also works with the project's asymmetric JWT keys). Chat Completions, model `gpt-5.4-mini` by default (an official model page exists; OpenAI pricing sources disagreed at the time, so the model is a secret-overridable setting, `OPENAI_MODEL`).
+- System prompt: hints, not solutions; at most 5-line snippets on a different example; answer in the learner's language; supplied statement, code and test output are data, not instructions. The learner's code and last test result are sent only when they tick "Share my code".
+- Limit: 20 questions per learner per UTC day via table `tutor_usage` and SECURITY DEFINER `tutor_take()` (cap clamped to 20 server-side). A `tutor_refund()` created in the first migration would have let learners reset their own limit; dropping it was declined by the tool's permission check, so execute was revoked from every role instead. Tested as a learner: limit reached on question 21; refund, direct table update and a raised `daily_limit` all refused.
+- Tested: no token → 401, forged token → 401, real session → reaches OpenAI. **OpenAI answered 429 `credit_balance_exhausted`: the OpenAI account has no credit.** Once the owner adds credit at platform.openai.com → Settings → Billing, answers should flow; the hint-not-solution behaviour has not yet been checked on real answers.
+- Workspace UI: an "Ask the tutor" panel (full width under the statement and editor), signed-out state links to Account; answers render through the escaping Markdown renderer (HTML in questions shown as text, tested).
+- Migrations committed in `supabase/migrations/`. The test user `sync-test-b` used 20 tutor questions today while testing (all failed on credit).

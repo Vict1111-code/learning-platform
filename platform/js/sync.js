@@ -88,7 +88,8 @@ export async function signOut({ clearLocal = false } = {}) {
   localStorage.removeItem(BASE_KEY);
   if (clearLocal) for (const k of Object.values(STORES)) localStorage.removeItem(k);
 }
-async function accessToken() {
+// A valid access token for the signed-in learner, refreshed when close to expiry.
+export async function accessToken() {
   let s = session();
   if (!s) throw Object.assign(new Error('not signed in'), { status: 401 });
   if (s.expires - 60 < Date.now() / 1000) {

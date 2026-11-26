@@ -84,6 +84,18 @@
   .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
   .local { margin-top: 0.8rem; font-size: 0.84rem; color: #c7cdda; }
   .local pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; overflow: auto; font-size: 0.78rem; }
+  .tutor { grid-column: 1 / -1; }
+  .tutor .chat { display: grid; gap: 0.6rem; margin-top: 0.7rem; }
+  .tutor .chat:empty { display: none; }
+  .tutor .q, .tutor .a { border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.86rem; }
+  .tutor .q { background: #10141c; }
+  .tutor .q p { margin: 0.2rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tutor .a b, .tutor .q b { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+  .tutor .a.err { color: var(--bad); border-color: var(--bad-dim); }
+  .tutor .tq { min-height: 4.5rem; font-family: var(--font-body); font-size: 0.88rem; }
+  .tutor .share { display: inline-flex; gap: 0.4rem; align-items: center; color: var(--muted); font-size: 0.8rem; cursor: pointer; }
+  .tutor .tmsg { font-size: 0.86rem; margin: 0.6rem 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; max-width: 60rem; }
   /* Code must show exactly what was typed: no => or != ligatures. */
   textarea, code, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
@@ -110,11 +122,15 @@
 <script type="module">
 import { loadDone, loadData, esc, href, PROGRESS_KEY } from './js/progress.js';
 import { md } from './js/markdown.js';
+import { session, enabled as syncEnabled, accessToken } from './js/sync.js';
+import { BACKEND } from './js/backend.js';
 const $ = id => document.getElementById(id);
 const KEY = 'galaxy-workspace-v1';
 const TIME_LIMIT = 20000;
 const done = loadDone();
 let W, byPath, cur = null, worker = null;
+// Tutor state for the open exercise: statement text, last test result, and the conversation so far.
+let statementText = '', lastTests = '', chat = [];
 
 function loadStore() {
   let s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
@@ -151,6 +167,7 @@ async function loadStatement(e) {
     const cut = text.search(GUIDE);
     if (cut > 0) text = text.slice(0, cut);
     if (cur !== e) return;
+    statementText = text.slice(0, 12000);
     box.innerHTML = md(text, new URL(href(e.p), location.href).href, { headings: true });
   } catch (err) {
     box.innerHTML = `<p class="hint">Could not load the statement (${esc(err.message)}).</p>`;
@@ -165,6 +182,7 @@ function render() {
     return;
   }
   const e = cur, file = `${e.n}.js`, node = e.mode === 'node';
+  statementText = ''; lastTests = ''; chat = [];
   $('main').innerHTML = `<div class="grid">
     <section class="panel"><h2>${esc(e.n)}</h2>
       <div class="meta">${esc(e.piscine)} Piscine · ${esc(e.quest)} ·
@@ -187,8 +205,10 @@ function render() {
 cd public/js/tests &amp;&amp; npm install puppeteer
 # put ${esc(file.replace(/\.js$/, e.test.endsWith('.mjs') ? '.mjs' : '.js'))} in a folder, then:
 node test.mjs /path/to/that/folder ${esc(e.n)}</pre></div>` : '<div class="out" id="out" hidden></div>'}
-    </section></div>`;
+    </section>
+    <section class="panel tutor" id="tutor" aria-labelledby="tutor-h">${tutorHtml()}</section></div>`;
   wire();
+  wireTutor();
   loadStatement(e);
 }
 
@@ -256,6 +276,7 @@ function run() {
         out.querySelector('.badge').outerHTML = ok ? `<span class="badge pass">passed ${m.total}/${m.total}</span>`
           : `<span class="badge fail">${m.total ? `failed · ${m.passed}/${m.total} passed` : 'failed'}</span>`;
         if (m.error) $('fail').innerHTML = `<pre class="err">${esc(m.error)}</pre>`;
+        lastTests = (out.querySelector('.badge').textContent + '\n' + $('fail').textContent).slice(0, 4000);
         if (ok) passed(e);
       }
     };
@@ -278,6 +299,63 @@ function passed(e) {
   } else say(first ? 'All tests pass.' : 'All tests pass again.', 'ok');
 }
 
+// ---- AI tutor: hints from the "tutor" Edge Function, which holds the model key server-side ----
+function tutorHtml() {
+  const head = `<h2 id="tutor-h">Ask the tutor</h2><p class="hint" style="margin:0.2rem 0 0">Hints and explanations, not answers.
+    It sees the statement, and your code and last test result only if you tick the box.</p>`;
+  if (!syncEnabled) return head + '<p class="hint">The tutor needs the platform backend, which is turned off in this copy.</p>';
+  if (!session()) return head + '<p class="tmsg">Sign in on the <a href="./account.html">Account page</a> to ask the tutor (20 questions a day).</p>';
+  return head + `<div class="chat" id="chat" aria-live="polite"></div>
+    <label for="tq" class="sr">Your question</label>
+    <textarea id="tq" class="tq" maxlength="1500" placeholder="What are you stuck on?"></textarea>
+    <div class="btns"><button class="primary" id="ask">Ask</button>
+      <label class="share"><input type="checkbox" id="share"> Share my code and last test result</label>
+      <span class="hint" id="tleft"></span></div>`;
+}
+
+function renderChat() {
+  const box = $('chat');
+  if (!box) return;
+  const base = new URL(href(cur.p), location.href).href;
+  box.innerHTML = chat.map(m => m.role === 'user'
+    ? `<div class="q"><b>You</b><p>${esc(m.content)}</p></div>`
+    : m.role === 'assistant' ? `<div class="a md"><b>Tutor</b>${md(m.content, base)}</div>`
+    : `<div class="a err">${esc(m.content)}</div>`).join('');
+}
+
+function wireTutor() {
+  if (!$('ask')) return;
+  const ask = async () => {
+    const q = $('tq').value.trim();
+    if (!q) { $('tq').focus(); return; }
+    const share = $('share').checked;
+    const history = chat.filter(m => m.role !== 'error').slice(-6);
+    chat.push({ role: 'user', content: q });
+    renderChat();
+    $('tq').value = ''; $('ask').disabled = true; $('tleft').textContent = 'Thinking…';
+    try {
+      const r = await fetch(`${BACKEND.url}/functions/v1/tutor`, {
+        method: 'POST',
+        headers: { apikey: BACKEND.key, Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exercise: cur.n, statement: statementText, question: q, history,
+          code: share ? $('code').value.slice(0, 8000) : '', tests: share ? lastTests : '' }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(j.error || `The tutor could not answer (HTTP ${r.status}).`), { left: j.remaining });
+      chat.push({ role: 'assistant', content: String(j.answer) });
+      $('tleft').textContent = `${j.remaining} question${j.remaining === 1 ? '' : 's'} left today`;
+    } catch (err) {
+      chat.push({ role: 'error', content: err.message });
+      $('tleft').textContent = typeof err.left === 'number' ? `${err.left} left today` : '';
+    } finally {
+      $('ask').disabled = false;
+      renderChat();
+    }
+  };
+  $('ask').onclick = ask;
+  $('tq').addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ask(); } });
+}
+
 $('ex').onchange = ev => {
   if (worker) { worker.terminate(); worker = null; }
   cur = byPath.get(ev.target.value) || null;
@@ -296,7 +374,10 @@ loadData(['workspace']).then(([w]) => {
     + `in a background worker with a ${TIME_LIMIT / 1000}-second limit: ${w.counts.browser} exercises run here. Like the official tester, `
     + `a run stops at the first failing test and refuses code containing the word <code>import</code>. `
     + `The other ${w.counts.node_only} need Node (file access or a headless browser) and show how to run them locally.<br>`
-    + `<b>Your code</b> is saved in this browser as you type. Passing every test is not the same as a peer audit: the tests check behaviour, not how the code is written.`;
+    + `<b>Your code</b> is saved in this browser as you type. Passing every test is not the same as a peer audit: the tests check behaviour, not how the code is written.<br>`
+    + `<b>The tutor</b> is an AI model (OpenAI), reached through the platform's server so no key is in this page. It is told to give hints, `
+    + `not solutions, and can still be wrong. It receives the statement and your question, plus your code and last test result only `
+    + `when you tick the box. Signed-in learners get 20 questions a day; conversations are not stored.`;
   render();
 }).catch(err => { $('main').innerHTML = `<div class="panel" style="margin-top:1rem">Could not load data (${esc(err.message)}). `
   + 'Serve the repository root over http; see platform/README.md.</div>'; });

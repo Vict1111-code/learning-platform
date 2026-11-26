@@ -42,6 +42,7 @@ work from `file://`, so it must be served over http.
 | `js/markdown.js` | Shared escaping Markdown renderer (statements, audits). |
 | `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
 | `data/workspace.json` | Generated. Which exercises have a test, and whether it runs in the browser. |
+| `../supabase/functions/tutor/` | Edge Function behind the AI tutor: auth, daily limit, OpenAI call. |
 | `account.html` | Sign in, sign out, sync status, delete synced data. |
 | `js/sync.js` | Imported by every page: keeps the browser stores in step with the learner's account. |
 | `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns sync off. |
@@ -187,6 +188,28 @@ form would have no required check (so that any review would pass).
 
 Passing the tests shows behaviour, not code quality, so it is no substitute for a peer audit.
 
+## AI tutor
+
+The workspace has an **Ask the tutor** panel. A signed-in learner asks about the exercise in front of
+them and gets hints, not solutions.
+
+- **Server side.** The browser calls the Supabase Edge Function `tutor`
+  ([`supabase/functions/tutor/index.ts`](../supabase/functions/tutor/index.ts)). The function calls
+  OpenAI with the key stored as the `OPENAI_API_KEY` secret, so the key never reaches a browser. The
+  model defaults to `gpt-5.4-mini`; set an `OPENAI_MODEL` secret to change it without redeploying.
+- **What it sees.** The exercise statement, the question, the last six turns of the conversation,
+  and the learner's code and last test result only when they tick "Share my code". Every field has a
+  size cap. Conversations are not stored.
+- **How it is told to behave.** Guide, don't solve: explain the concept, point at the relevant part of
+  the statement or the failing test, ask a leading question. It never writes a complete solution,
+  even when asked. Statement, code and test output are marked as data, never as instructions.
+- **Who and how much.** Only signed-in learners. The function verifies the session with Supabase Auth,
+  then takes one question from the learner's allowance of **20 a day** (UTC), counted in the
+  `tutor_usage` table by `tutor_take()`. Learners can read their count but cannot change it, call a
+  refund, or raise the limit (all tested). A question still counts if the model call fails.
+- **Spending.** The hard ceiling is the monthly budget in the OpenAI account; the daily allowance stops
+  one learner using it up.
+
 ## Accounts and sync
 
 Signing in on `account.html` makes a learner's dashboard ticks, workspace code, portfolio and audit reviews follow
@@ -227,4 +250,4 @@ sync; the pages keep working locally, and the project resumes from the Supabase 
 
 ## Not built yet
 
-AI tutor · automated tests for Go, Rust and the track projects · GitHub integration · administration.
+Automated tests for Go, Rust and the track projects · GitHub integration · administration.
