@@ -43,6 +43,7 @@ work from `file://`, so it must be served over http.
 | `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
 | `data/workspace.json` | Generated. Which exercises have a test, and whether it runs in the browser. |
 | `../supabase/functions/tutor/` | Edge Function behind the AI tutor: auth, daily limit, model call, solution guard. |
+| `js/github.js` | GitHub: read linked repositories; with a connected account, create repositories and write files. |
 | `account.html` | Sign in, sign out, sync status, delete synced data. |
 | `js/sync.js` | Imported by every page: keeps the browser stores in step with the learner's account. |
 | `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns sync off. |
@@ -225,6 +226,66 @@ them and gets hints, not solutions.
   when the limit is hit. On a paid provider the hard ceiling is the account's monthly budget, and
   the daily allowance stops one learner using it up.
 
+## GitHub integration
+
+Learners can **sign in with GitHub**, then create repositories and save their solutions into them.
+Reading public repositories also works without signing in.
+
+- **Sign in with GitHub** (`account.html`). Supabase's GitHub provider sends the learner to GitHub,
+  which asks them to allow the **`repo`** scope (`githubScopes` in `js/backend.js`). That scope
+  covers public and private repositories; GitHub offers nothing narrower that includes private ones.
+  Supabase returns the session and the GitHub token in the URL fragment. `sync.js` stores them and
+  removes them from the address bar at once.
+- **Where the token lives.** In this browser only (`galaxy-github-token-v1`). It is never synced
+  to the platform's database and is only ever sent to `api.github.com`. Signing out or "Disconnect
+  GitHub" forgets it; a revoked or expired token is detected (401) and forgotten too.
+- **Exercises → GitHub** (`workspace.html`). "Save to GitHub" writes the editor's code to one
+  repository per Piscine (default `piscine-js`, `piscine-legacy-beginner`, `piscine-ai-go`;
+  private by default, created on first save with a README) as `<exercise>.js` at the root. That is
+  the layout the official tester reads (`node test.mjs <repo> <exercise>`). An unchanged file is
+  not committed again; the commit message says when the code passed all official tests in this
+  session; the page shows whether the editor is up to date with GitHub.
+- **Projects → GitHub** (`portfolio.html`). "Create a repository on GitHub" makes a repository for a
+  track project (named after it, private by default, with a README) and links it. The project's
+  code is written outside the platform, so the learner pushes it there with git.
+- **Reading.** Linked repositories show their latest commit and languages in the portfolio; peer
+  audits can record the repository and commit audited ("Latest" fills it in). Signed in, these
+  requests use the learner's token, so private repositories work and the limit rises from 60 to
+  5,000 requests an hour; signed out, only public repositories can be read.
+
+**Setup by the project owner, once.** Sign in with GitHub works only after:
+
+1. On GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*. Homepage URL: where the
+   platform is served. **Authorization callback URL:**
+   `https://cxwwkwmmuktcloqgxzwt.supabase.co/auth/v1/callback`. Then generate a client secret.
+2. In Supabase: *Authentication → Sign In / Providers → GitHub*: enable it and paste the client ID
+   and secret.
+3. In Supabase: *Authentication → URL Configuration*: add every address the platform is served
+   from to **Redirect URLs**, e.g. `http://127.0.0.1:8777/**` and `http://localhost:8777/**`.
+
+GitHub vouches for the learner's email, so GitHub sign-ins need no confirmation email.
+
+### Sign in with Google
+
+`account.html` also offers **Continue with Google**, for learners who only want an account. Google
+shares name and email only; its token is never kept (only a GitHub token, recognised by its `gho_`
+prefix and the button the learner pressed, is stored). A learner can sign in with Google and still
+connect GitHub later. Supabase links identities that share a verified email, so the same person
+signing in with Google, GitHub or email reaches the same account.
+
+The page reads Supabase's public auth settings and shows only the providers that are switched on:
+an unconfigured provider would otherwise answer with a bare error page.
+
+**Setup by the project owner, once:**
+
+1. In Google Cloud Console: *APIs & Services → OAuth consent screen*: user type External, app name,
+   support email; scopes `openid`, `email`, `profile`. Then *Credentials → Create credentials →
+   OAuth client ID → Web application*, with **Authorized redirect URI**
+   `https://cxwwkwmmuktcloqgxzwt.supabase.co/auth/v1/callback`.
+2. In Supabase: *Authentication → Sign In / Providers → Google*: enable it and paste the client ID
+   and secret.
+3. The Redirect URLs added for GitHub cover Google too.
+
 ## Accounts and sync
 
 Signing in on `account.html` makes a learner's dashboard ticks, workspace code, portfolio and audit reviews follow
@@ -265,4 +326,4 @@ sync; the pages keep working locally, and the project resumes from the Supabase 
 
 ## Not built yet
 
-Automated tests for Go, Rust and the track projects · GitHub integration · administration.
+Automated tests for Go, Rust and the track projects · administration.

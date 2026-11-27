@@ -59,6 +59,11 @@
   .reviews li .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; }
   .reviews li button { font-size: 0.74rem; padding: 0.2rem 0.5rem; }
   .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; margin-top: 0.7rem; }
+  .who-grid .opt { color: var(--muted); font-size: 0.72rem; }
+  .who-grid .row { display: flex; gap: 0.35rem; }
+  .who-grid .row input { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); }
+  .who-grid .row button { padding: 0.3rem 0.6rem; }
+  #ghs { color: var(--muted); font-size: 0.78rem; margin-top: 0.35rem; min-height: 1em; overflow-wrap: anywhere; }
   .who-grid label { display: grid; gap: 0.2rem; color: var(--muted); font-size: 0.78rem; align-content: start; }
   [hidden] { display: none !important; }
   .check { padding: 0.75rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
@@ -135,12 +140,15 @@
 
 <script type="module">
 import { md, inline } from './js/markdown.js';
+import { parseRepo, repoInfo, shortSha, isSha, commitUrl } from './js/github.js';
 import { loadDone, loadData, esc, href, PROGRESS_KEY, REVIEW_KINDS, loadAuditStore, saveAuditStore,
          auditChecks, auditVerdict } from './js/progress.js';
 const $ = id => document.getElementById(id);
 let A, byPath, cur = null, store = loadAuditStore();
 const done = loadDone();
-const LIMITS = { name: 80, note: 2000, summary: 4000 };
+const LIMITS = { name: 80, note: 2000, summary: 4000, repo: 300 };
+// Only http(s) repository links are kept; a commit is 7 to 40 hex characters.
+const safeRepo = u => { try { const x = new URL(String(u || '').trim()); return /^https?:$/.test(x.protocol) ? x.href.slice(0, LIMITS.repo) : ''; } catch (e) { return ''; } };
 const clip = (s, n) => String(s ?? '').slice(0, n);
 const STATUS = { pass: 'Passed', fail: 'Failed', incomplete: 'Incomplete' };
 
@@ -150,9 +158,10 @@ function say(text, kind = '') { const m = $('msg'); m.textContent = text; m.clas
 const save = () => { if (!saveAuditStore(store)) say('Could not save: browser storage is full or disabled.', 'err'); };
 function draft() {
   let d = store.drafts[cur.p];
-  if (!d || typeof d !== 'object' || d.v !== cur.v) d = store.drafts[cur.p] = { v: cur.v, kind: 'received', auditor: '', learner: '', answers: {}, notes: {}, summary: '' };
+  if (!d || typeof d !== 'object' || d.v !== cur.v) d = store.drafts[cur.p] = { v: cur.v, kind: 'received', auditor: '', learner: '', repo: '', commit: '', answers: {}, notes: {}, summary: '' };
   for (const k of ['answers', 'notes']) if (!d[k] || typeof d[k] !== 'object') d[k] = {};
   if (!REVIEW_KINDS[d.kind]) d.kind = 'received';
+  for (const k of ['repo', 'commit']) if (typeof d[k] !== 'string') d[k] = '';
   return d;
 }
 const reviewsOf = p => store.reviews.filter(r => r.p === p).sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -179,11 +188,20 @@ function renderReviews() {
     return `<li><span class="badge ${esc(v.status)}">${esc(STATUS[v.status] || '?')}</span>`
       + (r.v !== cur.v ? '<span class="badge old" title="The audit file changed after this review was recorded">older audit</span>' : '')
       + `<span class="who">${who} · ${esc(String(r.date).slice(0, 10))} · ${v.yes}/${v.required} required, ${v.bonusYes}/${v.bonus} bonus`
-      + (r.imported ? ' · imported' : '') + `</span>`
+      + (r.imported ? ' · imported' : '') + submission(r) + `</span>`
       + `<span class="acts"><button data-act="json" data-id="${esc(r.id)}">Export file</button>`
       + `<button data-act="md" data-id="${esc(r.id)}">Markdown</button>`
       + `<button data-act="del" data-id="${esc(r.id)}">Delete</button></span></li>`;
   }).join('') + '</ul>';
+}
+
+// The repository and commit a review was made against, linked when they are on GitHub.
+function submission(r) {
+  const repo = safeRepo(r.repo);
+  if (!repo) return '';
+  const id = parseRepo(repo), label = id ? `${id.owner}/${id.repo}` : repo;
+  const c = isSha(r.commit) ? ` @ <a href="${esc(commitUrl(repo, r.commit) || repo)}" target="_blank" rel="noopener"><code>${esc(shortSha(r.commit))}</code></a>` : '';
+  return ` · <a href="${esc(repo)}" target="_blank" rel="noopener">${esc(label)}</a>${c}`;
 }
 
 function checkHtml(id, text, bonus, added, ctx, base, d) {
@@ -222,7 +240,11 @@ function render() {
           <select id="kind">${Object.entries(REVIEW_KINDS).map(([k, l]) => `<option value="${k}" ${d.kind === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
         <label id="aud-l">Auditor's name<input type="text" id="auditor" maxlength="${LIMITS.name}" value="${esc(d.auditor)}"></label>
         <label id="lrn-l">Learner's name<input type="text" id="learner" maxlength="${LIMITS.name}" value="${esc(d.learner)}"></label>
+        <label>Repository audited <span class="opt">(optional)</span><input type="url" id="repo" maxlength="${LIMITS.repo}" placeholder="https://github.com/learner/project" value="${esc(d.repo)}"></label>
+        <label>Commit audited <span class="opt">(optional)</span><span class="row"><input type="text" id="commit" maxlength="40" placeholder="e.g. 3f2a9c1" value="${esc(d.commit)}" spellcheck="false">
+          <button type="button" id="latest" title="Fill in the latest commit of a public GitHub repository">Latest</button></span></label>
       </div>
+      <div class="hint" id="ghs" role="status" aria-live="polite"></div>
       ${cur.intro ? `<div class="md" style="margin-top:0.8rem">${md(cur.intro, base)}</div>` : ''}
       ${body}
       <h3>Overall comment</h3>
@@ -245,6 +267,8 @@ function missing(d, v) {
   if (v.open) return `${v.open} required question${v.open === 1 ? '' : 's'} still unanswered`;
   if (d.kind === 'received' && !d.auditor.trim()) return "add the auditor's name";
   if (d.kind === 'given' && (!d.auditor.trim() || !d.learner.trim())) return "add both names";
+  if (d.repo.trim() && !safeRepo(d.repo)) return 'use an http(s) link for the repository';
+  if (d.commit.trim() && !isSha(d.commit)) return 'a commit is 7 to 40 hexadecimal characters';
   return '';
 }
 
@@ -272,6 +296,8 @@ function wire() {
     const t = e.target, d = draft();
     if (t.dataset.note) { if (t.value) d.notes[t.dataset.note] = clip(t.value, LIMITS.note); else delete d.notes[t.dataset.note]; }
     else if (t.id === 'auditor' || t.id === 'learner') d[t.id] = clip(t.value, LIMITS.name);
+    else if (t.id === 'repo') d.repo = clip(t.value, LIMITS.repo);
+    else if (t.id === 'commit') d.commit = clip(t.value.trim(), 40);
     else if (t.id === 'summary') d.summary = clip(t.value, LIMITS.summary);
     else return;
     save(); update();
@@ -281,6 +307,18 @@ function wire() {
     const d = draft(); d.answers = {}; d.notes = {}; d.summary = ''; save(); render();
   };
   $('record').onclick = record;
+  $('latest').onclick = async () => {
+    const d = draft(), b = $('latest');
+    if (!parseRepo(d.repo)) { $('ghs').textContent = 'Enter a public GitHub repository link first.'; return; }
+    b.disabled = true; $('ghs').textContent = 'Asking GitHub…';
+    try {
+      const info = await repoInfo(d.repo, { fresh: true });
+      if (!info.head) throw new Error('The repository has no commits yet.');
+      d.commit = info.head.sha; $('commit').value = d.commit; save(); update();
+      $('ghs').textContent = `Latest commit on ${info.branch}: ${shortSha(info.head.sha)}, ${String(info.head.date).slice(0, 10)}, "${info.head.message}".`;
+    } catch (e) { $('ghs').textContent = e.message; }
+    finally { b.disabled = false; }
+  };
   for (const b of document.querySelectorAll('.reviews button')) b.onclick = () => reviewAction(b.dataset.act, b.dataset.id);
 }
 
@@ -291,6 +329,7 @@ function record() {
   const keep = o => Object.fromEntries(Object.entries(o).filter(([k]) => ids.has(k)));
   const r = { id: newId(), p: cur.p, v: cur.v, kind: d.kind, date: new Date().toISOString(),
               auditor: d.kind === 'self' ? '' : d.auditor.trim(), learner: d.kind === 'given' ? d.learner.trim() : '',
+              repo: safeRepo(d.repo), commit: isSha(d.commit) ? d.commit.trim().toLowerCase() : '',
               answers: keep(d.answers), notes: keep(d.notes), summary: d.summary.trim(), verdict: v };
   store.reviews.push(r);
   delete store.drafts[cur.p];
@@ -343,6 +382,8 @@ function reviewMarkdown(r, p) {
   if (r.auditor) L.push(`- Auditor: ${mdText(r.auditor)}`);
   if (r.learner) L.push(`- Learner: ${mdText(r.learner)}`);
   L.push(`- Date: ${String(r.date).slice(0, 10)}`);
+  if (safeRepo(r.repo)) L.push(`- Repository: <${safeRepo(r.repo)}>`);
+  if (isSha(r.commit)) L.push(`- Commit: \`${r.commit}\``);
   L.push(`- Audit version: \`${r.v}\`${r.v !== p.v ? ' (the audit file has changed since)' : ''}`);
   L.push(`- Result: **${STATUS[v.status]}**, ${v.yes}/${v.required} required questions Yes, ${v.bonusYes}/${v.bonus} bonus Yes`, '');
   const sameVersion = r.v === p.v;
@@ -391,6 +432,7 @@ async function importFile(file) {
     const id = typeof x.id === 'string' && x.id.length <= 64 ? x.id : newId();
     if (store.reviews.some(r => r.id === id)) throw new Error('this review is already recorded here');
     store.reviews.push({ id, p: p.p, v: clip(x.v, 40), kind, date, auditor: clip(x.auditor, LIMITS.name), learner: '',
+                         repo: safeRepo(x.repo), commit: isSha(x.commit) ? String(x.commit).trim().toLowerCase() : '',
                          answers, notes, summary: clip(x.summary, LIMITS.summary), verdict, imported: true });
     save();
     cur = p; history.replaceState(null, '', '?p=' + encodeURIComponent(p.p));

@@ -53,6 +53,19 @@
   dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   .msg { font-size: 0.84rem; margin-top: 0.8rem; min-height: 1.2em; color: var(--muted); }
   .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
+  .ghbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: #f0f3f6; color: #0c0e13;
+           border-radius: 7px; padding: 0.5rem 0.9rem; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 0.7rem; }
+  .ghbtn:hover { background: #fff; }
+  button.ghbtn { border: 0; font-family: inherit; cursor: pointer; }
+  .oauth { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .oauth .ghbtn { flex: 1 1 12rem; }
+  .ghbtn.google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; }
+  .ghbtn.google:hover { background: #f2f4f7; }
+  .ghbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fine { color: var(--muted); font-size: 0.78rem; margin: 0.45rem 0 0; }
+  .fine.err { color: var(--bad); }
+  .or { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.76rem; margin: 1rem 0 0; }
+  .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
   hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
   .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; max-width: 46rem; }
 </style>
@@ -86,7 +99,10 @@
 </div>
 
 <script type="module">
-import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, paused, STORES } from './js/sync.js';
+import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, paused, STORES,
+         startOAuth, oauthResult, PROVIDERS, enabledProviders } from './js/sync.js';
+let ON = new Set();   // sign-in providers switched on in Supabase
+import { ghAuth, ghMe, clearGhAuth, forgetMe } from './js/github.js';
 import { esc } from './js/progress.js';
 const $ = id => document.getElementById(id);
 const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
@@ -112,7 +128,15 @@ function render() {
     return;
   }
   if (!s) {
-    $('panel').innerHTML = `<h2>Sign in</h2>
+    $('panel').innerHTML = `<h2>Sign up or sign in</h2>
+      ${ON.size ? `<div class="oauth">
+        ${ON.has('github') ? '<button type="button" class="ghbtn" data-oauth="github">Continue with GitHub</button>' : ''}
+        ${ON.has('google') ? '<button type="button" class="ghbtn google" data-oauth="google">Continue with Google</button>' : ''}
+      </div>
+      <p class="fine">New here? ${ON.size > 1 ? 'Either button' : 'The button'} creates your account.
+        ${ON.has('github') ? 'GitHub also lets the platform create repositories and save your solutions to them, public or private: GitHub will ask you to allow access to your repositories.' : ''}
+        ${ON.has('google') ? 'Google only shares your name and email.' : ''}</p>
+      <div class="or"><span>or with email</span></div>` : ''}
       <form id="f" novalidate>
         <label>Email<input type="email" id="email" autocomplete="email" required></label>
         <label>Password<input type="password" id="pw" autocomplete="current-password" minlength="8" required></label>
@@ -145,7 +169,9 @@ function render() {
     <div class="btns" style="margin-top:0.9rem"><button class="primary" id="sync">Sync now</button>
       <button id="out">Sign out</button></div>
     <label class="inline" style="margin-top:0.6rem"><input type="checkbox" id="clear"> When signing out, also clear this browser's progress</label>
+    <hr><h2 style="font-size:0.95rem">GitHub</h2><div id="gh" class="ghrow"><span class="fine">Checking…</span></div>
     <hr><button class="danger" id="del">Delete my synced data</button>`;
+  renderGitHub();
   $('sync').onclick = () => busy(async () => {
     const r = await syncNow(); render();
     say(r.changedLocal ? 'Synced. Changes from another device were merged in.' : 'Synced.', 'ok');
@@ -161,6 +187,54 @@ function render() {
     busy(async () => { await deleteCloudData(); render(); say('Your synced data was deleted from the server. You are still signed in; sync again to upload this browser’s copy.', 'ok'); });
   };
 }
+// The GitHub connection: who it is, what access it has, and a way to drop it.
+async function renderGitHub() {
+  const box = $('gh');
+  if (!box) return;
+  if (!ghAuth() && !ON.has('github')) {
+    box.innerHTML = '<p class="fine" style="margin:0">Saving solutions to GitHub is not set up on this platform yet.</p>';
+    return;
+  }
+  if (!ghAuth()) {
+    box.innerHTML = `<p class="fine" style="margin:0 0 0.5rem">Not connected. Connect GitHub to create repositories and save your
+      solutions to them. If your GitHub email differs from this account's, GitHub sign-in opens a separate account.</p>
+      <button type="button" class="ghbtn" data-oauth="github">Connect GitHub</button>`;
+    return;
+  }
+  try {
+    const me = await ghMe({ fresh: true });
+    const scope = me.scopes.includes('repo') ? 'public and private repositories'
+      : me.scopes.includes('public_repo') ? 'public repositories only' : (me.scopes.join(', ') || 'none listed');
+    box.innerHTML = `<dl style="margin:0"><dt>Connected as</dt><dd><a href="${esc(me.url)}" target="_blank" rel="noopener">@${esc(me.login)}</a></dd>
+      <dt>Access</dt><dd>${esc(scope)}</dd></dl>
+      <div class="btns" style="margin-top:0.6rem"><button id="ghoff">Disconnect GitHub</button></div>
+      <p class="fine">Disconnecting forgets the token in this browser. To revoke it on GitHub too, remove the app under
+        <a href="https://github.com/settings/applications" target="_blank" rel="noopener">Settings → Applications</a>.</p>`;
+    $('ghoff').onclick = () => { clearGhAuth(); forgetMe(); renderGitHub(); say('GitHub disconnected in this browser.', 'ok'); };
+  } catch (e) {
+    box.innerHTML = `<p class="fine err">${esc(e.message)}</p><button type="button" class="ghbtn" data-oauth="github">Connect GitHub again</button>`;
+  }
+}
+
 document.addEventListener('galaxy-sync', () => { const a = $('at'), t = lastSync(); if (a && t) a.textContent = new Date(t).toLocaleString(); });
-render();
+// GitHub and Google buttons, wherever they are rendered.
+$('panel').addEventListener('click', e => {
+  const b = e.target.closest('[data-oauth]');
+  if (b) { b.disabled = true; startOAuth(b.dataset.oauth); }
+});
+Promise.all([oauthResult, enabledProviders()]).then(([r, on]) => {
+  ON = on;
+  render();
+  // The first sync may reload the page, so the outcome is kept for one more load.
+  let note = null;
+  if (r && r.error) note = [`Sign-in did not complete: ${r.error}`, 'err'];
+  else if (r && r.ok) note = [`Signed in${PROVIDERS[r.provider] ? ' with ' + PROVIDERS[r.provider] : ''}.`, 'ok'];
+  if (note) { try { sessionStorage.setItem('galaxy-account-note', JSON.stringify([...note, Date.now()])); } catch (e) { /* ignore */ } }
+  else {
+    try { note = JSON.parse(sessionStorage.getItem('galaxy-account-note') || 'null'); } catch (e) { note = null; }
+    if (!Array.isArray(note) || !(Date.now() - Number(note[2]) < 30000)) note = null;   // only right after a sign-in
+  }
+  try { if (!r) sessionStorage.removeItem('galaxy-account-note'); } catch (e) { /* ignore */ }
+  if (Array.isArray(note)) say(String(note[0]), note[1] === 'err' ? 'err' : 'ok');
+});
 </script>

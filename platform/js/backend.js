@@ -4,4 +4,9 @@
 export const BACKEND = {
   url: 'https://cxwwkwmmuktcloqgxzwt.supabase.co',
   key: 'sb_publishable_Cs07vGMgei4Ws-kowwg3gg_1FmlZOz8',
+  // GitHub access requested by "Sign in with GitHub". 'repo' lets learners save solutions to public
+  // and private repositories; GitHub offers nothing narrower that covers private ones.
+  githubScopes: 'repo',
+  // GitHub's REST API. Only the test harness points this elsewhere.
+  githubApi: 'https://api.github.com',
 };
