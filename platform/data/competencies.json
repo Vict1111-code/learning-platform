@@ -17,22 +17,22 @@
   {
    "id": "not-started",
    "label": "Not started",
-   "rule": "No mapped item ticked."
+   "rule": "No mapped item completed yet."
   },
   {
    "id": "developing",
    "label": "Developing",
-   "rule": "At least one mapped item ticked."
+   "rule": "At least one mapped item completed."
   },
   {
    "id": "practised",
    "label": "Practised",
-   "rule": "At least 10 mapped items ticked, or at least a quarter of all mapped items."
+   "rule": "At least 10 mapped items completed, or at least a quarter of all mapped items."
   },
   {
    "id": "demonstrated",
    "label": "Demonstrated",
-   "rule": "Practised, and at least one mapped track project ticked. Track projects are the peer-audited work."
+   "rule": "Practised, and at least one mapped track project completed with a verified audit."
   }
  ],
  "competencies": [

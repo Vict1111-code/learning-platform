@@ -69,7 +69,9 @@ function setTheme(t) {
 
 // ---- Frame ----
 function initials(s) {
-  const src = (s.name || s.email || '?').replace(/@.*/, '');
+  let own = '';
+  try { own = (JSON.parse(localStorage.getItem('galaxy-portfolio-v1') || '{}') || {}).name || ''; } catch (e) { /* none */ }
+  const src = (String(own).trim() || s.name || s.email || '?').replace(/@.*/, '');
   return src.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
 }
 function avatarHtml(s, size = '') {

@@ -1,240 +1,225 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Account</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Account · 01Edu Galaxy</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('galaxy-theme') || 'light'; } catch (e) {}</script>
+<link rel="stylesheet" href="./css/app.css">
 <style>
-  /* Layout: one panel that is either the sign-in form or the signed-in sync status. */
-  :root {
-    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
-    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f; --bad: #f07178;
-    --font-display: "Space Grotesk", system-ui, sans-serif;
-    --font-body: Inter, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    color-scheme: dark;
-  }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
-  .wrap {
-    max-width: 60rem; margin: 0 auto; padding-block: 1.6rem 4rem;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  h1, h2 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-  h1 { font-size: 1.4rem; font-weight: 700; }
-  h2 { font-size: 1.05rem; }
-  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
-  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
-  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
-  nav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
-  nav a[data-sync="ok"]::after { color: var(--accent); }
-  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: var(--warn); }
-  nav a[data-sync="off"]::after { content: ""; }
-  .lede { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; max-width: 44rem; }
-  a { color: var(--accent); }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 1.1rem; margin-top: 1.1rem; max-width: 30rem; }
-  form { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
-  label { display: grid; gap: 0.25rem; color: var(--muted); font-size: 0.8rem; }
-  label.inline { display: flex; gap: 0.45rem; align-items: center; cursor: pointer; }
-  input[type=email], input[type=password] {
-    background: #0f1219; color: var(--ink); border: 1px solid var(--line); border-radius: 7px;
-    font: inherit; font-size: 0.9rem; padding: 0.5rem 0.6rem; min-width: 0; }
-  :is(input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.3rem; }
-  button { background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 0.85rem;
-           padding: 0.45rem 0.85rem; border-radius: 7px; cursor: pointer; }
-  button:hover:not(:disabled) { border-color: var(--accent-dim); color: var(--accent); }
-  button.primary { background: var(--accent); color: #062417; border-color: var(--accent); font-weight: 600; }
-  button.primary:hover:not(:disabled) { color: #062417; filter: brightness(1.08); }
-  button.danger:hover:not(:disabled) { border-color: var(--bad); color: var(--bad); }
-  button:disabled { opacity: 0.5; cursor: wait; }
-  dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0.8rem 0 0; font-size: 0.88rem; }
-  dt { color: var(--muted); }
-  dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-  .msg { font-size: 0.84rem; margin-top: 0.8rem; min-height: 1.2em; color: var(--muted); }
-  .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
-  .ghbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: #f0f3f6; color: #0c0e13;
-           border-radius: 7px; padding: 0.5rem 0.9rem; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 0.7rem; }
-  .ghbtn:hover { background: #fff; }
-  button.ghbtn { border: 0; font-family: inherit; cursor: pointer; }
-  .oauth { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .oauth .ghbtn { flex: 1 1 12rem; }
-  .ghbtn.google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; }
-  .ghbtn.google:hover { background: #f2f4f7; }
-  .ghbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .fine { color: var(--muted); font-size: 0.78rem; margin: 0.45rem 0 0; }
-  .fine.err { color: var(--bad); }
-  .or { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.76rem; margin: 1rem 0 0; }
+  /* Layout: signed out, one sign-in card; signed in, tabs for profile, integrations, sync and preferences. */
+  .signin { max-width: 440px; }
+  .oauth { display: grid; gap: 10px; margin-top: 14px; }
+  .obtn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 42px; border-radius: 10px; border: 1px solid var(--line-2);
+          background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  .obtn:hover { border-color: var(--accent); }
+  .obtn.github { background: #1f2328; color: #fff; border-color: #1f2328; }
+  .obtn.github:hover { background: #32383f; }
+  .or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.78rem; margin: 18px 0 8px; }
   .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
-  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; max-width: 46rem; }
+  form.email { display: grid; gap: 12px; }
+  .fine { color: var(--muted); font-size: 0.8rem; margin: 10px 0 0; }
+  .prof { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 720px) { .prof { grid-template-columns: minmax(0, 1fr); } }
+  .prof .av { display: grid; justify-items: center; gap: 8px; text-align: center; }
+  .prof .avatar.big { width: 110px; height: 110px; font-size: 2rem; border-width: 3px; }
+  .prof .rows { display: grid; gap: 14px; }
+  .with { position: relative; }
+  .with .badge { position: absolute; right: 8px; top: 30px; }
+  .integ { display: grid; gap: 10px; }
+  .integ .row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .integ .row:last-child { border-bottom: 0; }
+  .integ .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); }
+  .integ .ic .i { width: 22px; height: 22px; }
+  .integ .nm { font-weight: 650; } .integ .nm small { display: block; color: var(--muted); font-weight: 400; font-size: 0.8rem; overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .integ .row { grid-template-columns: 40px minmax(0, 1fr); } .integ .row > :nth-child(3), .integ .row > :nth-child(4) { grid-column: 2; justify-self: start; } }
+  dl.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; }
+  dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  .themes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .themes label { border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 16px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+  .themes label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 </style>
-
-<div class="wrap">
-  <nav>
-    <a href="./index.html">Galaxy</a>
-    <a href="./dashboard.html">Dashboard</a>
-    <a href="./workspace.html">Workspace</a>
-    <a href="./competencies.html">Competencies</a>
-    <a href="./audits.html">Audits</a>
-    <a href="./portfolio.html">Portfolio</a>
-    <a href="./library.html">Library</a>
-    <a href="./account.html" class="on">Account</a>
-  </nav>
-  <h1>Account</h1>
-  <p class="lede">Sign in to keep your dashboard ticks, workspace code, portfolio and audit reviews in step across devices.
-    Without an account, everything still works and stays in this browser.</p>
-  <div class="panel" id="panel"></div>
-  <div class="msg" id="msg" role="status" aria-live="polite"></div>
-  <div class="foot">
-    <b>What is stored.</b> One copy of each of your four browser stores: dashboard ticks, portfolio details,
-    audit reviews and drafts, and the code you write in the workspace. Nothing else: no analytics, no copy of the curriculum.<br>
-    <b>Who can read it.</b> Only you. The database refuses any request for another learner's rows.<br>
-    <b>Where.</b> A Supabase database in the EU (Ireland). Your password goes straight to Supabase Auth
-    and is never stored by the platform.<br>
-    <b>Conflicts.</b> A change made on one device is kept. If the same item changed on two devices
-    before they synced, the device that syncs last keeps its version.<br>
-    <b>Leaving.</b> "Delete my synced data" removes your rows from the server and leaves this browser's copy alone.
+</head>
+<body data-page="account">
+<main class="page">
+  <div class="page-head">
+    <div><h1>Account</h1><p>Manage your profile, sign-in and connections.</p></div>
+    <button class="btn primary" id="savebtn" hidden>Save Changes</button>
   </div>
-</div>
+  <div id="tabs"></div>
+  <div id="view"><p class="muted">Loading…</p></div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <details class="page-foot"><summary>What is stored, and where</summary>
+    <p><b>Stored:</b> your dashboard progress, workspace code, portfolio details, audit drafts and reviews. Nothing else: no analytics.
+      <b>Who can read it:</b> only you; the database refuses anyone else's request. <b>Where:</b> a Supabase database in the EU (Ireland); passwords go
+      straight to Supabase Auth. Verified project audits are written by the platform's server and cannot be edited by anyone signed in.
+      <b>GitHub:</b> the access token stays in this browser and is only ever sent to GitHub (or, for a private repository, to the audit server for that one request).</p></details>
+</main>
 
 <script type="module">
-import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, paused, STORES,
-         startOAuth, oauthResult, PROVIDERS, enabledProviders } from './js/sync.js';
-let ON = new Set();   // sign-in providers switched on in Supabase
-import { ghAuth, ghMe, clearGhAuth, forgetMe } from './js/github.js';
+import { icon, theme } from './js/shell.js';
 import { esc } from './js/progress.js';
+import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, paused, STORES,
+         startOAuth, oauthResult, PROVIDERS, enabledProviders, accessToken } from './js/sync.js';
+import { ghAuth, ghMe, clearGhAuth, forgetMe } from './js/github.js';
+import { BACKEND } from './js/backend.js';
 const $ = id => document.getElementById(id);
+const PKEY = 'galaxy-portfolio-v1';
+let ON = new Set(), tab = 'profile', identities = null;
+const say = (t, k = '') => { $('msg').textContent = t; $('msg').className = 'msg ' + k; };
 const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
-function say(t, k = '') { $('msg').textContent = t; $('msg').className = 'msg ' + k; }
-const count = () => {
-  const j = k => { try { return JSON.parse(localStorage.getItem(STORES[k]) || 'null'); } catch (e) { return null; } };
-  const p = j('progress'), a = j('audits'), f = j('portfolio');
-  return { ticks: p && typeof p === 'object' ? Object.keys(p).length : 0,
-           reviews: a && Array.isArray(a.reviews) ? a.reviews.length : 0,
-           portfolio: !!(f && (f.name || (f.projects && Object.keys(f.projects).length))) };
-};
+const readP = () => { try { const v = JSON.parse(localStorage.getItem(PKEY) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } };
 async function busy(fn) {
-  const bs = [...document.querySelectorAll('#panel button')];
-  bs.forEach(b => b.disabled = true);
-  try { await fn(); } catch (e) { say(e.message, 'err'); }
-  finally { bs.forEach(b => { if (b.isConnected) b.disabled = false; }); }
+  const bs = [...document.querySelectorAll('#view button')]; bs.forEach(b => b.disabled = true);
+  try { await fn(); } catch (e) { say(e.message, 'err'); } finally { bs.forEach(b => { if (b.isConnected) b.disabled = false; }); }
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-oauth]'); if (b) { b.disabled = true; startOAuth(b.dataset.oauth); } });
 
 function render() {
   const s = session();
-  if (!enabled) {
-    $('panel').innerHTML = '<p>Sync is turned off in this copy of the platform (no backend in <code>js/backend.js</code>).</p>';
-    return;
-  }
-  if (!s) {
-    $('panel').innerHTML = `<h2>Sign up or sign in</h2>
-      ${ON.size ? `<div class="oauth">
-        ${ON.has('github') ? '<button type="button" class="ghbtn" data-oauth="github">Continue with GitHub</button>' : ''}
-        ${ON.has('google') ? '<button type="button" class="ghbtn google" data-oauth="google">Continue with Google</button>' : ''}
-      </div>
+  $('savebtn').hidden = true;
+  if (!enabled) { $('tabs').innerHTML = ''; $('view').innerHTML = '<section class="card">Sign-in is turned off in this copy of the platform (no backend in <code>js/backend.js</code>).</section>'; return; }
+  if (!s) return renderSignedOut();
+  $('tabs').innerHTML = `<nav class="tabs" role="tablist">${[['profile', 'Profile'], ['integrations', 'Integrations'], ['sync', 'Sync'], ['preferences', 'Preferences']]
+    .map(([id, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}</nav>`;
+  for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => { tab = b.dataset.tab; say(''); render(); };
+  ({ profile: renderProfile, integrations: renderIntegrations, sync: renderSync, preferences: renderPrefs })[tab]();
+}
+
+function renderSignedOut() {
+  $('tabs').innerHTML = '';
+  $('view').innerHTML = `<section class="card signin"><h2>Sign up or sign in</h2>
+    ${ON.size ? `<div class="oauth">${ON.has('github') ? `<button type="button" class="obtn github" data-oauth="github">${icon('github')}Continue with GitHub</button>` : ''}
+      ${ON.has('google') ? `<button type="button" class="obtn" data-oauth="google">${icon('google')}Continue with Google</button>` : ''}</div>
       <p class="fine">New here? ${ON.size > 1 ? 'Either button' : 'The button'} creates your account.
-        ${ON.has('github') ? 'GitHub also lets the platform create repositories and save your solutions to them, public or private: GitHub will ask you to allow access to your repositories.' : ''}
+        ${ON.has('github') ? 'GitHub also lets the platform create repositories and save your solutions to them, public or private.' : ''}
         ${ON.has('google') ? 'Google only shares your name and email.' : ''}</p>
-      <div class="or"><span>or with email</span></div>` : ''}
-      <form id="f" novalidate>
-        <label>Email<input type="email" id="email" autocomplete="email" required></label>
-        <label>Password<input type="password" id="pw" autocomplete="current-password" minlength="8" required></label>
-        <div class="btns"><button class="primary" id="in" type="submit">Sign in</button>
-          <button type="button" id="up">Create account</button></div>
-      </form>`;
-    const creds = () => {
-      const email = $('email').value.trim(), pw = $('pw').value;
-      if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('Enter a valid email address.');
-      if (pw.length < 8) throw new Error('Use a password of at least 8 characters.');
-      return [email, pw];
-    };
-    $('f').onsubmit = e => { e.preventDefault(); busy(async () => {
-      const [email, pw] = creds(); await signIn(email, pw);
-      say('Signed in. Syncing…'); const r = await syncNow(); render();
-      say(r.changedLocal ? 'Signed in. Progress from your account was merged into this browser.' : 'Signed in and synced.', 'ok');
-    }); };
-    $('up').onclick = () => busy(async () => {
-      const [email, pw] = creds(); const r = await signUp(email, pw);
-      if (r.signedIn) { await syncNow(); render(); say('Account created and synced.', 'ok'); }
-      else say('Account created. Follow the link in the confirmation email, then sign in here.', 'ok');
-    });
-    return;
-  }
-  const c = count(), at = lastSync();
-  $('panel').innerHTML = `<h2>Signed in</h2>
-    <dl><dt>Email</dt><dd>${esc(s.email || '')}</dd>
-      <dt>Last sync</dt><dd id="at">${paused() ? 'paused: your synced data was deleted' : at ? esc(new Date(at).toLocaleString()) : 'not yet'}</dd>
-      <dt>In this browser</dt><dd>${n(c.ticks, 'ticked item')} · ${n(c.reviews, 'audit review')} · portfolio ${c.portfolio ? 'started' : 'empty'}</dd></dl>
-    <div class="btns" style="margin-top:0.9rem"><button class="primary" id="sync">Sync now</button>
-      <button id="out">Sign out</button></div>
-    <label class="inline" style="margin-top:0.6rem"><input type="checkbox" id="clear"> When signing out, also clear this browser's progress</label>
-    <hr><h2 style="font-size:0.95rem">GitHub</h2><div id="gh" class="ghrow"><span class="fine">Checking…</span></div>
-    <hr><button class="danger" id="del">Delete my synced data</button>`;
-  renderGitHub();
-  $('sync').onclick = () => busy(async () => {
-    const r = await syncNow(); render();
-    say(r.changedLocal ? 'Synced. Changes from another device were merged in.' : 'Synced.', 'ok');
-  });
-  $('out').onclick = () => busy(async () => {
-    const clear = $('clear').checked;
-    await syncNow().catch(() => {});      // push anything unsynced before leaving
-    await signOut({ clearLocal: clear }); render();
-    say(clear ? 'Signed out and cleared this browser.' : 'Signed out. Your progress stays in this browser too.', 'ok');
-  });
-  $('del').onclick = () => {
-    if (!confirm('Delete your synced data from the server? This browser keeps its copy, but other devices will no longer receive it.')) return;
-    busy(async () => { await deleteCloudData(); render(); say('Your synced data was deleted from the server. You are still signed in; sync again to upload this browser’s copy.', 'ok'); });
+      <div class="or">or with email</div>` : ''}
+    <form class="email" id="f" novalidate>
+      <label class="field">Email<input type="email" id="email" autocomplete="email" required></label>
+      <label class="field">Password<input type="password" id="pw" autocomplete="current-password" minlength="8" required></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">Sign in</button><button class="btn" type="button" id="up">Create account</button></div>
+    </form>
+    <p class="fine">Without an account everything still works and stays in this browser. An account keeps your progress in step across devices.</p></section>`;
+  const creds = () => {
+    const email = $('email').value.trim(), pw = $('pw').value;
+    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('Enter a valid email address.');
+    if (pw.length < 8) throw new Error('Use a password of at least 8 characters.');
+    return [email, pw];
+  };
+  $('f').onsubmit = e => { e.preventDefault(); busy(async () => { const [em, pw] = creds(); await signIn(em, pw); say('Signed in. Syncing…'); const r = await syncNow(); render();
+    say(r.changedLocal ? 'Signed in. Progress from your account was merged into this browser.' : 'Signed in and synced.', 'ok'); }); };
+  $('up').onclick = () => busy(async () => { const [em, pw] = creds(); const r = await signUp(em, pw);
+    if (r.signedIn) { await syncNow(); render(); say('Account created and synced.', 'ok'); } else say('Account created. Follow the link in the confirmation email, then sign in here.', 'ok'); });
+}
+
+function renderProfile() {
+  const s = session(), p = readP();
+  const avatar = s.avatar ? `<img class="avatar big" src="${esc(s.avatar)}" alt="" referrerpolicy="no-referrer">`
+    : `<span class="avatar big" aria-hidden="true">${esc(((p.name || s.name || s.email || '?').replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('')) || '?')}</span>`;
+  $('view').innerHTML = `<section class="card"><div class="prof">
+      <div class="av">${avatar}<span class="muted" style="font-size:0.78rem">${s.avatar ? 'Picture from your sign-in provider' : 'Sign in with GitHub or Google to use their picture'}</span></div>
+      <div class="rows">
+        <label class="field">Name<input type="text" id="pname" maxlength="80" value="${esc(p.name || s.name || '')}"></label>
+        <label class="field with">Email<input type="email" value="${esc(s.email || '')}" readonly><span class="badge ok">${icon('check')}Verified</span></label>
+        <label class="field">Headline<input type="text" id="phead" maxlength="120" placeholder="e.g. Software engineer, Go and Rust" value="${esc(p.headline || '')}"></label>
+        <label class="field">Bio<textarea id="pbio" maxlength="400" placeholder="A sentence or two about you">${esc(p.bio || '')}</textarea></label>
+        <p class="fine" style="margin:0">These details appear on your <a href="./portfolio.html">portfolio</a>.</p>
+      </div></div></section>`;
+  $('savebtn').hidden = false;
+  $('savebtn').onclick = () => {
+    const cur = readP();
+    cur.name = $('pname').value.slice(0, 80); cur.headline = $('phead').value.slice(0, 120); cur.bio = $('pbio').value.slice(0, 400);
+    try { localStorage.setItem(PKEY, JSON.stringify(cur)); say('Saved. Your profile will sync to your account.', 'ok'); } catch (e) { say('Could not save.', 'err'); }
   };
 }
-// The GitHub connection: who it is, what access it has, and a way to drop it.
-async function renderGitHub() {
-  const box = $('gh');
-  if (!box) return;
-  if (!ghAuth() && !ON.has('github')) {
-    box.innerHTML = '<p class="fine" style="margin:0">Saving solutions to GitHub is not set up on this platform yet.</p>';
-    return;
-  }
-  if (!ghAuth()) {
-    box.innerHTML = `<p class="fine" style="margin:0 0 0.5rem">Not connected. Connect GitHub to create repositories and save your
-      solutions to them. If your GitHub email differs from this account's, GitHub sign-in opens a separate account.</p>
-      <button type="button" class="ghbtn" data-oauth="github">Connect GitHub</button>`;
-    return;
-  }
+
+async function loadIdentities() {
+  if (identities) return identities;
   try {
-    const me = await ghMe({ fresh: true });
-    const scope = me.scopes.includes('repo') ? 'public and private repositories'
-      : me.scopes.includes('public_repo') ? 'public repositories only' : (me.scopes.join(', ') || 'none listed');
-    box.innerHTML = `<dl style="margin:0"><dt>Connected as</dt><dd><a href="${esc(me.url)}" target="_blank" rel="noopener">@${esc(me.login)}</a></dd>
-      <dt>Access</dt><dd>${esc(scope)}</dd></dl>
-      <div class="btns" style="margin-top:0.6rem"><button id="ghoff">Disconnect GitHub</button></div>
-      <p class="fine">Disconnecting forgets the token in this browser. To revoke it on GitHub too, remove the app under
-        <a href="https://github.com/settings/applications" target="_blank" rel="noopener">Settings → Applications</a>.</p>`;
-    $('ghoff').onclick = () => { clearGhAuth(); forgetMe(); renderGitHub(); say('GitHub disconnected in this browser.', 'ok'); };
-  } catch (e) {
-    box.innerHTML = `<p class="fine err">${esc(e.message)}</p><button type="button" class="ghbtn" data-oauth="github">Connect GitHub again</button>`;
+    const r = await fetch(`${BACKEND.url}/auth/v1/user`, { headers: { apikey: BACKEND.key, Authorization: `Bearer ${await accessToken()}` } });
+    const u = r.ok ? await r.json() : {};
+    identities = (u.identities || []).map(i => i.provider);
+  } catch (e) { identities = []; }
+  return identities;
+}
+
+async function renderIntegrations() {
+  $('view').innerHTML = `<section class="card"><h2>Integrations</h2><div class="integ" id="integ"><p class="muted">Checking…</p></div></section>`;
+  const ids = await loadIdentities();
+  const gh = ghAuth();
+  let ghRow;
+  if (gh) {
+    try {
+      const me = await ghMe({ fresh: true });
+      const scope = me.scopes.includes('repo') ? 'public and private repositories' : me.scopes.includes('public_repo') ? 'public repositories only' : (me.scopes.join(', ') || 'none listed');
+      ghRow = `<div class="row"><span class="ic">${icon('github')}</span><span class="nm">GitHub<small>Connected as <a href="${esc(me.url)}" target="_blank" rel="noopener">@${esc(me.login)}</a> · access: ${esc(scope)}</small></span>
+        <span class="badge ok">${icon('check')}Connected</span><span style="display:flex;gap:6px"><a class="btn sm" href="https://github.com/settings/applications" target="_blank" rel="noopener">Manage</a><button class="btn sm" id="ghoff">Disconnect</button></span></div>`;
+    } catch (e) {
+      ghRow = `<div class="row"><span class="ic">${icon('github')}</span><span class="nm">GitHub<small>${esc(e.message)}</small></span><span class="badge warn">Needs attention</span>
+        ${ON.has('github') ? '<button class="btn sm" data-oauth="github">Reconnect</button>' : '<span></span>'}</div>`;
+    }
+  } else {
+    ghRow = `<div class="row"><span class="ic">${icon('github')}</span><span class="nm">GitHub<small>${ON.has('github') ? 'Create repositories and save your solutions to them.' : 'Not set up on this platform yet.'}</small></span>
+      <span class="badge mute">Not connected</span>${ON.has('github') ? '<button class="btn sm primary" data-oauth="github">Connect</button>' : '<span></span>'}</div>`;
   }
+  const g = ids.includes('google');
+  const gRow = `<div class="row"><span class="ic">${icon('google')}</span><span class="nm">Google<small>${g ? 'You can sign in with Google.' : ON.has('google') ? 'Sign in with Google; accounts with the same verified email are linked.' : 'Not set up on this platform yet.'}</small></span>
+    <span class="badge ${g ? 'ok' : 'mute'}">${g ? icon('check') + 'Connected' : 'Not connected'}</span>${!g && ON.has('google') ? '<button class="btn sm" data-oauth="google">Connect</button>' : '<span></span>'}</div>`;
+  $('integ').innerHTML = ghRow + gRow;
+  if ($('ghoff')) $('ghoff').onclick = () => { clearGhAuth(); forgetMe(); renderIntegrations(); say('GitHub disconnected in this browser. To revoke it on GitHub too, use Manage.', 'ok'); };
+}
+
+function renderSync() {
+  const j = k => { try { return JSON.parse(localStorage.getItem(STORES[k]) || 'null'); } catch (e) { return null; } };
+  const p = j('progress'), a = j('audits'), w = j('workspace'), at = lastSync();
+  $('view').innerHTML = `<section class="card"><h2>Sync</h2>
+    <dl class="kv" style="margin-top:12px"><dt>Signed in as</dt><dd>${esc(session().email || '')}</dd>
+      <dt>Last sync</dt><dd id="at">${paused() ? 'paused: your synced data was deleted' : at ? esc(new Date(at).toLocaleString()) : 'not yet'}</dd>
+      <dt>In this browser</dt><dd>${n(w && w.passed ? Object.keys(w.passed).length : 0, 'exercise')} passed · ${n(w && w.code ? Object.keys(w.code).length : 0, 'code draft')} · ${n(a && a.reviews ? a.reviews.length : 0, 'peer review')}${p && Object.keys(p).length ? ` · ${n(Object.keys(p).length, 'self-marked tick')}` : ''}</dd></dl>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="sync">${icon('arrow')}Sync now</button><button class="btn" id="out">${icon('logout')}Sign out</button></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:0.86rem"><input type="checkbox" id="clear"> When signing out, also clear this browser's progress</label>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+    <button class="btn" id="del" style="color:var(--bad)">Delete my synced data</button>
+    <p class="fine">Deletes your rows from the server and pauses automatic sync until you press Sync now. This browser keeps its copy.</p></section>`;
+  $('sync').onclick = () => busy(async () => { const r = await syncNow(); renderSync(); say(r.changedLocal ? 'Synced. Changes from another device were merged in.' : 'Synced.', 'ok'); });
+  $('out').onclick = () => busy(async () => { const clear = $('clear').checked; await syncNow().catch(() => {}); await signOut({ clearLocal: clear }); render();
+    say(clear ? 'Signed out and cleared this browser.' : 'Signed out. Your progress stays in this browser too.', 'ok'); });
+  $('del').onclick = () => { if (!confirm('Delete your synced data from the server? This browser keeps its copy.')) return;
+    busy(async () => { await deleteCloudData(); renderSync(); say('Your synced data was deleted from the server. Sync again to upload this browser’s copy.', 'ok'); }); };
+}
+
+function renderPrefs() {
+  const t = theme();
+  $('view').innerHTML = `<section class="card"><h2>Preferences</h2>
+    <h3 style="margin:16px 0 8px">Theme</h3>
+    <div class="themes"><label><input type="radio" name="th" value="light" ${t === 'light' ? 'checked' : ''}>${icon('sun')}Light</label>
+      <label><input type="radio" name="th" value="dark" ${t === 'dark' ? 'checked' : ''}>${icon('moon')}Dark</label></div>
+    <p class="fine">Also available from the button at the bottom of the sidebar. Saved in this browser.</p></section>`;
+  for (const r of document.querySelectorAll('[name=th]')) r.onchange = () => {
+    document.documentElement.dataset.theme = r.value;
+    try { localStorage.setItem('galaxy-theme', r.value); } catch (e) { /* private mode */ }
+    say('Theme saved.', 'ok');
+  };
 }
 
 document.addEventListener('galaxy-sync', () => { const a = $('at'), t = lastSync(); if (a && t) a.textContent = new Date(t).toLocaleString(); });
-// GitHub and Google buttons, wherever they are rendered.
-$('panel').addEventListener('click', e => {
-  const b = e.target.closest('[data-oauth]');
-  if (b) { b.disabled = true; startOAuth(b.dataset.oauth); }
-});
 Promise.all([oauthResult, enabledProviders()]).then(([r, on]) => {
   ON = on;
+  tab = ['profile', 'integrations', 'sync', 'preferences'].includes(new URLSearchParams(location.search).get('tab')) ? new URLSearchParams(location.search).get('tab') : 'profile';
   render();
-  // The first sync may reload the page, so the outcome is kept for one more load.
+  // The first sync may reload the page, so a sign-in outcome is kept for one more load (30 seconds).
   let note = null;
   if (r && r.error) note = [`Sign-in did not complete: ${r.error}`, 'err'];
   else if (r && r.ok) note = [`Signed in${PROVIDERS[r.provider] ? ' with ' + PROVIDERS[r.provider] : ''}.`, 'ok'];
   if (note) { try { sessionStorage.setItem('galaxy-account-note', JSON.stringify([...note, Date.now()])); } catch (e) { /* ignore */ } }
   else {
     try { note = JSON.parse(sessionStorage.getItem('galaxy-account-note') || 'null'); } catch (e) { note = null; }
-    if (!Array.isArray(note) || !(Date.now() - Number(note[2]) < 30000)) note = null;   // only right after a sign-in
+    if (!Array.isArray(note) || !(Date.now() - Number(note[2]) < 30000)) note = null;
   }
-  try { if (!r) sessionStorage.removeItem('galaxy-account-note'); } catch (e) { /* ignore */ }
   if (Array.isArray(note)) say(String(note[0]), note[1] === 'err' ? 'err' : 'ok');
 });
 </script>
+<script type="module" src="./js/sync.js"></script>
+</body>
+</html>

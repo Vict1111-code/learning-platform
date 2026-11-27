@@ -102,7 +102,7 @@ const day = s => String(s || '').slice(0, 10);
 function draft(mode, p) {
   const k = `${mode}:${p}`, pj = byPath.get(p);
   let d = store.drafts[k];
-  if (!d || typeof d !== 'object' || d.v !== pj.v) d = store.drafts[k] = { v: pj.v, auditor: '', learner: '', repo: mode === 'me' ? portfolioRepo(p) : '', commit: '', answers: {}, notes: {}, summary: '' };
+  if (!d || typeof d !== 'object' || d.v !== pj.v) d = store.drafts[k] = { v: pj.v, auditor: '', learner: '', repo: mode === 'me' ? (portfolioRepo(p) || (latestServer(p) || {}).repo || '') : '', commit: '', answers: {}, notes: {}, summary: '' };
   for (const x of ['answers', 'notes']) if (!d[x] || typeof d[x] !== 'object') d[x] = {};
   for (const x of ['auditor', 'learner', 'repo', 'commit', 'summary']) if (typeof d[x] !== 'string') d[x] = '';
   return d;

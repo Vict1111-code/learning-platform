@@ -1,182 +1,207 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Competencies</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Competencies · 01Edu Galaxy</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('galaxy-theme') || 'light'; } catch (e) {}</script>
+<link rel="stylesheet" href="./css/app.css">
 <style>
-  /* Layout: level summary, a grid of the fourteen competencies, then the selected competency's mapped work. */
-  :root {
-    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
-    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f;
-    --font-display: "Space Grotesk", system-ui, sans-serif;
-    --font-body: Inter, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    color-scheme: dark;
-  }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
-  .wrap {
-    max-width: 60rem; margin: 0 auto; padding-block: 1.6rem 4rem;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-  h1 { font-size: 1.4rem; font-weight: 700; }
-  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
-  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
-  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
-  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin-top: 1rem; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 0.8rem 0.9rem; min-width: 0; }
-  .card b { font-family: var(--font-display); font-size: 1.45rem; display: block; font-variant-numeric: tabular-nums; }
-  .card span { color: var(--muted); font-size: 0.76rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.6rem; margin-top: 1.4rem; }
-  button.comp { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; color: var(--ink);
-                font: inherit; padding: 0.8rem 0.9rem; cursor: pointer; min-width: 0; display: grid; gap: 0.35rem; }
-  button.comp:hover { border-color: var(--accent-dim); }
-  button.comp[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  button.comp:focus-visible, button.mini:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .comp .top { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
-  .comp .nm { font-weight: 600; font-size: 0.9rem; }
-  .comp .sub { color: var(--muted); font-size: 0.74rem; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-  .comp .nx { color: var(--muted); font-size: 0.78rem; overflow-wrap: anywhere; }
-  .lv { font-family: var(--font-mono); font-size: 0.66rem; padding: 0.06rem 0.42rem; border-radius: 99px; border: 1px solid var(--line);
-        color: var(--muted); white-space: nowrap; }
-  .lv.developing { color: var(--warn); border-color: #4a3c1c; }
-  .lv.practised { color: #7fb4ff; border-color: #24406b; }
-  .lv.demonstrated { color: var(--accent); border-color: var(--accent-dim); }
-  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
-  .detail { margin-top: 1.4rem; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 1rem; }
-  .detail h2 { font-size: 1.05rem; }
-  .detail .why { color: var(--muted); font-size: 0.82rem; margin: 0.3rem 0 0.6rem; }
-  .detail label.f { color: var(--muted); font-size: 0.8rem; display: inline-flex; gap: 0.35rem; align-items: center; cursor: pointer; }
-  .unit { margin-top: 0.9rem; }
-  .unit h3 { font-size: 0.82rem; color: var(--muted); font-weight: 500; font-family: var(--font-mono); }
-  .unit ul { list-style: none; padding: 0; margin: 0.3rem 0 0; display: grid; gap: 0.1rem; }
-  .unit li { display: grid; grid-template-columns: 1.1rem 1fr auto; gap: 0.5rem; font-size: 0.85rem; align-items: baseline; }
-  .unit li a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+  /* Layout: tabs. Overview: level donut beside a coverage radar, then recent progress. By Track: the fourteen cards and a detail panel. */
+  .ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: stretch; }
+  @media (max-width: 1000px) { .ov { grid-template-columns: minmax(0, 1fr); } }
+  .donutwrap { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  .donut { width: 190px; height: 190px; flex: none; }
+  .donut text { fill: var(--ink); font-family: var(--font); }
+  .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 180px; }
+  .legend li { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; font-size: 0.88rem; }
+  .legend i { width: 12px; height: 12px; border-radius: 50%; }
+  .legend b { font-variant-numeric: tabular-nums; }
+  .radar { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+  .radar text { fill: var(--muted); font: 11px var(--font); }
+  .radar .hit { fill: transparent; cursor: pointer; }
+  .tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-pop);
+         padding: 8px 10px; font-size: 0.8rem; z-index: 40; max-width: 240px; }
+  .tip b { display: block; }
+  .grid14 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  button.comp { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); font: inherit;
+                padding: 14px 16px; cursor: pointer; display: grid; gap: 8px; box-shadow: var(--shadow); min-width: 0; }
+  button.comp:hover { border-color: var(--accent); }
+  button.comp[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .comp .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .comp .nm { font-weight: 650; }
+  .comp .sub, .comp .nx { color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+  .comp .progress { margin: 0; }
+  .lvl { font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .lvl.not-started { background: var(--surface-2); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+  .lvl.developing { background: #ece7ff; color: #5a45c9; }
+  .lvl.practised { background: #d9cffe; color: #4630b8; }
+  .lvl.demonstrated { background: #5a3be3; color: #fff; }
+  [data-theme="dark"] .lvl.developing { background: #2a2470; color: #d6ceff; }
+  [data-theme="dark"] .lvl.practised { background: #3d3399; color: #fff; }
+  .detail { margin-top: 16px; }
+  .unit h3 { font-size: 0.82rem; color: var(--muted); margin: 14px 0 4px; }
+  .unit ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .unit li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+  .unit li .i { width: 16px; height: 16px; }
+  .unit li .ok { color: var(--ok); } .unit li .todo { color: var(--line-2); }
+  .unit li a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
   .unit li a:hover { color: var(--accent); }
-  .unit li.on a { color: var(--muted); text-decoration: line-through; }
-  .unit li .ck { color: var(--accent); font-size: 0.8rem; }
-  .unit li .rs { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
-  .unit li.proj a::after { content: " · project"; color: var(--warn); font-size: 0.72rem; }
-  .unit li .rs .pa { color: var(--accent); }
-  @media (max-width: 560px) { .unit li { grid-template-columns: 1.1rem 1fr; } .unit li .rs { grid-column: 2; } }
-  button.mini { background: transparent; border: 1px solid var(--line); color: var(--muted); font: inherit;
-                font-size: 0.8rem; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; margin-top: 0.6rem; }
-  button.mini:hover { color: var(--accent); border-color: var(--accent-dim); }
-  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
-  .foot a { color: var(--accent); }
-  nav a[data-sync]::after, .topnav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
-  nav a[data-sync="ok"]::after { color: var(--accent); }
-  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: #e2b45f; }
-  nav a[data-sync="off"]::after { content: ""; }
+  .unit li .why { color: var(--muted); font-size: 0.74rem; font-family: var(--mono); }
+  @media (max-width: 560px) { .unit li { grid-template-columns: 18px minmax(0, 1fr); } .unit li .why { grid-column: 2; } }
 </style>
-
-<div class="wrap">
-  <nav>
-    <a href="./index.html">Galaxy</a>
-    <a href="./dashboard.html">Dashboard</a>
-    <a href="./workspace.html">Workspace</a>
-    <a href="./competencies.html" class="on">Competencies</a>
-    <a href="./audits.html">Audits</a>
-    <a href="./portfolio.html">Portfolio</a>
-    <a href="./library.html">Library</a>
-    <a href="./account.html">Account</a>
+</head>
+<body data-page="competencies">
+<main class="page">
+  <div class="page-head">
+    <div><h1>Competencies</h1><p>Your skills profile, built from work completed with evidence.</p></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="overview">Overview</button>
+    <button role="tab" data-tab="track">By Competency</button>
+    <button role="tab" data-tab="evidence">Evidence</button>
   </nav>
-  <h1>Competencies</h1>
-  <p style="color:var(--muted);font-size:0.88rem;margin:0.3rem 0 0">
-    The fourteen graduate competencies, built from the work you complete with evidence.</p>
-  <div class="summary" id="summary"></div>
-  <div class="grid" id="grid"></div>
-  <div class="detail" id="detail" hidden></div>
-  <div class="foot" id="foot"></div>
-</div>
+  <div id="view"><p class="muted">Loading…</p></div>
+  <details class="page-foot">
+    <summary>Where this comes from</summary>
+    <p id="about"></p>
+  </details>
+</main>
+<div class="tip" id="tip" hidden></div>
 
 <script type="module">
-import { loadDone, loadData, esc, href, isProject, unitLabel, assess as assessOne, levelLabels,
-         loadAuditStore, auditEvidence } from './js/progress.js';
+import { icon } from './js/shell.js';
+import { loadDone, loadData, esc, href, isProject, unitLabel, assess, levelLabels, loadEvidence } from './js/progress.js';
+import { timeAgo } from './js/path.js';
 const $ = id => document.getElementById(id);
-const done = loadDone();
-const reviews = loadAuditStore().reviews;
-// Completed projects with a passed peer audit recorded on the audits page.
-const audited = p => !!(done[p] && auditEvidence(reviews, p).peer);
-let SPEC, MAP, LIB, selected = null, onlyOpen = false;
-const assess = c => assessOne(SPEC, LIB, c, done);
-const LEVEL_LABEL = () => levelLabels(SPEC);
+const done = loadDone(), evidence = loadEvidence();
+const EV = { tests: 'official tests passed', checklist: 'checklist + GitHub', audit: 'verified audit' };
+// The four levels are ordered, so they take one violet ramp, light to dark, with grey for none.
+const LEVEL_COLOR = { 'not-started': 'var(--line-2)', developing: '#c9bcff', practised: '#8f73ff', demonstrated: '#5a3be3' };
+const SHORT = { 'computational-thinking': 'Comp. thinking', 'multi-paradigm-programming': 'Paradigms', 'algorithm-design': 'Algorithms',
+  'systems-concepts': 'Systems & OS', 'maintainable-architecture': 'Architecture', 'backend-apis': 'Backend APIs', 'interactive-frontend': 'Frontend',
+  databases: 'Databases', testing: 'Testing', 'secure-engineering': 'Security', devops: 'DevOps', 'git-collaboration': 'Git & teams',
+  'ai-and-specialization': 'AI tooling', 'independent-research-delivery': 'Research' };
+let SPEC, MAP, LIB, ROWS, tab = 'overview', selected = null;
 
-function render() {
-  const LL = LEVEL_LABEL();
-  const rows = MAP.competencies.map(c => ({ c, a: assess(c) }));
-  const count = id => rows.filter(r => r.a.level === id).length;
-  $('summary').innerHTML = SPEC.levels.slice().reverse().map(l =>
-    `<div class="card"><b>${count(l.id)}</b><span>${esc(l.label)}</span></div>`).join('');
-  $('grid').innerHTML = rows.map(({ c, a }) => {
-    const pct = Math.round(100 * a.fin / a.items.length);
-    const nx = a.level === 'practised' && a.nextProj ? a.nextProj : a.next;
-    const nxText = !nx ? 'All mapped work completed.'
-      : `${a.level === 'practised' && a.nextProj ? 'Next project' : 'Next'}: ${esc(nx.it.n)} <span style="opacity:.75">(${esc(unitLabel(nx.it))})</span>`;
-    return `<button class="comp" data-id="${esc(c.id)}" aria-pressed="${selected === c.id}">`
-      + `<div class="top"><span class="nm">${esc(c.label)}</span><span class="lv ${a.level}">${esc(LL[a.level])}</span></div>`
-      + `<div class="bar"><i style="width:${pct}%"></i></div>`
-      + `<div class="sub">${a.fin}/${a.items.length} items · ${a.projDone}/${a.projects} projects`
-      + `${a.items.some(x => isProject(x.it) && audited(x.it.p)) ? ` · ${a.items.filter(x => isProject(x.it) && audited(x.it.p)).length} peer-audited` : ''}</div>`
-      + `<div class="nx">${nxText}</div></button>`;
+function setTab(t) {
+  tab = ['overview', 'track', 'evidence'].includes(t) ? t : 'overview';
+  for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+  history.replaceState(null, '', tab === 'overview' ? location.pathname : `?tab=${tab}`);
+  render();
+}
+for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);
+const render = () => tab === 'track' ? renderTrack() : tab === 'evidence' ? renderEvidence() : renderOverview();
+
+function donut(counts, total, strong) {
+  const R = 78, C = 2 * Math.PI * R, order = ['demonstrated', 'practised', 'developing', 'not-started'];
+  let off = 0;
+  const segs = order.filter(k => counts[k]).map(k => {
+    const len = C * counts[k] / total, gap = order.filter(x => counts[x]).length > 1 ? 3 : 0;
+    const s = `<circle cx="95" cy="95" r="${R}" fill="none" stroke="${LEVEL_COLOR[k]}" stroke-width="18" stroke-dasharray="${Math.max(len - gap, 0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 95 95)"/>`;
+    off += len; return s;
   }).join('');
-  for (const b of document.querySelectorAll('button.comp')) b.onclick = () => {
-    selected = selected === b.dataset.id ? null : b.dataset.id; render();
-    if (selected) $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-  renderDetail(rows);
+  return `<svg class="donut" viewBox="0 0 190 190" role="img" aria-label="${strong} of ${total} competencies practised or demonstrated">${segs}
+    <text x="95" y="92" text-anchor="middle" font-size="30" font-weight="700">${strong} / ${total}</text>
+    <text x="95" y="114" text-anchor="middle" font-size="12" style="fill:var(--muted)">practised or better</text></svg>`;
 }
 
-function renderDetail(rows) {
-  const row = rows.find(r => r.c.id === selected);
-  const d = $('detail');
-  if (!row) { d.hidden = true; return; }
-  d.hidden = false;
-  const { c, a } = row;
-  const rule = SPEC.competencies.find(x => x.id === c.id);
+function radar() {
+  const n = ROWS.length, cx = 230, cy = 210, R = 150;
+  const pt = (i, v) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + R * v * Math.cos(a), cy + R * v * Math.sin(a)]; };
+  const rings = [0.25, 0.5, 0.75, 1].map(v => `<polygon points="${ROWS.map((_, i) => pt(i, v).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`).join('');
+  const spokes = ROWS.map((_, i) => { const [x, y] = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`; }).join('');
+  const vals = ROWS.map(r => r.a.items.length ? r.a.fin / r.a.items.length : 0);
+  const shape = `<polygon points="${vals.map((v, i) => pt(i, Math.max(v, 0.015)).join(',')).join(' ')}" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`;
+  const dots = vals.map((v, i) => { const [x, y] = pt(i, Math.max(v, 0.015)); return `<circle cx="${x}" cy="${y}" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`; }).join('');
+  const labels = ROWS.map((r, i) => {
+    const [x, y] = pt(i, 1.13), anchor = Math.abs(x - cx) < 8 ? 'middle' : x > cx ? 'start' : 'end';
+    return `<text x="${x}" y="${y + 4}" text-anchor="${anchor}">${esc(SHORT[r.c.id] || r.c.label)}</text>`;
+  }).join('');
+  const hits = ROWS.map((r, i) => { const [x, y] = pt(i, Math.max(vals[i], 0.015)); return `<circle class="hit" cx="${x}" cy="${y}" r="14" data-i="${i}"/>`; }).join('');
+  return `<svg class="radar" viewBox="0 0 460 420" role="img" aria-label="Share of each competency's mapped work completed">${rings}${spokes}${shape}${dots}${labels}${hits}</svg>
+    <p class="muted" style="font-size:0.78rem;text-align:center;margin:4px 0 0">Share of each competency's mapped work completed. Hover a point for details.</p>`;
+}
+
+function recent() {
+  const byItem = new Map();
+  for (const r of ROWS) for (const x of r.a.items) { if (!byItem.has(x.it.p)) byItem.set(x.it.p, { it: x.it, comps: [] }); byItem.get(x.it.p).comps.push(r.c.label); }
+  return Object.entries(evidence).filter(([p]) => byItem.has(p)).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at))).slice(0, 6)
+    .map(([p, ev]) => { const m = byItem.get(p); return `<li>${icon('checkCircle')}<span class="grow"><b>${esc(m.it.n)}</b> <span class="muted">(${esc(EV[ev.kind])})</span>
+      → ${esc(m.comps.slice(0, 3).join(', '))}${m.comps.length > 3 ? ` +${m.comps.length - 3}` : ''}</span><span class="when">${esc(timeAgo(ev.at))}</span></li>`; }).join('');
+}
+
+function renderOverview() {
+  const counts = {}; for (const l of SPEC.levels) counts[l.id] = ROWS.filter(r => r.a.level === l.id).length;
+  const strong = counts.practised + counts.demonstrated, LL = levelLabels(SPEC);
+  const rec = recent();
+  $('view').innerHTML = `<div class="ov">
+      <section class="card"><h2>Levels</h2><div class="donutwrap">${donut(counts, ROWS.length, strong)}
+        <ul class="legend">${['demonstrated', 'practised', 'developing', 'not-started'].map(k => `<li><i style="background:${LEVEL_COLOR[k]}"></i><span>${esc(LL[k])}</span><b>${counts[k]}</b></li>`).join('')}</ul></div>
+        <p class="muted" style="font-size:0.8rem;margin:14px 0 0">${SPEC.levels.map(l => `<b>${esc(l.label)}:</b> ${esc(l.rule)}`).join(' ')}</p></section>
+      <section class="card"><h2>Coverage</h2>${radar()}</section>
+    </div>
+    <section class="card" style="margin-top:16px"><h2>Recent Progress</h2>
+      <ul class="list" style="margin-top:8px">${rec || '<li class="empty" style="display:block">Nothing completed yet. Pass an exercise’s tests, finish a checklist, or verify a project audit.</li>'}</ul></section>`;
+  const tip = $('tip');
+  $('view').querySelector('.radar').addEventListener('pointermove', e => {
+    const h = e.target.closest('.hit');
+    if (!h) { tip.hidden = true; return; }
+    const r = ROWS[+h.dataset.i];
+    tip.innerHTML = `<b>${esc(r.c.label)}</b>${esc(LL[r.a.level])} · ${r.a.fin} of ${r.a.items.length} items · ${r.a.projDone} of ${r.a.projects} projects`;
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; tip.hidden = false;
+  });
+  $('view').querySelector('.radar').addEventListener('pointerleave', () => { tip.hidden = true; });
+  $('view').querySelector('.radar').addEventListener('click', e => { const h = e.target.closest('.hit'); if (h) { selected = ROWS[+h.dataset.i].c.id; setTab('track'); } });
+}
+
+function renderTrack() {
+  const LL = levelLabels(SPEC);
+  $('view').innerHTML = `<div class="grid14">${ROWS.map(({ c, a }) => {
+      const pct = a.items.length ? Math.round(100 * a.fin / a.items.length) : 0;
+      const nx = a.level === 'practised' && a.nextProj ? a.nextProj : a.next;
+      return `<button class="comp" data-id="${esc(c.id)}" aria-pressed="${selected === c.id}">
+        <span class="top"><span class="nm">${esc(c.label)}</span><span class="lvl ${a.level}">${esc(LL[a.level])}</span></span>
+        <span class="progress"><i style="width:${pct}%"></i></span>
+        <span class="sub">${a.fin}/${a.items.length} items · ${a.projDone}/${a.projects} projects</span>
+        <span class="nx">${nx ? `Next: ${esc(nx.it.n)} (${esc(unitLabel(nx.it))})` : 'All mapped work completed.'}</span></button>`;
+    }).join('')}</div><div id="detail"></div>`;
+  for (const b of document.querySelectorAll('button.comp')) b.onclick = () => { selected = selected === b.dataset.id ? null : b.dataset.id; renderTrack(); if (selected) $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const row = ROWS.find(r => r.c.id === selected);
+  if (!row) return;
   const groups = new Map();
-  for (const x of a.items) {
-    if (onlyOpen && done[x.it.p]) continue;
-    const k = unitLabel(x.it);
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(x);
-  }
-  const why = [rule.units.length ? `whole units: ${rule.units.join(', ')}` : '',
-               rule.track_projects ? 'every track project' : '',
-               rule.keywords.length ? `${rule.keywords.length} keywords` : ''].filter(Boolean).join(' · ');
-  d.innerHTML = `<h2>${esc(c.label)}</h2>`
-    + `<p class="why">Mapped by editorial rule (${esc(why)}). Each item shows the rule that matched it. `
-    + `Listed in the recommended order.</p>`
-    + `<label class="f"><input type="checkbox" id="open" ${onlyOpen ? 'checked' : ''}> Hide completed items</label>`
-    + ([...groups].map(([u, xs]) => `<div class="unit"><h3>${esc(u)} · ${xs.length}</h3><ul>`
-      + xs.map(x => `<li class="${done[x.it.p] ? 'on' : ''}${isProject(x.it) ? ' proj' : ''}">`
-        + `<span class="ck">${done[x.it.p] ? '✓' : ''}</span>`
-        + `<a href="${href(x.it.p)}" target="_blank" rel="noopener">${esc(x.it.n)}</a>`
-        + `<span class="rs">${isProject(x.it) && audited(x.it.p) ? '<span class="pa">audit passed</span> ' : ''}${esc(x.why)}</span></li>`).join('') + '</ul></div>').join('')
-      || '<p class="why">Every mapped item is completed.</p>')
-    + `<button class="mini" id="close">Close</button>`;
-  $('open').onchange = e => { onlyOpen = e.target.checked; render(); };
-  $('close').onclick = () => { selected = null; render(); };
+  for (const x of row.a.items) { const k = unitLabel(x.it); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); }
+  $('detail').innerHTML = `<section class="card detail"><div class="card-head"><h2>${esc(row.c.label)}</h2><button class="btn sm" id="close">Close</button></div>
+    <p class="muted" style="margin:0;font-size:0.84rem">Mapped by editorial rule; each item shows the rule that matched it. Listed in the recommended order.</p>
+    ${[...groups].map(([u, xs]) => `<div class="unit"><h3>${esc(u)} · ${xs.filter(x => done[x.it.p]).length}/${xs.length}</h3><ul>${xs.map(x =>
+      `<li>${done[x.it.p] ? icon('checkCircle', 'ok') : icon('circle', 'todo')}<a href="${isProject(x.it) ? `./audits.html?p=${encodeURIComponent(x.it.p)}` : `./workspace.html?p=${encodeURIComponent(x.it.p)}`}">${esc(x.it.n)}${isProject(x.it) ? ' <span class="badge info">project</span>' : ''}</a>
+        <span class="why">${esc(x.why)}</span></li>`).join('')}</ul></div>`).join('')}</section>`;
+  $('close').onclick = () => { selected = null; renderTrack(); };
 }
 
-loadData(['competencies', 'competency-map', 'library'])
-  .then(([spec, map, lib]) => {
-    SPEC = spec; MAP = map; LIB = lib;
-    const t = spec.level_thresholds;
-    $('foot').innerHTML = `<b>Where the names come from.</b> The fourteen competencies are quoted from section 14 of the `
-      + `project overview. <b>Which work builds which competency is editorial inference</b>, not 01Edu metadata: rules in `
-      + `<a href="${href('platform/data/competencies.json')}">competencies.json</a> match each guide's concepts and focus `
-      + `(and, for track projects, the whole guide). ${map.counts.mapped} of ${map.counts.items} items are mapped; one item can build several competencies.<br>`
-      + `<b>Levels.</b> ${spec.levels.map(l => `${esc(l.label)}: ${esc(l.rule)}`).join(' ')} `
-      + `<b>Evidence, not ticks.</b> An item counts when its official tests pass, when its checklist is confirmed and the solution is on `
-      + `your GitHub, or, for a project, when its audit passes. "Demonstrated" therefore means at least one mapped project passed an audit. `
-      + `Audits are recorded on the <a href="./audits.html">audits page</a>; self-checks do not count.`;
-    render();
-  }).catch(e => { $('grid').innerHTML = `<p style="color:var(--muted)">Could not load data (${esc(e.message)}). `
-    + 'Serve the repository root over http; see platform/README.md.</p>'; });
+function renderEvidence() {
+  const comps = new Map();
+  for (const r of ROWS) for (const x of r.a.items) { if (!comps.has(x.it.p)) comps.set(x.it.p, { it: x.it, c: [] }); comps.get(x.it.p).c.push(SHORT[r.c.id] || r.c.label); }
+  const rows = Object.entries(evidence).filter(([p]) => comps.has(p)).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at)));
+  $('view').innerHTML = `<section class="card"><div class="tablewrap"><table class="table">
+    <thead><tr><th>Completed</th><th>Evidence</th><th>When</th><th>Builds</th></tr></thead><tbody>
+    ${rows.map(([p, ev]) => { const m = comps.get(p); return `<tr><td><a href="${href(p)}" target="_blank" rel="noopener">${esc(m.it.n)}</a><div class="muted" style="font-size:0.76rem">${esc(unitLabel(m.it))}</div></td>
+      <td><span class="badge ${ev.kind === 'audit' ? 'ok' : ev.kind === 'tests' ? 'info' : ''}">${esc(EV[ev.kind])}</span></td><td>${esc(String(ev.at).slice(0, 10))}</td>
+      <td style="font-size:0.8rem">${esc(m.c.join(', '))}</td></tr>`; }).join('') || '<tr><td colspan="4" class="empty">Nothing completed with evidence yet.</td></tr>'}
+    </tbody></table></div></section>`;
+}
+
+loadData(['competencies', 'competency-map', 'library']).then(([spec, map, lib]) => {
+  SPEC = spec; MAP = map; LIB = lib;
+  ROWS = MAP.competencies.map(c => ({ c, a: assess(SPEC, LIB, c, done) }));
+  $('about').innerHTML = `<b>The names</b> of the fourteen competencies are quoted from section 14 of the project overview. <b>Which work builds which competency is
+    editorial inference</b>, not 01Edu metadata: rules in <a href="${href('platform/data/competencies.json')}">competencies.json</a> match each guide's concepts and
+    focus (and, for track projects, the whole guide). ${map.counts.mapped} of ${map.counts.items} items are mapped; one item can build several competencies.
+    <b>Evidence, not ticks:</b> an item counts when its official tests pass, its checklist is confirmed and the solution is on GitHub, or, for a project, when
+    an audit is verified by the platform. "Demonstrated" therefore means at least one mapped project passed a verified audit.`;
+  setTab(new URLSearchParams(location.search).get('tab'));
+}).catch(e => { $('view').innerHTML = `<p class="muted">Could not load data (${esc(e.message)}). Serve the repository root over http.</p>`; });
 </script>
 <script type="module" src="./js/sync.js"></script>
+</body>
+</html>
