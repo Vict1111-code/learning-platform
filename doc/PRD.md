@@ -174,7 +174,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | TU-3 | Server-side solution guard: detects code defining what the statement asks for (169 of 199 statements), retries once, strips what remains. | **BUILT** |
 | TU-4 | Learner code and test output sent only when the learner opts in; free-tier data-use notice shown beside the question box. | **BUILT** |
 | TU-5 | 20 questions per learner per UTC day, enforced in the database; cannot be reset from the browser. | **BUILT** |
-| TU-6 | Tutor on track projects and in the library; skill-gap recommendations ("adaptive learning"). | **PLANNED** |
+| TU-6 | Tutor on track projects (new project page, `project.html`, shared `js/tutor.js`); skill-gap recommendations ("Recommended for you" on Competencies: the least-practised competencies and the next open item for each, preferring the required path). Tutor in the library not built. | **PARTIAL** |
 
 ### 7.5 Competency engine
 

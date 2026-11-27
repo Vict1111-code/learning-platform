@@ -75,15 +75,6 @@
   .req { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 0.88rem; }
   .req li { display: flex; gap: 8px; align-items: center; }
   .req .ok { color: var(--ok); } .req .todo { color: var(--muted); }
-  .tutor .chat { display: grid; gap: 10px; margin: 10px 0; max-height: 420px; overflow: auto; }
-  .tutor .chat:empty { display: none; }
-  .tutor .q, .tutor .a { border-radius: 12px; padding: 10px 12px; font-size: 0.86rem; overflow-wrap: anywhere; }
-  .tutor .q { background: var(--accent-soft); margin-left: 24px; }
-  .tutor .a { background: var(--surface-2); border: 1px solid var(--line); }
-  .tutor .a.err { color: var(--bad); }
-  .tutor .a pre { background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 8px 10px; overflow: auto; font-size: 0.78rem; }
-  .tutor textarea { min-height: 70px; }
-  .tutor .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
   .picker { position: fixed; inset: 0; z-index: 60; background: rgba(12, 10, 35, 0.45); display: grid; place-items: start center; padding: 8vh 16px; }
   .picker .box { width: min(640px, 100%); max-height: 80vh; display: flex; flex-direction: column; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-pop); overflow: hidden; }
   .picker .top { padding: 14px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
@@ -116,7 +107,8 @@
 <script type="module">
 import { icon } from './js/shell.js';
 import { loadDone, loadData, esc, href, WORKSPACE_KEY } from './js/progress.js';
-import { md } from './js/markdown.js';
+import { md, splitGuide } from './js/markdown.js';
+import { tutorHtml, mountTutor } from './js/tutor.js';
 import { highlight, langOf } from './js/highlight.js';
 import { session, enabled as syncEnabled, accessToken, signInHref } from './js/sync.js';
 import { BACKEND } from './js/backend.js';
@@ -166,16 +158,14 @@ const evidenceText = e => store.passed[e.p] ? `all official tests passed on ${St
   : store.checks[e.p] && store.gh.pushed[e.p] ? `checklist confirmed and solution saved to GitHub` : '';
 
 // ---- Statement and guide ----
-const GUIDE = /^## (?:Overview|Learning Objectives|Prerequisites|Skills, Tech Stack|Reconstruction learning guide|(?:Curated )?Learning Resources)/m;
 async function loadDoc(e) {
   try {
     const r = await fetch(href(e.p));
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const text = await r.text();
-    const cut = text.search(GUIDE);
     if (cur !== e) return;
-    statementText = (cut > 0 ? text.slice(0, cut) : text).slice(0, 12000);
-    guideText = cut > 0 ? text.slice(cut).replace(/\n---\s*\n+\*\*Navigation:\*\*[^\n]*\n?$/, '') : '';
+    const [st, gd] = splitGuide(text);
+    statementText = st.slice(0, 12000); guideText = gd;
   } catch (err) { statementText = ''; guideText = ''; }
   if (cur === e && (tab === 'statement' || tab === 'guide')) renderTab();
   if (cur === e && $('trymain') && store.scratch[e.p] === undefined) $('trymain').value = defaultMain(e);
@@ -246,11 +236,11 @@ function renderTab() {
     if (!runsHere(e)) wireChecklist(e);
   } else if (tab === 'tutor') {
     body.innerHTML = `<section class="card tutor">${tutorHtml()}</section>`;
-    wireTutor(); renderChat();
+    wireTutor();
   } else {
     body.innerHTML = workspaceHtml(e);
     wireEditor(e);
-    if ($('ask')) { wireTutor(); renderChat(); }
+    wireTutor();
   }
 }
 
@@ -500,7 +490,7 @@ async function play() {
   if (!p || !box || itemLock(PATH, done, e.p)) return;
   const code = $('code').value;
   if (!code.trim()) { box.innerHTML = '<p class="bad" style="margin:0">Write some code first.</p>'; return; }
-  if (!syncEnabled || !session()) { box.innerHTML = '<p style="margin:0"><a href="${esc(signInHref())}">Sign in</a> to run code (100 runs a day).</p>'; return; }
+  if (!syncEnabled || !session()) { box.innerHTML = `<p style="margin:0"><a href="${esc(signInHref())}">Sign in</a> to run code (100 runs a day).</p>`; return; }
   const main = needsMain(e, code) ? ($('trymain') ? $('trymain').value : defaultMain(e)) : '';
   const btn = $('play'); if (btn) btn.disabled = true;
   box.innerHTML = `<p class="muted" style="margin:0">Running on the ${esc(p.name)}…</p>`;
@@ -610,53 +600,10 @@ async function saveToGitHub() {
   }
 }
 
-// ---- AI tutor ----
-function tutorHtml() {
-  const head = `<div class="card-head" style="margin-bottom:4px"><h2>${icon('sparkles')} AI Tutor</h2><span class="badge mute">Gemini</span></div>
-    <p class="muted" style="font-size:0.78rem;margin:0">Hints and explanations, not answers. It sees the statement, and your code and last
-      result only if you tick the box. On Gemini’s free tier Google may use and review what is sent, so share no personal information.</p>`;
-  if (!syncEnabled) return head + '<p class="muted">The tutor needs the platform backend, which is turned off in this copy.</p>';
-  if (!session()) return head + '<p style="margin:10px 0 0"><a href="${esc(signInHref())}">Sign in</a> to ask the tutor (20 questions a day).</p>';
-  return head + `<div class="chat" id="chat" aria-live="polite"></div>
-    <label for="tq" class="sr">Your question</label>
-    <textarea id="tq" maxlength="1500" placeholder="How should I start?"></textarea>
-    <div class="row"><button class="btn primary sm" id="ask">Ask</button>
-      <label><input type="checkbox" id="share"> Share my code and last result</label><span id="tleft"></span></div>`;
-}
-function renderChat() {
-  const box = $('chat');
-  if (!box) return;
-  const base = new URL(href(cur.p), location.href).href;
-  box.innerHTML = chat.map(m => m.role === 'user' ? `<div class="q">${esc(m.content)}</div>`
-    : m.role === 'assistant' ? `<div class="a doc">${md(m.content, base)}</div>` : `<div class="a err">${esc(m.content)}</div>`).join('');
-  box.scrollTop = box.scrollHeight;
-}
-function wireTutor() {
-  if (!$('ask')) return;
-  const ask = async () => {
-    const q = $('tq').value.trim();
-    if (!q) { $('tq').focus(); return; }
-    const share = $('share').checked, history = chat.filter(m => m.role !== 'error').slice(-6);
-    chat.push({ role: 'user', content: q }); renderChat();
-    $('tq').value = ''; $('ask').disabled = true; $('tleft').textContent = 'Thinking…';
-    try {
-      const code = $('code') ? $('code').value : (store.code[cur.p] || '');
-      const r = await fetch(`${BACKEND.url}/functions/v1/tutor`, { method: 'POST',
-        headers: { apikey: BACKEND.key, Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ exercise: cur.n, statement: statementText, question: q, history,
-          code: share ? code.slice(0, 8000) : '', tests: share ? lastTests : '' }) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw Object.assign(new Error(j.error || `The tutor could not answer (HTTP ${r.status}).`), { left: j.remaining });
-      chat.push({ role: 'assistant', content: String(j.answer) });
-      $('tleft').textContent = `${j.remaining} left today`;
-    } catch (err) {
-      chat.push({ role: 'error', content: err.message });
-      $('tleft').textContent = typeof err.left === 'number' ? `${err.left} left today` : '';
-    } finally { $('ask').disabled = false; renderChat(); }
-  };
-  $('ask').onclick = ask;
-  $('tq').addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ask(); } });
-}
+// ---- AI tutor (js/tutor.js) ----
+const tutorCtx = { name: () => cur.n, statement: () => statementText, base: () => new URL(href(cur.p), location.href).href,
+  shared: () => ({ code: $('code') ? $('code').value : (store.code[cur.p] || ''), tests: lastTests }) };
+function wireTutor() { const r = document.querySelector('.tutor'); if (r) mountTutor(r, { ...tutorCtx, chat }); }
 
 // ---- Exercise picker ----
 function openPicker() {

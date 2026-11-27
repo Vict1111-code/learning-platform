@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project · 01Edu Galaxy</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('galaxy-theme') || 'light'; } catch (e) {}</script>
+<link rel="stylesheet" href="./css/app.css">
+<style>
+  /* Layout: breadcrumb and actions; statement / guide tabs beside a sticky column with status, Audit me and the tutor. */
+  .crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; } .crumbs a:hover { color: var(--accent); }
+  .crumbs b { color: var(--ink); font-size: 1.05rem; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .banner { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; margin-bottom: 14px; }
+  .banner .i { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+  .banner.lock { background: var(--warn-soft); color: var(--warn); }
+  .banner.done { background: var(--ok-soft); color: var(--ok); }
+  .banner a { color: inherit; font-weight: 600; }
+  .pj { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+  @media (max-width: 1100px) { .pj { grid-template-columns: minmax(0, 1fr); } }
+  .pj .pjside { display: grid; gap: 16px; position: sticky; top: 76px; }
+  @media (max-width: 1100px) { .pj .pjside { position: static; } }
+  .doc { font-size: 0.92rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .doc .mdh { margin: 18px 0 6px; } .doc h3.mdh { font-size: 1.2rem; margin-top: 0; }
+  .doc pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow: auto; font-size: 0.82rem; }
+  .doc :not(pre) > code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; font-size: 0.86em; }
+  .doc blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--line-2); color: var(--muted); }
+  .doc img { max-width: 100%; }
+  dl.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; margin: 10px 0 0; font-size: 0.86rem; }
+  dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  .pjside .btn.wide { width: 100%; margin-top: 14px; }
+  .qs { margin: 8px 0 0; padding-left: 18px; font-size: 0.86rem; display: grid; gap: 6px; }
+  .qs .tag { font-size: 0.68rem; font-weight: 700; color: var(--muted); margin-left: 6px; }
+</style>
+</head>
+<body data-page="curriculum">
+<main class="page">
+  <div id="view"><p class="muted">Loading…</p></div>
+  <details class="page-foot"><summary>About this page</summary>
+    <p>The statement and study guide are the curriculum's own README, shown as written. A project completes only through a verified <b>Audit me</b>
+      on the Peer Audits page; that also counts toward unlocking the next step. The tutor sees the statement and your question, never your
+      repository, and gives hints rather than solutions.</p></details>
+</main>
+
+<script type="module">
+import { icon } from './js/shell.js';
+import { loadDone, loadEvidence, loadData, esc, href, auditChecks } from './js/progress.js';
+import { md, splitGuide } from './js/markdown.js';
+import { loadPath, itemLock, stepState, stepOf, UNLOCK_SHARE } from './js/path.js';
+import { tutorHtml, mountTutor } from './js/tutor.js';
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search).get('p') || '';
+let tab = 'statement', statement = '', guide = '', chat = [], audit = null, info = null, PATH = null;
+
+function render() {
+  const done = loadDone(), ev = loadEvidence()[P], lock = itemLock(PATH, done, P), step = stepOf(PATH, P);
+  const st = step ? stepState(step, done) : null;
+  const base = new URL(href(P), location.href).href;
+  document.title = `${info.name} · 01Edu Galaxy`;
+  $('view').innerHTML = `
+    <div class="head">
+      <div class="crumbs"><a href="./curriculum.html?tab=tracks">${icon('back')}${esc(info.track)}</a><span>›</span><b>${esc(info.name)}</b>
+        ${ev ? `<span class="badge ok">${icon('check')}Verified</span>` : lock ? '<span class="badge mute">Locked</span>' : ''}</div>
+      <div class="actions"><a class="btn" href="${esc(href(P))}" target="_blank" rel="noopener">${icon('external')}Original README</a>
+        ${audit ? `<a class="btn primary" href="./audits.html?p=${encodeURIComponent(P)}">${icon('shield')}Audit me</a>` : ''}</div>
+    </div>
+    ${lock ? `<div class="banner lock">${icon('shield')}<span>Locked. This project opens when <b>${esc(lock.by.label)}</b> reaches ${Math.round(UNLOCK_SHARE * 100)}%
+       (${stepState(lock.by, done).c} of ${stepState(lock.by, done).need} completed). You can read it and ask the tutor now. <a href="./galaxy.html">See the galaxy</a></span></div>` : ''}
+    ${ev ? `<div class="banner done">${icon('checkCircle')}<span>Completed: audit verified on ${esc(String(ev.at).slice(0, 10))}. It counts toward unlocking the next step.</span></div>` : ''}
+    <div class="pj">
+      <div>
+        <nav class="tabs" role="tablist">${[['statement', 'Statement'], ['guide', 'Guide'], ['audit', 'Audit questions']]
+          .map(([id, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}</nav>
+        <section class="card doc" id="body"></section>
+      </div>
+      <div class="pjside">
+        <section class="card"><h3 style="margin:0">Your progress</h3>
+          <dl class="kv"><dt>Track</dt><dd>${esc(info.track)}</dd>
+            ${step ? `<dt>Step</dt><dd>${esc(step.label)}: ${st.c} of ${st.need} required done</dd>` : ''}
+            <dt>Status</dt><dd>${ev ? '<span class="ok">Verified</span>' : lock ? 'Locked' : 'Open: build it, push to GitHub, then Audit me'}</dd>
+            ${audit ? `<dt>Audit</dt><dd>${audit.req} required and ${audit.bonus} bonus questions</dd>` : '<dt>Audit</dt><dd>This project has no audit file</dd>'}</dl>
+          ${audit && !ev ? `<a class="btn primary wide" href="./audits.html?p=${encodeURIComponent(P)}">${icon('shield')}Answer the audit and verify</a>` : ''}</section>
+        <section class="card tutor">${tutorHtml({ share: '', what: 'the project statement and your question', placeholder: 'How should I plan this project?' })}</section>
+      </div>
+    </div>`;
+  for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => { tab = b.dataset.tab; renderBody(); };
+  mountTutor(document.querySelector('.tutor'), { chat, name: () => info.name, statement: () => statement, base: () => base });
+  renderBody();
+}
+
+function renderBody() {
+  for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+  const base = new URL(href(P), location.href).href, box = $('body');
+  if (tab === 'audit') {
+    box.innerHTML = audit ? `<p style="margin-top:0">The questions an auditor checks. Answer them on the <a href="./audits.html?p=${encodeURIComponent(P)}">Audit me</a> page.</p>`
+      + audit.sections.map(s => `${s.h ? `<h4 class="mdh">${esc(s.h)}</h4>` : ''}<ol class="qs">${(s.q || []).map(q =>
+          `<li>${esc(q.t || '')}${q.b ? '<span class="tag">BONUS</span>' : ''}${q.c ? `<details><summary class="muted" style="font-size:0.78rem;cursor:pointer">How to check</summary>${md(q.c, base)}</details>` : ''}</li>`).join('')}</ol>`).join('')
+      : '<p class="muted">This project has no audit file.</p>';
+  } else if (tab === 'guide') {
+    box.innerHTML = guide ? md(guide, base, { headings: true }) : '<p class="muted">No study guide found for this project.</p>';
+  } else {
+    box.innerHTML = statement ? md(statement, base, { headings: true }) : '<p class="muted">Loading the statement…</p>';
+  }
+}
+
+Promise.all([loadData(['curriculum-index', 'audits']), loadPath()]).then(async ([[idx, a], path]) => {
+  PATH = path;
+  for (const t of idx.tracks) { const pr = t.projects.find(x => x.path === P && !x.reference); if (pr) info = { name: pr.name, track: t.label }; }
+  if (!info) { $('view').innerHTML = `<section class="card"><p style="margin:0">No track project matches this link. <a href="./curriculum.html?tab=tracks">Browse the tracks</a>.</p></section>`; return; }
+  const ap = a.projects.find(x => x.p === P);
+  if (ap) {
+    const checks = auditChecks(ap);
+    audit = { sections: ap.sections, req: checks.filter(c => !c.bonus).length, bonus: checks.filter(c => c.bonus).length };
+  }
+  render();
+  try {
+    const r = await fetch(href(P));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    [statement, guide] = splitGuide(await r.text());
+  } catch (e) { statement = ''; }
+  if (!statement) $('body').innerHTML = `<p class="muted">Could not load the statement. <a href="${esc(href(P))}">Open the original README</a>.</p>`;
+  else renderBody();
+}).catch(err => { $('view').innerHTML = `<p class="muted">Could not load this project (${esc(err.message)}). Serve the repository root over http.</p>`; });
+</script>
+<script type="module" src="./js/sync.js"></script>
+</body>
+</html>

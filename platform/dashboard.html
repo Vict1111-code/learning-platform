@@ -175,7 +175,7 @@ function stepHtml(key, num, step, tag) {
     const work = project ? `<a href="./audits.html?p=${encodeURIComponent(i.p)}">audit</a>` : `<a href="./workspace.html?p=${encodeURIComponent(i.p)}">work on it</a>`;
     rows += `<div class="it">${ev ? icon('checkCircle', 'ok') : icon('circle', 'todo')}
       <span class="nm2">${esc(i.n)}${ev ? `<span class="ev">${esc(EV[ev.kind])}</span>` : selfMarked[i.p] ? '<span class="sm">self-marked</span>' : ''}</span>
-      <span class="lk">${work}<a href="${esc(href(i.p))}">statement</a></span></div>`;
+      <span class="lk">${work}<a href="${esc(project ? `./project.html?p=${encodeURIComponent(i.p)}` : href(i.p))}">${project ? 'project' : 'statement'}</a></span></div>`;
   }
   return `<details class="step" data-k="${esc(key)}"><summary><span class="sn">${esc(num)}</span>
       <span class="nm">${esc(step.label)} ${tag}<small>${step.items.length} items</small></span>

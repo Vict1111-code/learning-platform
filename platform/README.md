@@ -40,6 +40,8 @@ work from `file://`, so it must be served over http.
 | `js/path.js` | The recommended path: steps, 80% unlocking, next step, recent activity. |
 | `js/verified.js` | Reads the learner's server-recorded "Audit me" results and calls the audit function. |
 | `js/runner.js` | Web Worker that runs the official tests; a browser re-implementation of upstream `test.mjs`. |
+| `project.html` | A track project: statement, guide, audit questions, progress and lock state, Audit me, and the AI tutor. Projects link here instead of to the raw README. |
+| `js/tutor.js` | The AI tutor panel shared by the Workspace and project pages. |
 | `js/highlight.js` | Dependency-free syntax highlighting for the Workspace editor (a highlighted layer under a transparent textarea). |
 | `js/markdown.js` | Shared escaping Markdown renderer (statements, guides, audits, tutor answers). |
 | `js/github.js` | GitHub: read linked repositories; with a connected account, create repositories and write files. |

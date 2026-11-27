@@ -249,3 +249,14 @@ dialog.welcome .note { display: flex; gap: 8px; align-items: center; margin: 18p
 dialog.welcome .note .i { flex: none; width: 16px; height: 16px; }
 dialog.welcome .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
 @media (max-width: 560px) { dialog.welcome { padding: 20px 18px 18px; } dialog.welcome h2 { font-size: 1.2rem; } }
+
+/* AI tutor panel (js/tutor.js), on the Workspace and project pages */
+.tutor .chat { display: grid; gap: 10px; margin: 10px 0; max-height: 420px; overflow: auto; }
+.tutor .chat:empty { display: none; }
+.tutor .q, .tutor .a { border-radius: 12px; padding: 10px 12px; font-size: 0.86rem; overflow-wrap: anywhere; }
+.tutor .q { background: var(--accent-soft); margin-left: 24px; }
+.tutor .a { background: var(--surface-2); border: 1px solid var(--line); }
+.tutor .a.err { color: var(--bad); }
+.tutor .a pre { background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 8px 10px; overflow: auto; font-size: 0.78rem; }
+.tutor textarea { min-height: 70px; width: 100%; box-sizing: border-box; }
+.tutor .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 0.8rem; color: var(--muted); }

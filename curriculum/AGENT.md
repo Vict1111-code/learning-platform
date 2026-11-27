@@ -1151,3 +1151,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - Owner decision: AI.GO is optional (`learning-path.json`); Legacy Beginner already was. The path now opens on Piscine Go.
 - Owner chose "public playgrounds + keep checklist": Run (output only) for Go/Rust via Edge Function `run` + table `run_usage` (`run_take`, 100/day). Shell not covered; WS-7 (real tests) stays planned.
 - Sign-in page rebuilt (account.html signed-out view; sync.js `requestPasswordReset`, `resendConfirmation`, `updatePassword`, `authMessage`, `signInHref`). Reset/confirmation emails still depend on AC-5 (custom SMTP).
+
+## 2026-11-27 (evening) — Project pages, shared tutor, skill-gap recommendations
+- Merged #38 and #40 (#39 was closed by GitHub when its base branch was deleted; reopened as #40).
+- `platform/project.html?p=<project README>`: statement / guide / audit questions, progress + lock, Audit me, AI tutor. `itemHref` now routes track projects here (Piscine items still go to the Workspace).
+- `platform/js/tutor.js`: tutor panel shared by Workspace and project pages (no server change; the `tutor` function already takes any statement).
+- `skillGaps()` in `js/path.js`: "Recommended for you" on Competencies (lowest completed share first; ties favour the required path).
+- Markdown renderer: fences close per CommonMark (same char, at least as long); fixes ascii-art and piscine-java circular-linked-list. Fixed two Sign in links that rendered `${...}` literally.
+
