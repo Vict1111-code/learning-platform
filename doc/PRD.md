@@ -74,7 +74,7 @@ The project reconstructs the 01Edu software-engineering curriculum (the "Galaxy"
 
 | Persona | Who | Needs | Served by |
 |---|---|---|---|
-| **Self-taught beginner** | Starting from zero, studying alone. | A clear first step, small wins, explanations, hints without spoilers. | Recommended path (AI.GO first), guides, workspace, tutor. |
+| **Self-taught beginner** | Starting from zero, studying alone. | A clear first step, small wins, explanations, hints without spoilers. | Recommended path (Piscine Go first; AI.GO and Legacy Beginner optional warm-ups), guides, workspace, tutor. |
 | **Piscine learner** | Working through Go, JS or Rust Piscines. | Know what is next, test solutions, track progress, keep code safe. | Dashboard, workspace with official tests, Save to GitHub, sync. |
 | **Track builder** | Doing multi-week projects (Imperative, Full Stack, specialisations). | Statement, audit criteria, resources, a repository, evidence of quality. | Galaxy, library, audits, portfolio, project repositories. |
 | **Peer auditor** | A fellow learner reviewing someone's project. | A structured checklist, a record of what was audited, a way to send results. | Peer-audit forms, commit recording, review export/import. |
@@ -121,7 +121,7 @@ The product has two layers that ship together but are kept separate in the repos
 | C-2 | Every exercise and project has: overview, skills and concepts, prerequisites, learning resources, navigation. | **BUILT** |
 | C-3 | Quests have a README with purpose, sequence and completion criteria. | **BUILT** |
 | C-4 | Galaxy placement recorded per unit as verified / partially evidenced / reconstructed. Today: 0 verified, 3 partially evidenced, 24 reconstructed of 27. | **BUILT** |
-| C-5 | Recommended learning progression published (owner's order): AI.GO → Legacy Beginner → Go → Algorithm → Imperative → Inner Ring → (Graphics, unmapped) → JS → Full Stack → UX/UI → Full-Stack side branch → AdminSys → Rust → Architecture → Architecture outer; then specialisations (Piscine first, then track). | **BUILT** |
+| C-5 | Recommended learning progression published (owner's order): AI.GO → Legacy Beginner → Go → Algorithm → Imperative → Inner Ring → (Graphics, unmapped) → JS → Full Stack → UX/UI → Full-Stack side branch → AdminSys → Rust → Architecture → Architecture outer; then specialisations (Piscine first, then track). AI.GO and Legacy Beginner are optional (owner decision, 27 November 2026), so the path opens on Piscine Go. | **BUILT** |
 | C-6 | Source attribution and licensing review. | **PLANNED** (deferred by owner) |
 | C-7 | Outstanding verification tasks from the overview (Core War paths, Zappy rule contradiction, System Monitor starter ZIP, missing official projects). | **PARTIAL** |
 
@@ -160,7 +160,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | WS-3 | Stop runaway code after 20 seconds; show failing test, error and console output. | **BUILT** |
 | WS-4 | 15 Node-only exercises show how to run the official tester locally. | **BUILT** |
 | WS-5 | Code saved as the learner types; passing offers to tick the exercise. | **BUILT** |
-| WS-6 | Code editor with line numbers (built) and syntax highlighting (not yet). | **PARTIAL** |
+| WS-6 | Code editor with line numbers and dependency-free syntax highlighting (`js/highlight.js`). | **BUILT** |
 | WS-8 | All 699 Piscine exercises open in the workspace; exercises without browser tests complete with a checklist plus the solution saved to GitHub. | **BUILT** |
 | WS-7 | Go, Rust and shell exercises with automated tests (requires a server sandbox; upstream has no official Go/Rust tests in the pinned source). | **PLANNED** |
 
@@ -220,7 +220,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | AC-3 | Signed in: ticks, workspace code, portfolio and audit reviews sync across devices by three-way merge (deletions propagate). | **BUILT** |
 | AC-4 | Sign out with optional local clear; delete synced data (pauses sync until the learner syncs again). | **BUILT** |
 | AC-5 | Email sign-up for everyone requires custom SMTP or disabling email confirmation (built-in mailer reaches only the project team). GitHub and Google sign-ups are unaffected. | **PARTIAL** |
-| AC-6 | Account deletion by the learner (self-service). | **PLANNED** |
+| AC-6 | Account deletion by the learner (self-service): Account → Sync → Delete account, typed confirmation; Edge Function `account` deletes the user and the database cascades their rows. | **BUILT** |
 
 ### 7.10 GitHub integration
 
@@ -231,7 +231,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | GH-3 | Create project repositories from the portfolio. | **BUILT** |
 | GH-4 | Read linked repositories (public without sign-in; private with the learner's token). | **BUILT** |
 | GH-5 | End-to-end test with a real GitHub account (providers verified as configured; a human login is needed for the final step). | **PARTIAL** |
-| GH-6 | Bulk "save all passed exercises"; pull code back from GitHub into the workspace. | **PLANNED** |
+| GH-6 | "Save all to GitHub" on the Workspace page (every passed or confirmed exercise not yet on GitHub in its latest version); "Load from GitHub" in the editor. | **BUILT** |
 
 ### 7.11 Administration
 
@@ -261,7 +261,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | Curriculum | `curriculum/`: Markdown statements, audits, guides, manifests, registers, AGENT.md handover. |
 | Generator | `platform/build_index.py` walks the curriculum and writes all platform data: curriculum index, Galaxy view, library, competency map, audits, workspace index. |
 | Front end | Eight static pages in `platform/` plus shared modules: `progress.js` (levels), `markdown.js` (safe rendering), `runner.js` (test worker), `sync.js` (auth + sync), `github.js` (GitHub), `backend.js` (config). |
-| Backend (Supabase, EU) | Auth (email, GitHub, Google); Postgres tables `learner_state` and `tutor_usage` under row-level security; Edge Function `tutor`. Migrations and function source in `supabase/`. |
+| Backend (Supabase, EU) | Auth (email, GitHub, Google); Postgres tables `learner_state` and `tutor_usage` under row-level security; Edge Functions `tutor`, `audit` and `account`. Migrations and function source in `supabase/`. |
 | External APIs | Google Gemini (tutor), GitHub REST API (repositories), OpenAI (fallback, currently without credit). |
 | CI | GitHub Actions workflow `validate-curriculum.yml` running 38 checks on every pull request. |
 
@@ -338,7 +338,7 @@ Fast, consistent dark theme, keyboard-visible, phone-safe. Built module by modul
 | UX-C | **Shared design system**: one stylesheet of tokens (colour, type, spacing) and components; light and dark themes. | **BUILT** (`css/app.css`) |
 | UX-A | **Journey-based information architecture**: sidebar Home · Dashboard · Curriculum · Workspace · Peer Audits · Competencies · Portfolio · Library; account menu in the top bar. | **BUILT** |
 | UX-B | **One page per exercise**: Statement, Guide, Workspace, Tests/Checklist and AI Tutor tabs, Save to GitHub. | **BUILT** |
-| UX-D | **Polish**: searchable pickers and provenance behind "About this data" (built); syntax highlighting and first-visit onboarding (not yet). | **PARTIAL** |
+| UX-D | **Polish**: searchable pickers, provenance behind "About this data", syntax highlighting and a first-visit welcome. | **BUILT** |
 
 Open questions before design work: primary audience (solo beginners, cohorts, or both); desired feel (keep the dark "galaxy" look or brighter); review method (clickable mock-ups first, or build on a branch).
 

@@ -174,6 +174,22 @@ export async function deleteCloudData() {
   localStorage.setItem(BASE_KEY, JSON.stringify({ user: session().id, paused: true }));
 }
 
+// Delete the account itself (Edge Function `account`). The server cascades the learner's synced
+// state, tutor usage and audit results. This browser then forgets the session, the GitHub
+// connection and the verified-audit cache, and, if asked, the local progress as well.
+export async function deleteAccount({ clearLocal = false } = {}) {
+  const r = await fetch(`${BACKEND.url}/functions/v1/account`, {
+    method: 'POST',
+    headers: { apikey: BACKEND.key, Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ confirm: 'delete' }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.deleted) throw new Error(j.error || `The account could not be deleted (HTTP ${r.status}).`);
+  for (const k of [SESSION_KEY, BASE_KEY, 'galaxy-verified-v1']) localStorage.removeItem(k);
+  clearGhAuth(); forgetMe();
+  if (clearLocal) for (const k of Object.values(STORES)) localStorage.removeItem(k);
+}
+
 let running = null;
 // Automatic syncs pass { auto: true }; they stop after the learner deletes their synced data,
 // until the learner presses Sync now.

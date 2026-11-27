@@ -10,8 +10,8 @@
  },
  "core_sequence": [
   { "step": 1, "id": "piscine-ai-go", "label": "AI.GO", "kind": "piscine",
-    "path": "curriculum/00-Piscines/piscine-ai-go", "owner_label": null, "optional": false,
-    "note": "Entry point for someone starting from scratch." },
+    "path": "curriculum/00-Piscines/piscine-ai-go", "owner_label": null, "optional": true,
+    "note": "Entry point for someone starting from scratch. Optional (owner decision, 27 November 2026): learners may start directly with Piscine Go." },
   { "step": 2, "id": "piscine-legacy-beginner", "label": "Legacy Beginner Piscine", "kind": "piscine",
     "path": "curriculum/00-Piscines/piscine-legacy-beginner", "owner_label": "Optional", "optional": true },
   { "step": 3, "id": "piscine-go", "label": "Piscine Go", "kind": "piscine",

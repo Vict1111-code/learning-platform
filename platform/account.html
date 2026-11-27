@@ -59,7 +59,7 @@
 <script type="module">
 import { icon, theme } from './js/shell.js';
 import { esc } from './js/progress.js';
-import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, paused, STORES,
+import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, deleteAccount, paused, STORES,
          startOAuth, oauthResult, PROVIDERS, enabledProviders, accessToken } from './js/sync.js';
 import { ghAuth, ghMe, clearGhAuth, forgetMe } from './js/github.js';
 import { BACKEND } from './js/backend.js';
@@ -181,10 +181,23 @@ function renderSync() {
     <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:0.86rem"><input type="checkbox" id="clear"> When signing out, also clear this browser's progress</label>
     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
     <button class="btn" id="del" style="color:var(--bad)">Delete my synced data</button>
-    <p class="fine">Deletes your rows from the server and pauses automatic sync until you press Sync now. This browser keeps its copy.</p></section>`;
+    <p class="fine">Deletes your rows from the server and pauses automatic sync until you press Sync now. This browser keeps its copy.</p></section>
+    <section class="card danger" style="margin-top:16px"><h2 style="color:var(--bad)">Delete account</h2>
+      <p style="margin:8px 0 0;font-size:0.9rem">Permanently deletes your account and everything stored for it on the server: synced progress, portfolio, workspace code,
+        tutor usage and verified audit results. Repositories in your GitHub account are not touched. This cannot be undone.</p>
+      <label class="field" style="margin-top:12px;max-width:320px">Type <code>delete</code> to confirm<input type="text" id="delconf" autocomplete="off" spellcheck="false"></label>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:0.86rem"><input type="checkbox" id="delclear" checked> Also clear the progress saved in this browser</label>
+      <button class="btn" id="delacct" style="margin-top:12px;color:#fff;background:var(--bad);border-color:var(--bad)" disabled>Delete my account</button></section>`;
   $('sync').onclick = () => busy(async () => { const r = await syncNow(); renderSync(); say(r.changedLocal ? 'Synced. Changes from another device were merged in.' : 'Synced.', 'ok'); });
   $('out').onclick = () => busy(async () => { const clear = $('clear').checked; await syncNow().catch(() => {}); await signOut({ clearLocal: clear }); render();
     say(clear ? 'Signed out and cleared this browser.' : 'Signed out. Your progress stays in this browser too.', 'ok'); });
+  $('delconf').oninput = () => { $('delacct').disabled = $('delconf').value.trim().toLowerCase() !== 'delete'; };
+  $('delacct').onclick = () => {
+    if ($('delconf').value.trim().toLowerCase() !== 'delete') return;
+    const clear = $('delclear').checked;
+    busy(async () => { await deleteAccount({ clearLocal: clear }); render();
+      say(clear ? 'Your account was deleted, and this browser was cleared.' : 'Your account was deleted. Your progress stays in this browser only.', 'ok'); });
+  };
   $('del').onclick = () => { if (!confirm('Delete your synced data from the server? This browser keeps its copy.')) return;
     busy(async () => { await deleteCloudData(); renderSync(); say('Your synced data was deleted from the server. Sync again to upload this browser’s copy.', 'ok'); }); };
 }
