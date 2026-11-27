@@ -25,7 +25,7 @@ work from `file://`, so it must be served over http.
 | File | Role |
 | --- | --- |
 | `css/app.css` | The design system: colour, type and spacing tokens, light and dark themes, shared components. |
-| `js/shell.js` | The app frame every page shares: sidebar, global search, recent-activity bell, avatar menu, theme toggle, mobile drawer. |
+| `js/shell.js` | The app frame every page shares: sidebar, global search, recent-activity bell, avatar menu, theme toggle, mobile drawer, and a one-time welcome that explains evidence-based completion and unlocking. |
 | `index.html` | Home: the galaxy hero, the learning-path illustration ("You are here") and next step. |
 | `dashboard.html` | Progress at a glance, Continue Learning, Your Journey, Recent Activity, and every item with its evidence. |
 | `curriculum.html` | Curriculum overview, Piscines and Tracks, with status and locks. |
@@ -40,6 +40,7 @@ work from `file://`, so it must be served over http.
 | `js/path.js` | The recommended path: steps, 80% unlocking, next step, recent activity. |
 | `js/verified.js` | Reads the learner's server-recorded "Audit me" results and calls the audit function. |
 | `js/runner.js` | Web Worker that runs the official tests; a browser re-implementation of upstream `test.mjs`. |
+| `js/highlight.js` | Dependency-free syntax highlighting for the Workspace editor (a highlighted layer under a transparent textarea). |
 | `js/markdown.js` | Shared escaping Markdown renderer (statements, guides, audits, tutor answers). |
 | `js/github.js` | GitHub: read linked repositories; with a connected account, create repositories and write files. |
 | `js/sync.js` | Imported by every page: sign-in and keeping browser stores in step with the learner's account. |

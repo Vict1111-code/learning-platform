@@ -338,6 +338,31 @@ def build_audits(tracks, library):
 # the exercise's own file (e.g. "hello.sh") overrides it; learners can still edit the path.
 SOLUTION_EXT = {"go": "go", "rust": "rs", "java": "java", "js": "js", "legacy-beginner": "js", "ai-go": "js",
                 "ai": "py", "devops": "sh", "flutter": "dart", "blockchain": "js", "ui": "md", "ux": "md"}
+# How statements name the file to hand in, most explicit first: an "Expected files" section;
+# "create the script / a file named `name.ext`" (an extension is required, so folders like `ex00`
+# are not mistaken for files); then "create a file `name`" (any name, e.g. `mastertheLS`), but not
+# "save it in a file `out.txt`", which names an output, nor "a json file `x`", which names an input.
+EXPECTED_FILES = re.compile(r"^#{2,4}\s*Expected files?\s*$(.*?)(?=^#{1,4}\s|\Z)", re.M | re.S | re.I)
+CREATE_NAMED = re.compile(r"\b(?:create|named|called)\s+(?:(?:a|an|the)\s+)?(?:(?:[\w-]+\s+)?(?:file|script|program)\s+)?(?:named\s+|called\s+)?`([A-Za-z0-9_.\-/]{1,60}\.[A-Za-z0-9]{1,6})`", re.I)
+FILE_WORD = re.compile(r"\b(?:a|the)?\s*file\s+(?:named\s+|called\s+)?`([A-Za-z0-9_.\-/]{1,60})`", re.I)
+# Words just before "file `x`" that mean x is an input or an output, not the hand-in.
+NOT_HAND_IN = re.compile(r"\b(?:save|saves|saved|append|appends|redirect|output|results?|read|reads|from|of|json|text|csv|existing|provided|given|receive|receives)\b[^.`]{0,12}$", re.I)
+
+
+def named_solution_file(statement):
+    m = EXPECTED_FILES.search(statement)
+    if m:
+        for a, b in re.findall(r"`([A-Za-z0-9_.\-/]+\.[A-Za-z0-9]+)`|^\s*[-*]\s+([A-Za-z0-9_.\-/]+\.[A-Za-z0-9]+)\s*$", m.group(1), re.M):
+            return a or b
+    found = [m.group(1) for m in CREATE_NAMED.finditer(statement)]
+    found += [m.group(1) for m in FILE_WORD.finditer(statement)
+              if not NOT_HAND_IN.search(statement[max(0, m.start() - 40):m.start()])]
+    for name in found:
+        if not name.startswith(("-", "/")) and ".." not in name:
+            return name
+    return None
+
+
 STATEMENT_END = re.compile(r"^## (?:Overview|Learning Objectives|Prerequisites|Skills, Tech Stack|"
                            r"Reconstruction learning guide|(?:Curated )?Learning Resources)", re.M)
 
@@ -365,8 +390,11 @@ def build_workspace(piscines):
                     mode, why = "node", "These tests read files through Node's fs module."
                 statement = STATEMENT_END.split((ROOT / e["path"]).read_text(encoding="utf-8"))[0]
                 named = re.search(r"`(" + re.escape(e["name"]) + r"\.[a-z]{1,6})`", statement)
+                stated = named_solution_file(statement)
                 if test is not None and p["slug"] in JS_PISCINES:
                     file = f"{e['name']}.js"                      # the official tester's layout
+                elif stated:
+                    file = stated if "/" in stated else f"{e['name']}/{stated}"
                 elif named:
                     file = f"{e['name']}/{named.group(1)}"
                 else:

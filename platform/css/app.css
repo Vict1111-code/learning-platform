@@ -233,3 +233,19 @@ input[type="text"], input[type="email"], input[type="url"], input[type="password
   font: inherit; font-size: 0.88rem; padding: 8px 10px; min-width: 0; max-width: 100%; }
 textarea { width: 100%; resize: vertical; }
 label.field { display: grid; gap: 5px; font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
+
+/* First-visit welcome (js/shell.js) */
+dialog.welcome { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; border: 0; border-radius: 18px;
+  padding: 26px 28px 22px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-pop); }
+dialog.welcome::backdrop { background: rgba(12, 10, 35, 0.5); }
+dialog.welcome .eyebrow { margin: 0 0 4px; color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+dialog.welcome h2 { margin: 0 0 16px; font-size: 1.35rem; }
+dialog.welcome ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+dialog.welcome li { display: flex; gap: 12px; align-items: flex-start; }
+dialog.welcome li p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+dialog.welcome .wi { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-soft-ink); }
+dialog.welcome .wi .i { width: 18px; height: 18px; }
+dialog.welcome .note { display: flex; gap: 8px; align-items: center; margin: 18px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--bg); color: var(--ink-2); font-size: 0.84rem; }
+dialog.welcome .note .i { flex: none; width: 16px; height: 16px; }
+dialog.welcome .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+@media (max-width: 560px) { dialog.welcome { padding: 20px 18px 18px; } dialog.welcome h2 { font-size: 1.2rem; } }
