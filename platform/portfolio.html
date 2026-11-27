@@ -40,6 +40,11 @@
   .edit .hint { font-size: 0.72rem; color: var(--warn); min-height: 1em; }
   .edit label.chk { display: inline-flex; grid-template-columns: none; gap: 0.4rem; align-items: center; cursor: pointer; }
   .proj-edit { border-top: 1px solid var(--line); padding-top: 0.7rem; margin-top: 0.7rem; display: grid; gap: 0.45rem; }
+  .gh { font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+  .gh a { color: var(--accent); } .gh .ok { color: var(--accent); } .gh .bad { color: #f07178; }
+  .gh code { font-family: var(--font-mono, monospace); font-size: 0.95em; }
+  .gh button.mini { font: inherit; font-size: 0.74rem; padding: 0.1rem 0.45rem; border-radius: 5px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .gh button.mini:hover { color: var(--accent); }
   .proj-edit .hd { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; font-size: 0.88rem; font-weight: 600; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
   button.act { background: var(--accent-dim); border: 1px solid var(--accent); color: var(--ink); font: inherit; font-size: 0.85rem;
@@ -111,6 +116,7 @@
 
 <script type="module">
 import { loadDone, loadData, esc, isProject, assess, levelLabels, loadAuditStore, auditEvidence } from './js/progress.js';
+import { parseRepo, repoInfo, shortSha, day, languageLine, commitUrl } from './js/github.js';
 
 const KEY = 'galaxy-portfolio-v1';
 const $ = id => document.getElementById(id);
@@ -180,7 +186,8 @@ function renderEditor() {
       <div class="hd"><span>${esc(pr.title)} <small style="color:var(--muted);font-weight:400">${esc(pr.track)}</small></span>
         <label class="chk"><input type="checkbox" data-p="${esc(pr.path)}" data-f="show" ${s.hide ? '' : 'checked'}> Include</label></div>
       <div class="fields">
-        <label>Repository link<input type="url" data-p="${esc(pr.path)}" data-f="repo" placeholder="https://…" value="${esc(s.repo)}"><span class="hint" data-hint="${esc(pr.path)}"></span></label>
+        <label>Repository link<input type="url" data-p="${esc(pr.path)}" data-f="repo" placeholder="https://github.com/you/project" value="${esc(s.repo)}"><span class="hint" data-hint="${esc(pr.path)}"></span>
+          <span class="gh" data-gh="${esc(pr.path)}"></span></label>
         <label>Your note<textarea data-p="${esc(pr.path)}" data-f="note" maxlength="400" placeholder="What you built, what you learned">${esc(s.note)}</textarea></label>
         <label>Summary in your own words<textarea data-p="${esc(pr.path)}" data-f="summary" maxlength="600" placeholder="${esc(pr.summary.slice(0, 140))}…">${esc(s.summary)}</textarea></label>
       </div></div>`; }).join('')}
@@ -196,7 +203,10 @@ function renderEditor() {
     const s = P(el.dataset.p);
     if (el.dataset.f === 'show') s.hide = !el.checked; else s[el.dataset.f] = el.value;
     save(); renderPaper(); hints();
+    if (el.dataset.f === 'repo') { clearTimeout(ghTimers[el.dataset.p]); ghTimers[el.dataset.p] = setTimeout(() => checkRepo(el.dataset.p), 900); }
   });
+  $('editor').addEventListener('click', e => { const b = e.target.closest('button[data-recheck]'); if (b) checkRepo(b.dataset.recheck, true); });
+  for (const pr of projects) ghLine(pr.path);
   $('print').onclick = () => window.print();
   $('md').onclick = downloadMarkdown;
   hints();
@@ -222,10 +232,40 @@ function auditLine(path) {
   const { peer, self } = auditEvidence(reviews, path);
   const day = r => String(r.date).slice(0, 10);
   if (peer) return `Peer audit passed, ${day(peer)}${peer.auditor ? `, audited by ${peer.auditor}` : ''} `
-    + `(${peer.verdict.yes}/${peer.verdict.required} required checks)`;
+    + `(${peer.verdict.yes}/${peer.verdict.required} required checks${/^[0-9a-f]{7,40}$/.test(peer.commit || '') ? `, commit ${peer.commit.slice(0, 7)}` : ''})`;
   if (self) return `Self-checked against the audit, ${day(self)}: ${self.verdict.yes}/${self.verdict.required} required checks met`;
   return '';
 }
+// ---- GitHub: what the linked public repository shows ----
+const GH = {}, ghTimers = {};
+function ghLine(path) {
+  const el = $('editor').querySelector(`[data-gh="${CSS.escape(path)}"]`);
+  if (!el) return;
+  const g = GH[path], again = `<button class="mini" data-recheck="${esc(path)}">Check again</button>`;
+  if (!g) { el.innerHTML = ''; return; }
+  if (g.loading) { el.innerHTML = '<span class="hint">Checking on GitHub…</span>'; return; }
+  if (g.error) { el.innerHTML = `<span class="hint bad">${esc(g.error)}</span> ${g.code === 'rate' ? '' : again}`; return; }
+  const i = g.info, c = i.head;
+  el.innerHTML = `<span class="ok">✓</span> <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.full)}</a>`
+    + (c ? ` · last commit ${esc(day(c.date))} <a href="${esc(commitUrl(i.url, c.sha))}" target="_blank" rel="noopener"><code>${esc(shortSha(c.sha))}</code></a>` : ' · no commits yet')
+    + (languageLine(i) ? ` · ${esc(languageLine(i))}` : '') + (i.archived ? ' · archived' : '') + ` ${again}`;
+}
+async function checkRepo(path, fresh = false) {
+  const url = P(path).repo;
+  if (!parseRepo(url)) { delete GH[path]; ghLine(path); renderPaper(); return; }
+  GH[path] = { loading: true }; ghLine(path);
+  try { GH[path] = { url, info: await repoInfo(url, { fresh }) }; }
+  catch (e) { GH[path] = { url, error: e.message, code: e.code }; }
+  if (P(path).repo === url) { ghLine(path); renderPaper(); }
+}
+// The repository facts printed with a project: only for a checked public GitHub repository.
+function ghFacts(path) {
+  const g = GH[path];
+  if (!g || !g.info || g.url !== P(path).repo) return '';   // facts about an earlier link are never shown
+  const i = g.info, c = i.head;
+  return [c ? `last commit ${day(c.date)} (${shortSha(c.sha)})` : '', languageLine(i)].filter(Boolean).join(', ');
+}
+
 const shown = () => projects.filter(pr => !P(pr.path).hide);
 const FINE = 'Projects from a reconstruction of the 01Edu software-engineering curriculum. '
   + 'Completion, audit results and competency levels are self-reported.';
@@ -248,7 +288,7 @@ function renderPaper() {
       + `<div class="meta">`
       + (pr.comps.length ? `<div><b>Competencies:</b> ${esc(pr.comps.join(', '))}</div>` : '')
       + (pr.audit ? `<div><b>Audit:</b> ${esc(pr.audit)}</div>` : '')
-      + (repo ? `<div><b>Repository:</b> <a href="${esc(repo)}" rel="noopener">${esc(repo)}</a></div>` : '')
+      + (repo ? `<div><b>Repository:</b> <a href="${esc(repo)}" rel="noopener">${esc(repo)}</a>${ghFacts(pr.path) ? ` <span class="ghf">· ${esc(ghFacts(pr.path))}</span>` : ''}</div>` : '')
       + `</div></section>`; }).join('') || '<p style="color:var(--p-muted)">No projects selected.</p>')
     + `<p class="fine">${esc(FINE)}</p>`;
 }
@@ -272,7 +312,7 @@ function downloadMarkdown() {
     if (s.note.trim()) md.push(mdText(s.note.trim()), '');
     if (pr.comps.length) md.push(`- **Competencies:** ${pr.comps.join(', ')}`);
     if (pr.audit) md.push(`- **Audit:** ${mdText(pr.audit)}`);
-    if (repo) md.push(`- **Repository:** <${repo}>`);
+    if (repo) md.push(`- **Repository:** <${repo}>${ghFacts(pr.path) ? ` (${mdText(ghFacts(pr.path))})` : ''}`);
     md.push('');
   }
   md.push('---', '', `<sub>${FINE}</sub>`, '');
@@ -286,10 +326,13 @@ function downloadMarkdown() {
 loadData(['competencies', 'competency-map', 'library']).then(([spec, map, lib]) => {
   SPEC = spec; MAP = map; LIB = lib;
   model(); renderEditor(); renderPaper();
+  // Check linked GitHub repositories one at a time; results are cached for an hour.
+  (async () => { for (const pr of projects) if (parseRepo(P(pr.path).repo)) await checkRepo(pr.path); })();
   $('foot').innerHTML = `Built from your <a href="./dashboard.html">dashboard</a> ticks: only ticked <b>track projects</b> appear, `
     + `since those are the peer-audited engineering work. Summaries come from each project's guide unless you write your own; competencies `
     + `come from the <a href="./competencies.html">competency engine</a>. Your details, links and notes are stored in this `
-    + `browser only and are never uploaded. The printed page always carries a line saying completion is self-reported.`;
+    + `browser, and synced to your account if you <a href="./account.html">sign in</a>. Linked GitHub repositories are checked with `
+    + `GitHub's public API, so only public repositories can be confirmed. The printed page always carries a line saying completion is self-reported.`;
 }).catch(e => { $('editor').innerHTML = `<div class="empty">Could not load data (${esc(e.message)}). `
   + 'Serve the repository root over http; see platform/README.md.</div>'; });
 </script>

@@ -43,6 +43,7 @@ work from `file://`, so it must be served over http.
 | `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
 | `data/workspace.json` | Generated. Which exercises have a test, and whether it runs in the browser. |
 | `../supabase/functions/tutor/` | Edge Function behind the AI tutor: auth, daily limit, model call, solution guard. |
+| `js/github.js` | Public GitHub facts for linked repositories (latest commit, languages), cached per browser. |
 | `account.html` | Sign in, sign out, sync status, delete synced data. |
 | `js/sync.js` | Imported by every page: keeps the browser stores in step with the learner's account. |
 | `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns sync off. |
@@ -225,6 +226,24 @@ them and gets hints, not solutions.
   when the limit is hit. On a paid provider the hard ceiling is the account's monthly budget, and
   the daily allowance stops one learner using it up.
 
+## GitHub integration
+
+Learners link a repository to each project; the platform reads what that repository publicly shows.
+It uses GitHub's REST API **without signing in**, so there is no GitHub app, token or secret.
+
+- **Portfolio.** Each linked `github.com` repository is checked: it must exist and be public, and
+  the editor shows its latest commit on the default branch and its main languages. The printed page
+  and the Markdown add "last commit 2026-11-04 (cf255dd), Go 92% · Shell 8%" to the link. A missing
+  or private repository is reported as such; links elsewhere (GitLab, Gitea) are shown unchecked.
+- **Peer audits record the submission.** A review can record the repository and the **commit that
+  was audited**; "Latest" fills in the current commit of a public GitHub repository. The review list
+  links to that exact commit, exports carry it, imports validate it (7 to 40 hex characters; only
+  http(s) links), and the portfolio's audit line names it.
+- **Limits.** GitHub allows 60 unsigned requests an hour per network address and one check costs
+  three, so results are cached in this browser for an hour (`galaxy-github-cache-v1`, not synced)
+  and the page says when the hourly limit is reached. Private repositories cannot be read; that
+  would need learners to sign in with GitHub, which is not built.
+
 ## Accounts and sync
 
 Signing in on `account.html` makes a learner's dashboard ticks, workspace code, portfolio and audit reviews follow
@@ -265,4 +284,4 @@ sync; the pages keep working locally, and the project resumes from the Supabase 
 
 ## Not built yet
 
-Automated tests for Go, Rust and the track projects · GitHub integration · administration.
+Automated tests for Go, Rust and the track projects · sign-in with GitHub (private repositories, automatic submissions) · administration.
