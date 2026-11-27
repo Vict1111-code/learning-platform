@@ -82,7 +82,7 @@ import { icon } from './js/shell.js';
 import { md, inline } from './js/markdown.js';
 import { loadDone, loadData, esc, href, REVIEW_KINDS, loadAuditStore, saveAuditStore, auditChecks, auditVerdict, VERIFIED_KEY } from './js/progress.js';
 import { parseRepo, repoInfo, shortSha, isSha, commitUrl } from './js/github.js';
-import { session, enabled as backendOn } from './js/sync.js';
+import { session, enabled as backendOn, signInHref } from './js/sync.js';
 import { refreshVerified, auditMe } from './js/verified.js';
 import { loadPath, itemLock, stepState, UNLOCK_SHARE } from './js/path.js';
 const $ = id => document.getElementById(id);
@@ -385,7 +385,7 @@ function wireCards() {
 function renderMine() {
   const rows = verifiedRows(), seen = new Set(), latest = rows.filter(r => !seen.has(r.project) && seen.add(r.project));
   const received = store.reviews.filter(r => r.kind === 'received' || r.kind === 'self');
-  $('view').innerHTML = (!session() ? `<div class="banner info">${icon('user')}<span><a href="./account.html">Sign in</a> to see your verified audits.</span></div>` : '')
+  $('view').innerHTML = (!session() ? `<div class="banner info">${icon('user')}<span><a href="${esc(signInHref())}">Sign in</a> to see your verified audits.</span></div>` : '')
     + `<h2 style="margin:6px 0 10px">Audit me results</h2><div class="plist">${latest.map(serverCard).join('') || '<p class="empty">No project audited yet. Use Audit me.</p>'}</div>
     <div class="filter" style="margin-top:22px;align-items:center"><h2 style="margin:0;flex:1">Peer reviews of my work</h2>
       <label class="btn" style="cursor:pointer">${icon('file')}Import a review file<input type="file" id="import" accept="application/json,.json" hidden></label></div>
