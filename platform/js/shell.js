@@ -1,7 +1,7 @@
 // The app frame every page shares: sidebar navigation, top bar (search, recent activity, account),
 // theme toggle and the mobile drawer. A page declares <body data-page="…"> and puts its content in
 // <main class="page">; this module builds the rest around it.
-import { session, enabled, signOut } from './sync.js';
+import { session, enabled, signOut, signInHref } from './sync.js';
 import { esc } from './progress.js';
 import { recentActivity, timeAgo } from './path.js';
 
@@ -109,7 +109,7 @@ function mount() {
           <div class="popover" id="bellpop" hidden></div></div>
         <div class="rel">${s
           ? `<button class="iconbtn" id="me" type="button" aria-label="Account menu" aria-expanded="false" style="width:auto;padding:0">${avatarHtml(s)}</button>`
-          : (enabled ? `<a class="btn sm" href="./account.html">Sign in</a>` : '')}
+          : (enabled ? `<a class="btn sm" href="${esc(signInHref())}">Sign in</a>` : '')}
           <div class="popover" id="mepop" hidden></div></div>
       </header>
     </div>`;

@@ -1149,5 +1149,5 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - GH-6: Workspace landing "Save all to GitHub"; editor "Load from GitHub" (a file loaded from GitHub counts as saved there).
 - AC-6: Edge Function `account` (verify_jwt off, own `/auth/v1/user` check, typed `confirm: "delete"`); deletes the auth user, tables cascade. Used it to delete the test accounts `sync-test-a`/`sync-test-b` (owner had asked); no orphan rows remain.
 - Owner decision: AI.GO is optional (`learning-path.json`); Legacy Beginner already was. The path now opens on Piscine Go.
-- Open: owner asked for a Run button on Go-Piscine exercises. Only JS Piscines have browser-runnable official tests; Go/Rust/shell need a sandbox (PRD WS-7).
-
+- Owner chose "public playgrounds + keep checklist": Run (output only) for Go/Rust via Edge Function `run` + table `run_usage` (`run_take`, 100/day). Shell not covered; WS-7 (real tests) stays planned.
+- Sign-in page rebuilt (account.html signed-out view; sync.js `requestPasswordReset`, `resendConfirmation`, `updatePassword`, `authMessage`, `signInHref`). Reset/confirmation emails still depend on AC-5 (custom SMTP).

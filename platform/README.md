@@ -55,6 +55,7 @@ work from `file://`, so it must be served over http.
 | `data/workspace.json` | Generated. All 699 Piscine exercises: test mode, default solution file, audit link. |
 | `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
 | `../supabase/functions/tutor/` | Edge Function behind the AI tutor. |
+| `../supabase/functions/run/` | Edge Function behind Run for Go and Rust: forwards code to the public Go / Rust Playground (output only; 100 runs a day per learner). |
 | `../supabase/functions/account/` | Edge Function behind Delete account: deletes the signed-in user; their rows go by `ON DELETE CASCADE`. |
 | `../supabase/functions/audit/` | Edge Function behind Audit me, with `manifest.ts` (generated question fingerprints). |
 | `../supabase/migrations/` | Database schema, as applied. |

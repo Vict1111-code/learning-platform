@@ -8,13 +8,56 @@
 <link rel="stylesheet" href="./css/app.css">
 <style>
   /* Layout: signed out, one sign-in card; signed in, tabs for profile, integrations, sync and preferences. */
-  .signin { max-width: 440px; }
-  .oauth { display: grid; gap: 10px; margin-top: 14px; }
-  .obtn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 42px; border-radius: 10px; border: 1px solid var(--line-2);
+  /* Signed out: a welcome panel beside the form (stacked on narrow screens). */
+  .auth { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); max-width: 980px; border-radius: 20px; overflow: hidden;
+          box-shadow: var(--shadow); background: var(--surface); border: 1px solid var(--line); }
+  .auth-hero { position: relative; padding: 40px 38px; color: #ecebff; overflow: hidden;
+               background: radial-gradient(120% 90% at 85% 10%, rgba(140, 110, 255, 0.55), transparent 60%), radial-gradient(90% 70% at 10% 100%, rgba(80, 160, 255, 0.28), transparent 60%), var(--side); }
+  .auth-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+                      background-image: radial-gradient(1.3px 1.3px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent),
+                        radial-gradient(1.2px 1.2px at 40% 75%, #fff, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent),
+                        radial-gradient(1px 1px at 12% 85%, #fff, transparent), radial-gradient(1.4px 1.4px at 60% 45%, #fff, transparent); }
+  .auth-hero .logo { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #8b6cff, #5b3df0); }
+  .auth-hero .logo .i { width: 24px; height: 24px; color: #fff; }
+  .auth-hero h2 { color: #fff; font-size: 1.7rem; line-height: 1.2; margin: 18px 0 8px; }
+  .auth-hero > p { color: #c9c5f2; margin: 0; max-width: 36ch; }
+  .auth-hero ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 16px; position: relative; z-index: 1; }
+  .auth-hero li { display: flex; gap: 12px; align-items: flex-start; }
+  .auth-hero li .ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); }
+  .auth-hero li .ic .i { width: 18px; height: 18px; }
+  .auth-hero li b { color: #fff; display: block; font-size: 0.92rem; } .auth-hero li span { color: #bdb8ea; font-size: 0.84rem; }
+  .auth-form { padding: 34px 36px 30px; }
+  @media (max-width: 860px) { .auth { grid-template-columns: minmax(0, 1fr); } .auth-hero ul { display: none; } .auth-hero { padding: 24px; }
+    .auth-hero h2 { font-size: 1.35rem; margin-top: 14px; } }
+  @media (max-width: 520px) { .auth-form { padding: 24px 20px; } }
+  .auth-form h2 { margin: 0 0 4px; font-size: 1.35rem; } .auth-form .sub { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; padding: 3px; margin-bottom: 18px; }
+  .seg button { border: 0; background: transparent; border-radius: 8px; height: 34px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(20, 16, 60, 0.12); }
+  .pw { position: relative; } .pw input { width: 100%; padding-right: 64px; box-sizing: border-box; }
+  .pw .eye { position: absolute; right: 6px; bottom: 5px; height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--accent); font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+  .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; } .meter i { height: 4px; border-radius: 4px; background: var(--line); }
+  .meter[data-s="1"] i:nth-child(-n+1) { background: var(--bad); } .meter[data-s="2"] i:nth-child(-n+2) { background: var(--warn); }
+  .meter[data-s="3"] i:nth-child(-n+3) { background: #4fa3ff; } .meter[data-s="4"] i { background: var(--ok); }
+  .hint { font-size: 0.76rem; color: var(--muted); font-weight: 400; min-height: 1.1em; }
+  .caps { color: var(--warn); font-size: 0.76rem; font-weight: 500; }
+  .rowline { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .linkbtn { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .linkbtn:hover { text-decoration: underline; }
+  .auth-form .btn.primary.wide { width: 100%; height: 42px; }
+  .lastused { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .obtn.github .lastused { background: rgba(255, 255, 255, 0.16); color: #fff; }
+  .notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 0.86rem; margin-bottom: 16px; }
+  .notice.err { background: #fdecec; color: #9b1c1c; }
+  [data-theme=dark] .notice.err { background: #3a1820; color: #ffb4b4; }
+  .notice .i { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+  .oauth { display: grid; gap: 10px; }
+  .obtn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 44px; position: relative; border-radius: 10px; border: 1px solid var(--line-2);
           background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
   .obtn:hover { border-color: var(--accent); }
   .obtn.github { background: #1f2328; color: #fff; border-color: #1f2328; }
   .obtn.github:hover { background: #32383f; }
+  .or .lastused { position: static; transform: none; }
   .or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.78rem; margin: 18px 0 8px; }
   .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
   form.email { display: grid; gap: 12px; }
@@ -43,7 +86,7 @@
 <body data-page="account">
 <main class="page">
   <div class="page-head">
-    <div><h1>Account</h1><p>Manage your profile, sign-in and connections.</p></div>
+    <div><h1 id="ph">Account</h1><p id="pp">Manage your profile, sign-in and connections.</p></div>
     <button class="btn primary" id="savebtn" hidden>Save Changes</button>
   </div>
   <div id="tabs"></div>
@@ -60,26 +103,80 @@
 import { icon, theme } from './js/shell.js';
 import { esc } from './js/progress.js';
 import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, deleteAccount, paused, STORES,
-         startOAuth, oauthResult, PROVIDERS, enabledProviders, accessToken } from './js/sync.js';
+         startOAuth, oauthResult, PROVIDERS, enabledProviders, accessToken, requestPasswordReset, resendConfirmation, updatePassword,
+         authMessage, authCode } from './js/sync.js';
 import { ghAuth, ghMe, clearGhAuth, forgetMe } from './js/github.js';
 import { BACKEND } from './js/backend.js';
 const $ = id => document.getElementById(id);
 const PKEY = 'galaxy-portfolio-v1';
 let ON = new Set(), tab = 'profile', identities = null;
-const say = (t, k = '') => { $('msg').textContent = t; $('msg').className = 'msg ' + k; };
+const say = (t, k = '') => {
+  const box = document.querySelector('.auth #notice');
+  if (box && !session()) {           // signed out: messages sit at the top of the form, not under the card
+    $('msg').textContent = ''; $('msg').className = 'msg';
+    box.innerHTML = t ? `<div class="notice${k === 'err' ? ' err' : ''}" role="${k === 'err' ? 'alert' : 'status'}">${icon(k === 'err' ? 'shield' : 'checkCircle')}<div>${esc(t)}</div></div>` : '';
+    return;
+  }
+  $('msg').textContent = t; $('msg').className = 'msg ' + k;
+};
 const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
 const readP = () => { try { const v = JSON.parse(localStorage.getItem(PKEY) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } };
 async function busy(fn) {
   const bs = [...document.querySelectorAll('#view button')]; bs.forEach(b => b.disabled = true);
   try { await fn(); } catch (e) { say(e.message, 'err'); } finally { bs.forEach(b => { if (b.isConnected) b.disabled = false; }); }
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-oauth]'); if (b) { b.disabled = true; startOAuth(b.dataset.oauth); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-oauth]'); if (b) { b.disabled = true; remember(b.dataset.oauth); startOAuth(b.dataset.oauth); } });
+
+// ---- Signed out: sign in, create an account, reset a password ----
+const LAST_KEY = 'galaxy-last-signin', NEXT_KEY = 'galaxy-next', RECOVERY_KEY = 'galaxy-recovery';
+const remember = how => { try { localStorage.setItem(LAST_KEY, how); } catch (e) { /* private mode */ } };
+const lastUsed = () => { try { return localStorage.getItem(LAST_KEY) || ''; } catch (e) { return ''; } };
+// Only a page of this site may be the return address (no other origin, no account page loop).
+const safeNext = v => (/^[a-z-]+\.html(\?[^#<>"']*)?$/.test(v || '') && !v.startsWith('account.html') ? v : '');
+let mode = new URLSearchParams(location.search).get('mode') === 'signup' ? 'signup' : 'signin';
+let draftEmail = '';
+{ const nx = safeNext(new URLSearchParams(location.search).get('next')); if (nx) { try { sessionStorage.setItem(NEXT_KEY, nx); } catch (e) { /* ignore */ } } }
+function goNext() {
+  let nx = ''; try { nx = safeNext(sessionStorage.getItem(NEXT_KEY)); sessionStorage.removeItem(NEXT_KEY); } catch (e) { /* ignore */ }
+  if (nx) { location.assign('./' + nx); return true; }
+  return false;
+}
+function strength(pw) {
+  if (!pw) return 0;
+  let sc = 0;
+  if (pw.length >= 8) sc++;
+  if (pw.length >= 12) sc++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) sc++;
+  if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) sc++;
+  return pw.length < 8 ? 1 : Math.max(1, Math.min(4, sc));
+}
+const STRENGTH = ['', 'Too weak', 'Fair', 'Good', 'Strong'];
+function pwField(id, label, auto, extra = '') {
+  return `<label class="field">${label}<span class="pw"><input type="password" id="${id}" autocomplete="${auto}" minlength="8" required ${extra}>
+    <button type="button" class="eye" data-eye="${id}" aria-label="Show password" aria-pressed="false">Show</button></span>
+    <span class="caps" id="${id}-caps" hidden>Caps Lock is on</span></label>`;
+}
+function wirePw() {
+  for (const b of document.querySelectorAll('[data-eye]')) b.onclick = () => {
+    const i = $(b.dataset.eye), show = i.type === 'password';
+    i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show';
+    b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); i.focus();
+  };
+  for (const i of document.querySelectorAll('.pw input')) {
+    const caps = $(i.id + '-caps');
+    const f = ev => { if (caps && ev.getModifierState) caps.hidden = !ev.getModifierState('CapsLock'); };
+    i.addEventListener('keydown', f); i.addEventListener('keyup', f); i.addEventListener('blur', () => { if (caps) caps.hidden = true; });
+  }
+}
 
 function render() {
   const s = session();
   $('savebtn').hidden = true;
   if (!enabled) { $('tabs').innerHTML = ''; $('view').innerHTML = '<section class="card">Sign-in is turned off in this copy of the platform (no backend in <code>js/backend.js</code>).</section>'; return; }
   if (!s) return renderSignedOut();
+  $('ph').textContent = 'Account'; $('pp').textContent = 'Manage your profile, sign-in and connections.';
+  let recovering = false; try { recovering = !!sessionStorage.getItem(RECOVERY_KEY); } catch (e) { /* ignore */ }
+  if (recovering) return renderNewPassword();
   $('tabs').innerHTML = `<nav class="tabs" role="tablist">${[['profile', 'Profile'], ['integrations', 'Integrations'], ['sync', 'Sync'], ['preferences', 'Preferences']]
     .map(([id, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}</nav>`;
   for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => { tab = b.dataset.tab; say(''); render(); };
@@ -88,29 +185,118 @@ function render() {
 
 function renderSignedOut() {
   $('tabs').innerHTML = '';
-  $('view').innerHTML = `<section class="card signin"><h2>Sign up or sign in</h2>
-    ${ON.size ? `<div class="oauth">${ON.has('github') ? `<button type="button" class="obtn github" data-oauth="github">${icon('github')}Continue with GitHub</button>` : ''}
-      ${ON.has('google') ? `<button type="button" class="obtn" data-oauth="google">${icon('google')}Continue with Google</button>` : ''}</div>
-      <p class="fine">New here? ${ON.size > 1 ? 'Either button' : 'The button'} creates your account.
-        ${ON.has('github') ? 'GitHub also lets the platform create repositories and save your solutions to them, public or private.' : ''}
-        ${ON.has('google') ? 'Google only shares your name and email.' : ''}</p>
-      <div class="or">or with email</div>` : ''}
-    <form class="email" id="f" novalidate>
-      <label class="field">Email<input type="email" id="email" autocomplete="email" required></label>
-      <label class="field">Password<input type="password" id="pw" autocomplete="current-password" minlength="8" required></label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">Sign in</button><button class="btn" type="button" id="up">Create account</button></div>
-    </form>
-    <p class="fine">Without an account everything still works and stays in this browser. An account keeps your progress in step across devices.</p></section>`;
-  const creds = () => {
-    const email = $('email').value.trim(), pw = $('pw').value;
-    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('Enter a valid email address.');
-    if (pw.length < 8) throw new Error('Use a password of at least 8 characters.');
-    return [email, pw];
+  $('ph').textContent = mode === 'signup' ? 'Create your account' : mode === 'reset' ? 'Reset your password' : 'Welcome back';
+  $('pp').textContent = 'Everything works without an account. Signing in keeps your progress with you.';
+  const last = lastUsed();
+  const tag = how => (last === how ? '<span class="lastused">Last used</span>' : '');
+  const hero = `<div class="auth-hero"><span class="logo">${icon('logo')}</span>
+      <h2>${mode === 'signup' ? 'Start your journey through the Galaxy' : 'Pick up where you left off'}</h2>
+      <p>One account for the whole curriculum: free, and your data stays yours.</p>
+      <ul>
+        <li><span class="ic">${icon('arrow')}</span><div><b>Progress on every device</b><span>Passed exercises, code and portfolio stay in sync.</span></div></li>
+        <li><span class="ic">${icon('sparkles')}</span><div><b>AI tutor and code runs</b><span>Hints without spoilers, and Go and Rust output in the browser.</span></div></li>
+        <li><span class="ic">${icon('shield')}</span><div><b>Audit me</b><span>Projects verified by the server count toward unlocking.</span></div></li>
+        <li><span class="ic">${icon('github')}</span><div><b>Your GitHub, your code</b><span>Save solutions to your own repositories, public or private.</span></div></li>
+      </ul></div>`;
+  let form;
+  if (mode === 'reset') {
+    form = `<h2>Forgot your password?</h2><p class="sub">Enter your email and we will send you a link to choose a new one.</p>
+      <form class="email" id="f" novalidate>
+        <label class="field">Email<input type="email" id="email" autocomplete="email" required value="${esc(draftEmail)}"></label>
+        <button class="btn primary wide" type="submit">Send reset link</button>
+      </form>
+      <p class="fine" style="text-align:center;margin-top:16px"><button type="button" class="linkbtn" data-mode="signin">${icon('back')} Back to sign in</button></p>`;
+  } else {
+    const up = mode === 'signup';
+    form = `<div class="seg" role="tablist" aria-label="Sign in or create an account">
+        <button type="button" role="tab" data-mode="signin" aria-selected="${!up}">Sign in</button>
+        <button type="button" role="tab" data-mode="signup" aria-selected="${up}">Create account</button></div>
+      ${ON.size ? `<div class="oauth">${ON.has('github') ? `<button type="button" class="obtn github" data-oauth="github">${icon('github')}Continue with GitHub${tag('github')}</button>` : ''}
+        ${ON.has('google') ? `<button type="button" class="obtn" data-oauth="google">${icon('google')}Continue with Google${tag('google')}</button>` : ''}</div>
+        ${up && ON.has('github') ? '<p class="fine" style="margin-top:8px">GitHub is the quickest start: it also lets you save solutions to your repositories.</p>' : ''}
+        <div class="or">or with email${tag('email')}</div>` : ''}
+      <form class="email" id="f" novalidate>
+        <label class="field">Email<input type="email" id="email" autocomplete="email" inputmode="email" required value="${esc(draftEmail)}"></label>
+        ${pwField('pw', up ? 'Password' : `<span class="rowline">Password<button type="button" class="linkbtn" data-mode="reset">Forgot password?</button></span>`, up ? 'new-password' : 'current-password')}
+        ${up ? `<div><div class="meter" id="meter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="hint" id="pwhint">At least 8 characters.</span></div>
+          ${pwField('pw2', 'Confirm password', 'new-password')}` : ''}
+        <button class="btn primary wide" type="submit">${up ? 'Create account' : 'Sign in'}</button>
+      </form>
+      <p class="fine" style="text-align:center;margin-top:14px">${up ? 'Already have an account? <button type="button" class="linkbtn" data-mode="signin">Sign in</button>'
+        : 'New here? <button type="button" class="linkbtn" data-mode="signup">Create an account</button>'}</p>
+      ${up ? '<p class="fine" style="text-align:center;margin-top:6px">Google shares only your name and email. Your password goes straight to Supabase Auth, never to this site.</p>' : ''}`;
+  }
+  $('view').innerHTML = `<section class="auth">${hero}<div class="auth-form"><div id="notice"></div>${form}</div></section>`;
+  for (const b of document.querySelectorAll('[data-mode]')) b.onclick = () => { draftEmail = $('email') ? $('email').value.trim() : draftEmail; mode = b.dataset.mode; say(''); renderSignedOut(); if ($('email')) (draftEmail ? ($('pw') || $('email')) : $('email')).focus(); };
+  wirePw();
+  if ($('meter')) $('pw').addEventListener('input', () => {
+    const sc = strength($('pw').value); $('meter').dataset.s = String(sc);
+    $('pwhint').textContent = $('pw').value ? STRENGTH[sc] + (sc < 3 ? ': try 12+ characters with numbers and symbols.' : '.') : 'At least 8 characters.';
+  });
+  const email = () => { const v = $('email').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { $('email').focus(); throw new Error('Enter a valid email address.'); } return v; };
+  const note = (html, kind = '') => { $('notice').innerHTML = `<div class="notice${kind === 'err' ? ' err' : ''}" role="${kind === 'err' ? 'alert' : 'status'}">${icon(kind === 'err' ? 'shield' : 'checkCircle')}<div>${html}</div></div>`; };
+  const fail = (e, em) => {
+    const code = authCode(e);
+    if (code === 'unconfirmed') {
+      note(`${esc(authMessage(e))} <button type="button" class="linkbtn" id="resend">Send the link again</button>`, 'err');
+      $('resend').onclick = () => busy(async () => { try { await resendConfirmation(em); note('A new confirmation link is on its way. Check your inbox and spam folder.'); } catch (x) { say(authMessage(x), 'err'); } });
+    } else if (code === 'exists') {
+      draftEmail = em; mode = 'signin'; renderSignedOut(); note(esc(authMessage(e)), 'err'); $('pw').focus();
+    } else say(authMessage(e), 'err');
   };
-  $('f').onsubmit = e => { e.preventDefault(); busy(async () => { const [em, pw] = creds(); await signIn(em, pw); say('Signed in. Syncing…'); const r = await syncNow(); render();
-    say(r.changedLocal ? 'Signed in. Progress from your account was merged into this browser.' : 'Signed in and synced.', 'ok'); }); };
-  $('up').onclick = () => busy(async () => { const [em, pw] = creds(); const r = await signUp(em, pw);
-    if (r.signedIn) { await syncNow(); render(); say('Account created and synced.', 'ok'); } else say('Account created. Follow the link in the confirmation email, then sign in here.', 'ok'); });
+  $('f').onsubmit = ev => {
+    ev.preventDefault(); say(''); $('notice').innerHTML = '';
+    busy(async () => {
+      const em = email();
+      if (mode === 'reset') {
+        try { await requestPasswordReset(em); } catch (e) { if (e.status === 429) throw new Error(authMessage(e)); }
+        // The same answer whether or not the address has an account, so this cannot be used to probe for accounts.
+        note(`If an account uses <b>${esc(em)}</b>, a reset link is on its way. Check your inbox and spam folder.`);
+        return;
+      }
+      const pw = $('pw').value;
+      if (pw.length < 8) { $('pw').focus(); throw new Error('Use a password of at least 8 characters.'); }
+      if (mode === 'signup') {
+        if (strength(pw) < 2) { $('pw').focus(); throw new Error('Choose a stronger password: 12 or more characters, or mix in numbers and symbols.'); }
+        if ($('pw2').value !== pw) { $('pw2').focus(); throw new Error('The two passwords do not match.'); }
+        let r; try { r = await signUp(em, pw); } catch (e) { fail(e, em); return; }
+        remember('email');
+        if (r.signedIn) { await syncNow().catch(() => {}); if (!goNext()) { render(); say('Account created and synced.', 'ok'); } }
+        else { draftEmail = em; mode = 'signin'; renderSignedOut();
+          note(`Almost there: we sent a confirmation link to <b>${esc(em)}</b>. Open it to activate your account, then sign in. <button type="button" class="linkbtn" id="resend">Resend</button>`);
+          $('resend').onclick = () => busy(async () => { try { await resendConfirmation(em); say('Sent again.', 'ok'); } catch (x) { say(authMessage(x), 'err'); } }); }
+        return;
+      }
+      try { await signIn(em, pw); } catch (e) { fail(e, em); return; }
+      remember('email'); say('Signed in. Syncing…');
+      const r = await syncNow().catch(() => ({}));
+      if (goNext()) return;
+      render(); say(r.changedLocal ? 'Signed in. Progress from your account was merged into this browser.' : 'Signed in and synced.', 'ok');
+    });
+  };
+}
+
+// After a password-reset link: choose the new password.
+function renderNewPassword() {
+  $('tabs').innerHTML = '';
+  $('ph').textContent = 'Choose a new password'; $('pp').textContent = 'You followed a password-reset link, so you are signed in.';
+  $('view').innerHTML = `<section class="card" style="max-width:460px"><form class="email" id="np" novalidate>
+      ${pwField('pw', 'New password', 'new-password')}
+      <div><div class="meter" id="meter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="hint" id="pwhint">At least 8 characters.</span></div>
+      ${pwField('pw2', 'Confirm new password', 'new-password')}
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">Save new password</button><button class="btn" type="button" id="skip">Not now</button></div></form></section>`;
+  wirePw();
+  $('pw').addEventListener('input', () => { const sc = strength($('pw').value); $('meter').dataset.s = String(sc); $('pwhint').textContent = $('pw').value ? STRENGTH[sc] + '.' : 'At least 8 characters.'; });
+  $('pw').focus();
+  const done = () => { try { sessionStorage.removeItem(RECOVERY_KEY); } catch (e) { /* ignore */ } };
+  $('skip').onclick = () => { done(); render(); };
+  $('np').onsubmit = ev => { ev.preventDefault(); busy(async () => {
+    const pw = $('pw').value;
+    if (pw.length < 8 || strength(pw) < 2) throw new Error('Choose a stronger password: 12 or more characters, or mix in numbers and symbols.');
+    if ($('pw2').value !== pw) throw new Error('The two passwords do not match.');
+    try { await updatePassword(pw); } catch (e) { throw new Error(authMessage(e)); }
+    done(); render(); say('Your new password is saved.', 'ok');
+  }); };
 }
 
 function renderProfile() {
@@ -217,13 +403,18 @@ function renderPrefs() {
 }
 
 document.addEventListener('galaxy-sync', () => { const a = $('at'), t = lastSync(); if (a && t) a.textContent = new Date(t).toLocaleString(); });
-Promise.all([oauthResult, enabledProviders()]).then(([r, on]) => {
+Promise.all([oauthResult, enabledProviders()]).then(async ([r, on]) => {
   ON = on;
+  if (r && r.ok && r.type === 'recovery') { try { sessionStorage.setItem(RECOVERY_KEY, '1'); } catch (e) { /* ignore */ } }
+  // Back to the page that sent the learner here (after GitHub, Google or an email confirmation link).
+  else if (r && r.ok) { await syncNow().catch(() => {}); if (goNext()) return; }
   tab = ['profile', 'integrations', 'sync', 'preferences'].includes(new URLSearchParams(location.search).get('tab')) ? new URLSearchParams(location.search).get('tab') : 'profile';
   render();
   // The first sync may reload the page, so a sign-in outcome is kept for one more load (30 seconds).
   let note = null;
   if (r && r.error) note = [`Sign-in did not complete: ${r.error}`, 'err'];
+  else if (r && r.ok && r.type === 'signup') note = ['Your email is confirmed and you are signed in. Welcome!', 'ok'];
+  else if (r && r.ok && r.type === 'recovery') note = null;
   else if (r && r.ok) note = [`Signed in${PROVIDERS[r.provider] ? ' with ' + PROVIDERS[r.provider] : ''}.`, 'ok'];
   if (note) { try { sessionStorage.setItem('galaxy-account-note', JSON.stringify([...note, Date.now()])); } catch (e) { /* ignore */ } }
   else {

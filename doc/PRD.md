@@ -163,6 +163,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | WS-6 | Code editor with line numbers and dependency-free syntax highlighting (`js/highlight.js`). | **BUILT** |
 | WS-8 | All 699 Piscine exercises open in the workspace; exercises without browser tests complete with a checklist plus the solution saved to GitHub. | **BUILT** |
 | WS-7 | Go, Rust and shell exercises with automated tests (requires a server sandbox; upstream has no official Go/Rust tests in the pinned source). | **PLANNED** |
+| WS-7a | Run (output only) for Go and Rust exercises: Edge Function `run` forwards the code to the public Go / Rust Playground (100 runs a day per learner, `run_usage`); Go `package piscine` files run with the statement's usage `main.go`, and a stand-in `z01.PrintRune` is supplied. A run never completes an exercise. Shell is not covered. | **BUILT** |
 
 ### 7.4 AI tutor
 
@@ -215,7 +216,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 
 | ID | Requirement | Status |
 |---|---|---|
-| AC-1 | Sign up / sign in with email and password, GitHub or Google; only providers enabled in Supabase are shown. | **BUILT** |
+| AC-1 | Sign up / sign in with email and password, GitHub or Google; only providers enabled in Supabase are shown. Sign-in page: welcome panel, Sign in / Create account tabs, password show/hide, strength meter and confirmation, Caps Lock warning, "Last used" method, forgot-password and set-new-password flow, resend confirmation, plain-language errors, and a return to the page that sent the learner (`?next=`). | **BUILT** |
 | AC-2 | Everything works signed out (browser storage only). | **BUILT** |
 | AC-3 | Signed in: ticks, workspace code, portfolio and audit reviews sync across devices by three-way merge (deletions propagate). | **BUILT** |
 | AC-4 | Sign out with optional local clear; delete synced data (pauses sync until the learner syncs again). | **BUILT** |

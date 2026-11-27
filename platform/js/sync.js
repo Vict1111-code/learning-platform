@@ -78,8 +78,10 @@ function keepSession(j) {
   return s;
 }
 
+// Where email links (confirmation, password reset) bring the learner back: the Account page.
+const backHere = () => encodeURIComponent(location.origin + location.pathname.replace(/[^/]*$/, 'account.html'));
 export async function signUp(email, password) {
-  const j = await call('/auth/v1/signup', { body: { email, password } });
+  const j = await call(`/auth/v1/signup?redirect_to=${backHere()}`, { body: { email, password } });
   // With email confirmation on, Supabase returns the user but no session until the link is followed.
   if (j && j.access_token) { keepSession(j); return { signedIn: true }; }
   return { signedIn: false };
@@ -87,6 +89,43 @@ export async function signUp(email, password) {
 export async function signIn(email, password) {
   keepSession(await call('/auth/v1/token?grant_type=password', { body: { email, password } }));
 }
+export async function requestPasswordReset(email) {
+  await call(`/auth/v1/recover?redirect_to=${backHere()}`, { body: { email } });
+}
+export async function resendConfirmation(email) {
+  await call(`/auth/v1/resend?redirect_to=${backHere()}`, { body: { type: 'signup', email } });
+}
+export async function updatePassword(password) {
+  await call('/auth/v1/user', { method: 'PUT', token: await accessToken(), body: { password } });
+}
+// Supabase Auth's messages, in plain words. `code` is Supabase's error_code when it sends one.
+export function authMessage(e) {
+  const m = String((e && e.message) || ''), c = String((e && e.code) || '');
+  if (c === 'invalid_credentials' || /invalid login credentials/i.test(m)) return 'That email and password do not match an account. Check them, or reset your password.';
+  if (c === 'email_not_confirmed' || /email not confirmed/i.test(m)) return 'Confirm your email first: follow the link we sent you.';
+  if (c === 'user_already_exists' || /already registered/i.test(m)) return 'An account with this email already exists. Sign in instead.';
+  if (c === 'weak_password' || /password should|weak password/i.test(m)) return 'Choose a stronger password: at least 8 characters, mixing letters, numbers and symbols.';
+  if (c === 'same_password' || /different from the old/i.test(m)) return 'Choose a password different from your current one.';
+  if (c === 'over_email_send_rate_limit' || c === 'over_request_rate_limit' || (e && e.status === 429) || /rate limit|too many/i.test(m)) return 'Too many attempts. Wait a minute and try again.';
+  if (c === 'signup_disabled' || /signups not allowed/i.test(m)) return 'New accounts with email are turned off here. Use GitHub or Google.';
+  if (/failed to fetch|networkerror|load failed/i.test(m)) return 'Could not reach the sign-in server. Check your connection.';
+  return m || 'Something went wrong. Try again.';
+}
+export const authCode = e => {
+  const m = String((e && e.message) || ''), c = String((e && e.code) || '');
+  return c === 'email_not_confirmed' || /email not confirmed/i.test(m) ? 'unconfirmed'
+    : c === 'user_already_exists' || /already registered/i.test(m) ? 'exists'
+    : c === 'invalid_credentials' || /invalid login credentials/i.test(m) ? 'invalid' : '';
+};
+// A link to the Account page that brings the learner back here after signing in.
+export function signInHref(tab = '') {
+  const here = location.pathname.split('/').pop() + location.search;
+  const q = new URLSearchParams();
+  if (tab) q.set('mode', tab);
+  if (/^[a-z-]+\.html/.test(here) && !here.startsWith('account.html')) q.set('next', here);
+  return './account.html' + (q.toString() ? '?' + q : '');
+}
+
 export async function signOut({ clearLocal = false } = {}) {
   const s = session();
   if (s) { try { await call('/auth/v1/logout', { token: s.access }); } catch (e) { /* already invalid */ } }
@@ -159,7 +198,9 @@ async function completeOAuthRedirect() {
   const pt = h.get('provider_token') || '';
   const github = via !== 'google' && /^gh[opsu]_/.test(pt);
   if (github) { setGhAuth(pt); forgetMe(); }
-  return { ok: true, github, provider: github ? 'github' : via || (user && user.app_metadata && user.app_metadata.provider) || '' };
+  // Email links arrive the same way: type is "signup" (address confirmed) or "recovery" (password reset).
+  const type = ['signup', 'recovery', 'magiclink', 'invite', 'email_change'].includes(h.get('type')) ? h.get('type') : '';
+  return { ok: true, github, type, provider: github ? 'github' : type ? 'email' : via || (user && user.app_metadata && user.app_metadata.provider) || '' };
 }
 // Pages that care (account.html) await this before rendering.
 export const oauthResult = (enabled && typeof location !== 'undefined')

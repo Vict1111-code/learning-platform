@@ -37,7 +37,7 @@
   /* The highlighted <pre> sits under a textarea whose text is transparent; both share font, padding and scroll. */
   .area { position: relative; min-width: 0; height: 100%; }
   .area > .hl, .area > textarea { position: absolute; inset: 0; margin: 0; border: 0; border-radius: 0; box-sizing: border-box;
-                   font: 0.84rem/1.6 var(--mono); padding: 12px 12px 12px 4px; white-space: pre; tab-size: 2; letter-spacing: 0; }
+                   font: 0.84rem/1.6 var(--mono); padding: 12px 12px 12px 4px; white-space: pre; tab-size: 2; letter-spacing: 0; font-variant-ligatures: none; }
   .area > .hl { color: var(--code-ink); overflow: hidden; pointer-events: none; }
   .area > textarea { resize: none; background: transparent; color: transparent; caret-color: var(--code-ink); overflow: auto; outline: none; height: 100%; }
   .area > textarea::selection { background: rgba(140, 120, 255, 0.38); color: transparent; }
@@ -50,6 +50,15 @@
   .status .grow { flex: 1; }
   .status .ok { color: #3ed27a; } .status .bad { color: #ff7b82; } .status .warn { color: #f0b75a; }
   .side-tutor { position: sticky; top: 76px; }
+  .runbox { margin-top: 12px; }
+  .runbox .card-head { margin-bottom: 6px; }
+  .runbox details summary { cursor: pointer; font-size: 0.84rem; color: var(--ink-2); margin: 4px 0 8px; }
+  .runbox textarea { font: 0.8rem/1.5 var(--mono); min-height: 150px; white-space: pre; tab-size: 2; }
+  .runout { margin-top: 10px; }
+  .runout pre { margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--code-bg); color: var(--code-ink); font: 0.8rem/1.5 var(--mono);
+                white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; }
+  .runout pre.err { color: #ffb4b4; }
+  .runout .meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 0.8rem; color: var(--muted); }
   .doc { font-size: 0.92rem; line-height: 1.65; overflow-wrap: anywhere; }
   .doc .mdh { margin: 18px 0 6px; } .doc h3.mdh { font-size: 1.2rem; margin-top: 0; }
   .doc pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow: auto; font-size: 0.82rem; }
@@ -109,7 +118,7 @@ import { icon } from './js/shell.js';
 import { loadDone, loadData, esc, href, WORKSPACE_KEY } from './js/progress.js';
 import { md } from './js/markdown.js';
 import { highlight, langOf } from './js/highlight.js';
-import { session, enabled as syncEnabled, accessToken } from './js/sync.js';
+import { session, enabled as syncEnabled, accessToken, signInHref } from './js/sync.js';
 import { BACKEND } from './js/backend.js';
 import { ghAuth, ensureRepo, findRepo, getFile, putFile, gitBlobSha, validRepoName, shortSha } from './js/github.js';
 import { loadPath, itemLock, stepState, UNLOCK_SHARE } from './js/path.js';
@@ -124,7 +133,7 @@ let statementText = '', guideText = '', lastTests = '', chat = [], lastRun = nul
 function loadStore() {
   let s; try { s = JSON.parse(localStorage.getItem(WORKSPACE_KEY) || '{}'); } catch (e) { s = {}; }
   if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
-  for (const k of ['code', 'passed', 'checks', 'gh']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+  for (const k of ['code', 'passed', 'checks', 'gh', 'scratch']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   // gh.repos: { piscineSlug: { name, private } }; gh.pushed: { path: { repo, url, blob, commit, at, file } }; gh.files: { path: custom file path }
   for (const k of ['repos', 'pushed', 'files']) if (!s.gh[k] || typeof s.gh[k] !== 'object' || Array.isArray(s.gh[k])) s.gh[k] = {};
   return s;
@@ -135,6 +144,22 @@ function say(t, k = '') { const m = $('msg'); if (m) { m.textContent = t; m.clas
 
 const runsHere = e => e.mode === 'function' || e.mode === 'inline';
 const usesChecklist = e => !runsHere(e);
+// Go and Rust exercises can be run (output only) through the Edge Function `run`, which forwards the
+// code to the public Go / Rust Playground. Completion still comes from the checklist and GitHub.
+const PLAY = { go: { lang: 'go', name: 'Go Playground', main: 'main.go' }, rs: { lang: 'rust', name: 'Rust Playground', main: 'main.rs' } };
+const playOf = e => (runsHere(e) ? null : PLAY[langOf(fileOf(e))] || null);
+const needsMain = (e, code) => { const p = playOf(e); return !!p && (p.lang === 'go' ? !/^\s*package\s+main\b/m.test(code) : !/\bfn\s+main\s*\(\s*\)/.test(code)); };
+// The statement's own usage program when it has one, else a small template.
+function defaultMain(e) {
+  const p = playOf(e);
+  if (!p) return '';
+  const block = [...statementText.matchAll(/```(\w*)[^\n]*\n([\s\S]*?)```/g)]
+    .find(m => p.lang === 'go' ? m[1] === 'go' && /^\s*package\s+main\b/m.test(m[2]) : m[1] === 'rust' && /\bfn\s+main\s*\(/.test(m[2]));
+  // Rust usage imports the exercise crate (`use name::*;`); here main sits in the same file.
+  if (block) return p.lang === 'rust' ? block[2].replace(/^[ \t]*use\s+(?!std\b|core\b|alloc\b)\w+::[^;]*;[ \t]*\n/gm, '') : block[2];
+  return p.lang === 'go' ? 'package main\n\nimport (\n\t"fmt"\n\n\t"piscine"\n)\n\nfunc main() {\n\tfmt.Println(piscine.YourFunction())\n}\n'
+    : 'fn main() {\n    println!("{:?}", your_function());\n}\n';
+}
 const fileOf = e => store.gh.files[e.p] || e.file;
 const validFile = f => /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+){0,4}$/.test(f) && !f.split('/').some(s => /^\.+$/.test(s)) && f.length <= 200;
 const evidenceText = e => store.passed[e.p] ? `all official tests passed on ${String(store.passed[e.p]).slice(0, 10)}`
@@ -153,6 +178,7 @@ async function loadDoc(e) {
     guideText = cut > 0 ? text.slice(cut).replace(/\n---\s*\n+\*\*Navigation:\*\*[^\n]*\n?$/, '') : '';
   } catch (err) { statementText = ''; guideText = ''; }
   if (cur === e && (tab === 'statement' || tab === 'guide')) renderTab();
+  if (cur === e && $('trymain') && store.scratch[e.p] === undefined) $('trymain').value = defaultMain(e);
 }
 
 // ---- Page ----
@@ -178,7 +204,7 @@ function render() {
       <div class="actions">
         ${ghAuth() ? `<button class="btn" id="push" ${lock ? 'disabled' : ''}>${icon('github')}Save</button>` : `<a class="btn" href="./account.html">${icon('github')}Connect GitHub to save</a>`}
         ${runsHere(e) ? `<button class="btn primary" id="run" ${lock ? 'disabled' : ''}>${icon('play')}Run Tests</button>`
-          : `<button class="btn primary" id="gocheck" ${lock ? 'disabled' : ''}>${icon('checkCircle')}Checklist</button>`}
+          : `${playOf(e) ? `<button class="btn" id="play" ${lock ? 'disabled' : ''}>${icon('play')}Run</button>` : ''}<button class="btn primary" id="gocheck" ${lock ? 'disabled' : ''}>${icon('checkCircle')}Checklist</button>`}
       </div>
     </div>
     ${lock ? `<div class="banner lock">${icon('shield')}<span>Locked. This exercise opens when <b>${esc(lock.by.label)}</b> reaches ${Math.round(UNLOCK_SHARE * 100)}%
@@ -195,6 +221,7 @@ function render() {
   for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => { tab = b.dataset.tab; renderTab(); };
   if ($('run')) $('run').onclick = () => { if (tab !== 'workspace' && tab !== 'tests') { tab = 'workspace'; renderTab(); } run(); };
   if ($('gocheck')) $('gocheck').onclick = () => { tab = 'tests'; renderTab(); };
+  if ($('play')) $('play').onclick = () => { if (tab !== 'workspace') { tab = 'workspace'; renderTab(); } play(); };
   if ($('push')) $('push').onclick = () => saveToGitHub();
   renderTab();
   if (keepMsg && !$('rf')) { $('msg').textContent = keepMsg[0]; $('msg').className = keepMsg[1]; }
@@ -240,12 +267,13 @@ function workspaceHtml(e) {
     </section>
     <div>
       <div class="editor">
-        <div class="bar"><span class="filetab">${esc(parts[parts.length - 1])}</span><span class="hint">Tab indents · Esc then Tab leaves · Ctrl+Enter ${runsHere(e) ? 'runs tests' : 'saves to GitHub'}</span></div>
+        <div class="bar"><span class="filetab">${esc(parts[parts.length - 1])}</span><span class="hint">Tab indents · Esc then Tab leaves · Ctrl+Enter ${runsHere(e) ? 'runs tests' : playOf(e) ? 'runs' : 'saves to GitHub'}</span></div>
         <div class="code"><pre class="gutter" id="gutter" aria-hidden="true">1</pre>
           <div class="area${lock ? ' off' : ''}"><pre class="hl" id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Your solution" ${lock ? 'disabled' : ''}>${esc(store.code[e.p] || '')}</textarea></div></div>
         <div class="status" id="status"></div>
       </div>
       <div class="ghs" id="ghs" style="margin-top:8px;font-size:0.82rem;color:var(--muted)"></div>
+      ${playOf(e) ? runboxHtml(e, lock) : ''}
     </div>
     <section class="card tutor side-tutor">${tutorHtml()}</section>
   </div>`;
@@ -262,7 +290,7 @@ function statusBar() {
   } else {
     const c = !!store.checks[e.p], g = !!store.gh.pushed[e.p];
     box.innerHTML = `<b>Completion</b><span class="grow">${c ? '<span class="ok">✓ checklist</span>' : '<span class="warn">○ checklist</span>'} · ${g ? '<span class="ok">✓ on GitHub</span>' : '<span class="warn">○ save to GitHub</span>'}</span>
-      ${e.mode === 'node' ? '<span>Official tests run locally</span>' : '<span>No automated tests for this exercise</span>'}`;
+      ${e.mode === 'node' ? '<span>Official tests run locally</span>' : playOf(e) ? '<span>Run shows output only</span>' : '<span>No automated tests for this exercise</span>'}`;
   }
 }
 
@@ -275,12 +303,15 @@ function wireEditor(e) {
     hl.style.right = (ta.offsetWidth - ta.clientWidth) + 'px'; hl.style.bottom = (ta.offsetHeight - ta.clientHeight) + 'px';
     hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft;
   };
-  lines(); statusBar(); ghStatus();
+  const tryToggle = () => { if ($('trywrap')) $('trywrap').hidden = !needsMain(e, ta.value); };
+  lines(); statusBar(); ghStatus(); tryToggle();
+  if ($('trymain')) $('trymain').addEventListener('input', ev => { store.scratch[e.p] = ev.target.value.slice(0, 64000); clearTimeout(tryTimer); tryTimer = setTimeout(save, 300); });
+  ta.addEventListener('input', tryToggle);
   ta.addEventListener('scroll', () => { gut.scrollTop = ta.scrollTop; hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; });
   let escaped = false, timer = null, ghTimer = null;
   ta.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') { escaped = true; return; }
-    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); runsHere(e) ? run() : saveToGitHub(); return; }
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); runsHere(e) ? run() : playOf(e) ? play() : saveToGitHub(); return; }
     if (ev.key === 'Tab' && !ev.shiftKey && !escaped) { ev.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); }
     if (ev.key !== 'Tab') escaped = false;
   });
@@ -450,6 +481,48 @@ const repoOpts = (e, cfg) => ({ priv: cfg.private,
     + (['js', 'legacy-beginner', 'ai-go'].includes(e.ps) ? '\nExercises with official tests are one file at the root, `<exercise>.js`, the layout the official 01Edu tester reads:\n\n'
       + '```sh\ngit clone https://github.com/01-edu/public.git\ncd public/js/tests\nnode test.mjs /path/to/this/repository <exercise>\n```\n' : '') });
 
+// ---- Run (Go and Rust, output only) ----
+let tryTimer = null, lastPlay = null;
+function runboxHtml(e, lock) {
+  const p = playOf(e);
+  const main = store.scratch[e.p] !== undefined ? store.scratch[e.p] : defaultMain(e);
+  return `<section class="card runbox"><div class="card-head"><h3 style="margin:0">${icon('play')} Run</h3>
+      <span class="muted" style="font-size:0.78rem">${esc(p.name)} · output only</span></div>
+    <div id="trywrap" hidden><details open><summary>${esc(p.main)} for trying: not saved to GitHub</summary>
+      <textarea id="trymain" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(p.main)} for trying" ${lock ? 'disabled' : ''}>${esc(main)}</textarea>
+      <p class="muted" style="font-size:0.76rem;margin:4px 0 0">${p.lang === 'go' ? 'Your file is a package, so this program calls it (import it by its package name, e.g. "piscine").'
+        : 'Your file has no fn main, so this one is added after your code for the run.'} Prefilled from the statement's usage example.</p></details></div>
+    <div class="runout" id="runout">${lastPlay && lastPlay.p === e.p ? lastPlay.html : `<p class="muted" style="margin:0;font-size:0.8rem">Run sends this code to the public ${esc(p.name)} and shows what it prints.
+      It does not complete the exercise: that still takes the checklist and your solution on GitHub.</p>`}</div></section>`;
+}
+async function play() {
+  const e = cur, p = playOf(e), box = $('runout');
+  if (!p || !box || itemLock(PATH, done, e.p)) return;
+  const code = $('code').value;
+  if (!code.trim()) { box.innerHTML = '<p class="bad" style="margin:0">Write some code first.</p>'; return; }
+  if (!syncEnabled || !session()) { box.innerHTML = '<p style="margin:0"><a href="${esc(signInHref())}">Sign in</a> to run code (100 runs a day).</p>'; return; }
+  const main = needsMain(e, code) ? ($('trymain') ? $('trymain').value : defaultMain(e)) : '';
+  const btn = $('play'); if (btn) btn.disabled = true;
+  box.innerHTML = `<p class="muted" style="margin:0">Running on the ${esc(p.name)}…</p>`;
+  let html;
+  try {
+    const r = await fetch(`${BACKEND.url}/functions/v1/run`, { method: 'POST',
+      headers: { apikey: BACKEND.key, Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lang: p.lang, code: code.slice(0, 64000), main: main.slice(0, 64000) }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `The run failed (HTTP ${r.status}).`);
+    const head = `<div class="meta">${j.compile ? '<span class="bad">✗ Did not compile</span>' : j.ok ? '<span class="ok">✓ Ran</span>' : '<span class="bad">✗ Exited with an error</span>'}
+      ${j.ms ? `<span>${(j.ms / 1000).toFixed(1)} s</span>` : ''}<span>${Number(j.remaining)} runs left today</span></div>`;
+    html = head + (j.compile ? `<pre class="err">${esc(j.compile)}</pre>` : '')
+      + (j.stdout ? `<pre>${esc(j.stdout)}</pre>` : !j.compile ? '<pre class="muted">(no output)</pre>' : '')
+      + (j.stderr ? `<pre class="err">${esc(j.stderr)}</pre>` : '');
+  } catch (err) {
+    html = `<p class="bad" style="margin:0">${esc(err.message)}</p>`;
+  } finally { if ($('play')) $('play').disabled = false; }
+  lastPlay = { p: e.p, html };
+  if (cur === e && $('runout')) $('runout').innerHTML = html;
+}
+
 // ---- Save all: every completed or test-passing exercise whose code is not on GitHub yet ----
 async function bulkCandidates() {
   const out = [];
@@ -543,7 +616,7 @@ function tutorHtml() {
     <p class="muted" style="font-size:0.78rem;margin:0">Hints and explanations, not answers. It sees the statement, and your code and last
       result only if you tick the box. On Gemini’s free tier Google may use and review what is sent, so share no personal information.</p>`;
   if (!syncEnabled) return head + '<p class="muted">The tutor needs the platform backend, which is turned off in this copy.</p>';
-  if (!session()) return head + '<p style="margin:10px 0 0">Sign in on the <a href="./account.html">Account page</a> to ask the tutor (20 questions a day).</p>';
+  if (!session()) return head + '<p style="margin:10px 0 0"><a href="${esc(signInHref())}">Sign in</a> to ask the tutor (20 questions a day).</p>';
   return head + `<div class="chat" id="chat" aria-live="polite"></div>
     <label for="tq" class="sr">Your question</label>
     <textarea id="tq" maxlength="1500" placeholder="How should I start?"></textarea>
@@ -627,6 +700,7 @@ Promise.all([loadData(['workspace']), loadPath()]).then(([[w], path]) => {
     + `<a href="${esc(w.source.repository)}" target="_blank" rel="noopener">01-edu/public</a> at commit <code>${esc(w.source.commit.slice(0, 7))}</code>; they run in a background worker `
     + `with a ${TIME_LIMIT / 1000}-second limit, and passing them all completes the exercise. The other ${w.counts.checklist + w.counts.node_only} have no tests that run in a browser `
     + `(${w.counts.node_only} have official tests that run locally); they complete when you confirm a short checklist and save your solution to GitHub. `
+    + `Go and Rust exercises also have <b>Run</b>: signed-in learners can send their code to the public Go or Rust Playground and see what it prints (output only; it does not complete the exercise). `
     + `Steps unlock along the recommended path once each earlier required step reaches ${Math.round(UNLOCK_SHARE * 100)}%. Your code is saved as you type.`;
   render();
 }).catch(err => { $('view').innerHTML = `<p class="muted">Could not load the workspace (${esc(err.message)}). Serve the repository root over http.</p>`; });
