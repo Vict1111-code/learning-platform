@@ -32,16 +32,47 @@ export function buildPath(idx, lp, ws) {
   return { idx, lp, core, specs, testable };
 }
 
+// A step "passes" (and unlocks what follows) at this share of its items completed with evidence.
+export const UNLOCK_SHARE = 0.8;
+const passes = (c, n) => n > 0 && c >= Math.ceil(UNLOCK_SHARE * n);
+
 export function stepState(step, done) {
   const n = step.items.length, c = step.items.filter(i => done[i.p]).length;
-  return { c, n, status: !n ? 'empty' : c === n ? 'done' : c > 0 ? 'active' : 'todo' };
+  return { c, n, need: Math.ceil(UNLOCK_SHARE * n), passed: passes(c, n),
+           status: !n ? 'empty' : c === n ? 'done' : passes(c, n) ? 'passed' : c > 0 ? 'active' : 'todo' };
 }
 
-// The next thing to do: the first unfinished item of the first unfinished required step, then
-// optional core steps, then specialisations.
+// Which steps are open. Core steps open in order: a step is open once every earlier required step
+// has passed. Optional steps never block. Specialisations open once every required core step has passed.
+export function locks(path, done) {
+  const out = new Map();
+  let blocker = null;
+  for (const s of path.core) {
+    if (s.unmapped) continue;
+    out.set(s, blocker ? { locked: true, by: blocker } : { locked: false });
+    if (s.required && !blocker && !stepState(s, done).passed) blocker = s;
+  }
+  for (const s of path.specs) out.set(s, blocker ? { locked: true, by: blocker } : { locked: false });
+  return out;
+}
+export const stepOf = (path, p) => [...path.core, ...path.specs].find(s => s.items.some(i => i.p === p)) || null;
+// Null when the item can be worked on; otherwise { step, by } naming the step that must pass first.
+export function itemLock(path, done, p) {
+  const step = stepOf(path, p);
+  if (!step) return null;
+  const l = locks(path, done).get(step);
+  return l && l.locked ? { step, by: l.by } : null;
+}
+
+// The next thing to do: the first unfinished item of the first required step that has not passed,
+// then anything unfinished in an open step.
 export function nextUp(path, done) {
-  const order = [...path.core.filter(s => s.required), ...path.core.filter(s => !s.required && !s.unmapped), ...path.specs];
+  const open = locks(path, done);
+  const req = path.core.filter(s => s.required);
+  const firstNotPassed = req.find(s => !stepState(s, done).passed);
+  const order = [firstNotPassed, ...req, ...path.core.filter(s => !s.required && !s.unmapped), ...path.specs].filter(Boolean);
   for (const step of order) {
+    if (open.get(step)?.locked) continue;
     const item = step.items.find(i => !done[i.p]);
     if (item) return { step, item };
   }
@@ -75,6 +106,9 @@ export function recentActivity(limit = 8) {
   const ws = readJson('galaxy-workspace-v1') || {};
   for (const [p, at] of Object.entries(ws.passed || {})) {
     if (typeof at === 'string') ev.push({ at, kind: 'ok', text: `Passed all official tests · ${nameOf(p)}`, href: `./workspace.html?p=${encodeURIComponent(p)}` });
+  }
+  for (const [p, c] of Object.entries(ws.checks || {})) {
+    if (c && typeof c.at === 'string') ev.push({ at: c.at, kind: 'ok', text: `Checklist confirmed · ${nameOf(p)}`, href: `./workspace.html?p=${encodeURIComponent(p)}` });
   }
   for (const [p, r] of Object.entries((ws.gh && ws.gh.pushed) || {})) {
     if (r && typeof r.at === 'string') ev.push({ at: r.at, kind: 'gh', text: `Saved to GitHub · ${nameOf(p)}`, href: typeof r.url === 'string' && /^https:\/\/github\.com\//.test(r.url) ? r.url : '' });

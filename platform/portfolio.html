@@ -109,7 +109,7 @@
       <a href="./account.html">Account</a>
     </nav>
     <h1>Portfolio</h1>
-    <p class="lede">A shareable page of the track projects you have completed, generated from your dashboard ticks.
+    <p class="lede">A shareable page of the track projects you have completed: each one passed its audit.
       Edit the details, then print to PDF or download Markdown.</p>
     <div id="editor"></div>
   </div>
@@ -172,8 +172,8 @@ const P = p => (S.projects[p] && typeof S.projects[p] === 'object' ? S.projects[
 
 function renderEditor() {
   if (!projects.length) {
-    $('editor').innerHTML = `<div class="empty">No completed track projects yet. Tick projects on the
-      <a href="./dashboard.html">dashboard</a> as you finish them, and they will appear here.</div>`;
+    $('editor').innerHTML = `<div class="empty">No completed track projects yet. A project completes when its audit passes on the
+      <a href="./audits.html">audits page</a>, and it will appear here.</div>`;
     return;
   }
   $('editor').innerHTML = `<div class="edit">
@@ -369,7 +369,7 @@ loadData(['competencies', 'competency-map', 'library']).then(([spec, map, lib]) 
   model(); renderEditor(); renderPaper();
   // Check linked GitHub repositories one at a time; results are cached for an hour.
   (async () => { for (const pr of projects) if (parseRepo(P(pr.path).repo)) await checkRepo(pr.path); })();
-  $('foot').innerHTML = `Built from your <a href="./dashboard.html">dashboard</a> ticks: only ticked <b>track projects</b> appear, `
+  $('foot').innerHTML = `Built from your completed work: only <b>track projects</b> that passed an audit appear, `
     + `since those are the peer-audited engineering work. Summaries come from each project's guide unless you write your own; competencies `
     + `come from the <a href="./competencies.html">competency engine</a>. Your details, links and notes are stored in this `
     + `browser, and synced to your account if you <a href="./account.html">sign in</a>. Linked GitHub repositories are checked with `

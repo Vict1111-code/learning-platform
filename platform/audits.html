@@ -141,7 +141,7 @@
 <script type="module">
 import { md, inline } from './js/markdown.js';
 import { parseRepo, repoInfo, shortSha, isSha, commitUrl } from './js/github.js';
-import { loadDone, loadData, esc, href, PROGRESS_KEY, REVIEW_KINDS, loadAuditStore, saveAuditStore,
+import { loadDone, loadData, esc, href, REVIEW_KINDS, loadAuditStore, saveAuditStore,
          auditChecks, auditVerdict } from './js/progress.js';
 const $ = id => document.getElementById(id);
 let A, byPath, cur = null, store = loadAuditStore();
@@ -169,7 +169,7 @@ const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toStri
 
 // ---- Rendering ----
 function renderPicker() {
-  const ticked = A.projects.filter(p => done[p.p]);
+  const ticked = A.projects.filter(p => done[p.p]);  // completed projects
   const tracks = [...new Set(A.projects.map(p => p.track))];
   const opt = p => `<option value="${esc(p.p)}">${esc(p.title)}${done[p.p] ? ' ✓' : ''}</option>`;
   $('project').innerHTML = '<option value="">Choose a project…</option>'
@@ -230,7 +230,7 @@ function render() {
       <h2>${esc(cur.title)}</h2>
       <div class="meta">${esc(cur.track)} · <a href="${href(cur.p)}" target="_blank" rel="noopener">statement</a> ·
         <a href="${href(cur.a)}" target="_blank" rel="noopener">audit file</a> · audit version <code>${esc(cur.v)}</code>
-        ${done[cur.p] ? ' · ticked on your dashboard' : ''}</div>
+        ${done[cur.p] ? ' · completed' : ''}</div>
       ${renderReviews()}
     </div>
     <form class="panel" id="form" autocomplete="off">
@@ -335,21 +335,10 @@ function record() {
   delete store.drafts[cur.p];
   save(); render();
   if (r.kind === 'given') say(`Recorded. Use "Export file" and send it to ${r.learner}; they import it on this page.`, 'ok');
-  else if (r.kind === 'received' && v.status === 'pass' && !done[cur.p]) offerTick();
+  else if (r.kind === 'received' && v.status === 'pass') say('Recorded: passed. The project now counts as completed.', 'ok');
   else say(`Recorded: ${STATUS[v.status].toLowerCase()}.`, 'ok');
 }
 
-function offerTick() {
-  const m = $('msg');
-  m.className = 'msg ok';
-  m.innerHTML = 'Recorded: passed. This project is not ticked on your dashboard yet. <button id="tick">Tick it</button>';
-  $('tick').onclick = () => {
-    done[cur.p] = true;
-    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(done)); say('Ticked on your dashboard.', 'ok'); }
-    catch (e) { say('Could not save the tick.', 'err'); }
-    render();
-  };
-}
 
 // ---- Export and import ----
 function download(name, text, type) {
@@ -439,7 +428,6 @@ async function importFile(file) {
     render();
     say(`Imported a ${STATUS[verdict.status].toLowerCase()} review of ${p.title}${sameVersion ? '' : ', made against an older version of the audit'}.`,
         verdict.status === 'fail' ? 'err' : 'ok');
-    if (kind === 'received' && verdict.status === 'pass' && !done[p.p]) offerTick();
   } catch (e) {
     say(`Could not import: ${e.message}.`, 'err');
   }

@@ -45,14 +45,14 @@
     <summary>About this data</summary>
     <p>Every count is generated from the repository. Original statements and audits are preserved byte for byte; guides are
       editorial additions. Galaxy placement is reconstructed, not verified: no official unlock metadata exists. The recommended
-      order is the repository owner's. "Status" reflects your own ticks on the dashboard.</p>
+      order is the repository owner's. "Status" counts work completed with evidence; a step opens the next at 80%.</p>
   </details>
 </main>
 
 <script type="module">
 import { icon } from './js/shell.js';
 import { loadDone, esc } from './js/progress.js';
-import { loadPath, stepState, nextUp } from './js/path.js';
+import { loadPath, stepState, nextUp, locks } from './js/path.js';
 const $ = id => document.getElementById(id);
 const done = loadDone();
 const href = p => '../' + p.split('/').map(encodeURIComponent).join('/');
@@ -66,9 +66,11 @@ function show(tab) {
 }
 for (const t of TABS) $('t-' + t).onclick = () => show(t);
 
-function status(c, n) {
+function status(c, n, locked) {
   if (!n) return '<span class="status todo">—</span>';
   if (c === n) return `<span class="status done">${icon('checkCircle')}Completed</span>`;
+  if (c >= Math.ceil(0.8 * n)) return `<span class="status done">${icon('checkCircle')}Passed (${c}/${n})</span>`;
+  if (locked) return `<span class="status todo">${icon('shield')}Locked</span>`;
   if (c) return `<span class="status active">${icon('dotCircle')}In progress (${c}/${n})</span>`;
   return `<span class="status todo">${icon('circle')}Not started</span>`;
 }
@@ -77,13 +79,15 @@ const bar = (c, n) => `<div class="mini"><div class="progress"><i style="width:$
 loadPath().then(path => {
   const { idx } = path, c = idx.counts;
   const unitDone = items => items.filter(p => done[p]).length;
+  const L = locks(path, done);
+  const lockedUnit = items => { const st = [...path.core, ...path.specs].find(x => x.items.some(i => items.includes(i.p))); return !!(st && L.get(st)?.locked); };
   const piscines = idx.piscines.map(p => {
     const items = p.quests.flatMap(q => q.exercises.map(e => e.path));
-    return { ...p, done: unitDone(items), n: items.length };
+    return { ...p, done: unitDone(items), n: items.length, locked: lockedUnit(items) };
   });
   const tracks = idx.tracks.map(t => {
     const items = t.projects.filter(x => !x.reference).map(x => x.path);
-    return { ...t, done: unitDone(items), n: items.length };
+    return { ...t, done: unitDone(items), n: items.length, locked: lockedUnit(items) };
   });
   $('t-piscines').textContent = `Piscines (${c.piscines})`;
   $('t-tracks').textContent = `Tracks (${c.tracks})`;
@@ -102,17 +106,17 @@ loadPath().then(path => {
       <section class="card"><h2>Learning Path (Recommended)</h2>
         <ol class="path">${path.core.map(s => {
           if (s.unmapped) return `<li><span class="n">${s.step}</span><span class="t">${esc(s.label)}<small>Set aside: no track in this repository</small></span><span></span></li>`;
-          const st = stepState(s, done);
-          return `<li class="${s === cur ? 'cur' : st.status === 'done' ? 'done' : ''}"><span class="n">${st.status === 'done' ? icon('check') : s.step}</span>
+          const st = stepState(s, done), lk = L.get(s)?.locked, fin = st.status === 'done' || st.status === 'passed';
+          return `<li class="${s === cur ? 'cur' : fin ? 'done' : ''}"><span class="n">${fin ? icon('check') : lk ? icon('shield') : s.step}</span>
             <span class="t">${esc(s.label)}<small>${s.kind === 'piscine' ? 'Piscine' : 'Track'}${s.optional ? ' · optional' : ''} · ${st.n} items</small></span>
-            ${s === cur ? '<span class="badge">Next</span>' : '<span></span>'}</li>`;
+            ${s === cur ? '<span class="badge">Next</span>' : lk ? '<span class="badge mute">Locked</span>' : fin ? '<span class="badge ok">Passed</span>' : '<span></span>'}</li>`;
         }).join('')}
           <li><span class="n">★</span><span class="t">Specialisations<small>${path.specs.map(s => esc(s.label)).join(' · ')}</small></span><span></span></li>
         </ol></section>
       <section class="card"><h2>Piscines</h2><p class="muted" style="margin:-6px 0 10px">Intensive, project-based foundation programmes.</p>
         <div class="tablewrap"><table class="table"><thead><tr><th>#</th><th>Piscine</th><th class="num">Exercises</th><th>Status</th></tr></thead><tbody>
         ${piscines.map((p, i) => `<tr><td class="muted">${String(i + 1).padStart(2, '0')}</td>
-          <td><a href="${esc(href(p.path + '/QUESTS.md'))}">Piscine ${esc(p.label)}</a></td><td class="num">${p.n}</td><td>${status(p.done, p.n)}</td></tr>`).join('')}
+          <td><a href="${esc(href(p.path + '/QUESTS.md'))}">Piscine ${esc(p.label)}</a></td><td class="num">${p.n}</td><td>${status(p.done, p.n, p.locked)}</td></tr>`).join('')}
         </tbody></table></div></section>
     </div>`;
 
@@ -120,13 +124,13 @@ loadPath().then(path => {
     <thead><tr><th>Piscine</th><th class="num">Quests</th><th class="num">Exercises</th><th class="num">Exam bank</th><th class="num">Raids</th><th>Progress</th><th>Status</th></tr></thead><tbody>
     ${piscines.map(p => `<tr><td><a href="${esc(href(p.path + '/QUESTS.md'))}">Piscine ${esc(p.label)}</a></td>
       <td class="num">${p.quests.length}</td><td class="num">${p.n}</td><td class="num">${p.exams}</td><td class="num">${p.raids}</td>
-      <td>${bar(p.done, p.n)}</td><td>${status(p.done, p.n)}</td></tr>`).join('')}
+      <td>${bar(p.done, p.n)}</td><td>${status(p.done, p.n, p.locked)}</td></tr>`).join('')}
     </tbody></table></div></section>`;
 
   $('p-tracks').innerHTML = `<section class="card"><div class="tablewrap"><table class="table">
     <thead><tr><th>Track</th><th class="num">Projects</th><th>Progress</th><th>Status</th></tr></thead><tbody>
     ${tracks.map(t => `<tr><td><a href="${esc(href(t.path + '/INDEX.md'))}">${esc(t.slug.replace(/^(\d+)-.*/, '$1'))} · ${esc(t.label)}</a></td>
-      <td class="num">${t.n}</td><td>${bar(t.done, t.n)}</td><td>${status(t.done, t.n)}</td></tr>`).join('')}
+      <td class="num">${t.n}</td><td>${bar(t.done, t.n)}</td><td>${status(t.done, t.n, t.locked)}</td></tr>`).join('')}
     </tbody></table></div></section>`;
 
   show(new URLSearchParams(location.search).get('tab'));

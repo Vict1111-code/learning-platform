@@ -47,10 +47,14 @@
   .step .pct .progress { width: 90px; margin: 0; }
   .items { border-top: 1px solid var(--line); padding: 10px 16px 12px; display: grid; gap: 2px; }
   .items .grp { color: var(--muted); font-size: 0.76rem; font-weight: 600; margin-top: 8px; }
-  .it { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 3px 0; }
-  .it label { font-size: 0.88rem; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
-  .it input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
-  .it.on label { color: var(--muted); text-decoration: line-through; }
+  .it { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 4px 0; }
+  .it .nm2 { font-size: 0.88rem; min-width: 0; overflow-wrap: anywhere; }
+  .it .ev { font-size: 0.72rem; color: var(--ok); margin-left: 6px; }
+  .it .sm { font-size: 0.72rem; color: var(--muted); margin-left: 6px; }
+  .it > .i { width: 17px; height: 17px; }
+  .it > .i.ok { color: var(--ok); } .it > .i.todo { color: var(--line-2); }
+  .step.locked > summary .sn { background: var(--surface-2); color: var(--muted); }
+  .step .lockline { color: var(--warn); font-size: 0.8rem; margin: 2px 0 6px; }
   .it .lk { display: flex; gap: 12px; font-size: 0.78rem; }
   .it .lk a { color: var(--muted); text-decoration: none; }
   .it .lk a:hover { color: var(--accent); }
@@ -76,27 +80,30 @@
       <ol class="journey" id="journey"></ol></section>
   </div>
 
-  <div class="sec"><h2>Track your progress</h2><span class="muted" style="font-size:0.84rem">Tick what you have finished. Open a step to see its items.</span></div>
+  <div class="sec"><h2>Your path, item by item</h2><span class="muted" style="font-size:0.84rem">Items complete on their own when the platform records evidence. A step opens the next at 80%.</span></div>
   <div id="core"></div>
   <div class="sec"><h2>Specialisations</h2><span class="muted" style="font-size:0.84rem">Open after the core path: Piscine first, then its track.</span></div>
   <div id="spec"></div>
 
   <details class="page-foot">
     <summary>About this data</summary>
-    <p>Ticks are self-reported. They live in this browser and sync to your account when you sign in.
-      The recommended order is the repository owner's, not official Galaxy unlock metadata; nothing on the path is locked.
-      "Graphics" appears on the Galaxy image but has no track in this repository, so it is set aside.</p>
-    <button class="btn sm" id="reset" type="button">Reset all progress</button>
+    <p>An item is complete when the platform has evidence for it: an exercise's official tests all passed in the workspace;
+      for an exercise without tests, the checklist confirmed and the solution saved to your GitHub; for a project, a passed audit.
+      Each step of the recommended path opens the next once 80% of its items are complete; optional steps never block.
+      Progress lives in this browser and syncs to your account when you sign in. The order is the repository owner's, not official
+      Galaxy unlock metadata. "Graphics" appears on the Galaxy image but has no track in this repository, so it is set aside.
+      Ticks made before evidence was required are shown as <i>self-marked</i>; they no longer count.</p>
+    <button class="btn sm" id="reset" type="button">Clear self-marked ticks</button>
   </details>
 </main>
 
 <script type="module">
 import { icon } from './js/shell.js';
-import { loadDone, loadData, esc, assess, PROGRESS_KEY } from './js/progress.js';
-import { loadPath, stepState, nextUp, requiredProgress, recentActivity, timeAgo, itemHref } from './js/path.js';
+import { loadDone, loadData, esc, assess, PROGRESS_KEY, loadEvidence, loadSelfMarked } from './js/progress.js';
+import { loadPath, stepState, nextUp, requiredProgress, recentActivity, timeAgo, itemHref, locks, UNLOCK_SHARE } from './js/path.js';
 const $ = id => document.getElementById(id);
-let done = loadDone();
-const save = () => { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(done)); } catch (e) { /* storage full */ } };
+let done = loadDone(), evidence = loadEvidence(), selfMarked = loadSelfMarked();
+const EV = { tests: 'tests passed', checklist: 'checklist + GitHub', audit: 'audit passed' };
 $('today').innerHTML = `${icon('calendar')} Today, ${new Date().toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}`;
 
 let PATH, COMP = null;
@@ -115,8 +122,8 @@ function renderTop() {
   let comp = '…';
   if (COMP) comp = COMP.map.competencies.filter(c => ['practised', 'demonstrated'].includes(assess(COMP.spec, COMP.lib, c, done).level)).length;
   $('stats').innerHTML = stat('Learning Progress', `${rp.pct}%`, '', `${rp.c} of ${rp.n} required items`, rp.pct)
-    + stat('Exercises', ex, PATH.idx.counts.piscine_exercises, 'Piscine exercises ticked')
-    + stat('Projects', pj, PATH.idx.counts.track_projects, 'Track projects ticked')
+    + stat('Exercises', ex, PATH.idx.counts.piscine_exercises, 'Completed with evidence')
+    + stat('Projects', pj, PATH.idx.counts.track_projects, 'Passed an audit')
     + stat('Competencies', comp, COMP ? COMP.map.competencies.length : 14, 'Practised or demonstrated');
 
   const nx = nextUp(PATH, done);
@@ -125,7 +132,7 @@ function renderTop() {
         <div class="muted" style="font-size:0.82rem">${esc(nx.item.grp || nx.item.unit)}</div>
         <div class="btns">${PATH.testable.has(nx.item.p) ? `<a class="btn primary sm" href="${esc(itemHref(PATH, nx.item.p))}">${icon('code')}Open in Workspace</a>` : ''}
           <a class="btn sm" href="${esc(href(nx.item.p))}">View statement and guide</a></div></div></div>`
-    : '<p class="muted">Every step is ticked. Showcase your work in the <a href="./portfolio.html">portfolio</a>.</p>';
+    : '<p class="muted">Everything open to you is complete. Showcase your work in the <a href="./portfolio.html">portfolio</a>.</p>';
 
   const ev = recentActivity(6);
   $('activity').innerHTML = ev.length ? ev.map(e => `<li>${icon(e.kind === 'gh' ? 'github' : e.kind === 'ok' ? 'checkCircle' : 'users', e.kind === 'gh' ? 'gh' : '')}
@@ -134,19 +141,25 @@ function renderTop() {
     : '<li class="empty" style="display:block">Nothing yet. Passing official tests, saving to GitHub and recording audits show up here.</li>';
 
   const cur = nx && PATH.core.includes(nx.step) ? nx.step : null;
+  const L = locks(PATH, done);
   $('journey').innerHTML = PATH.core.map(s => {
     if (s.unmapped) return `<li><span class="st todo">${icon('circle')}</span><span class="nm">${esc(s.label)}<small>Set aside: no track in this repository</small></span><span class="state">—</span></li>`;
-    const st = stepState(s, done);
-    const label = st.status === 'done' ? 'Completed' : st.status === 'active' ? `In progress (${st.c}/${st.n})` : s === cur ? 'Next' : s.optional ? 'Optional' : 'Not started';
-    const ic = st.status === 'done' ? 'check' : st.status === 'active' ? 'dotCircle' : 'circle';
-    const cls = st.status === 'done' ? 'done' : st.status === 'active' ? 'active' : 'todo';
+    const st = stepState(s, done), locked = L.get(s)?.locked;
+    const label = st.status === 'done' ? 'Completed' : st.status === 'passed' ? `Passed (${st.c}/${st.n})` : locked ? 'Locked'
+      : st.status === 'active' ? `In progress (${st.c}/${st.n})` : s === cur ? 'Next' : s.optional ? 'Optional' : 'Not started';
+    const ic = st.status === 'done' || st.status === 'passed' ? 'check' : locked ? 'shield' : st.status === 'active' ? 'dotCircle' : 'circle';
+    const cls = st.status === 'done' || st.status === 'passed' ? 'done' : st.status === 'active' && !locked ? 'active' : 'todo';
     return `<li class="${s === cur ? 'cur' : ''}"><span class="st ${cls}">${icon(ic)}</span>
       <span class="nm">${esc(s.label)}<small>${s.kind === 'piscine' ? 'Piscine' : 'Track'} · ${st.n} items</small></span><span class="state">${esc(label)}</span></li>`;
   }).join('');
 
   for (const d of document.querySelectorAll('details.step[data-k]')) {
-    const step = stepByKey.get(d.dataset.k), st = stepState(step, done);
-    d.classList.toggle('done', st.status === 'done');
+    const step = stepByKey.get(d.dataset.k), st = stepState(step, done), lk = L.get(step);
+    d.classList.toggle('done', st.status === 'done' || st.status === 'passed');
+    d.classList.toggle('locked', !!(lk && lk.locked));
+    const ll = d.querySelector('.lockline');
+    if (ll) ll.innerHTML = lk && lk.locked ? `${icon('shield')} Opens when ${esc(lk.by.label)} reaches ${Math.round(UNLOCK_SHARE * 100)}% (${stepState(lk.by, done).c} of ${stepState(lk.by, done).need} completed).`
+      : st.passed && st.status !== 'done' ? `Passed: ${st.c} of ${st.n} complete, enough to open the next step.` : '';
     d.querySelector('.cnt').textContent = `${st.c}/${st.n}`;
     d.querySelector('.pct .progress i').style.width = (st.n ? Math.round(100 * st.c / st.n) : 0) + '%';
   }
@@ -158,15 +171,16 @@ function stepHtml(key, num, step, tag) {
   let grp = null, rows = '';
   for (const i of step.items) {
     if (i.grp && i.grp !== grp) { grp = i.grp; rows += `<div class="grp">${esc(grp)}</div>`; }
-    const on = !!done[i.p];
-    rows += `<div class="it ${on ? 'on' : ''}"><input type="checkbox" id="c-${esc(i.p)}" data-p="${esc(i.p)}" ${on ? 'checked' : ''}>
-      <label for="c-${esc(i.p)}">${esc(i.n)}</label><span class="lk">${PATH.testable.has(i.p) ? `<a href="./workspace.html?p=${encodeURIComponent(i.p)}">code</a>` : ''}<a href="${esc(href(i.p))}">open</a></span></div>`;
+    const ev = evidence[i.p], project = !i.grp && step.kind !== 'piscine' && !String(i.p).includes('00-Piscines');
+    const work = project ? `<a href="./audits.html?p=${encodeURIComponent(i.p)}">audit</a>` : `<a href="./workspace.html?p=${encodeURIComponent(i.p)}">work on it</a>`;
+    rows += `<div class="it">${ev ? icon('checkCircle', 'ok') : icon('circle', 'todo')}
+      <span class="nm2">${esc(i.n)}${ev ? `<span class="ev">${esc(EV[ev.kind])}</span>` : selfMarked[i.p] ? '<span class="sm">self-marked</span>' : ''}</span>
+      <span class="lk">${work}<a href="${esc(href(i.p))}">statement</a></span></div>`;
   }
   return `<details class="step" data-k="${esc(key)}"><summary><span class="sn">${esc(num)}</span>
       <span class="nm">${esc(step.label)} ${tag}<small>${step.items.length} items</small></span>
       <span class="pct"><span class="cnt"></span><span class="progress"><i></i></span></span></summary>
-    <div class="items">${rows || '<p class="muted" style="margin:0">Nothing trackable here.</p>'}
-      <div class="rowbtns"><button class="btn sm" data-all>Mark all</button><button class="btn sm" data-none>Clear</button></div></div></details>`;
+    <div class="items"><div class="lockline"></div>${rows || '<p class="muted" style="margin:0">Nothing to complete here.</p>'}</div></details>`;
 }
 
 function renderSteps() {
@@ -177,26 +191,11 @@ function renderSteps() {
   $('spec').innerHTML = PATH.specs.map((s, i) => stepHtml(`s${i}`, '★', s, s.hasPiscine ? '' : '<span class="badge mute">no Piscine</span>')).join('');
 }
 
-document.addEventListener('change', e => {
-  const cb = e.target.closest('input[type=checkbox][data-p]');
-  if (!cb) return;
-  if (cb.checked) done[cb.dataset.p] = true; else delete done[cb.dataset.p];
-  cb.closest('.it').classList.toggle('on', cb.checked);
-  save(); renderTop();
-});
-document.addEventListener('click', e => {
-  const b = e.target.closest('button[data-all], button[data-none]');
-  if (!b) return;
-  for (const cb of b.closest('.step').querySelectorAll('input[data-p]')) {
-    cb.checked = b.hasAttribute('data-all');
-    if (cb.checked) done[cb.dataset.p] = true; else delete done[cb.dataset.p];
-    cb.closest('.it').classList.toggle('on', cb.checked);
-  }
-  save(); renderTop();
-});
 $('reset').onclick = () => {
-  if (!confirm('Untick every item? This cannot be undone.')) return;
-  done = {}; save(); renderSteps(); renderTop();
+  if (!Object.keys(selfMarked).length) { alert('There are no self-marked ticks.'); return; }
+  if (!confirm('Clear your self-marked ticks? Completed items are not affected.')) return;
+  try { localStorage.removeItem(PROGRESS_KEY); } catch (e) { /* ignore */ }
+  selfMarked = {}; renderSteps(); renderTop();
 };
 
 loadPath().then(p => {

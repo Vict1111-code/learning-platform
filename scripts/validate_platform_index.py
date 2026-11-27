@@ -204,11 +204,13 @@ def main() -> int:
             errors.append(f"platform/tests/js/{name} differs from the pinned upstream file")
     ws = json.loads(rebuilt_ws)
     for e in ws["exercises"]:
-        if not (ROOT / e["test"]).is_file():
+        if "test" in e and not (ROOT / e["test"]).is_file():
             errors.append(f"workspace exercise {e['n']} points at a missing test: {e['test']}")
         if not (ROOT / e["p"]).is_file():
             errors.append(f"workspace exercise {e['n']} points at a missing statement: {e['p']}")
-    used = {pathlib.Path(e["test"]).name for e in ws["exercises"]}
+    used = {pathlib.Path(e["test"]).name for e in ws["exercises"] if "test" in e}
+    if ws["counts"]["exercises"] != index["counts"]["piscine_exercises"]:
+        errors.append(f"workspace.json lists {ws['counts']['exercises']} exercises, the index has {index['counts']['piscine_exercises']}")
     for name in sorted(on_disk - used):
         errors.append(f"platform/tests/js/{name} is vendored but no exercise uses it")
 
@@ -242,7 +244,7 @@ def main() -> int:
           f"{lib['counts']['resources']} resources, {len(cmap['competencies'])} competencies "
           f"({cmap['counts']['mapped']}/{cmap['counts']['items']} items mapped), "
           f"{audits['counts']['projects']} audit forms ({audits['counts']['required']} required questions), "
-          f"{ws['counts']['exercises']} workspace exercises ({ws['counts']['browser']} run in the browser), "
+          f"{ws['counts']['exercises']} workspace exercises ({ws['counts']['browser']} run tests in the browser), "
           f"{len(errors)} errors")
     return 1 if errors else 0
 

@@ -87,7 +87,7 @@
   </nav>
   <h1>Competencies</h1>
   <p style="color:var(--muted);font-size:0.88rem;margin:0.3rem 0 0">
-    The fourteen graduate competencies, built from the work you tick on the dashboard.</p>
+    The fourteen graduate competencies, built from the work you complete with evidence.</p>
   <div class="summary" id="summary"></div>
   <div class="grid" id="grid"></div>
   <div class="detail" id="detail" hidden></div>
@@ -100,7 +100,7 @@ import { loadDone, loadData, esc, href, isProject, unitLabel, assess as assessOn
 const $ = id => document.getElementById(id);
 const done = loadDone();
 const reviews = loadAuditStore().reviews;
-// Ticked projects with a passed peer audit recorded on the audits page.
+// Completed projects with a passed peer audit recorded on the audits page.
 const audited = p => !!(done[p] && auditEvidence(reviews, p).peer);
 let SPEC, MAP, LIB, selected = null, onlyOpen = false;
 const assess = c => assessOne(SPEC, LIB, c, done);
@@ -115,7 +115,7 @@ function render() {
   $('grid').innerHTML = rows.map(({ c, a }) => {
     const pct = Math.round(100 * a.fin / a.items.length);
     const nx = a.level === 'practised' && a.nextProj ? a.nextProj : a.next;
-    const nxText = !nx ? 'All mapped work ticked.'
+    const nxText = !nx ? 'All mapped work completed.'
       : `${a.level === 'practised' && a.nextProj ? 'Next project' : 'Next'}: ${esc(nx.it.n)} <span style="opacity:.75">(${esc(unitLabel(nx.it))})</span>`;
     return `<button class="comp" data-id="${esc(c.id)}" aria-pressed="${selected === c.id}">`
       + `<div class="top"><span class="nm">${esc(c.label)}</span><span class="lv ${a.level}">${esc(LL[a.level])}</span></div>`
@@ -151,13 +151,13 @@ function renderDetail(rows) {
   d.innerHTML = `<h2>${esc(c.label)}</h2>`
     + `<p class="why">Mapped by editorial rule (${esc(why)}). Each item shows the rule that matched it. `
     + `Listed in the recommended order.</p>`
-    + `<label class="f"><input type="checkbox" id="open" ${onlyOpen ? 'checked' : ''}> Hide ticked items</label>`
+    + `<label class="f"><input type="checkbox" id="open" ${onlyOpen ? 'checked' : ''}> Hide completed items</label>`
     + ([...groups].map(([u, xs]) => `<div class="unit"><h3>${esc(u)} · ${xs.length}</h3><ul>`
       + xs.map(x => `<li class="${done[x.it.p] ? 'on' : ''}${isProject(x.it) ? ' proj' : ''}">`
         + `<span class="ck">${done[x.it.p] ? '✓' : ''}</span>`
         + `<a href="${href(x.it.p)}" target="_blank" rel="noopener">${esc(x.it.n)}</a>`
         + `<span class="rs">${isProject(x.it) && audited(x.it.p) ? '<span class="pa">audit passed</span> ' : ''}${esc(x.why)}</span></li>`).join('') + '</ul></div>').join('')
-      || '<p class="why">Every mapped item is ticked.</p>')
+      || '<p class="why">Every mapped item is completed.</p>')
     + `<button class="mini" id="close">Close</button>`;
   $('open').onchange = e => { onlyOpen = e.target.checked; render(); };
   $('close').onclick = () => { selected = null; render(); };
@@ -172,9 +172,9 @@ loadData(['competencies', 'competency-map', 'library'])
       + `<a href="${href('platform/data/competencies.json')}">competencies.json</a> match each guide's concepts and focus `
       + `(and, for track projects, the whole guide). ${map.counts.mapped} of ${map.counts.items} items are mapped; one item can build several competencies.<br>`
       + `<b>Levels.</b> ${spec.levels.map(l => `${esc(l.label)}: ${esc(l.rule)}`).join(' ')} `
-      + `<b>Ticks are self-reported</b> on the dashboard and stored in this browser only. "Demonstrated" means you ticked `
-      + `an audited project. A project counts as <i>peer-audited</i> once a passed peer audit of it is recorded or imported on the `
-      + `<a href="./audits.html">audits page</a>; self-checks do not count. Those reviews are also kept in this browser only.`;
+      + `<b>Evidence, not ticks.</b> An item counts when its official tests pass, when its checklist is confirmed and the solution is on `
+      + `your GitHub, or, for a project, when its audit passes. "Demonstrated" therefore means at least one mapped project passed an audit. `
+      + `Audits are recorded on the <a href="./audits.html">audits page</a>; self-checks do not count.`;
     render();
   }).catch(e => { $('grid').innerHTML = `<p style="color:var(--muted)">Could not load data (${esc(e.message)}). `
     + 'Serve the repository root over http; see platform/README.md.</p>'; });

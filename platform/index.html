@@ -132,7 +132,7 @@ loadPath().then(path => {
     ? `<h2>Next up</h2><span class="badge">${esc(nx.step.label)}</span><p class="name">${esc(nx.item.n)}</p>
        <p class="muted" style="margin:0 0 12px">${esc(nx.item.grp || nx.item.unit)}</p>
        <a class="btn primary sm" href="${esc(itemHref(path, nx.item.p))}">${path.testable.has(nx.item.p) ? 'Open in Workspace' : 'Open statement'}</a>`
-    : `<h2>Next up</h2><p class="muted">Every step on the path is ticked. Showcase your work in the <a href="./portfolio.html">portfolio</a>.</p>`;
+    : `<h2>Next up</h2><p class="muted">Everything open to you is complete. Showcase your work in the <a href="./portfolio.html">portfolio</a>.</p>`;
   const rp = requiredProgress(path, done);
   document.getElementById('progcard').innerHTML = `<h2>Your progress</h2>
     <div class="stat"><div class="value">${rp.pct}%</div><div class="sub">${rp.c} of ${rp.n} items on the required path</div></div>
