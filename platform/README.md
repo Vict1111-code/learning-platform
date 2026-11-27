@@ -43,7 +43,7 @@ work from `file://`, so it must be served over http.
 | `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
 | `data/workspace.json` | Generated. Which exercises have a test, and whether it runs in the browser. |
 | `../supabase/functions/tutor/` | Edge Function behind the AI tutor: auth, daily limit, model call, solution guard. |
-| `js/github.js` | Public GitHub facts for linked repositories (latest commit, languages), cached per browser. |
+| `js/github.js` | GitHub: read linked repositories; with a connected account, create repositories and write files. |
 | `account.html` | Sign in, sign out, sync status, delete synced data. |
 | `js/sync.js` | Imported by every page: keeps the browser stores in step with the learner's account. |
 | `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns sync off. |
@@ -228,21 +228,42 @@ them and gets hints, not solutions.
 
 ## GitHub integration
 
-Learners link a repository to each project; the platform reads what that repository publicly shows.
-It uses GitHub's REST API **without signing in**, so there is no GitHub app, token or secret.
+Learners can **sign in with GitHub**, then create repositories and save their solutions into them.
+Reading public repositories also works without signing in.
 
-- **Portfolio.** Each linked `github.com` repository is checked: it must exist and be public, and
-  the editor shows its latest commit on the default branch and its main languages. The printed page
-  and the Markdown add "last commit 2026-11-04 (cf255dd), Go 92% · Shell 8%" to the link. A missing
-  or private repository is reported as such; links elsewhere (GitLab, Gitea) are shown unchecked.
-- **Peer audits record the submission.** A review can record the repository and the **commit that
-  was audited**; "Latest" fills in the current commit of a public GitHub repository. The review list
-  links to that exact commit, exports carry it, imports validate it (7 to 40 hex characters; only
-  http(s) links), and the portfolio's audit line names it.
-- **Limits.** GitHub allows 60 unsigned requests an hour per network address and one check costs
-  three, so results are cached in this browser for an hour (`galaxy-github-cache-v1`, not synced)
-  and the page says when the hourly limit is reached. Private repositories cannot be read; that
-  would need learners to sign in with GitHub, which is not built.
+- **Sign in with GitHub** (`account.html`). Supabase's GitHub provider sends the learner to GitHub,
+  which asks them to allow the **`repo`** scope (`githubScopes` in `js/backend.js`). That scope
+  covers public and private repositories; GitHub offers nothing narrower that includes private ones.
+  Supabase returns the session and the GitHub token in the URL fragment. `sync.js` stores them and
+  removes them from the address bar at once.
+- **Where the token lives.** In this browser only (`galaxy-github-token-v1`). It is never synced
+  to the platform's database and is only ever sent to `api.github.com`. Signing out or "Disconnect
+  GitHub" forgets it; a revoked or expired token is detected (401) and forgotten too.
+- **Exercises → GitHub** (`workspace.html`). "Save to GitHub" writes the editor's code to one
+  repository per Piscine (default `piscine-js`, `piscine-legacy-beginner`, `piscine-ai-go`;
+  private by default, created on first save with a README) as `<exercise>.js` at the root. That is
+  the layout the official tester reads (`node test.mjs <repo> <exercise>`). An unchanged file is
+  not committed again; the commit message says when the code passed all official tests in this
+  session; the page shows whether the editor is up to date with GitHub.
+- **Projects → GitHub** (`portfolio.html`). "Create a repository on GitHub" makes a repository for a
+  track project (named after it, private by default, with a README) and links it. The project's
+  code is written outside the platform, so the learner pushes it there with git.
+- **Reading.** Linked repositories show their latest commit and languages in the portfolio; peer
+  audits can record the repository and commit audited ("Latest" fills it in). Signed in, these
+  requests use the learner's token, so private repositories work and the limit rises from 60 to
+  5,000 requests an hour; signed out, only public repositories can be read.
+
+**Setup by the project owner, once.** Sign in with GitHub works only after:
+
+1. On GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*. Homepage URL: where the
+   platform is served. **Authorization callback URL:**
+   `https://cxwwkwmmuktcloqgxzwt.supabase.co/auth/v1/callback`. Then generate a client secret.
+2. In Supabase: *Authentication → Sign In / Providers → GitHub*: enable it and paste the client ID
+   and secret.
+3. In Supabase: *Authentication → URL Configuration*: add every address the platform is served
+   from to **Redirect URLs**, e.g. `http://127.0.0.1:8777/**` and `http://localhost:8777/**`.
+
+GitHub vouches for the learner's email, so GitHub sign-ins need no confirmation email.
 
 ## Accounts and sync
 
@@ -284,4 +305,4 @@ sync; the pages keep working locally, and the project resumes from the Supabase 
 
 ## Not built yet
 
-Automated tests for Go, Rust and the track projects · sign-in with GitHub (private repositories, automatic submissions) · administration.
+Automated tests for Go, Rust and the track projects · administration.

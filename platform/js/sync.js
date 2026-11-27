@@ -7,6 +7,7 @@
 // made on only one side wins, so ticking on one device and unticking on another both survive.
 // When the same value changed on both sides, this device wins.
 import { BACKEND } from './backend.js';
+import { setGhAuth, clearGhAuth, forgetMe } from './github.js';
 
 export const STORES = { progress: 'galaxy-progress-v1', portfolio: 'galaxy-portfolio-v1', audits: 'galaxy-audits-v1',
                          workspace: 'galaxy-workspace-v1' };
@@ -86,6 +87,7 @@ export async function signOut({ clearLocal = false } = {}) {
   if (s) { try { await call('/auth/v1/logout', { token: s.access }); } catch (e) { /* already invalid */ } }
   localStorage.removeItem(SESSION_KEY);
   localStorage.removeItem(BASE_KEY);
+  clearGhAuth(); forgetMe();
   if (clearLocal) for (const k of Object.values(STORES)) localStorage.removeItem(k);
 }
 // A valid access token for the signed-in learner, refreshed when close to expiry.
@@ -101,6 +103,37 @@ export async function accessToken() {
   }
   return s.access;
 }
+
+// ---- Sign in with GitHub ----
+// Supabase's GitHub provider sends the learner to GitHub, then back to redirect_to with the session
+// and the GitHub token in the URL fragment. GitHub is asked for the scopes in backend.js.
+export function gitHubSignInUrl(back = location.origin + location.pathname) {
+  return `${BACKEND.url}/auth/v1/authorize?provider=github&scopes=${encodeURIComponent(BACKEND.githubScopes || 'repo')}`
+    + `&redirect_to=${encodeURIComponent(back)}`;
+}
+
+// Finish a GitHub sign-in when this page is the redirect target. Returns null when it is not,
+// { error } when GitHub or Supabase refused, or { ok, github } when signed in.
+async function completeOAuthRedirect() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const q = new URLSearchParams(location.search);
+  const err = h.get('error_description') || q.get('error_description');
+  const at = h.get('access_token');
+  if (!err && !at) return null;
+  // Tokens must not linger in the address bar or in history.
+  const clean = new URLSearchParams(q);
+  for (const k of ['error', 'error_code', 'error_description']) clean.delete(k);
+  history.replaceState(null, '', location.pathname + (clean.toString() ? '?' + clean : ''));
+  if (err) return { error: err.replace(/\+/g, ' ') };
+  const user = await call('/auth/v1/user', { method: 'GET', token: at });
+  keepSession({ access_token: at, refresh_token: h.get('refresh_token'), expires_in: Number(h.get('expires_in')) || 3600, user });
+  const gh = h.get('provider_token');
+  if (gh) { setGhAuth(gh); forgetMe(); }
+  return { ok: true, github: !!gh };
+}
+// Pages that care (account.html) await this before rendering.
+export const oauthResult = (enabled && typeof location !== 'undefined')
+  ? completeOAuthRedirect().catch(e => ({ error: e.message })) : Promise.resolve(null);
 
 // ---- Data ----
 const rest = async (path, opts = {}) => call('/rest/v1/' + path, { ...opts, token: await accessToken() });
@@ -181,7 +214,7 @@ async function tick(initial) {
 }
 
 if (enabled && typeof document !== 'undefined') {
-  tick(true);
+  oauthResult.then(() => tick(true));
   setInterval(() => { if (session() && localChanged()) tick(false); }, 4000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(false); });
 }

@@ -42,6 +42,9 @@
   .proj-edit { border-top: 1px solid var(--line); padding-top: 0.7rem; margin-top: 0.7rem; display: grid; gap: 0.45rem; }
   .gh { font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
   .gh a { color: var(--accent); } .gh .ok { color: var(--accent); } .gh .bad { color: #f07178; }
+  .mkrepo { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .mkrepo .rname { font: inherit; font-size: 0.8rem; padding: 0.15rem 0.4rem; border-radius: 5px; border: 1px solid var(--line); background: transparent; color: inherit; width: 10rem; }
+  .mkrepo .rname.bad { border-color: #f07178; }
   .gh code { font-family: var(--font-mono, monospace); font-size: 0.95em; }
   .gh button.mini { font: inherit; font-size: 0.74rem; padding: 0.1rem 0.45rem; border-radius: 5px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
   .gh button.mini:hover { color: var(--accent); }
@@ -116,7 +119,7 @@
 
 <script type="module">
 import { loadDone, loadData, esc, isProject, assess, levelLabels, loadAuditStore, auditEvidence } from './js/progress.js';
-import { parseRepo, repoInfo, shortSha, day, languageLine, commitUrl } from './js/github.js';
+import { parseRepo, repoInfo, shortSha, day, languageLine, commitUrl, ghAuth, ensureRepo, validRepoName } from './js/github.js';
 
 const KEY = 'galaxy-portfolio-v1';
 const $ = id => document.getElementById(id);
@@ -205,7 +208,10 @@ function renderEditor() {
     save(); renderPaper(); hints();
     if (el.dataset.f === 'repo') { clearTimeout(ghTimers[el.dataset.p]); ghTimers[el.dataset.p] = setTimeout(() => checkRepo(el.dataset.p), 900); }
   });
-  $('editor').addEventListener('click', e => { const b = e.target.closest('button[data-recheck]'); if (b) checkRepo(b.dataset.recheck, true); });
+  $('editor').addEventListener('click', e => {
+    const b = e.target.closest('button[data-recheck]'); if (b) checkRepo(b.dataset.recheck, true);
+    const c = e.target.closest('button[data-create]'); if (c) createForm(c.dataset.create);
+  });
   for (const pr of projects) ghLine(pr.path);
   $('print').onclick = () => window.print();
   $('md').onclick = downloadMarkdown;
@@ -242,7 +248,11 @@ function ghLine(path) {
   const el = $('editor').querySelector(`[data-gh="${CSS.escape(path)}"]`);
   if (!el) return;
   const g = GH[path], again = `<button class="mini" data-recheck="${esc(path)}">Check again</button>`;
-  if (!g) { el.innerHTML = ''; return; }
+  if (!g) {
+    el.innerHTML = !P(path).repo.trim() && ghAuth()
+      ? `<button class="mini" data-create="${esc(path)}">Create a repository on GitHub</button>` : '';
+    return;
+  }
   if (g.loading) { el.innerHTML = '<span class="hint">Checking on GitHub…</span>'; return; }
   if (g.error) { el.innerHTML = `<span class="hint bad">${esc(g.error)}</span> ${g.code === 'rate' ? '' : again}`; return; }
   const i = g.info, c = i.head;
@@ -258,6 +268,37 @@ async function checkRepo(path, fresh = false) {
   catch (e) { GH[path] = { url, error: e.message, code: e.code }; }
   if (P(path).repo === url) { ghLine(path); renderPaper(); }
 }
+// Create a repository for a project in the learner's GitHub account, then link it.
+function createForm(path) {
+  const el = $('editor').querySelector(`[data-gh="${CSS.escape(path)}"]`);
+  const pr = projects.find(x => x.path === path);
+  const slug = path.split('/').slice(-2, -1)[0];
+  el.innerHTML = `<span class="mkrepo"><input class="rname" value="${esc(slug)}" maxlength="100" spellcheck="false" aria-label="Repository name">
+    <label class="chk"><input type="checkbox" class="rpriv" checked> Private</label>
+    <button class="mini" data-go="1">Create</button> <button class="mini" data-no="1">Cancel</button></span>`;
+  el.querySelector('[data-no]').onclick = ev => { ev.preventDefault(); ghLine(path); };
+  el.querySelector('[data-go]').onclick = async ev => {
+    ev.preventDefault();
+    const name = el.querySelector('.rname').value.trim(), priv = el.querySelector('.rpriv').checked;
+    if (!validRepoName(name)) { el.querySelector('.rname').classList.add('bad'); return; }
+    el.innerHTML = '<span class="hint">Creating on GitHub…</span>';
+    try {
+      const repo = await ensureRepo(name, { priv, description: `${pr.title}: a ${pr.track} project from the 01Edu curriculum`,
+        readme: `# ${pr.title}\n\nA ${pr.track} project from the 01Edu curriculum.\n\n${pr.summary ? pr.summary + '\n' : ''}` });
+      if (!repo.created) {
+        el.innerHTML = `<span class="hint bad">You already have a repository named ${esc(repo.full)}. Linked it instead.</span>`;
+      }
+      P(path).repo = repo.url; save();
+      const input = $('editor').querySelector(`[data-f="repo"][data-p="${CSS.escape(path)}"]`);
+      if (input) input.value = repo.url;
+      renderPaper(); hints();
+      await checkRepo(path, true);
+    } catch (err) {
+      el.innerHTML = `<span class="hint bad">${esc(err.message)}</span> <button class="mini" data-create="${esc(path)}">Try again</button>`;
+    }
+  };
+}
+
 // The repository facts printed with a project: only for a checked public GitHub repository.
 function ghFacts(path) {
   const g = GH[path];

@@ -84,6 +84,15 @@
   .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
   .local { margin-top: 0.8rem; font-size: 0.84rem; color: #c7cdda; }
   .local pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; overflow: auto; font-size: 0.78rem; }
+  .ghs { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; overflow-wrap: anywhere; }
+  .ghs .ok { color: var(--accent); } .ghs .warn { color: var(--warn); }
+  .ghs code { font-family: var(--font-mono); }
+  .repoform { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem; }
+  .repoform label { display: grid; gap: 0.2rem; font-size: 0.78rem; color: var(--muted); }
+  .repoform label.inline { display: inline-flex; gap: 0.35rem; align-items: center; padding-bottom: 0.45rem; }
+  .repoform input:not([type]) { background: #0a0c10; color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+                                font-family: var(--font-mono); font-size: 0.84rem; padding: 0.35rem 0.5rem; min-width: 12rem; }
+  .repoform .hint { flex-basis: 100%; }
   .tutor { grid-column: 1 / -1; }
   .tutor .chat { display: grid; gap: 0.6rem; margin-top: 0.7rem; }
   .tutor .chat:empty { display: none; }
@@ -124,6 +133,7 @@ import { loadDone, loadData, esc, href, PROGRESS_KEY } from './js/progress.js';
 import { md } from './js/markdown.js';
 import { session, enabled as syncEnabled, accessToken } from './js/sync.js';
 import { BACKEND } from './js/backend.js';
+import { ghAuth, ensureRepo, putFile, gitBlobSha, validRepoName, shortSha } from './js/github.js';
 const $ = id => document.getElementById(id);
 const KEY = 'galaxy-workspace-v1';
 const TIME_LIMIT = 20000;
@@ -131,11 +141,15 @@ const done = loadDone();
 let W, byPath, cur = null, worker = null;
 // Tutor state for the open exercise: statement text, last test result, and the conversation so far.
 let statementText = '', lastTests = '', chat = [];
+// The last test run in this session for the open exercise: { code, ok, total }.
+let lastRun = null;
 
 function loadStore() {
   let s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
   if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
-  for (const k of ['code', 'passed']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+  for (const k of ['code', 'passed', 'gh']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+  // gh.repos: { piscineSlug: { name, private } }; gh.pushed: { exercisePath: { repo, url, blob, commit, at } }
+  for (const k of ['repos', 'pushed']) if (!s.gh[k] || typeof s.gh[k] !== 'object' || Array.isArray(s.gh[k])) s.gh[k] = {};
   return s;
 }
 let store = loadStore();
@@ -182,7 +196,7 @@ function render() {
     return;
   }
   const e = cur, file = `${e.n}.js`, node = e.mode === 'node';
-  statementText = ''; lastTests = ''; chat = [];
+  statementText = ''; lastTests = ''; chat = []; lastRun = null;
   $('main').innerHTML = `<div class="grid">
     <section class="panel"><h2>${esc(e.n)}</h2>
       <div class="meta">${esc(e.piscine)} Piscine · ${esc(e.quest)} ·
@@ -197,8 +211,10 @@ function render() {
       <div class="btns">
         ${node ? '' : '<button class="primary" id="run">Run tests</button>'}
         <button id="reset">Clear</button>
+        ${ghAuth() ? '<button id="push">Save to GitHub</button>' : '<a class="hint" href="./account.html">Connect GitHub to save your solution</a>'}
         ${node ? '' : '<span class="hint" id="state"></span>'}
       </div>
+      <div class="ghs" id="ghs" aria-live="polite"></div>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
       ${node ? `<div class="local"><p>${esc(e.why)} Run them with the official tester:</p>
 <pre>git clone https://github.com/01-edu/public.git
@@ -234,6 +250,9 @@ function wire() {
     }, 300);
   });
   if ($('run')) $('run').onclick = run;
+  if ($('push')) $('push').onclick = () => saveToGitHub();
+  ta.addEventListener('input', () => { clearTimeout(ghTimer); ghTimer = setTimeout(ghStatus, 500); });
+  ghStatus();
   $('reset').onclick = () => {
     if (ta.value && !confirm('Clear your code for this exercise?')) return;
     ta.value = ''; delete store.code[cur.p]; save(); ta.focus();
@@ -276,6 +295,7 @@ function run() {
         out.querySelector('.badge').outerHTML = ok ? `<span class="badge pass">passed ${m.total}/${m.total}</span>`
           : `<span class="badge fail">${m.total ? `failed · ${m.passed}/${m.total} passed` : 'failed'}</span>`;
         if (m.error) $('fail').innerHTML = `<pre class="err">${esc(m.error)}</pre>`;
+        lastRun = { code, ok, total: m.total };
         lastTests = (out.querySelector('.badge').textContent + '\n' + $('fail').textContent).slice(0, 4000);
         if (ok) passed(e);
       }
@@ -297,6 +317,74 @@ function passed(e) {
       catch (err) { say('Could not save the tick.', 'err'); }
     };
   } else say(first ? 'All tests pass.' : 'All tests pass again.', 'ok');
+}
+
+// ---- Saving solutions to the learner's GitHub ----
+// One repository per Piscine (default piscine-<slug>), one file per exercise at its root: <name>.js.
+// That is the layout the official tester reads: node test.mjs <repo folder> <name>.
+let ghTimer = null;
+const defaultRepo = e => `piscine-${e.ps}`;
+// Files on GitHub end with a newline; compare and save the same text.
+const fileText = c => (c.endsWith('\n') ? c : c + '\n');
+
+async function ghStatus() {
+  const box = $('ghs'), e = cur;
+  if (!box || !e) return;
+  const rec = store.gh.pushed[e.p];
+  if (!rec) { box.innerHTML = ''; return; }
+  const now = await gitBlobSha(fileText($('code').value));
+  if (cur !== e) return;
+  box.innerHTML = `On GitHub: <a href="${esc(rec.url)}" target="_blank" rel="noopener">${esc(rec.repo)}/${esc(e.n)}.js</a>`
+    + `${rec.commit ? ` · commit <code>${esc(shortSha(rec.commit))}</code>` : ''} · ${esc(String(rec.at).slice(0, 10))}`
+    + (now === rec.blob ? ' · <span class="ok">up to date</span>' : ' · <span class="warn">changed since</span>');
+}
+
+function repoForm(e, then) {
+  const cfg = store.gh.repos[e.ps] || { name: defaultRepo(e), private: true };
+  $('ghs').innerHTML = `<form class="repoform" id="rf">
+      <label>Repository for the ${esc(e.piscine)} Piscine
+        <input id="rname" value="${esc(cfg.name)}" maxlength="100" spellcheck="false" autocomplete="off"></label>
+      <label class="inline"><input type="checkbox" id="rpriv" ${cfg.private ? 'checked' : ''}> Private</label>
+      <button class="primary" type="submit">Save</button> <button type="button" id="rcancel">Cancel</button>
+      <div class="hint">Created in your GitHub account if it does not exist. Each exercise is one file at its root.</div></form>`;
+  $('rname').focus();
+  $('rcancel').onclick = () => ghStatus();
+  $('rf').onsubmit = ev => {
+    ev.preventDefault();
+    const name = $('rname').value.trim();
+    if (!validRepoName(name)) { say('Repository names use letters, digits, ".", "-" and "_".', 'err'); return; }
+    store.gh.repos[e.ps] = { name, private: $('rpriv').checked }; save();
+    then();
+  };
+}
+
+async function saveToGitHub() {
+  const e = cur, code = $('code').value;
+  if (!code.trim()) { say('Write some code first.', 'err'); return; }
+  const cfg = store.gh.repos[e.ps];
+  if (!cfg) { repoForm(e, saveToGitHub); return; }
+  const btn = $('push'); btn.disabled = true; say('Saving to GitHub…');
+  try {
+    const repo = await ensureRepo(cfg.name, { priv: cfg.private,
+      description: `My solutions to the ${e.piscine} Piscine exercises`,
+      readme: `# ${e.piscine} Piscine\n\nMy solutions to the ${e.piscine} Piscine exercises of the 01Edu curriculum, saved from the learning platform.\n\n`
+        + 'Each exercise is one file at the root, `<exercise>.js`. That is the layout the official 01Edu tester reads:\n\n'
+        + '```sh\ngit clone https://github.com/01-edu/public.git\ncd public/js/tests\nnode test.mjs /path/to/this/repository <exercise>\n```\n' });
+    const passing = lastRun && lastRun.ok && lastRun.code === code;
+    const r = await putFile(repo, `${e.n}.js`, fileText(code),
+      passing ? `${e.n}: passes all ${lastRun.total} official tests` : `Save ${e.n}`, { retry: repo.created });
+    const prev = store.gh.pushed[e.p];
+    store.gh.pushed[e.p] = { repo: repo.full, url: r.url, blob: await gitBlobSha(fileText(code)),
+      commit: r.unchanged ? (prev && prev.commit) || '' : r.commit, at: r.unchanged && prev ? prev.at : new Date().toISOString() };
+    save();
+    say(r.unchanged ? 'Already up to date on GitHub.' : `Saved to ${repo.full}${repo.created ? ' (new ' + (repo.private ? 'private' : 'public') + ' repository)' : ''}.`, 'ok');
+  } catch (err) {
+    say(err.message, 'err');
+    if (err.code === 'auth') render();
+  } finally {
+    if (btn.isConnected) btn.disabled = false;
+    ghStatus();
+  }
 }
 
 // ---- AI tutor: hints from the "tutor" Edge Function, which holds the model key server-side ----

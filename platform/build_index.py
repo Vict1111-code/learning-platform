@@ -350,7 +350,7 @@ def build_workspace(piscines):
                     why = "These tests run under Node with Puppeteer, which a browser cannot do."
                 elif mode == "function" and re.search(r"^import ", f.read_text(encoding="utf-8"), re.M):
                     mode, why = "node", "These tests read files through Node's fs module."
-                item = {"n": e["name"], "p": e["path"], "piscine": p["label"], "quest": q["title"],
+                item = {"n": e["name"], "p": e["path"], "piscine": p["label"], "ps": p["slug"], "quest": q["title"],
                         "test": str(f.relative_to(ROOT)), "mode": mode}
                 if why:
                     item["why"] = why

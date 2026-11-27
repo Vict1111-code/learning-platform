@@ -53,6 +53,14 @@
   dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   .msg { font-size: 0.84rem; margin-top: 0.8rem; min-height: 1.2em; color: var(--muted); }
   .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
+  .ghbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: #f0f3f6; color: #0c0e13;
+           border-radius: 7px; padding: 0.5rem 0.9rem; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 0.7rem; }
+  .ghbtn:hover { background: #fff; }
+  .ghbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fine { color: var(--muted); font-size: 0.78rem; margin: 0.45rem 0 0; }
+  .fine.err { color: var(--bad); }
+  .or { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.76rem; margin: 1rem 0 0; }
+  .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
   hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
   .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; max-width: 46rem; }
 </style>
@@ -86,7 +94,9 @@
 </div>
 
 <script type="module">
-import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, paused, STORES } from './js/sync.js';
+import { enabled, session, signIn, signUp, signOut, syncNow, lastSync, deleteCloudData, paused, STORES,
+         gitHubSignInUrl, oauthResult } from './js/sync.js';
+import { ghAuth, ghMe, clearGhAuth, forgetMe } from './js/github.js';
 import { esc } from './js/progress.js';
 const $ = id => document.getElementById(id);
 const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
@@ -113,6 +123,10 @@ function render() {
   }
   if (!s) {
     $('panel').innerHTML = `<h2>Sign in</h2>
+      <a class="ghbtn" href="${esc(gitHubSignInUrl())}">Sign in with GitHub</a>
+      <p class="fine">Lets the platform create repositories in your GitHub account and save your solutions to them,
+        public or private. GitHub will ask you to allow access to your repositories.</p>
+      <div class="or"><span>or with email</span></div>
       <form id="f" novalidate>
         <label>Email<input type="email" id="email" autocomplete="email" required></label>
         <label>Password<input type="password" id="pw" autocomplete="current-password" minlength="8" required></label>
@@ -145,7 +159,9 @@ function render() {
     <div class="btns" style="margin-top:0.9rem"><button class="primary" id="sync">Sync now</button>
       <button id="out">Sign out</button></div>
     <label class="inline" style="margin-top:0.6rem"><input type="checkbox" id="clear"> When signing out, also clear this browser's progress</label>
+    <hr><h2 style="font-size:0.95rem">GitHub</h2><div id="gh" class="ghrow"><span class="fine">Checking…</span></div>
     <hr><button class="danger" id="del">Delete my synced data</button>`;
+  renderGitHub();
   $('sync').onclick = () => busy(async () => {
     const r = await syncNow(); render();
     say(r.changedLocal ? 'Synced. Changes from another device were merged in.' : 'Synced.', 'ok');
@@ -161,6 +177,35 @@ function render() {
     busy(async () => { await deleteCloudData(); render(); say('Your synced data was deleted from the server. You are still signed in; sync again to upload this browser’s copy.', 'ok'); });
   };
 }
+// The GitHub connection: who it is, what access it has, and a way to drop it.
+async function renderGitHub() {
+  const box = $('gh');
+  if (!box) return;
+  if (!ghAuth()) {
+    box.innerHTML = `<p class="fine" style="margin:0 0 0.5rem">Not connected. Connect GitHub to create repositories and save your
+      solutions to them. If your GitHub email differs from this account's, GitHub sign-in opens a separate account.</p>
+      <a class="ghbtn" href="${esc(gitHubSignInUrl())}">Connect GitHub</a>`;
+    return;
+  }
+  try {
+    const me = await ghMe({ fresh: true });
+    const scope = me.scopes.includes('repo') ? 'public and private repositories'
+      : me.scopes.includes('public_repo') ? 'public repositories only' : (me.scopes.join(', ') || 'none listed');
+    box.innerHTML = `<dl style="margin:0"><dt>Connected as</dt><dd><a href="${esc(me.url)}" target="_blank" rel="noopener">@${esc(me.login)}</a></dd>
+      <dt>Access</dt><dd>${esc(scope)}</dd></dl>
+      <div class="btns" style="margin-top:0.6rem"><button id="ghoff">Disconnect GitHub</button></div>
+      <p class="fine">Disconnecting forgets the token in this browser. To revoke it on GitHub too, remove the app under
+        <a href="https://github.com/settings/applications" target="_blank" rel="noopener">Settings → Applications</a>.</p>`;
+    $('ghoff').onclick = () => { clearGhAuth(); forgetMe(); renderGitHub(); say('GitHub disconnected in this browser.', 'ok'); };
+  } catch (e) {
+    box.innerHTML = `<p class="fine err">${esc(e.message)}</p><a class="ghbtn" href="${esc(gitHubSignInUrl())}">Connect GitHub again</a>`;
+  }
+}
+
 document.addEventListener('galaxy-sync', () => { const a = $('at'), t = lastSync(); if (a && t) a.textContent = new Date(t).toLocaleString(); });
-render();
+oauthResult.then(r => {
+  render();
+  if (r && r.error) say(`GitHub sign-in did not complete: ${r.error}`, 'err');
+  else if (r && r.ok) say(r.github ? 'Signed in with GitHub. Syncing…' : 'Signed in.', 'ok');
+});
 </script>
