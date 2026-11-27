@@ -111,7 +111,7 @@ import { md } from './js/markdown.js';
 import { highlight, langOf } from './js/highlight.js';
 import { session, enabled as syncEnabled, accessToken } from './js/sync.js';
 import { BACKEND } from './js/backend.js';
-import { ghAuth, ensureRepo, putFile, gitBlobSha, validRepoName, shortSha } from './js/github.js';
+import { ghAuth, ensureRepo, findRepo, getFile, putFile, gitBlobSha, validRepoName, shortSha } from './js/github.js';
 import { loadPath, itemLock, stepState, UNLOCK_SHARE } from './js/path.js';
 const $ = id => document.getElementById(id);
 const TIME_LIMIT = 20000;
@@ -160,8 +160,11 @@ function render() {
   if (!cur) {
     $('view').innerHTML = `<div class="page-head"><div><h1>Workspace</h1><p>Write a solution, test it, and save it to your GitHub.</p></div></div>
       <section class="card"><p style="margin:0 0 12px">Choose an exercise to start. Exercises with official tests run them here; the others
-        complete with a short checklist and your solution saved to GitHub.</p><button class="btn primary" id="browse">${icon('search')}Browse exercises</button></section>`;
+        complete with a short checklist and your solution saved to GitHub.</p><button class="btn primary" id="browse">${icon('search')}Browse exercises</button></section>
+      ${ghAuth() ? '<section class="card" id="bulk" style="margin-top:16px"></section>' : ''}
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>`;
     $('browse').onclick = openPicker;
+    if (ghAuth()) renderBulk();
     return;
   }
   const e = cur, lock = itemLock(PATH, done, e.p), ev = evidenceText(e);
@@ -380,12 +383,47 @@ async function ghStatus() {
   const box = $('ghs'), e = cur;
   if (!box || !e) return;
   const rec = store.gh.pushed[e.p];
-  if (!rec) { box.innerHTML = ''; return; }
+  const load = ghAuth() && !itemLock(PATH, done, e.p) ? ` <button class="link" id="ghload" type="button">Load from GitHub</button>` : '';
+  const wire = () => { if ($('ghload')) $('ghload').onclick = () => loadFromGitHub(); };
+  if (!rec) { box.innerHTML = load ? `Already wrote this on GitHub?${load}` : ''; wire(); return; }
   const now = await gitBlobSha(fileText($('code') ? $('code').value : ''));
   if (cur !== e || !$('ghs')) return;
   box.innerHTML = `On GitHub: <a href="${esc(rec.url)}" target="_blank" rel="noopener">${esc(rec.repo)}/${esc(rec.file || fileOf(e))}</a>`
     + `${rec.commit ? ` · commit <code>${esc(shortSha(rec.commit))}</code>` : ''} · ${esc(String(rec.at).slice(0, 10))}`
-    + (now === rec.blob ? ' · <span style="color:var(--ok)">up to date</span>' : ' · <span style="color:var(--warn)">changed since</span>');
+    + (now === rec.blob ? ' · <span style="color:var(--ok)">up to date</span>' : ' · <span style="color:var(--warn)">changed since</span>') + (load ? ' ·' + load : '');
+  wire();
+}
+
+// Bring the version saved on GitHub into the editor (e.g. written on another computer).
+async function loadFromGitHub() {
+  const e = cur, ta = $('code');
+  if (!e || !ta || itemLock(PATH, done, e.p)) return;
+  const name = (store.gh.repos[e.ps] && store.gh.repos[e.ps].name) || `piscine-${e.ps}`, file = fileOf(e);
+  const btn = $('ghload'); if (btn) btn.disabled = true;
+  say(`Loading ${file} from ${name}…`);
+  try {
+    const repo = await findRepo(name);
+    if (!repo) { say(`You have no repository named ${name} on GitHub yet.`, 'err'); return; }
+    const f = await getFile(repo, file);
+    if (!f) { say(`${repo.full} has no file ${file}.`, 'err'); return; }
+    if (cur !== e || !$('code')) return;
+    const text = f.text.replace(/\r\n/g, '\n');
+    if (fileText(ta.value) === fileText(text)) { say('The editor already matches GitHub.', 'ok'); }
+    else {
+      if (ta.value.trim() && !confirm(`Replace the code in the editor with ${file} from ${repo.full}?`)) { say(''); return; }
+      ta.value = text; ta.dispatchEvent(new Event('input'));
+      store.code[e.p] = text.slice(0, 200000);
+      say(`Loaded ${file} from ${repo.full}.`, 'ok');
+    }
+    // The file is on GitHub, so it counts as saved there (the same evidence a Save would record).
+    const prev = store.gh.pushed[e.p];
+    if (!prev || prev.blob !== f.sha) {
+      store.gh.pushed[e.p] = { repo: repo.full, url: f.url, file, blob: f.sha, commit: '', at: new Date().toISOString() };
+    }
+    save(); statusBar();
+    if (!prev && evidenceText(e)) render();
+  } catch (err) { say(err.message, 'err'); }
+  finally { if ($('ghload')) $('ghload').disabled = false; ghStatus(); }
 }
 function repoForm(e, then) {
   const cfg = store.gh.repos[e.ps] || { name: `piscine-${e.ps}`, private: true };
@@ -406,6 +444,68 @@ function repoForm(e, then) {
     then();
   };
 }
+const repoOpts = (e, cfg) => ({ priv: cfg.private,
+  description: `My solutions to the ${e.piscine} Piscine exercises`,
+  readme: `# ${e.piscine} Piscine\n\nMy solutions to the ${e.piscine} Piscine exercises of the 01Edu curriculum, saved from the learning platform.\n`
+    + (['js', 'legacy-beginner', 'ai-go'].includes(e.ps) ? '\nExercises with official tests are one file at the root, `<exercise>.js`, the layout the official 01Edu tester reads:\n\n'
+      + '```sh\ngit clone https://github.com/01-edu/public.git\ncd public/js/tests\nnode test.mjs /path/to/this/repository <exercise>\n```\n' : '') });
+
+// ---- Save all: every completed or test-passing exercise whose code is not on GitHub yet ----
+async function bulkCandidates() {
+  const out = [];
+  for (const e of W.exercises) {
+    const code = store.code[e.p];
+    if (!code || !code.trim() || !(store.passed[e.p] || store.checks[e.p]) || itemLock(PATH, done, e.p)) continue;
+    const rec = store.gh.pushed[e.p];
+    if (rec && rec.blob === await gitBlobSha(fileText(code)) && rec.file === fileOf(e)) continue;
+    out.push(e);
+  }
+  return out;
+}
+const repoCfg = ps => store.gh.repos[ps] || { name: `piscine-${ps}`, private: true };
+async function renderBulk() {
+  const box = $('bulk');
+  if (!box) return;
+  const list = await bulkCandidates();
+  if (!$('bulk') || cur) return;
+  const repos = [...new Set(list.map(e => e.ps))].map(ps => {
+    const c = repoCfg(ps), k = list.filter(e => e.ps === ps).length;
+    return `${esc(c.name)} (${k}${c.private ? ', private' : ''})`;
+  });
+  box.innerHTML = `<div class="card-head"><h2>${icon('github')} Save all to GitHub</h2></div>`
+    + (list.length ? `<p style="margin:6px 0 12px">${list.length} exercise${list.length === 1 ? '' : 's'} with passing tests or a confirmed checklist
+        ${list.length === 1 ? 'is' : 'are'} not on GitHub in ${list.length === 1 ? 'its' : 'their'} latest version. Repositories: ${repos.join(', ')}.
+        Missing repositories are created.</p><button class="btn primary" id="bulkgo">Save ${list.length} to GitHub</button>`
+      : '<p class="muted" style="margin:6px 0 0">Everything you have passed or confirmed is on GitHub in its latest version.</p>');
+  if ($('bulkgo')) $('bulkgo').onclick = () => saveAll(list);
+}
+async function saveAll(list) {
+  const btn = $('bulkgo'); btn.disabled = true;
+  const repos = new Map(), failed = [];
+  let saved = 0, same = 0;
+  for (const [i, e] of list.entries()) {
+    say(`Saving ${i + 1} of ${list.length}: ${e.n}…`);
+    try {
+      const cfg = repoCfg(e.ps);
+      if (!store.gh.repos[e.ps]) store.gh.repos[e.ps] = cfg;
+      if (!repos.has(e.ps)) repos.set(e.ps, await ensureRepo(cfg.name, repoOpts(e, cfg)));
+      const repo = repos.get(e.ps), code = store.code[e.p], file = fileOf(e);
+      const r = await putFile(repo, file, fileText(code), store.passed[e.p] ? `${e.n}: passes the official tests` : `${e.n}: checklist confirmed`, { retry: repo.created });
+      const prev = store.gh.pushed[e.p];
+      store.gh.pushed[e.p] = { repo: repo.full, url: r.url, file, blob: await gitBlobSha(fileText(code)),
+        commit: r.unchanged ? (prev && prev.commit) || '' : r.commit, at: r.unchanged && prev ? prev.at : new Date().toISOString() };
+      save();
+      r.unchanged ? same++ : saved++;
+    } catch (err) {
+      failed.push(`${e.n} (${err.message})`);
+      if (err.code === 'auth' || err.code === 'rate') break;      // the rest would fail the same way
+    }
+  }
+  const parts = [`${saved} saved`].concat(same ? [`${same} already up to date`] : []).concat(failed.length ? [`${failed.length} failed: ${failed.slice(0, 3).join('; ')}${failed.length > 3 ? '…' : ''}`] : []);
+  say(parts.join(' · ') + '.', failed.length ? 'err' : 'ok');
+  renderBulk();
+}
+
 async function saveToGitHub() {
   const e = cur;
   if (itemLock(PATH, done, e.p)) return;
@@ -416,11 +516,7 @@ async function saveToGitHub() {
   const btn = $('push'); btn.disabled = true; say('Saving to GitHub…');
   const file = fileOf(e);
   try {
-    const repo = await ensureRepo(cfg.name, { priv: cfg.private,
-      description: `My solutions to the ${e.piscine} Piscine exercises`,
-      readme: `# ${e.piscine} Piscine\n\nMy solutions to the ${e.piscine} Piscine exercises of the 01Edu curriculum, saved from the learning platform.\n`
-        + (['js', 'legacy-beginner', 'ai-go'].includes(e.ps) ? '\nExercises with official tests are one file at the root, `<exercise>.js`, the layout the official 01Edu tester reads:\n\n'
-          + '```sh\ngit clone https://github.com/01-edu/public.git\ncd public/js/tests\nnode test.mjs /path/to/this/repository <exercise>\n```\n' : '') });
+    const repo = await ensureRepo(cfg.name, repoOpts(e, cfg));
     const passing = lastRun && lastRun.ok && lastRun.code === code;
     const r = await putFile(repo, file, fileText(code),
       passing ? `${e.n}: passes all ${lastRun.total} official tests` : store.checks[e.p] ? `${e.n}: checklist confirmed` : `Save ${e.n}`, { retry: repo.created });

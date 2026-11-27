@@ -148,6 +148,30 @@ export async function ensureRepo(name, { priv = true, description = '', readme =
   return repo;
 }
 
+// The learner's repository with this name, or null if it does not exist (never creates one).
+export async function findRepo(name) {
+  if (!validRepoName(name)) return null;
+  const { login } = await ghMe();
+  try { return shape(await api(`/repos/${login}/${encodeURIComponent(name)}`)); }
+  catch (e) { if (e.code === 'missing') return null; throw e; }
+}
+
+// Read one text file from the default branch: { text, sha, url }, or null if it is not there.
+export async function getFile(repo, path) {
+  const enc = path.split('/').map(encodeURIComponent).join('/');
+  let f;
+  try { f = await api(`/repos/${repo.owner}/${encodeURIComponent(repo.name)}/contents/${enc}?ref=${encodeURIComponent(repo.branch)}`); }
+  catch (e) { if (e.code === 'missing' || e.code === 'empty') return null; throw e; }
+  if (!f || Array.isArray(f) || f.type !== 'file') throw fail('invalid', `"${path}" is not a file in the repository.`);
+  if (f.encoding !== 'base64' || typeof f.content !== 'string') throw fail('invalid', `"${path}" is too large to load here (over 1 MB).`);
+  const bin = atob(f.content.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  let text;
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch (e) { throw fail('invalid', `"${path}" is not a text file.`); }
+  return { text, sha: str(f.sha, 40), url: str(f.html_url, 300) };
+}
+
 function base64(text) {
   const bytes = new TextEncoder().encode(text);
   let bin = '';

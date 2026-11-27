@@ -1143,3 +1143,11 @@ Reconstruct each path in the order and counts listed above, respecting the origi
 - **Policy change:** only server-verified audits complete a project; file-based peer reviews remain as unverified feedback.
 - Restyled to the design: Peer Audits (Audit me / To Review / My Submissions / History), Competencies (level donut, coverage radar with hover, By Competency, Evidence), Portfolio (profile card, featured verified projects, edit panel, print/Markdown), Library (topic chips and cards), Account (Profile / Integrations / Sync / Preferences). Level rule wording in `competencies.json` changed from "ticked" to "completed". All ten pages checked for script errors and phone-width overflow (none).
 - Tests this session used `sync-test-a` (3 recorded audits today) — still to be deleted by the owner in the Supabase dashboard.
+
+## 2026-11-27 (later) — Workspace polish, GitHub bulk/load, account deletion, AI.GO optional
+- Solution files are read from statements (`named_solution_file` in `build_index.py`); 47 defaults corrected. Editor syntax highlighting (`platform/js/highlight.js`); first-visit welcome dialog (`js/shell.js`, key `galaxy-welcome-v1`).
+- GH-6: Workspace landing "Save all to GitHub"; editor "Load from GitHub" (a file loaded from GitHub counts as saved there).
+- AC-6: Edge Function `account` (verify_jwt off, own `/auth/v1/user` check, typed `confirm: "delete"`); deletes the auth user, tables cascade. Used it to delete the test accounts `sync-test-a`/`sync-test-b` (owner had asked); no orphan rows remain.
+- Owner decision: AI.GO is optional (`learning-path.json`); Legacy Beginner already was. The path now opens on Piscine Go.
+- Open: owner asked for a Run button on Go-Piscine exercises. Only JS Piscines have browser-runnable official tests; Go/Rust/shell need a sandbox (PRD WS-7).
+
