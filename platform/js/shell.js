@@ -123,6 +123,7 @@ function mount() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { app.classList.remove('open'); closePops(); } });
 
   wireBell(); wireMe(s); wireSearch();
+  welcome();
   // Verified project audits live on the server: refresh this browser's copy in the background.
   // The audits page refreshes itself; elsewhere, new results reload the page once.
   if (s && page !== 'audits') {
@@ -135,6 +136,37 @@ function mount() {
       }
     }).catch(() => { /* offline: keep the cached copy */ });
   }
+}
+
+// First visit: say once how progress works, since nothing here can be ticked by hand.
+const WELCOME_KEY = 'galaxy-welcome-v1';
+function welcome() {
+  try { if (localStorage.getItem(WELCOME_KEY) || window.top !== window.self && !location.search.includes('welcome')) return; } catch (e) { return; }
+  const d = document.createElement('dialog');
+  d.className = 'welcome';
+  d.setAttribute('aria-labelledby', 'wl-h');
+  const step = (ic, title, text) => `<li><span class="wi">${icon(ic)}</span><div><b>${title}</b><p>${text}</p></div></li>`;
+  d.innerHTML = `
+    <form method="dialog">
+      <p class="eyebrow">Welcome to 01Edu Galaxy</p>
+      <h2 id="wl-h">Progress here is earned, not ticked</h2>
+      <ol>
+        ${step('map', 'Follow the path', 'Start in a Piscine, then move out through the Galaxy tracks. The Home page and the Galaxy always show what is next.')}
+        ${step('check', 'Exercises complete themselves', 'Pass the official tests in the Workspace, or, where an exercise has no browser tests, confirm its checklist and save your solution to GitHub.')}
+        ${step('shield', 'Projects complete through an audit', 'Push your project to GitHub, answer its audit questions and choose <i>Audit me</i>: the server checks your repository and answers before it counts.')}
+        ${step('layers', 'Steps unlock at 80%', 'Each step opens once the required work before it is 80% complete, so you can skip around a little but not run ahead.')}
+      </ol>
+      <p class="note">${icon('user')}Signing in is optional: it syncs your progress between devices and enables the AI tutor and audits.</p>
+      <div class="actions">
+        <a class="btn" href="./galaxy.html" data-go>See the Galaxy</a>
+        <button class="btn primary" value="ok" autofocus>Start learning</button>
+      </div>
+    </form>`;
+  document.body.appendChild(d);
+  const seen = () => { try { localStorage.setItem(WELCOME_KEY, new Date().toISOString()); } catch (e) { /* private mode */ } };
+  d.addEventListener('close', () => { seen(); d.remove(); });
+  d.querySelector('[data-go]').addEventListener('click', seen);
+  d.showModal();
 }
 
 function closePops(except) {

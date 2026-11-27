@@ -27,16 +27,24 @@
   .tree li.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
   .tree .i { width: 15px; height: 15px; flex: none; }
   .pathedit { margin-top: 10px; display: grid; gap: 4px; font-size: 0.76rem; color: var(--muted); }
-  .pathedit input { font-family: var(--mono); font-size: 0.78rem; padding: 6px 8px; }
+  .pathedit input { font-family: var(--mono); font-size: 0.78rem; padding: 6px 8px; width: 100%; box-sizing: border-box; }
   .editor { background: var(--code-bg); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
   .editor .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #2a2758; }
   .editor .filetab { font-family: var(--mono); font-size: 0.8rem; color: #e4e1ff; background: #221f4a; border-radius: 6px; padding: 3px 10px; }
   .editor .hint { color: #8d89b8; font-size: 0.74rem; }
   .code { display: grid; grid-template-columns: 46px minmax(0, 1fr); height: 460px; }
   .gutter { margin: 0; padding: 12px 8px 12px 0; text-align: right; color: #5f5b8f; font: 0.84rem/1.6 var(--mono); overflow: hidden; user-select: none; white-space: pre; }
-  .code textarea { margin: 0; border: 0; border-radius: 0; resize: none; background: transparent; color: var(--code-ink); height: 100%;
-                   font: 0.84rem/1.6 var(--mono); padding: 12px 12px 12px 4px; white-space: pre; overflow: auto; tab-size: 2; outline: none; }
-  .code textarea:disabled { opacity: 0.55; }
+  /* The highlighted <pre> sits under a textarea whose text is transparent; both share font, padding and scroll. */
+  .area { position: relative; min-width: 0; height: 100%; }
+  .area > .hl, .area > textarea { position: absolute; inset: 0; margin: 0; border: 0; border-radius: 0; box-sizing: border-box;
+                   font: 0.84rem/1.6 var(--mono); padding: 12px 12px 12px 4px; white-space: pre; tab-size: 2; letter-spacing: 0; }
+  .area > .hl { color: var(--code-ink); overflow: hidden; pointer-events: none; }
+  .area > textarea { resize: none; background: transparent; color: transparent; caret-color: var(--code-ink); overflow: auto; outline: none; height: 100%; }
+  .area > textarea::selection { background: rgba(140, 120, 255, 0.38); color: transparent; }
+  .area > textarea::placeholder { color: #6f6b9e; }
+  .area.off { opacity: 0.55; }
+  .t-k { color: #c792ea; } .t-s { color: #c3e88d; } .t-c { color: #7a76a8; font-style: italic; } .t-n { color: #f78c6c; }
+  .t-f { color: #82aaff; } .t-t { color: #ffcb6b; } .t-v { color: #89ddff; }
   .status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid #2a2758; color: #d6d2ff; font-size: 0.84rem; }
   .status b { color: #fff; }
   .status .grow { flex: 1; }
@@ -100,6 +108,7 @@
 import { icon } from './js/shell.js';
 import { loadDone, loadData, esc, href, WORKSPACE_KEY } from './js/progress.js';
 import { md } from './js/markdown.js';
+import { highlight, langOf } from './js/highlight.js';
 import { session, enabled as syncEnabled, accessToken } from './js/sync.js';
 import { BACKEND } from './js/backend.js';
 import { ghAuth, ensureRepo, putFile, gitBlobSha, validRepoName, shortSha } from './js/github.js';
@@ -230,7 +239,7 @@ function workspaceHtml(e) {
       <div class="editor">
         <div class="bar"><span class="filetab">${esc(parts[parts.length - 1])}</span><span class="hint">Tab indents · Esc then Tab leaves · Ctrl+Enter ${runsHere(e) ? 'runs tests' : 'saves to GitHub'}</span></div>
         <div class="code"><pre class="gutter" id="gutter" aria-hidden="true">1</pre>
-          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Your solution" ${lock ? 'disabled' : ''}>${esc(store.code[e.p] || '')}</textarea></div>
+          <div class="area${lock ? ' off' : ''}"><pre class="hl" id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Your solution" ${lock ? 'disabled' : ''}>${esc(store.code[e.p] || '')}</textarea></div></div>
         <div class="status" id="status"></div>
       </div>
       <div class="ghs" id="ghs" style="margin-top:8px;font-size:0.82rem;color:var(--muted)"></div>
@@ -255,10 +264,16 @@ function statusBar() {
 }
 
 function wireEditor(e) {
-  const ta = $('code'), gut = $('gutter');
-  const lines = () => { const n = ta.value.split('\n').length; gut.textContent = Array.from({ length: Math.max(n, 1) }, (_, i) => i + 1).join('\n'); };
+  const ta = $('code'), gut = $('gutter'), hl = $('hl'), lang = langOf(fileOf(e));
+  const lines = () => {
+    const n = ta.value.split('\n').length; gut.textContent = Array.from({ length: Math.max(n, 1) }, (_, i) => i + 1).join('\n');
+    hl.innerHTML = highlight(ta.value, lang);
+    // Leave room for the textarea's scrollbars so both scroll the same distance.
+    hl.style.right = (ta.offsetWidth - ta.clientWidth) + 'px'; hl.style.bottom = (ta.offsetHeight - ta.clientHeight) + 'px';
+    hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft;
+  };
   lines(); statusBar(); ghStatus();
-  ta.addEventListener('scroll', () => { gut.scrollTop = ta.scrollTop; });
+  ta.addEventListener('scroll', () => { gut.scrollTop = ta.scrollTop; hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; });
   let escaped = false, timer = null, ghTimer = null;
   ta.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') { escaped = true; return; }
