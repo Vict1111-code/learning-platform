@@ -104,12 +104,33 @@ export async function accessToken() {
   return s.access;
 }
 
-// ---- Sign in with GitHub ----
-// Supabase's GitHub provider sends the learner to GitHub, then back to redirect_to with the session
-// and the GitHub token in the URL fragment. GitHub is asked for the scopes in backend.js.
-export function gitHubSignInUrl(back = location.origin + location.pathname) {
-  return `${BACKEND.url}/auth/v1/authorize?provider=github&scopes=${encodeURIComponent(BACKEND.githubScopes || 'repo')}`
+// ---- Sign in with GitHub or Google ----
+// Supabase's provider sends the learner to GitHub or Google, then back to redirect_to with the
+// session (and the provider's own token) in the URL fragment. GitHub is asked for the scopes in
+// backend.js, so its token can create repositories; Google only identifies the learner.
+const OAUTH_KEY = 'galaxy-oauth-provider';
+export const PROVIDERS = { github: 'GitHub', google: 'Google' };
+export function oauthUrl(provider, back = location.origin + location.pathname) {
+  const scopes = provider === 'github' ? `&scopes=${encodeURIComponent(BACKEND.githubScopes || 'repo')}` : '';
+  return `${BACKEND.url}/auth/v1/authorize?provider=${encodeURIComponent(provider)}${scopes}`
     + `&redirect_to=${encodeURIComponent(back)}`;
+}
+// Which of those the project has switched on (Supabase's public auth settings). A disabled provider
+// answers with a bare error page, so its button is not shown.
+let providersOn = null;
+export async function enabledProviders() {
+  if (!enabled) return new Set();
+  if (!providersOn) {
+    providersOn = fetch(`${BACKEND.url}/auth/v1/settings`, { headers: { apikey: BACKEND.key } })
+      .then(r => r.ok ? r.json() : {}).then(j => new Set(Object.keys(PROVIDERS).filter(k => j?.external?.[k] === true)))
+      .catch(() => new Set());
+  }
+  return providersOn;
+}
+export function startOAuth(provider) {
+  if (!PROVIDERS[provider]) return;
+  try { sessionStorage.setItem(OAUTH_KEY, provider); } catch (e) { /* the token check below still applies */ }
+  location.assign(oauthUrl(provider));
 }
 
 // Finish a GitHub sign-in when this page is the redirect target. Returns null when it is not,
@@ -125,11 +146,15 @@ async function completeOAuthRedirect() {
   for (const k of ['error', 'error_code', 'error_description']) clean.delete(k);
   history.replaceState(null, '', location.pathname + (clean.toString() ? '?' + clean : ''));
   if (err) return { error: err.replace(/\+/g, ' ') };
+  let via = null;
+  try { via = sessionStorage.getItem(OAUTH_KEY); sessionStorage.removeItem(OAUTH_KEY); } catch (e) { /* unavailable */ }
   const user = await call('/auth/v1/user', { method: 'GET', token: at });
   keepSession({ access_token: at, refresh_token: h.get('refresh_token'), expires_in: Number(h.get('expires_in')) || 3600, user });
-  const gh = h.get('provider_token');
-  if (gh) { setGhAuth(gh); forgetMe(); }
-  return { ok: true, github: !!gh };
+  // Only a GitHub sign-in yields a GitHub token (they start with gho_); a Google token is never kept.
+  const pt = h.get('provider_token') || '';
+  const github = via !== 'google' && /^gh[opsu]_/.test(pt);
+  if (github) { setGhAuth(pt); forgetMe(); }
+  return { ok: true, github, provider: github ? 'github' : via || (user && user.app_metadata && user.app_metadata.provider) || '' };
 }
 // Pages that care (account.html) await this before rendering.
 export const oauthResult = (enabled && typeof location !== 'undefined')

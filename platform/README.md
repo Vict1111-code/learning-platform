@@ -265,6 +265,27 @@ Reading public repositories also works without signing in.
 
 GitHub vouches for the learner's email, so GitHub sign-ins need no confirmation email.
 
+### Sign in with Google
+
+`account.html` also offers **Continue with Google**, for learners who only want an account. Google
+shares name and email only; its token is never kept (only a GitHub token, recognised by its `gho_`
+prefix and the button the learner pressed, is stored). A learner can sign in with Google and still
+connect GitHub later. Supabase links identities that share a verified email, so the same person
+signing in with Google, GitHub or email reaches the same account.
+
+The page reads Supabase's public auth settings and shows only the providers that are switched on:
+an unconfigured provider would otherwise answer with a bare error page.
+
+**Setup by the project owner, once:**
+
+1. In Google Cloud Console: *APIs & Services → OAuth consent screen*: user type External, app name,
+   support email; scopes `openid`, `email`, `profile`. Then *Credentials → Create credentials →
+   OAuth client ID → Web application*, with **Authorized redirect URI**
+   `https://cxwwkwmmuktcloqgxzwt.supabase.co/auth/v1/callback`.
+2. In Supabase: *Authentication → Sign In / Providers → Google*: enable it and paste the client ID
+   and secret.
+3. The Redirect URLs added for GitHub cover Google too.
+
 ## Accounts and sync
 
 Signing in on `account.html` makes a learner's dashboard ticks, workspace code, portfolio and audit reviews follow
