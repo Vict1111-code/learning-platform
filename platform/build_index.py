@@ -6,7 +6,7 @@ invents content — every field is read from disk, so the index cannot drift fro
 curriculum it describes.
 
 Outputs: platform/data/curriculum-index.json, galaxy-view.json, library.json,
-         competency-map.json, audits.json
+         competency-map.json, audits.json, workspace.json
 curriculum-index.json:
   piscines[]  slug, label, quests[] with exercise names, exam/raid counts
   tracks[]    slug, label, projects[] with guide/audit flags
@@ -28,6 +28,10 @@ LIBRARY = ROOT / "platform" / "data" / "library.json"
 COMPETENCIES = ROOT / "platform" / "data" / "competencies.json"
 COMPETENCY_MAP = ROOT / "platform" / "data" / "competency-map.json"
 AUDITS = ROOT / "platform" / "data" / "audits.json"
+WORKSPACE = ROOT / "platform" / "data" / "workspace.json"
+JS_TESTS = ROOT / "platform" / "tests" / "js"
+# Piscines whose exercises are written in JavaScript and tested by the official js/tests runner.
+JS_PISCINES = ("js", "legacy-beginner", "ai-go")
 # Piscine guides repeat boilerplate in their stack and outcome fields, so only these are searched.
 PISCINE_FIELDS = {"concepts", "focus"}
 # Most guides title the section "Learning Resources"; the AI, Blockchain, Flutter, UI and UX
@@ -326,6 +330,41 @@ def build_audits(tracks, library):
     }
 
 
+def build_workspace(piscines):
+    """Exercises the coding workspace can test, each tied to its official 01Edu test file."""
+    manifest = json.loads((JS_TESTS / "SOURCE-MANIFEST.json").read_text(encoding="utf-8"))
+    items = []
+    for p in piscines:
+        if p["slug"] not in JS_PISCINES:
+            continue
+        for q in p["quests"]:
+            for e in q["exercises"]:
+                for suffix, mode in (("_test.js", "function"), (".json", "inline"), ("_test.mjs", "node")):
+                    f = JS_TESTS / f"{e['name']}{suffix}"
+                    if f.is_file():
+                        break
+                else:
+                    continue
+                why = ""
+                if mode == "node":
+                    why = "These tests run under Node with Puppeteer, which a browser cannot do."
+                elif mode == "function" and re.search(r"^import ", f.read_text(encoding="utf-8"), re.M):
+                    mode, why = "node", "These tests read files through Node's fs module."
+                item = {"n": e["name"], "p": e["path"], "piscine": p["label"], "quest": q["title"],
+                        "test": str(f.relative_to(ROOT)), "mode": mode}
+                if why:
+                    item["why"] = why
+                items.append(item)
+    return {
+        "schema": 1,
+        "generated_from": "platform/tests/js (official 01Edu tests, see its SOURCE-MANIFEST.json) matched by exercise name",
+        "source": manifest["source"],
+        "counts": {"exercises": len(items), "browser": sum(1 for i in items if i["mode"] != "node"),
+                   "node_only": sum(1 for i in items if i["mode"] == "node")},
+        "exercises": items,
+    }
+
+
 def unit_order(lp):
     """Rank Piscines and tracks in the owner's recommended order, specialisations last."""
     order = [pathlib.Path(x["path"]).name for x in lp["core_sequence"] if x["path"]]
@@ -439,6 +478,9 @@ def main() -> int:
     cmap = build_competency_map(library, json.loads(LEARNING_PATH.read_text(encoding="utf-8")))
     COMPETENCY_MAP.write_text(json.dumps(cmap, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
+    workspace = build_workspace(piscines)
+    WORKSPACE.write_text(json.dumps(workspace, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+
     audits = build_audits(tracks, library)
     AUDITS.write_text(json.dumps(audits, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -446,6 +488,7 @@ def main() -> int:
     print("competencies:", json.dumps(cmap["counts"]))
     print("library:", json.dumps(library["counts"]))
     print("audits:", json.dumps(audits["counts"]))
+    print("workspace:", json.dumps(workspace["counts"]))
     if unresolved:
         print("Galaxy nodes with no matching project directory:")
         for u in unresolved:

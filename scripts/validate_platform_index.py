@@ -12,6 +12,8 @@ not rebuilt, the platform silently shows stale content. This gate prevents that:
   real Piscines and tracks, and leave every competency reachable at the top level;
 - the knowledge library must be current and cover every guided page with skills, and every
   resource it lists must be cited by at least one item;
+- the vendored official JS tests must match their manifest byte for byte, and the workspace index
+  must be current and point only at tests that exist;
 - the browser backend config may hold only a publishable key, never a secret or service-role key;
 - the peer-audit data must be current and give every audited track project at least one
   required check, so no audit form can pass with nothing answered.
@@ -30,6 +32,8 @@ COMPETENCIES = ROOT / "platform" / "data" / "competencies.json"
 COMPETENCY_MAP = ROOT / "platform" / "data" / "competency-map.json"
 AUDITS = ROOT / "platform" / "data" / "audits.json"
 BACKEND = ROOT / "platform" / "js" / "backend.js"
+WORKSPACE = ROOT / "platform" / "data" / "workspace.json"
+JS_TESTS = ROOT / "platform" / "tests" / "js"
 
 
 def main() -> int:
@@ -42,6 +46,7 @@ def main() -> int:
     committed_lib = LIBRARY.read_text(encoding="utf-8") if LIBRARY.is_file() else None
     committed_cmap = COMPETENCY_MAP.read_text(encoding="utf-8") if COMPETENCY_MAP.is_file() else None
     committed_audits = AUDITS.read_text(encoding="utf-8") if AUDITS.is_file() else None
+    committed_ws = WORKSPACE.read_text(encoding="utf-8") if WORKSPACE.is_file() else None
     subprocess.run([sys.executable, str(ROOT / "platform" / "build_index.py")],
                    check=True, capture_output=True, cwd=ROOT)
     rebuilt = INDEX.read_text(encoding="utf-8")
@@ -61,6 +66,13 @@ def main() -> int:
     elif committed_audits != rebuilt_audits:
         AUDITS.write_text(committed_audits, encoding="utf-8")
         errors.append("audits.json is stale; run `python3 platform/build_index.py` and commit")
+
+    rebuilt_ws = WORKSPACE.read_text(encoding="utf-8")
+    if committed_ws is None:
+        errors.append("platform/data/workspace.json is missing; run platform/build_index.py and commit")
+    elif committed_ws != rebuilt_ws:
+        WORKSPACE.write_text(committed_ws, encoding="utf-8")
+        errors.append("workspace.json is stale; run `python3 platform/build_index.py` and commit")
 
     index = json.loads(rebuilt)
     nodes = 0
@@ -178,6 +190,28 @@ def main() -> int:
             if any(not q["t"].strip() for q in s["q"]):
                 errors.append(f"audit of {a['n']} has an empty question in section {s['h']!r}")
 
+    # Official tests are third-party originals: they must stay byte-identical to the pinned upstream.
+    import hashlib
+    manifest = json.loads((JS_TESTS / "SOURCE-MANIFEST.json").read_text(encoding="utf-8"))
+    on_disk = {f.name for f in JS_TESTS.iterdir() if f.name != "SOURCE-MANIFEST.json"}
+    for name in sorted(on_disk - set(manifest["files"])):
+        errors.append(f"platform/tests/js/{name} is not in SOURCE-MANIFEST.json")
+    for name, meta in sorted(manifest["files"].items()):
+        f = JS_TESTS / name
+        if not f.is_file():
+            errors.append(f"platform/tests/js/{name} is listed in the manifest but missing")
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != meta["sha256"]:
+            errors.append(f"platform/tests/js/{name} differs from the pinned upstream file")
+    ws = json.loads(rebuilt_ws)
+    for e in ws["exercises"]:
+        if not (ROOT / e["test"]).is_file():
+            errors.append(f"workspace exercise {e['n']} points at a missing test: {e['test']}")
+        if not (ROOT / e["p"]).is_file():
+            errors.append(f"workspace exercise {e['n']} points at a missing statement: {e['p']}")
+    used = {pathlib.Path(e["test"]).name for e in ws["exercises"]}
+    for name in sorted(on_disk - used):
+        errors.append(f"platform/tests/js/{name} is vendored but no exercise uses it")
+
     # Everything under platform/ is served to browsers. A secret key there would give anyone
     # full access to the database, bypassing row-level security.
     for f in sorted((ROOT / "platform").rglob("*")):
@@ -208,6 +242,7 @@ def main() -> int:
           f"{lib['counts']['resources']} resources, {len(cmap['competencies'])} competencies "
           f"({cmap['counts']['mapped']}/{cmap['counts']['items']} items mapped), "
           f"{audits['counts']['projects']} audit forms ({audits['counts']['required']} required questions), "
+          f"{ws['counts']['exercises']} workspace exercises ({ws['counts']['browser']} run in the browser), "
           f"{len(errors)} errors")
     return 1 if errors else 0
 

@@ -37,6 +37,12 @@ work from `file://`, so it must be served over http.
 | `js/progress.js` | Shared module: reads dashboard ticks and computes competency levels for the pages that show them. |
 | `audits.html` | Peer audits: each track project's audit as a form, with recorded verdicts and review files. |
 | `data/audits.json` | Generated. Every track project's audit questions, split into sections, with bonus flags. |
+| `workspace.html` | Coding workspace: write a JavaScript exercise and run its official tests in the browser. |
+| `js/runner.js` | Web Worker that runs the official tests; a browser re-implementation of upstream `test.mjs`. |
+| `js/markdown.js` | Shared escaping Markdown renderer (statements, audits). |
+| `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
+| `data/workspace.json` | Generated. Which exercises have a test, and whether it runs in the browser. |
+| `../supabase/functions/tutor/` | Edge Function behind the AI tutor: auth, daily limit, model call, solution guard. |
 | `account.html` | Sign in, sign out, sync status, delete synced data. |
 | `js/sync.js` | Imported by every page: keeps the browser stores in step with the learner's account. |
 | `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns sync off. |
@@ -152,16 +158,84 @@ only that its answers match the audit, and every page that shows a result says s
 CI fails if `audits.json` is stale, if an audited project is missing from it, or if any project's
 form would have no required check (so that any review would pass).
 
+## Coding workspace
+
+`workspace.html` lets a learner write a JavaScript exercise beside its statement and run the
+**official 01Edu tests** against it, in the browser.
+
+- **The tests are the originals.** `platform/tests/js/` holds 199 test files copied byte for byte
+  from `01-edu/public` at the commit the curriculum is pinned to, `cf255dd`. Each file's git blob
+  hash was checked against the upstream tree when copied, and `SOURCE-MANIFEST.json` records its
+  SHA-256. CI fails if any file drifts. They cover every exercise with an upstream test in the JS
+  (98 of 115), Legacy Beginner (89 of 98) and AI.GO (12 of 22) Piscines.
+- **The runner is ours.** Upstream runs tests with `js/tests/test.mjs` under Node. `js/runner.js`
+  re-implements its two modes that need no Node, function (`_test.js`) and inline (`.json`), in a
+  Web Worker. It keeps the same tools (`eq`, `fail`, `wait`, ...), the same way of joining learner
+  code to the test, the same stop at the first failing test, and the same refusal of code that
+  contains `import`.
+- **Checked against the original.** For all 184 browser-runnable exercises, the same solutions
+  (empty, throwing, using `import`, partly correct, correct) were run through upstream `test.mjs`
+  in Node and through `runner.js` in Chrome. Pass or fail, and the number of tests passed before
+  the first failure, matched in all 562 runs.
+- **15 exercises run locally.** 14 tests drive a headless browser with Puppeteer and one reads
+  files with Node's `fs`. The page still offers the editor and shows the commands to run the
+  official tester.
+- **Safety.** Code runs in a worker, never in the page. A run is stopped after 20 seconds, so an
+  infinite loop cannot freeze the tab.
+- **State.** Code is saved as you type, and passed exercises are recorded, in `galaxy-workspace-v1`.
+  This store syncs with the account like the others. Passing offers to tick the exercise on the
+  dashboard, and the dashboard links each of these exercises to the workspace.
+
+Passing the tests shows behaviour, not code quality, so it is no substitute for a peer audit.
+
+## AI tutor
+
+The workspace has an **Ask the tutor** panel. A signed-in learner asks about the exercise in front of
+them and gets hints, not solutions.
+
+- **Server side.** The browser calls the Supabase Edge Function `tutor`
+  ([`supabase/functions/tutor/index.ts`](../supabase/functions/tutor/index.ts)), which holds the model
+  key as a secret, so no key ever reaches a browser.
+- **Provider.** Google **Gemini** (free tier, `gemini-3-flash-preview`) whenever a Gemini key secret
+  exists: `GEMINI_API_KEY`, or any secret whose name contains GEMINI (the project's is
+  `GERMINI_API_KEY`). Otherwise OpenAI (`OPENAI_API_KEY`, `gpt-5.4-mini`). Both go through the
+  OpenAI-style chat completions API, which Gemini also serves. `TUTOR_PROVIDER`, `GEMINI_MODEL` and
+  `OPENAI_MODEL` secrets change this without redeploying. The function logs the provider, model and
+  secret *names* (never values) when it starts.
+- **Free-tier privacy.** Under the [Gemini API terms](https://ai.google.dev/gemini-api/terms), content
+  sent on the free tier may be used, and reviewed by people, to improve Google's products. The tutor
+  panel tells learners this beside the question box and asks them not to include personal information.
+- **What it sees.** The exercise statement, the question, the last six turns of the conversation,
+  and the learner's code and last test result only when they tick "Share my code". Every field has a
+  size cap. Conversations are not stored.
+- **How it is told to behave.** Guide, don't solve: explain the concept, point at the relevant part of
+  the statement or the failing test, ask a leading question. It never writes a complete solution,
+  even when asked. Statement, code and test output are marked as data, never as instructions. The
+  rule is repeated beside each question, naming what the learner must write.
+- **Server-side guard.** Instructions alone were not enough: in the first test, asked for "the full
+  working code", the model wrote it. So the function reads the names the statement asks for (169
+  of the 199 workspace statements name them, e.g. "a function named `abs`", "- `smalls`",
+  "`is.num`"). If an answer has code defining one, the model is asked once more, and any such code
+  still left is removed before the learner sees it.
+- **Who and how much.** Only signed-in learners. The function verifies the session with Supabase Auth,
+  then takes one question from the learner's allowance of **20 a day** (UTC), counted in the
+  `tutor_usage` table by `tutor_take()`. Learners can read their count but cannot change it, call a
+  refund, or raise the limit (all tested). A question still counts if the model call fails.
+- **Spending.** The Gemini free tier costs nothing; Google rate-limits it, and a learner sees "busy"
+  when the limit is hit. On a paid provider the hard ceiling is the account's monthly budget, and
+  the daily allowance stops one learner using it up.
+
 ## Accounts and sync
 
-Signing in on `account.html` makes a learner's dashboard ticks, portfolio and audit reviews follow
+Signing in on `account.html` makes a learner's dashboard ticks, workspace code, portfolio and audit reviews follow
 them between devices. Signed out, nothing changes: every page runs from `localStorage` as before.
 
 - **Backend.** A free-plan Supabase project, `learning-platform` (EU, Ireland). One table,
-  `learner_state`, holds one JSON row per learner per store (`progress`, `portfolio`, `audits`).
+  `learner_state`, holds one JSON row per learner per store (`progress`, `portfolio`, `audits`,
+  `workspace`).
   Its definition is in [`supabase/migrations/`](../supabase/migrations/).
 - **Isolation.** Row-level security limits every request to the signed-in learner's own rows.
-  Anonymous requests are refused, the key column only accepts the three store names, and each row
+  Anonymous requests are refused, the key column only accepts the four store names, and each row
   is capped at 1 MB. Tested against the live project: a second account could not read, overwrite
   or delete the first account's rows.
 - **No client library.** `sync.js` calls Supabase's REST endpoints with `fetch`. The publishable
@@ -191,4 +265,4 @@ sync; the pages keep working locally, and the project resumes from the Supabase 
 
 ## Not built yet
 
-AI tutor · coding workspace and automated evaluation · GitHub integration · administration.
+Automated tests for Go, Rust and the track projects · GitHub integration · administration.

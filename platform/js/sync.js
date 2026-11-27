@@ -8,7 +8,8 @@
 // When the same value changed on both sides, this device wins.
 import { BACKEND } from './backend.js';
 
-export const STORES = { progress: 'galaxy-progress-v1', portfolio: 'galaxy-portfolio-v1', audits: 'galaxy-audits-v1' };
+export const STORES = { progress: 'galaxy-progress-v1', portfolio: 'galaxy-portfolio-v1', audits: 'galaxy-audits-v1',
+                         workspace: 'galaxy-workspace-v1' };
 const SESSION_KEY = 'galaxy-session-v1';
 const BASE_KEY = 'galaxy-sync-base-v1';
 const RELOAD_KEY = 'galaxy-sync-reloaded';
@@ -87,7 +88,8 @@ export async function signOut({ clearLocal = false } = {}) {
   localStorage.removeItem(BASE_KEY);
   if (clearLocal) for (const k of Object.values(STORES)) localStorage.removeItem(k);
 }
-async function accessToken() {
+// A valid access token for the signed-in learner, refreshed when close to expiry.
+export async function accessToken() {
   let s = session();
   if (!s) throw Object.assign(new Error('not signed in'), { status: 401 });
   if (s.expires - 60 < Date.now() / 1000) {
