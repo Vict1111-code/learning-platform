@@ -4,7 +4,7 @@ Product Requirements Document (PRD) — full scope: curriculum reconstruction an
 
 | | | | |
 |---|---|---|---|
-| **Version** | 1.0 | **Date** | 27 November 2026 |
+| **Version** | 1.1 (redesign, evidence-based completion, Audit me) | **Date** | 27 November 2026 |
 | **Status** | Living document: describes what is built and what is next | **Repository** | github.com/Vict1111-code/learning-platform (private) |
 | **Curriculum release** | v1.0 (tagged) | **Platform** | 9 modules on `master` (PRs #26–#34) |
 
@@ -137,16 +137,17 @@ Visual entry point: a radial map of branches and nodes; each node opens its stat
 |---|---|---|
 | GX-1 | Render all 14 transcribed branches and 88 nodes from generated data. | **BUILT** |
 | GX-2 | Every node links to the real statement in the repository; CI fails on a broken node. | **BUILT** |
-| GX-3 | Show the learner's progress on the map. | **PLANNED** |
+| GX-3 | Show the learner's progress on the map: owner-designed Galaxy (CORE, inner ring Go/JS/Rust, outer orbit); each node's ring and glow grow with completed work; the current stage pulses; locked nodes show a lock. | **BUILT** |
 
 ### 7.2 Dashboard (progress tracking)
 
 | ID | Requirement | Status |
 |---|---|---|
 | DB-1 | Track 834 items against the recommended path (392 required, 133 optional, 309 specialisation). | **BUILT** |
-| DB-2 | Tick / untick items; bulk mark per step; show the next step. | **BUILT** |
+| DB-2 | Items complete from evidence, not ticks (tests passed; checklist + solution on GitHub; verified audit). Old ticks kept read-only as "self-marked". | **BUILT** |
+| DB-5 | Unlocking: each step of the recommended path opens the next at 80% of its items; optional steps never block; specialisations open after the required core path. | **BUILT** |
 | DB-3 | Link each testable exercise to the workspace ("code"). | **BUILT** |
-| DB-4 | "Continue where you left off" home view. | **PLANNED** (UX redesign) |
+| DB-4 | "Continue where you left off": Home hero and Dashboard Continue Learning, Your Journey, Recent Activity. | **BUILT** |
 
 ### 7.3 Coding workspace
 
@@ -159,7 +160,8 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | WS-3 | Stop runaway code after 20 seconds; show failing test, error and console output. | **BUILT** |
 | WS-4 | 15 Node-only exercises show how to run the official tester locally. | **BUILT** |
 | WS-5 | Code saved as the learner types; passing offers to tick the exercise. | **BUILT** |
-| WS-6 | Code editor with line numbers and syntax highlighting. | **PLANNED** |
+| WS-6 | Code editor with line numbers (built) and syntax highlighting (not yet). | **PARTIAL** |
+| WS-8 | All 699 Piscine exercises open in the workspace; exercises without browser tests complete with a checklist plus the solution saved to GitHub. | **BUILT** |
 | WS-7 | Go, Rust and shell exercises with automated tests (requires a server sandbox; upstream has no official Go/Rust tests in the pinned source). | **PLANNED** |
 
 ### 7.4 AI tutor
@@ -180,7 +182,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | CP-1 | The 14 graduate competencies, named verbatim from the overview; levels Not started / Developing / Practised / Demonstrated. | **BUILT** |
 | CP-2 | Editorial mapping rules (units + keywords) map all 834 items; each mapping records the rule that matched; CI checks reachability. | **BUILT** |
 | CP-3 | Projects with a passed peer audit marked "peer-audited"; self-checks never count. | **BUILT** |
-| CP-4 | Levels that require evidence (passed audit, passing tests) rather than self-reported ticks. | **PLANNED** |
+| CP-4 | Levels that require evidence (passed audit, passing tests) rather than self-reported ticks. | **BUILT** |
 
 ### 7.6 Peer audits
 
@@ -190,6 +192,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 | PA-2 | Pass rule: every required check Yes; bonus never fails. Stated as the platform's rule. | **BUILT** |
 | PA-3 | Review kinds: peer audit of my project, self-check, audit given to another learner; export/import review files; verdict recomputed on import. | **BUILT** |
 | PA-4 | Record the repository and the exact commit audited ("Latest" from GitHub). | **BUILT** |
+| PA-6 | "Audit me": server-verified project audit (question fingerprints, GitHub checks, AI review of code-checkable questions; runtime questions self-answered and labelled); results only the server can write. Completes the project. | **BUILT** |
 | PA-5 | Online audit requests and matching between signed-in learners (no file exchange). | **PLANNED** |
 
 ### 7.7 Portfolio
@@ -317,7 +320,7 @@ Statement beside an editor; runs the official 01Edu tests in the browser.
 
 ## 14. UX and design direction
 
-### 14.1 Current state
+### 14.1 State before the redesign
 
 Fast, consistent dark theme, keyboard-visible, phone-safe. Built module by module, which leaves these problems:
 
@@ -328,14 +331,14 @@ Fast, consistent dark theme, keyboard-visible, phone-safe. Built module by modul
 5. Provenance text at full weight on every page.
 6. Long dropdown pickers; plain-text code editor; dark mode only.
 
-### 14.2 Direction (proposed)
+### 14.2 Direction (implemented 27 November 2026 to the owner's 9-screen design)
 
 | ID | Change | Priority |
 |---|---|---|
-| UX-C | **Shared design system**: one stylesheet of tokens (colour, type, spacing) and components; light and dark themes. | 1 (foundation) |
-| UX-A | **Journey-based information architecture**: Home (continue, next step, progress) · Learn (path, Galaxy) · Practice · Prove (audits, competencies, portfolio) · Library · account menu. | 2 |
-| UX-B | **One page per exercise**: statement, editor and tests, tutor, resources, mark done, save to GitHub, following the Study → Experiment → Implement → Test → Audit → Improve loop. | 2 |
-| UX-D | **Polish**: real code editor, searchable pickers, first-visit onboarding, provenance behind "About this data". | 3 |
+| UX-C | **Shared design system**: one stylesheet of tokens (colour, type, spacing) and components; light and dark themes. | **BUILT** (`css/app.css`) |
+| UX-A | **Journey-based information architecture**: sidebar Home · Dashboard · Curriculum · Workspace · Peer Audits · Competencies · Portfolio · Library; account menu in the top bar. | **BUILT** |
+| UX-B | **One page per exercise**: Statement, Guide, Workspace, Tests/Checklist and AI Tutor tabs, Save to GitHub. | **BUILT** |
+| UX-D | **Polish**: searchable pickers and provenance behind "About this data" (built); syntax highlighting and first-visit onboarding (not yet). | **PARTIAL** |
 
 Open questions before design work: primary audience (solo beginners, cohorts, or both); desired feel (keep the dark "galaxy" look or brighter); review method (clickable mock-ups first, or build on a branch).
 
@@ -359,7 +362,7 @@ No analytics are collected today. These metrics can be measured from data the pl
 |---|---|---|
 | 0 · Reconstruction | Research, classification, semantic reconstruction, guides, validation; release v1.0. | **DONE** |
 | 1 · Platform foundations | Galaxy, dashboard, library, competencies, portfolio, audits, accounts + sync, workspace, tutor, GitHub, Google. | **DONE** |
-| 2 · Experience | Design system; journey-based navigation; exercise page; code editor; onboarding; public hosting; real-account GitHub/Google verification. | **NEXT** |
+| 2 · Experience | Design system; journey-based navigation; exercise page; evidence-based completion and unlocking; Audit me. Remaining: syntax highlighting, onboarding, public hosting, real-account GitHub/Google verification. | **MOSTLY DONE** |
 | 3 · Assessment at scale | Server sandbox for Go/Rust/shell tests; online audit requests and matching; evidence-based competency levels. | **PLANNED** |
 | 4 · Cohorts | Administration, cohorts, curriculum versions, aggregate (privacy-preserving) metrics. | **PLANNED** |
 | 5 · Evolution | New projects, technology updates, licensing review, Graphics track if sources appear (overview milestone 8). | **LONG TERM** |
@@ -372,7 +375,8 @@ No analytics are collected today. These metrics can be measured from data the pl
 | Free-tier limits (Supabase pausing, Gemini rate limits) | Sync or tutor unavailable | Offline-first design; clear "busy" messages; paid tier when usage grows. |
 | Broad GitHub token in browser storage | A script injection could misuse a learner's GitHub | Strict escaping everywhere, no third-party scripts besides fonts; disconnect/revoke paths; consider a GitHub App with per-repository permissions later. |
 | Tutor gives away solutions | Learning value drops | Prompt rules + server-side guard; monitor guard logs; tune per Piscine. |
-| Self-reported progress | Competency levels overstated | Labelled as self-reported; move to evidence-based levels (CP-4). |
+| Exercise completion recorded in the browser | A determined learner could fake exercise evidence | Project verification is server-recorded; re-running tests server-side would close the gap for exercises. |
+| AI review of projects | Judges only what code shows; runtime behaviour is self-answered | Each result labels self-answered questions; server-side peer audits (PA-5) to follow. |
 | Upstream archived | No new official tests or fixes | Everything needed is vendored and pinned; curriculum evolves independently. |
 | Email sign-up blocked by mailer | Email-only learners cannot register | GitHub/Google sign-in; or custom SMTP. |
 

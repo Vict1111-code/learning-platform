@@ -1,10 +1,46 @@
 // Shared progress and competency logic. The dashboard writes ticks; the competencies and
 // portfolio pages read them through this module, so both compute levels the same way.
 
+// Learners no longer tick items done: completion comes from evidence the platform recorded.
+//   Exercise with official tests: every official test passed in the workspace.
+//   Exercise without tests: the checklist confirmed AND the solution saved to the learner's GitHub.
+//   Track project: a platform-verified audit ("Audit me", recorded on the server). Peer reviews
+//   exchanged as files cannot be verified, so they are shown but do not complete a project.
+// The old manual ticks are kept, read-only, as "self-marked"; they no longer count.
 export const PROGRESS_KEY = 'galaxy-progress-v1';
+export const WORKSPACE_KEY = 'galaxy-workspace-v1';
+// Copy of the learner's server-recorded "Audit me" results (see js/verified.js).
+export const VERIFIED_KEY = 'galaxy-verified-v1';
+const readKey = k => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : null; } catch (e) { return null; } };
 
+export function loadSelfMarked() { return readKey(PROGRESS_KEY) || {}; }
+
+// { path: { kind: 'tests' | 'checklist' | 'audit', at } } for everything with evidence.
+export function loadEvidence() {
+  const out = {};
+  const ws = readKey(WORKSPACE_KEY) || {};
+  const passed = ws.passed && typeof ws.passed === 'object' ? ws.passed : {};
+  for (const [p, at] of Object.entries(passed)) if (typeof at === 'string') out[p] = { kind: 'tests', at };
+  const checks = ws.checks && typeof ws.checks === 'object' ? ws.checks : {};
+  const pushed = ws.gh && ws.gh.pushed && typeof ws.gh.pushed === 'object' ? ws.gh.pushed : {};
+  for (const [p, c] of Object.entries(checks)) {
+    if (!out[p] && c && c.mode === 'none' && typeof c.at === 'string' && pushed[p] && pushed[p].blob) {
+      out[p] = { kind: 'checklist', at: c.at > pushed[p].at ? c.at : pushed[p].at };
+    }
+  }
+  const v = readKey(VERIFIED_KEY);
+  const sess = readKey('galaxy-session-v1');
+  if (v && Array.isArray(v.rows) && sess && v.user === sess.id) {
+    for (const r of v.rows) {
+      if (r && r.verdict === 'verified' && typeof r.project === 'string' && !out[r.project]) out[r.project] = { kind: 'audit', at: String(r.created_at) };
+    }
+  }
+  return out;
+}
+
+// The map every page uses: path -> true when the item is complete with evidence.
 export function loadDone() {
-  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; } catch (e) { return {}; }
+  return Object.fromEntries(Object.keys(loadEvidence()).map(p => [p, true]));
 }
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

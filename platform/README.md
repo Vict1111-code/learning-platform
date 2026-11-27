@@ -1,11 +1,12 @@
-# Platform — interactive Galaxy
+# Platform — the 01Edu Galaxy learning platform
 
-First module of the platform (PDF milestone 7). It renders the curriculum as the Galaxy:
-an interactive radial map where every node links to the real statement in this repository.
+The learning platform built on the curriculum (PDF milestone 7): ten pages sharing one design system
+and one app frame. Learners follow the recommended path, write and test solutions, get hints,
+verify their projects, and build a competency profile and portfolio.
 
-**Static by design.** No server of our own, no secrets, no build toolchain. A Python script
-turns the curriculum into JSON; plain HTML pages render it. The one backend is optional account
-sync on Supabase (see [Accounts and sync](#accounts-and-sync)); every page works without it.
+**Static by design.** No server of our own, no build toolchain. A Python script turns the curriculum
+into JSON; plain HTML pages render it. The backend is Supabase (accounts and sync, the AI tutor, and
+"Audit me"); every learning page still works without signing in.
 
 ## Run it
 
@@ -23,32 +24,38 @@ work from `file://`, so it must be served over http.
 
 | File | Role |
 | --- | --- |
-| `build_index.py` | Walks `curriculum/` and emits both JSON files below. The only generator. |
-| `data/galaxy-topology.json` | Branch layout and node names **transcribed by eye** from the Galaxy reference image, with provenance and limits recorded. Hand-edited. |
-| `data/curriculum-index.json` | Generated. Piscines, quests, exercises, tracks, projects, guide/audit flags. |
-| `data/galaxy-view.json` | Generated. Compact model the page fetches. |
-| `index.html` | The Galaxy view. No framework, no runtime dependency. |
-| `dashboard.html` | Progress against the recommended path. Ticks persist in the browser only. |
-| `data/learning-path.json` | The owner's recommended progression, hand-edited, checked in CI. |
-| `competencies.html` | Competency engine: the overview's 14 graduate competencies, levelled from dashboard ticks. |
-| `data/competencies.json` | Hand-edited. Competency names quoted from the overview, plus the editorial mapping rules and level thresholds. |
-| `data/competency-map.json` | Generated. Which items build which competency, with the rule that matched each. |
-| `portfolio.html` | Portfolio generator: completed track projects as a printable page or Markdown. |
-| `js/progress.js` | Shared module: reads dashboard ticks and computes competency levels for the pages that show them. |
-| `audits.html` | Peer audits: each track project's audit as a form, with recorded verdicts and review files. |
-| `data/audits.json` | Generated. Every track project's audit questions, split into sections, with bonus flags. |
-| `workspace.html` | Coding workspace: write a JavaScript exercise and run its official tests in the browser. |
+| `css/app.css` | The design system: colour, type and spacing tokens, light and dark themes, shared components. |
+| `js/shell.js` | The app frame every page shares: sidebar, global search, recent-activity bell, avatar menu, theme toggle, mobile drawer. |
+| `index.html` | Home: the galaxy hero, the learning-path illustration ("You are here") and next step. |
+| `dashboard.html` | Progress at a glance, Continue Learning, Your Journey, Recent Activity, and every item with its evidence. |
+| `curriculum.html` | Curriculum overview, Piscines and Tracks, with status and locks. |
+| `galaxy.html` | The Galaxy map: CORE, inner ring, outer orbit; each node glows with completed work. |
+| `workspace.html` | Every Piscine exercise: statement, guide, editor, official tests or checklist, AI tutor, Save to GitHub. |
+| `audits.html` | Peer Audits: Audit me (server-verified), reviewing a peer, submissions, history. |
+| `competencies.html` | The 14 graduate competencies: levels, coverage, evidence. |
+| `portfolio.html` | Profile and verified projects; print to PDF or Markdown. |
+| `library.html` | Knowledge library: topics, concepts and cited resources from every guide. |
+| `account.html` | Profile, sign-in (email, GitHub, Google), integrations, sync, preferences. |
+| `js/progress.js` | Completion from evidence (`loadDone`), competency levels, audit helpers. |
+| `js/path.js` | The recommended path: steps, 80% unlocking, next step, recent activity. |
+| `js/verified.js` | Reads the learner's server-recorded "Audit me" results and calls the audit function. |
 | `js/runner.js` | Web Worker that runs the official tests; a browser re-implementation of upstream `test.mjs`. |
-| `js/markdown.js` | Shared escaping Markdown renderer (statements, audits). |
-| `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
-| `data/workspace.json` | Generated. Which exercises have a test, and whether it runs in the browser. |
-| `../supabase/functions/tutor/` | Edge Function behind the AI tutor: auth, daily limit, model call, solution guard. |
+| `js/markdown.js` | Shared escaping Markdown renderer (statements, guides, audits, tutor answers). |
 | `js/github.js` | GitHub: read linked repositories; with a connected account, create repositories and write files. |
-| `account.html` | Sign in, sign out, sync status, delete synced data. |
-| `js/sync.js` | Imported by every page: keeps the browser stores in step with the learner's account. |
-| `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns sync off. |
-| `library.html` | Knowledge library: search concepts and cited resources across all guides. |
+| `js/sync.js` | Imported by every page: sign-in and keeping browser stores in step with the learner's account. |
+| `js/backend.js` | Supabase project URL and **publishable** key. Empty `url` turns the backend off. |
+| `build_index.py` | Walks `curriculum/` and emits every generated file below. The only generator. |
+| `data/curriculum-index.json`, `data/galaxy-view.json` | Generated. Piscines, quests, exercises, tracks, projects; the transcribed Galaxy. |
+| `data/galaxy-topology.json` | Branch layout and node names **transcribed by eye** from the Galaxy reference image. Hand-edited. |
+| `data/learning-path.json` | The owner's recommended progression, hand-edited, checked in CI. |
 | `data/library.json` | Generated. Skills and resources extracted from every guide. |
+| `data/competencies.json`, `data/competency-map.json` | Competency names, rules and level thresholds (hand-edited); which items build which (generated). |
+| `data/audits.json` | Generated. Every track project's audit questions, with bonus flags and a question fingerprint. |
+| `data/workspace.json` | Generated. All 699 Piscine exercises: test mode, default solution file, audit link. |
+| `tests/js/` | Official 01Edu JS tests, byte for byte from the pinned upstream commit, with `SOURCE-MANIFEST.json`. |
+| `../supabase/functions/tutor/` | Edge Function behind the AI tutor. |
+| `../supabase/functions/audit/` | Edge Function behind Audit me, with `manifest.ts` (generated question fingerprints). |
+| `../supabase/migrations/` | Database schema, as applied. |
 
 ## What the Galaxy image is, and is not
 
@@ -67,13 +74,24 @@ does not verify it.
 a fresh build, if any Galaxy node points at a missing file, or if the view model and index disagree.
 So the platform cannot silently drift from the curriculum it claims to describe.
 
-## Progress tracking
+## Progress: evidence, not ticks
 
-`dashboard.html` tracks the 834 trackable items (392 required, 133 optional, 309 specialisation)
-against the recommended path, and shows what to do next. Ticks live in `localStorage` for that
-browser only: not uploaded, not shared between devices, erased by clearing site data. Shared
-reference documents such as `good-practices` are flagged `reference` in the index and are not
-trackable, since there is nothing to complete.
+Learners do not tick items done. An item completes when the platform records evidence:
+
+| Item | Completes when |
+| --- | --- |
+| Exercise with official tests that run in the browser (184) | Every official test passes in the workspace. |
+| Exercise without them (515, including 15 with Node-only tests) | The learner confirms a short checklist **and** saves the solution to their GitHub. |
+| Track project (132 with an audit) | "Audit me" is **verified** by the platform's server (see Peer audits). |
+
+`loadDone()` in `js/progress.js` computes this for every page. Ticks made before this rule are kept,
+read-only, as "self-marked" and do not count; the dashboard can clear them.
+
+**Unlocking.** Each step of the recommended path (`data/learning-path.json`) opens the next once **80%**
+of its items are complete; optional steps never block; specialisations open once every required core
+step has passed. Locked work can be read but not worked on, and the page names the step and count it
+waits for. Completion of exercises is recorded in the browser (and synced), so a determined learner
+could fake it; project verification is recorded on the server and cannot be edited.
 
 ## Knowledge library
 
@@ -92,20 +110,20 @@ build groups them by keyword for display and keeps the original label beside eve
 ## Competency engine
 
 `competencies.html` shows the fourteen graduate competencies from section 14 of the project
-overview, and how far the learner's ticked work has built each one.
+overview, and how far the learner's completed work has built each one: a level donut, a coverage
+radar (one axis per competency, with hover details), each competency's mapped items, and the evidence list.
 
 - **Names are quoted; the mapping is ours.** The competency names come verbatim from the overview.
   Which exercises and projects build which competency is editorial inference, written as rules in
   `data/competencies.json`: whole Piscines or tracks, plus keywords matched in each guide. Every
   mapped item records the rule that matched it, so any mapping can be audited and corrected.
 - **All 834 items build at least one competency.** One item can build several.
-- **Levels** run Not started, Developing, Practised, Demonstrated. Demonstrated needs a ticked track
-  project, because projects are the peer-audited work. The thresholds live in the JSON.
-- **Next step** for each competency is the first unticked mapped item in the recommended order.
+- **Levels** run Not started, Developing, Practised, Demonstrated. Demonstrated needs a mapped track
+  project completed with a verified audit. The thresholds live in the JSON.
+- **Next step** for each competency is the first incomplete mapped item in the recommended order.
   Once a competency is Practised, it suggests the next project instead.
-- **Ticks are self-reported.** Demonstrated means a ticked audited project. A project is also
-  marked *peer-audited* once a passed peer audit of it is recorded on the audits page; self-checks
-  never count.
+- **Evidence, not ticks.** Items count only with evidence (tests, checklist + GitHub, verified audit);
+  see "Progress: evidence, not ticks" above.
 
 CI fails if the map is stale, if a competency name stops matching the overview's wording, if a
 rule names a Piscine or track that does not exist, if any item builds no competency, or if a
@@ -113,8 +131,9 @@ competency could never reach Demonstrated.
 
 ## Portfolio generator
 
-`portfolio.html` turns the learner's ticked **track projects** into a shareable page. Track
-projects are the peer-audited engineering work; Piscine exercises are practice and are left out.
+`portfolio.html` turns the learner's **verified track projects** into a shareable page: a profile card
+(name, headline, bio, avatar from GitHub or Google) beside Featured Projects. Piscine exercises are
+practice and are left out.
 
 - Each project shows its statement's title, its track, a summary from its guide and the
   competencies it builds. The learner can add a repository link and a note, write the summary in
@@ -122,9 +141,10 @@ projects are the peer-audited engineering work; Piscine exercises are practice a
 - Practised and Demonstrated competencies are listed with their level, computed by the same
   shared module as the competencies page, so the two pages cannot disagree.
 - Export by printing to PDF (the editor is hidden in print) or downloading Markdown.
-- Details, links and notes stay in `localStorage` for that browser and are never uploaded.
+- Details, links and notes stay in this browser and sync to the learner's account when signed in.
+- Each project shows its verified audit: date, commit, and how many questions the AI review checked.
 - Only `http(s)` links are ever rendered, and learner text is escaped in both the page and the
-  Markdown. Every output ends with a line saying completion and levels are self-reported.
+  Markdown. Every output ends with a line saying what the audit verification covered.
 
 ## Peer audits
 
@@ -159,7 +179,35 @@ only that its answers match the audit, and every page that shows a result says s
 CI fails if `audits.json` is stale, if an audited project is missing from it, or if any project's
 form would have no required check (so that any review would pass).
 
+### Audit me (server-verified)
+
+A learner answers their project's audit, gives the repository (and optionally a commit), and clicks
+**Audit me**. The Edge Function `audit`:
+
+1. checks the learner is signed in and under 10 recorded audits a day;
+2. checks the questions are the curriculum's own: their SHA-256 must match `supabase/functions/audit/manifest.ts`,
+   which `build_index.py` generates (CI fails if it is stale; redeploy the function after changing an audit);
+3. checks GitHub: the repository and exact commit exist, the commit has real content, and the track's
+   language is present (Go, Rust, JS/TS, Python or Java, where the track fixes one);
+4. has Gemini read up to 30 files (90 KB) of the commit and judge each question that can be judged from code
+   (pass / fail / unsure); questions that need the program to run stay the learner's answers, marked
+   **self-answered**; busy models are retried and fall back (`GEMINI_FALLBACK_MODELS`);
+5. records the result in `public.project_audits`, which learners can read but never insert or edit (tested).
+
+Verified when every automated check passes, every required question is answered Yes, and the review fails
+none of them. A verified audit completes the project. The result page lists each check and each question's
+outcome with the reviewer's reason. In tests, `go-reloaded` code submitted for `lem-in` was caught (4 questions
+failed). Limits, stated on the page: runtime behaviour is self-answered, and the learner's code is sent to Google.
+
+File-based peer reviews (To Review tab) remain as feedback; they cannot be verified, so they do not complete
+a project.
+
 ## Coding workspace
+
+Since the redesign the workspace opens **all 699 Piscine exercises**. Those whose official tests run in
+the browser complete when the tests pass; every other exercise shows a checklist and completes when the
+checklist is confirmed and the solution is saved to GitHub (default path per Piscine, e.g.
+`<exercise>/<exercise>.go`, editable). The sections below describe the official tests.
 
 `workspace.html` lets a learner write a JavaScript exercise beside its statement and run the
 **official 01Edu tests** against it, in the browser.
@@ -184,8 +232,8 @@ form would have no required check (so that any review would pass).
 - **Safety.** Code runs in a worker, never in the page. A run is stopped after 20 seconds, so an
   infinite loop cannot freeze the tab.
 - **State.** Code is saved as you type, and passed exercises are recorded, in `galaxy-workspace-v1`.
-  This store syncs with the account like the others. Passing offers to tick the exercise on the
-  dashboard, and the dashboard links each of these exercises to the workspace.
+  This store syncs with the account like the others. Passing every test completes the exercise,
+  and the dashboard links each exercise to the workspace.
 
 Passing the tests shows behaviour, not code quality, so it is no substitute for a peer audit.
 
@@ -288,7 +336,7 @@ an unconfigured provider would otherwise answer with a bare error page.
 
 ## Accounts and sync
 
-Signing in on `account.html` makes a learner's dashboard ticks, workspace code, portfolio and audit reviews follow
+Signing in on `account.html` makes a learner's workspace code and progress, portfolio and audit reviews follow
 them between devices. Signed out, nothing changes: every page runs from `localStorage` as before.
 
 - **Backend.** A free-plan Supabase project, `learning-platform` (EU, Ireland). One table,
@@ -326,4 +374,4 @@ sync; the pages keep working locally, and the project resumes from the Supabase 
 
 ## Not built yet
 
-Automated tests for Go, Rust and the track projects · administration.
+Running Go, Rust and project tests on a server · server-side peer audits between learners · administration.

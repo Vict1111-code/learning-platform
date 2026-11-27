@@ -67,8 +67,13 @@ async function call(path, { method = 'POST', body, token, headers = {} } = {}) {
 
 export const session = () => { const s = readJson(localStorage, SESSION_KEY); return s && s.access && s.refresh ? s : null; };
 function keepSession(j) {
+  const meta = (j.user && j.user.user_metadata) || {};
+  const pic = String(meta.avatar_url || meta.picture || '');
   const s = { access: j.access_token, refresh: j.refresh_token, expires: Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
-              email: j.user && j.user.email, id: j.user && j.user.id };
+              email: j.user && j.user.email, id: j.user && j.user.id,
+              // Shown in the top bar. Only https pictures from the sign-in provider are kept.
+              name: String(meta.full_name || meta.name || meta.user_name || '').slice(0, 80),
+              avatar: /^https:\/\//.test(pic) ? pic.slice(0, 500) : '' };
   localStorage.setItem(SESSION_KEY, JSON.stringify(s));
   return s;
 }

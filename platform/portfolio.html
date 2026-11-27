@@ -1,134 +1,84 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Portfolio · 01Edu Galaxy</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('galaxy-theme') || 'light'; } catch (e) {}</script>
+<link rel="stylesheet" href="./css/app.css">
 <style>
-  /* Layout: an editing panel (screen only), then the portfolio itself as a printable light page. */
-  :root {
-    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
-    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f;
-    --font-display: "Space Grotesk", system-ui, sans-serif;
-    --font-body: Inter, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    color-scheme: dark;
-  }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
-  .wrap {
-    max-width: 60rem; margin: 0 auto; padding-block: 1.6rem 4rem;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-  h1 { font-size: 1.4rem; font-weight: 700; }
-  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
-  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
-  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
-  .lede { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; }
-  .edit { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 1rem; margin-top: 1rem; }
-  .edit h2 { font-size: 0.95rem; margin-bottom: 0.6rem; }
-  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; }
-  .edit label { display: grid; gap: 0.25rem; font-size: 0.78rem; color: var(--muted); min-width: 0; align-content: start; }
-  .edit input[type=text], .edit input[type=url], .edit textarea {
-    background: var(--bg); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 0.88rem;
-    padding: 0.45rem 0.6rem; border-radius: 7px; min-width: 0; width: 100%; box-sizing: border-box; }
-  .edit textarea { resize: vertical; min-height: 2.6rem; }
-  .edit input:focus-visible, .edit textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .edit .bad { border-color: #8a3b3b; }
-  .edit .hint { font-size: 0.72rem; color: var(--warn); min-height: 1em; }
-  .edit label.chk { display: inline-flex; grid-template-columns: none; gap: 0.4rem; align-items: center; cursor: pointer; }
-  .proj-edit { border-top: 1px solid var(--line); padding-top: 0.7rem; margin-top: 0.7rem; display: grid; gap: 0.45rem; }
-  .gh { font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
-  .gh a { color: var(--accent); } .gh .ok { color: var(--accent); } .gh .bad { color: #f07178; }
-  .mkrepo { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
-  .mkrepo .rname { font: inherit; font-size: 0.8rem; padding: 0.15rem 0.4rem; border-radius: 5px; border: 1px solid var(--line); background: transparent; color: inherit; width: 10rem; }
-  .mkrepo .rname.bad { border-color: #f07178; }
-  .gh code { font-family: var(--font-mono, monospace); font-size: 0.95em; }
-  .gh button.mini { font: inherit; font-size: 0.74rem; padding: 0.1rem 0.45rem; border-radius: 5px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
-  .gh button.mini:hover { color: var(--accent); }
-  .proj-edit .hd { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; font-size: 0.88rem; font-weight: 600; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-  button.act { background: var(--accent-dim); border: 1px solid var(--accent); color: var(--ink); font: inherit; font-size: 0.85rem;
-               padding: 0.45rem 0.9rem; border-radius: 7px; cursor: pointer; }
-  button.act.sec { background: transparent; border-color: var(--line); color: var(--muted); }
-  button.act:hover { filter: brightness(1.15); }
-  .empty { color: var(--muted); font-size: 0.9rem; background: var(--panel); border: 1px dashed var(--line);
-           border-radius: 9px; padding: 1.2rem; margin-top: 1rem; }
-  .empty a { color: var(--accent); }
-
-  /* The portfolio itself: a light document, identical on screen and in print. */
-  .paper { --p-ink: #14171f; --p-muted: #5b6475; --p-line: #dfe3ea; --p-accent: #0f7a52;
-           background: #fff; color: var(--p-ink); border-radius: 10px; padding: 2rem clamp(1rem, 4vw, 2.4rem); margin-top: 1.2rem;
-           color-scheme: light; }
-  .paper h1 { font-size: 1.7rem; color: var(--p-ink); }
-  .paper .headline { color: var(--p-muted); margin: 0.2rem 0 0; font-size: 1rem; }
-  .paper a { color: var(--p-accent); overflow-wrap: anywhere; }
-  .paper h2 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-muted);
-              margin: 1.8rem 0 0.7rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--p-line); }
-  .comps { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .chip { font-size: 0.76rem; border: 1px solid var(--p-line); border-radius: 99px; padding: 0.12rem 0.55rem; color: var(--p-ink); }
-  .chip.demonstrated { border-color: #9fd9bf; background: #eef9f3; }
-  .chip small { color: var(--p-muted); }
-  .pj { padding: 0.9rem 0; border-bottom: 1px solid var(--p-line); break-inside: avoid; }
-  .pj:last-child { border-bottom: 0; }
-  .pj h3 { font-size: 1.05rem; color: var(--p-ink); }
-  .pj .trk { color: var(--p-muted); font-size: 0.8rem; margin-top: 0.1rem; }
-  .pj p { margin: 0.45rem 0 0; font-size: 0.9rem; line-height: 1.55; }
-  .pj .meta { font-size: 0.8rem; color: var(--p-muted); margin-top: 0.45rem; }
-  .pj .meta b { color: var(--p-ink); font-weight: 600; }
-  .pj .note { font-style: italic; }
-  .paper .fine { margin-top: 1.6rem; font-size: 0.72rem; color: var(--p-muted); }
-  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
-  .foot a { color: var(--accent); }
-
+  /* Layout: profile card beside featured projects; competencies below; an edit panel that opens on demand. Print shows the portfolio only. */
+  .pf { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .pf { grid-template-columns: minmax(0, 1fr); } }
+  .profile { text-align: left; }
+  .profile .avatar.big { width: 96px; height: 96px; font-size: 1.8rem; border-width: 3px; }
+  .profile h2 { font-size: 1.45rem; margin-top: 14px; overflow-wrap: anywhere; }
+  .profile .role { color: var(--muted); margin-top: 2px; }
+  .profile .counts { display: flex; gap: 16px; margin: 14px 0; font-size: 0.86rem; color: var(--ink-2); flex-wrap: wrap; }
+  .profile .counts span { display: inline-flex; gap: 6px; align-items: center; }
+  .profile .bio { margin: 0 0 14px; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .profile .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .proj { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .proj:last-child { border-bottom: 0; }
+  .proj .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .proj .t { font-weight: 650; font-size: 1rem; }
+  .proj p { margin: 4px 0 8px; color: var(--ink-2); font-size: 0.88rem; }
+  .proj .note { font-style: italic; color: var(--muted); }
+  .proj .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj .meta { color: var(--muted); font-size: 0.78rem; margin-top: 8px; overflow-wrap: anywhere; }
+  .proj .meta a { color: var(--accent); }
+  .proj > a.gh { color: var(--ink-2); }
+  .proj > a.gh:hover { color: var(--accent); }
+  .chips2 { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips2 span { border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 12px; font-size: 0.84rem; }
+  .chips2 small { color: var(--muted); }
+  .chips2 .demonstrated { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .edit { margin-top: 16px; }
+  .edit .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .edit .pe { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; display: grid; gap: 10px; }
+  .edit .pe .hd { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; flex-wrap: wrap; }
+  .edit label.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 0.84rem; font-weight: 500; }
+  .edit .bad { border-color: var(--bad); }
+  .gh { font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; font-weight: 400; }
+  .gh .okc { color: var(--ok); } .gh .badc { color: var(--bad); }
+  .mkrepo { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .mkrepo input[type=text] { width: 10rem; padding: 4px 8px; font-size: 0.8rem; }
+  .fine { color: var(--muted); font-size: 0.76rem; margin-top: 18px; }
   @media print {
-    @page { margin: 14mm; }
-    body { background: #fff; }
-    .wrap { max-width: none; padding: 0; }
-    .screen { display: none !important; }
-    .paper { border-radius: 0; padding: 0; margin: 0; }
+    .side, .topbar, .noprint, .page-head .actions, .page-foot { display: none !important; }
+    .app { display: block; } body { background: #fff; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .pf { grid-template-columns: 1fr 1.6fr; }
   }
-  nav a[data-sync]::after, .topnav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
-  nav a[data-sync="ok"]::after { color: var(--accent); }
-  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: #e2b45f; }
-  nav a[data-sync="off"]::after { content: ""; }
 </style>
-
-<div class="wrap">
-  <div class="screen">
-    <nav>
-      <a href="./index.html">Galaxy</a>
-      <a href="./dashboard.html">Dashboard</a>
-      <a href="./workspace.html">Workspace</a>
-      <a href="./competencies.html">Competencies</a>
-      <a href="./audits.html">Audits</a>
-      <a href="./portfolio.html" class="on">Portfolio</a>
-      <a href="./library.html">Library</a>
-      <a href="./account.html">Account</a>
-    </nav>
-    <h1>Portfolio</h1>
-    <p class="lede">A shareable page of the track projects you have completed, generated from your dashboard ticks.
-      Edit the details, then print to PDF or download Markdown.</p>
-    <div id="editor"></div>
+</head>
+<body data-page="portfolio">
+<main class="page">
+  <div class="page-head">
+    <div><h1>Portfolio</h1><p>Showcase your projects, progress and competencies.</p></div>
+    <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="md">Download Markdown</button>
+      <button class="btn" id="print">Print / PDF</button>
+      <button class="btn primary" id="editbtn">Edit</button>
+    </div>
   </div>
-  <article class="paper" id="paper" hidden></article>
-  <div class="foot screen" id="foot"></div>
-</div>
+  <div id="view"><p class="muted">Loading…</p></div>
+  <section class="card edit noprint" id="edit" hidden></section>
+  <details class="page-foot noprint"><summary>About the portfolio</summary><p id="about"></p></details>
+</main>
 
 <script type="module">
-import { loadDone, loadData, esc, isProject, assess, levelLabels, loadAuditStore, auditEvidence } from './js/progress.js';
+import { icon } from './js/shell.js';
+import { loadDone, loadData, esc, isProject, assess, levelLabels, VERIFIED_KEY } from './js/progress.js';
 import { parseRepo, repoInfo, shortSha, day, languageLine, commitUrl, ghAuth, ensureRepo, validRepoName } from './js/github.js';
-
+import { session } from './js/sync.js';
 const KEY = 'galaxy-portfolio-v1';
 const $ = id => document.getElementById(id);
 const done = loadDone();
-const reviews = loadAuditStore().reviews;
-let S = { name: '', headline: '', link: '', showLevels: true, projects: {} };
+let S = { name: '', headline: '', link: '', bio: '', showLevels: true, projects: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch (e) { /* keep defaults */ }
 // A corrupted or older save must not break the page: coerce every field to its expected type.
-for (const k of ['name', 'headline', 'link']) if (typeof S[k] !== 'string') S[k] = '';
+for (const k of ['name', 'headline', 'link', 'bio']) if (typeof S[k] !== 'string') S[k] = '';
 S.showLevels = S.showLevels !== false;
 if (!S.projects || typeof S.projects !== 'object' || Array.isArray(S.projects)) S.projects = {};
 for (const v of Object.values(S.projects)) if (v && typeof v === 'object') {
@@ -136,245 +86,188 @@ for (const v of Object.values(S.projects)) if (v && typeof v === 'object') {
   for (const k of ['repo', 'note', 'summary']) if (typeof v[k] !== 'string') v[k] = '';
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full or blocked */ } };
-
+const P = p => (S.projects[p] && typeof S.projects[p] === 'object' ? S.projects[p] : (S.projects[p] = { hide: false, repo: '', note: '', summary: '' }));
 // Only http(s) links are ever written into an href, so a pasted "javascript:" URL cannot run.
-function safeUrl(u) {
-  u = (u || '').trim();
-  if (!u) return '';
-  try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; }
-}
-// Guide text is Markdown; the portfolio shows it as plain prose.
+function safeUrl(u) { u = (u || '').trim(); if (!u) return ''; try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; } }
 const plain = s => String(s).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
 const field = (it, groups) => { for (const g of groups) { const f = it.skills.find(s => s[0] === g); if (f) return plain(f[2]); } return ''; };
+const mdText = s => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const verified = () => { try { const v = JSON.parse(localStorage.getItem(VERIFIED_KEY) || 'null'); const s = session(); return v && s && v.user === s.id && Array.isArray(v.rows) ? v.rows : []; } catch (e) { return []; } };
+const FINE = 'Projects from a reconstruction of the 01Edu software-engineering curriculum. Each project passed an audit verified by the platform '
+  + '(repository, commit and code-checkable questions reviewed automatically; questions that need the program to run were answered by the learner).';
 
-let SPEC, MAP, LIB, projects = [], levels = [];
+let SPEC, MAP, LIB, projects = [], levels = [], editing = false;
 
 function model() {
-  const LL = levelLabels(SPEC);
-  const compsOf = new Map();
-  for (const c of MAP.competencies) for (const [n] of c.items) {
-    if (!compsOf.has(n)) compsOf.set(n, []);
-    compsOf.get(n).push(c.label);
-  }
-  projects = LIB.items.map((it, n) => ({ it, n })).filter(({ it }) => isProject(it) && done[it.p]).map(({ it, n }) => ({
-    path: it.p, title: it.title || it.n, track: it.ctx,
-    summary: field(it, ['concepts', 'focus', 'other']),
-    comps: compsOf.get(n) || [],
-    audit: auditLine(it.p),
-  }));
+  const LL = levelLabels(SPEC), compsOf = new Map();
+  for (const c of MAP.competencies) for (const [n] of c.items) { if (!compsOf.has(n)) compsOf.set(n, []); compsOf.get(n).push(c.label); }
+  const rows = verified();
+  projects = LIB.items.map((it, n) => ({ it, n })).filter(({ it }) => isProject(it) && done[it.p]).map(({ it, n }) => {
+    const v = rows.find(r => r.project === it.p && r.verdict === 'verified');
+    return { path: it.p, title: it.title || it.n, track: it.ctx, summary: field(it, ['concepts', 'focus', 'other']), comps: compsOf.get(n) || [], audit: v || null };
+  });
   levels = MAP.competencies.map(c => ({ label: c.label, level: assess(SPEC, LIB, c, done).level }))
-    .filter(x => x.level === 'demonstrated' || x.level === 'practised')
-    .map(x => ({ ...x, levelLabel: LL[x.level] }))
+    .filter(x => x.level === 'demonstrated' || x.level === 'practised').map(x => ({ ...x, levelLabel: LL[x.level] }))
     .sort((a, b) => (a.level === b.level ? 0 : a.level === 'demonstrated' ? -1 : 1));
 }
+const repoOf = pr => safeUrl(P(pr.path).repo) || (pr.audit ? safeUrl(pr.audit.repo) : '');
+const summaryOf = pr => P(pr.path).summary.trim() || pr.summary;
+const auditText = pr => pr.audit ? `Verified audit, ${day(pr.audit.created_at)}${/^[0-9a-f]{40}$/.test(pr.audit.commit_sha) ? `, commit ${shortSha(pr.audit.commit_sha)}` : ''}`
+  + (pr.audit.summary && pr.audit.summary.required ? ` (${pr.audit.summary.verified_by_review} of ${pr.audit.summary.required} questions checked by AI review, ${pr.audit.summary.self_answered} self-answered)` : '') : '';
 
-const P = p => (S.projects[p] && typeof S.projects[p] === 'object' ? S.projects[p] : (S.projects[p] = { hide: false, repo: '', note: '', summary: '' }));
+function initials() { const src = (S.name || (session() && (session().name || session().email)) || '?').replace(/@.*/, ''); return src.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?'; }
 
-function renderEditor() {
-  if (!projects.length) {
-    $('editor').innerHTML = `<div class="empty">No completed track projects yet. Tick projects on the
-      <a href="./dashboard.html">dashboard</a> as you finish them, and they will appear here.</div>`;
-    return;
-  }
-  $('editor').innerHTML = `<div class="edit">
-    <h2>Your details</h2>
-    <div class="fields">
-      <label>Name<input type="text" data-k="name" maxlength="80" value="${esc(S.name)}"></label>
-      <label>Headline<input type="text" data-k="headline" maxlength="120" placeholder="e.g. Software engineer, Go and Rust" value="${esc(S.headline)}"></label>
-      <label>Profile link<input type="url" data-k="link" placeholder="https://github.com/…" value="${esc(S.link)}"><span class="hint" data-hint="link"></span></label>
+function renderView() {
+  const s = session(), link = safeUrl(S.link), shown = projects.filter(pr => !P(pr.path).hide);
+  const avatar = s && s.avatar ? `<img class="avatar big" src="${esc(s.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="avatar big" aria-hidden="true">${esc(initials())}</span>`;
+  $('view').innerHTML = `<div class="pf">
+    <section class="card profile">${avatar}
+      <h2>${esc(S.name.trim() || (s && s.name) || 'Your name')}</h2>
+      <div class="role">${esc(S.headline.trim() || '01Edu Galaxy Learner')}</div>
+      <div class="counts"><span>${icon('award')}${levels.length} competencies</span><span>${icon('briefcase')}${shown.length} project${shown.length === 1 ? '' : 's'}</span></div>
+      ${S.bio.trim() ? `<p class="bio">${esc(S.bio.trim())}</p>` : '<p class="bio muted noprint">Add a short bio with Edit.</p>'}
+      <div class="btns">${link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${/github\.com/.test(link) ? icon('github') + 'GitHub' : icon('external') + 'Profile'}</a>` : ''}
+        <button class="btn noprint" id="share">${icon('external')}Share as Markdown</button></div>
+    </section>
+    <section class="card"><h2>Featured Projects</h2>
+      ${shown.length ? shown.map(pr => { const repo = repoOf(pr), note = P(pr.path).note.trim();
+        return `<div class="proj"><span class="ic">${icon('code')}</span><div style="min-width:0"><div class="t">${esc(pr.title)}</div>
+          ${summaryOf(pr) ? `<p>${esc(summaryOf(pr))}</p>` : ''}${note ? `<p class="note">${esc(note)}</p>` : ''}
+          <div class="tags"><span class="badge mute">${esc(pr.track)}</span>${pr.comps.slice(0, 3).map(c => `<span class="badge">${esc(c)}</span>`).join('')}</div>
+          <div class="meta">${pr.audit ? `${icon('shield')} ${esc(auditText(pr))}` : ''}${repo ? `<br>${esc(repo)}${ghFacts(pr.path) ? ` · ${esc(ghFacts(pr.path))}` : ''}` : ''}</div></div>
+          ${repo ? `<a class="gh" href="${esc(repo)}" target="_blank" rel="noopener" aria-label="Repository">${icon(/github\.com/.test(repo) ? 'github' : 'external')}</a>` : '<span></span>'}</div>`; }).join('')
+        : `<p class="empty">No completed projects yet. A project appears here once its audit is verified on the <a href="./audits.html">Peer Audits</a> page.</p>`}
+    </section></div>
+    ${S.showLevels && levels.length ? `<section class="card" style="margin-top:16px"><h2>Competencies</h2><div class="chips2">${levels.map(l =>
+      `<span class="${l.level}">${esc(l.label)} <small>· ${esc(l.levelLabel)}</small></span>`).join('')}</div></section>` : ''}
+    <p class="fine">${esc(FINE)}</p>`;
+  $('share').onclick = downloadMarkdown;
+}
+
+// ---- Edit panel ----
+function renderEdit() {
+  $('edit').hidden = !editing;
+  $('editbtn').textContent = editing ? 'Done' : 'Edit';
+  if (!editing) return;
+  $('edit').innerHTML = `<h2>Edit your portfolio</h2>
+    <div class="fields" style="margin-top:12px">
+      <label class="field">Name<input type="text" data-k="name" maxlength="80" value="${esc(S.name)}"></label>
+      <label class="field">Headline<input type="text" data-k="headline" maxlength="120" placeholder="e.g. Software engineer, Go and Rust" value="${esc(S.headline)}"></label>
+      <label class="field">Profile link<input type="url" data-k="link" placeholder="https://github.com/you" value="${esc(S.link)}"><span class="gh" data-hint="link"></span></label>
     </div>
-    <label class="chk" style="margin-top:0.7rem"><input type="checkbox" data-k="showLevels" ${S.showLevels ? 'checked' : ''}> Show competency levels</label>
-    <h2 style="margin-top:1rem">Projects (${projects.length})</h2>
-    ${projects.map(pr => { const s = P(pr.path); return `<div class="proj-edit">
-      <div class="hd"><span>${esc(pr.title)} <small style="color:var(--muted);font-weight:400">${esc(pr.track)}</small></span>
+    <label class="field" style="margin-top:12px">Bio<textarea data-k="bio" maxlength="400" placeholder="A sentence or two about you">${esc(S.bio)}</textarea></label>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" data-k="showLevels" ${S.showLevels ? 'checked' : ''}> Show competency levels</label>
+    ${projects.map(pr => { const s = P(pr.path); return `<div class="pe"><div class="hd"><span>${esc(pr.title)} <span class="muted" style="font-weight:400">${esc(pr.track)}</span></span>
         <label class="chk"><input type="checkbox" data-p="${esc(pr.path)}" data-f="show" ${s.hide ? '' : 'checked'}> Include</label></div>
       <div class="fields">
-        <label>Repository link<input type="url" data-p="${esc(pr.path)}" data-f="repo" placeholder="https://github.com/you/project" value="${esc(s.repo)}"><span class="hint" data-hint="${esc(pr.path)}"></span>
-          <span class="gh" data-gh="${esc(pr.path)}"></span></label>
-        <label>Your note<textarea data-p="${esc(pr.path)}" data-f="note" maxlength="400" placeholder="What you built, what you learned">${esc(s.note)}</textarea></label>
-        <label>Summary in your own words<textarea data-p="${esc(pr.path)}" data-f="summary" maxlength="600" placeholder="${esc(pr.summary.slice(0, 140))}…">${esc(s.summary)}</textarea></label>
-      </div></div>`; }).join('')}
-    <div class="actions">
-      <button class="act" id="print">Print or save as PDF</button>
-      <button class="act sec" id="md">Download Markdown</button>
-    </div></div>`;
-
-  for (const el of $('editor').querySelectorAll('[data-k]')) el.addEventListener('input', () => {
-    S[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; save(); renderPaper(); hints();
-  });
-  for (const el of $('editor').querySelectorAll('[data-p]')) el.addEventListener('input', () => {
+        <label class="field">Repository link<input type="url" data-p="${esc(pr.path)}" data-f="repo" placeholder="${esc(pr.audit ? pr.audit.repo : 'https://github.com/you/project')}" value="${esc(s.repo)}"><span class="gh" data-gh="${esc(pr.path)}"></span></label>
+        <label class="field">Your note<textarea data-p="${esc(pr.path)}" data-f="note" maxlength="400" placeholder="What you built, what you learned">${esc(s.note)}</textarea></label>
+        <label class="field">Summary in your own words<textarea data-p="${esc(pr.path)}" data-f="summary" maxlength="600" placeholder="${esc(pr.summary.slice(0, 120))}…">${esc(s.summary)}</textarea></label>
+      </div></div>`; }).join('')}`;
+  for (const el of $('edit').querySelectorAll('[data-k]')) el.addEventListener('input', () => { S[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; save(); renderView(); hints(); });
+  for (const el of $('edit').querySelectorAll('[data-p]')) el.addEventListener('input', () => {
     const s = P(el.dataset.p);
     if (el.dataset.f === 'show') s.hide = !el.checked; else s[el.dataset.f] = el.value;
-    save(); renderPaper(); hints();
+    save(); renderView(); hints();
     if (el.dataset.f === 'repo') { clearTimeout(ghTimers[el.dataset.p]); ghTimers[el.dataset.p] = setTimeout(() => checkRepo(el.dataset.p), 900); }
   });
-  $('editor').addEventListener('click', e => {
+  $('edit').onclick = e => {
     const b = e.target.closest('button[data-recheck]'); if (b) checkRepo(b.dataset.recheck, true);
     const c = e.target.closest('button[data-create]'); if (c) createForm(c.dataset.create);
-  });
+  };
   for (const pr of projects) ghLine(pr.path);
-  $('print').onclick = () => window.print();
-  $('md').onclick = downloadMarkdown;
   hints();
 }
-
 function hints() {
-  const flag = (input, hint, v) => {
-    const bad = safeUrl(v) === null;
-    if (input) input.classList.toggle('bad', bad);
-    if (hint) hint.textContent = bad ? 'Only http:// or https:// links are shown.' : '';
-  };
-  flag($('editor').querySelector('[data-k="link"]'), $('editor').querySelector('[data-hint="link"]'), S.link);
-  for (const pr of projects) flag($('editor').querySelector(`[data-f="repo"][data-p="${CSS.escape(pr.path)}"]`),
-    $('editor').querySelector(`[data-hint="${CSS.escape(pr.path)}"]`), P(pr.path).repo);
+  const flag = (input, hint, v) => { const bad = safeUrl(v) === null; if (input) input.classList.toggle('bad', bad); if (hint && bad) hint.textContent = 'Only http:// or https:// links are shown.'; else if (hint && hint.dataset.hint) hint.textContent = ''; };
+  flag($('edit').querySelector('[data-k="link"]'), $('edit').querySelector('[data-hint="link"]'), S.link);
+  for (const pr of projects) { const i = $('edit').querySelector(`[data-f="repo"][data-p="${CSS.escape(pr.path)}"]`); if (i) i.classList.toggle('bad', safeUrl(P(pr.path).repo) === null); }
 }
 
-// A learner's own summary replaces the guide's, which is written to the learner, not to a reader.
-const summaryOf = pr => P(pr.path).summary.trim() || pr.summary;
-// Markdown renderers pass raw HTML through, so user text must not be able to open a tag.
-const mdText = s => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// One line of audit evidence: a passed peer audit, else the latest self-check, else nothing.
-function auditLine(path) {
-  const { peer, self } = auditEvidence(reviews, path);
-  const day = r => String(r.date).slice(0, 10);
-  if (peer) return `Peer audit passed, ${day(peer)}${peer.auditor ? `, audited by ${peer.auditor}` : ''} `
-    + `(${peer.verdict.yes}/${peer.verdict.required} required checks${/^[0-9a-f]{7,40}$/.test(peer.commit || '') ? `, commit ${peer.commit.slice(0, 7)}` : ''})`;
-  if (self) return `Self-checked against the audit, ${day(self)}: ${self.verdict.yes}/${self.verdict.required} required checks met`;
-  return '';
-}
-// ---- GitHub: what the linked public repository shows ----
+// ---- GitHub: what each linked repository shows; create one for a project ----
 const GH = {}, ghTimers = {};
 function ghLine(path) {
-  const el = $('editor').querySelector(`[data-gh="${CSS.escape(path)}"]`);
+  const el = $('edit').querySelector(`[data-gh="${CSS.escape(path)}"]`);
   if (!el) return;
-  const g = GH[path], again = `<button class="mini" data-recheck="${esc(path)}">Check again</button>`;
-  if (!g) {
-    el.innerHTML = !P(path).repo.trim() && ghAuth()
-      ? `<button class="mini" data-create="${esc(path)}">Create a repository on GitHub</button>` : '';
-    return;
-  }
-  if (g.loading) { el.innerHTML = '<span class="hint">Checking on GitHub…</span>'; return; }
-  if (g.error) { el.innerHTML = `<span class="hint bad">${esc(g.error)}</span> ${g.code === 'rate' ? '' : again}`; return; }
+  const g = GH[path], again = `<button class="btn sm" data-recheck="${esc(path)}">Check again</button>`;
+  if (!g) { el.innerHTML = !P(path).repo.trim() && ghAuth() ? `<button class="btn sm" data-create="${esc(path)}">${icon('github')}Create a repository on GitHub</button>` : ''; return; }
+  if (g.loading) { el.textContent = 'Checking on GitHub…'; return; }
+  if (g.error) { el.innerHTML = `<span class="badc">${esc(g.error)}</span> ${g.code === 'rate' ? '' : again}`; return; }
   const i = g.info, c = i.head;
-  el.innerHTML = `<span class="ok">✓</span> <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.full)}</a>`
+  el.innerHTML = `<span class="okc">✓</span> <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.full)}</a>`
     + (c ? ` · last commit ${esc(day(c.date))} <a href="${esc(commitUrl(i.url, c.sha))}" target="_blank" rel="noopener"><code>${esc(shortSha(c.sha))}</code></a>` : ' · no commits yet')
-    + (languageLine(i) ? ` · ${esc(languageLine(i))}` : '') + (i.archived ? ' · archived' : '') + ` ${again}`;
+    + (languageLine(i) ? ` · ${esc(languageLine(i))}` : '') + ` ${again}`;
 }
 async function checkRepo(path, fresh = false) {
-  const url = P(path).repo;
-  if (!parseRepo(url)) { delete GH[path]; ghLine(path); renderPaper(); return; }
+  const url = P(path).repo || (projects.find(p => p.path === path)?.audit?.repo || '');
+  if (!parseRepo(url)) { delete GH[path]; ghLine(path); renderView(); return; }
   GH[path] = { loading: true }; ghLine(path);
-  try { GH[path] = { url, info: await repoInfo(url, { fresh }) }; }
-  catch (e) { GH[path] = { url, error: e.message, code: e.code }; }
-  if (P(path).repo === url) { ghLine(path); renderPaper(); }
+  try { GH[path] = { url, info: await repoInfo(url, { fresh }) }; } catch (e) { GH[path] = { url, error: e.message, code: e.code }; }
+  ghLine(path); renderView();
 }
-// Create a repository for a project in the learner's GitHub account, then link it.
+function ghFacts(path) {
+  const g = GH[path], pr = projects.find(p => p.path === path);
+  if (!g || !g.info || !pr || g.url !== repoOf(pr)) return '';
+  const i = g.info, c = i.head;
+  return [c ? `last commit ${day(c.date)} (${shortSha(c.sha)})` : '', languageLine(i)].filter(Boolean).join(', ');
+}
 function createForm(path) {
-  const el = $('editor').querySelector(`[data-gh="${CSS.escape(path)}"]`);
-  const pr = projects.find(x => x.path === path);
-  const slug = path.split('/').slice(-2, -1)[0];
-  el.innerHTML = `<span class="mkrepo"><input class="rname" value="${esc(slug)}" maxlength="100" spellcheck="false" aria-label="Repository name">
-    <label class="chk"><input type="checkbox" class="rpriv" checked> Private</label>
-    <button class="mini" data-go="1">Create</button> <button class="mini" data-no="1">Cancel</button></span>`;
+  const el = $('edit').querySelector(`[data-gh="${CSS.escape(path)}"]`), pr = projects.find(x => x.path === path);
+  el.innerHTML = `<span class="mkrepo"><input type="text" class="rname" value="${esc(path.split('/').slice(-2, -1)[0])}" maxlength="100" aria-label="Repository name">
+    <label class="chk"><input type="checkbox" class="rpriv" checked> Private</label><button class="btn sm" data-go="1">Create</button><button class="btn sm" data-no="1">Cancel</button></span>`;
   el.querySelector('[data-no]').onclick = ev => { ev.preventDefault(); ghLine(path); };
   el.querySelector('[data-go]').onclick = async ev => {
     ev.preventDefault();
     const name = el.querySelector('.rname').value.trim(), priv = el.querySelector('.rpriv').checked;
     if (!validRepoName(name)) { el.querySelector('.rname').classList.add('bad'); return; }
-    el.innerHTML = '<span class="hint">Creating on GitHub…</span>';
+    el.textContent = 'Creating on GitHub…';
     try {
       const repo = await ensureRepo(name, { priv, description: `${pr.title}: a ${pr.track} project from the 01Edu curriculum`,
         readme: `# ${pr.title}\n\nA ${pr.track} project from the 01Edu curriculum.\n\n${pr.summary ? pr.summary + '\n' : ''}` });
-      if (!repo.created) {
-        el.innerHTML = `<span class="hint bad">You already have a repository named ${esc(repo.full)}. Linked it instead.</span>`;
-      }
       P(path).repo = repo.url; save();
-      const input = $('editor').querySelector(`[data-f="repo"][data-p="${CSS.escape(path)}"]`);
-      if (input) input.value = repo.url;
-      renderPaper(); hints();
-      await checkRepo(path, true);
-    } catch (err) {
-      el.innerHTML = `<span class="hint bad">${esc(err.message)}</span> <button class="mini" data-create="${esc(path)}">Try again</button>`;
-    }
+      const input = $('edit').querySelector(`[data-f="repo"][data-p="${CSS.escape(path)}"]`); if (input) input.value = repo.url;
+      renderView(); await checkRepo(path, true);
+    } catch (err) { el.innerHTML = `<span class="badc">${esc(err.message)}</span> <button class="btn sm" data-create="${esc(path)}">Try again</button>`; }
   };
 }
 
-// The repository facts printed with a project: only for a checked public GitHub repository.
-function ghFacts(path) {
-  const g = GH[path];
-  if (!g || !g.info || g.url !== P(path).repo) return '';   // facts about an earlier link are never shown
-  const i = g.info, c = i.head;
-  return [c ? `last commit ${day(c.date)} (${shortSha(c.sha)})` : '', languageLine(i)].filter(Boolean).join(', ');
-}
-
-const shown = () => projects.filter(pr => !P(pr.path).hide);
-const FINE = 'Projects from a reconstruction of the 01Edu software-engineering curriculum. '
-  + 'Completion, audit results and competency levels are self-reported.';
-
-function renderPaper() {
-  const paper = $('paper');
-  if (!projects.length) { paper.hidden = true; return; }
-  paper.hidden = false;
-  const link = safeUrl(S.link);
-  paper.innerHTML = `<h1>${esc(S.name.trim() || 'Your name')}</h1>`
-    + (S.headline.trim() ? `<p class="headline">${esc(S.headline)}</p>` : '')
-    + (link ? `<p class="headline"><a href="${esc(link)}" rel="noopener">${esc(link)}</a></p>` : '')
-    + (S.showLevels && levels.length ? `<h2>Competencies</h2><div class="comps">`
-      + levels.map(l => `<span class="chip ${l.level}">${esc(l.label)} <small>· ${esc(l.levelLabel)}</small></span>`).join('') + '</div>' : '')
-    + `<h2>Projects</h2>`
-    + (shown().map(pr => { const s = P(pr.path), repo = safeUrl(s.repo); return `<section class="pj">`
-      + `<h3>${esc(pr.title)}</h3><div class="trk">${esc(pr.track)}</div>`
-      + (summaryOf(pr) ? `<p>${esc(summaryOf(pr))}</p>` : '')
-      + (s.note.trim() ? `<p class="note">${esc(s.note)}</p>` : '')
-      + `<div class="meta">`
-      + (pr.comps.length ? `<div><b>Competencies:</b> ${esc(pr.comps.join(', '))}</div>` : '')
-      + (pr.audit ? `<div><b>Audit:</b> ${esc(pr.audit)}</div>` : '')
-      + (repo ? `<div><b>Repository:</b> <a href="${esc(repo)}" rel="noopener">${esc(repo)}</a>${ghFacts(pr.path) ? ` <span class="ghf">· ${esc(ghFacts(pr.path))}</span>` : ''}</div>` : '')
-      + `</div></section>`; }).join('') || '<p style="color:var(--p-muted)">No projects selected.</p>')
-    + `<p class="fine">${esc(FINE)}</p>`;
-}
-
 function downloadMarkdown() {
-  const md = [];
-  const link = safeUrl(S.link);
+  const md = [], link = safeUrl(S.link), shown = projects.filter(pr => !P(pr.path).hide);
   md.push(`# ${mdText(S.name.trim() || 'Your name')}`, '');
-  if (S.headline.trim()) md.push(mdText(S.headline.trim()), '');
+  md.push(mdText(S.headline.trim() || '01Edu Galaxy Learner'), '');
   if (link) md.push(`<${link}>`, '');
-  if (S.showLevels && levels.length) {
-    md.push('## Competencies', '');
-    for (const l of levels) md.push(`- ${l.label}: ${l.levelLabel}`);
-    md.push('');
-  }
+  if (S.bio.trim()) md.push(mdText(S.bio.trim()), '');
+  if (S.showLevels && levels.length) { md.push('## Competencies', ''); for (const l of levels) md.push(`- ${l.label}: ${l.levelLabel}`); md.push(''); }
   md.push('## Projects', '');
-  for (const pr of shown()) {
-    const s = P(pr.path), repo = safeUrl(s.repo);
+  for (const pr of shown) {
+    const repo = repoOf(pr), note = P(pr.path).note.trim();
     md.push(`### ${mdText(pr.title)}`, '', `*${mdText(pr.track)}*`, '');
     if (summaryOf(pr)) md.push(mdText(summaryOf(pr)), '');
-    if (s.note.trim()) md.push(mdText(s.note.trim()), '');
+    if (note) md.push(mdText(note), '');
     if (pr.comps.length) md.push(`- **Competencies:** ${pr.comps.join(', ')}`);
-    if (pr.audit) md.push(`- **Audit:** ${mdText(pr.audit)}`);
+    if (pr.audit) md.push(`- **Audit:** ${mdText(auditText(pr))}`);
     if (repo) md.push(`- **Repository:** <${repo}>${ghFacts(pr.path) ? ` (${mdText(ghFacts(pr.path))})` : ''}`);
     md.push('');
   }
   md.push('---', '', `<sub>${FINE}</sub>`, '');
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([md.join('\n')], { type: 'text/markdown' }));
-  a.download = 'portfolio.md';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  a.href = URL.createObjectURL(new Blob([md.join('\n')], { type: 'text/markdown' })); a.download = 'portfolio.md';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
+$('print').onclick = () => window.print();
+$('md').onclick = downloadMarkdown;
+$('editbtn').onclick = () => { editing = !editing; renderEdit(); if (editing) $('edit').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
 loadData(['competencies', 'competency-map', 'library']).then(([spec, map, lib]) => {
   SPEC = spec; MAP = map; LIB = lib;
-  model(); renderEditor(); renderPaper();
-  // Check linked GitHub repositories one at a time; results are cached for an hour.
-  (async () => { for (const pr of projects) if (parseRepo(P(pr.path).repo)) await checkRepo(pr.path); })();
-  $('foot').innerHTML = `Built from your <a href="./dashboard.html">dashboard</a> ticks: only ticked <b>track projects</b> appear, `
-    + `since those are the peer-audited engineering work. Summaries come from each project's guide unless you write your own; competencies `
-    + `come from the <a href="./competencies.html">competency engine</a>. Your details, links and notes are stored in this `
-    + `browser, and synced to your account if you <a href="./account.html">sign in</a>. Linked GitHub repositories are checked with `
-    + `GitHub's public API, so only public repositories can be confirmed. The printed page always carries a line saying completion is self-reported.`;
-}).catch(e => { $('editor').innerHTML = `<div class="empty">Could not load data (${esc(e.message)}). `
-  + 'Serve the repository root over http; see platform/README.md.</div>'; });
+  model(); renderView(); renderEdit();
+  $('about').innerHTML = `Only <b>track projects with a verified audit</b> appear; Piscine exercises are practice. Summaries come from each project's guide unless you
+    write your own; competencies come from the <a href="./competencies.html">competency engine</a>. Your details stay in this browser and sync to your account when
+    you <a href="./account.html">sign in</a>. Linked GitHub repositories are checked with GitHub's API. Print / PDF hides the app around the portfolio.`;
+  (async () => { for (const pr of projects) if (parseRepo(repoOf(pr))) await checkRepo(pr.path); })();
+}).catch(e => { $('view').innerHTML = `<p class="muted">Could not load data (${esc(e.message)}). Serve the repository root over http.</p>`; });
 </script>
 <script type="module" src="./js/sync.js"></script>
+</body>
+</html>

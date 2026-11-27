@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum · 01Edu Galaxy</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('galaxy-theme') || 'light'; } catch (e) {}</script>
+<link rel="stylesheet" href="./css/app.css">
+<style>
+  /* Layout: tabs; Overview has the key numbers, the recommended path beside the Piscines table; other tabs are full tables. */
+  .ov { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 16px; margin-top: 16px; align-items: start; }
+  @media (max-width: 1000px) { .ov { grid-template-columns: minmax(0, 1fr); } }
+  .path { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .path li { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; }
+  .path li.cur { background: var(--accent-soft); }
+  .path .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.78rem;
+             background: var(--surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .path li.cur .n { background: var(--accent); color: #fff; box-shadow: none; }
+  .path li.done .n { background: var(--ok); color: #fff; box-shadow: none; }
+  .path .t { font-weight: 600; font-size: 0.88rem; }
+  .path .t small { display: block; color: var(--muted); font-weight: 400; font-size: 0.76rem; }
+  .status { display: inline-flex; gap: 6px; align-items: center; font-size: 0.8rem; white-space: nowrap; }
+  .status .i { width: 15px; height: 15px; }
+  .status.done { color: var(--ok); } .status.active { color: var(--accent); } .status.todo { color: var(--muted); }
+  .mini { width: 80px; }
+  .mini .progress { margin: 0; }
+</style>
+</head>
+<body data-page="curriculum">
+<main class="page">
+  <div class="page-head">
+    <div><h1>Curriculum</h1><p>The reconstructed 01Edu Galaxy: Piscines and engineering tracks.</p></div>
+    <a class="btn" href="./galaxy.html" id="maplink"></a>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Curriculum views">
+    <button role="tab" id="t-overview" aria-controls="p-overview">Overview</button>
+    <button role="tab" id="t-piscines" aria-controls="p-piscines">Piscines</button>
+    <button role="tab" id="t-tracks" aria-controls="p-tracks">Tracks</button>
+  </nav>
+  <section role="tabpanel" id="p-overview" aria-labelledby="t-overview"></section>
+  <section role="tabpanel" id="p-piscines" aria-labelledby="t-piscines" hidden></section>
+  <section role="tabpanel" id="p-tracks" aria-labelledby="t-tracks" hidden></section>
+
+  <details class="page-foot">
+    <summary>About this data</summary>
+    <p>Every count is generated from the repository. Original statements and audits are preserved byte for byte; guides are
+      editorial additions. Galaxy placement is reconstructed, not verified: no official unlock metadata exists. The recommended
+      order is the repository owner's. "Status" counts work completed with evidence; a step opens the next at 80%.</p>
+  </details>
+</main>
+
+<script type="module">
+import { icon } from './js/shell.js';
+import { loadDone, esc } from './js/progress.js';
+import { loadPath, stepState, nextUp, locks } from './js/path.js';
+const $ = id => document.getElementById(id);
+const done = loadDone();
+const href = p => '../' + p.split('/').map(encodeURIComponent).join('/');
+$('maplink').innerHTML = `${icon('map')}Galaxy map`;
+
+const TABS = ['overview', 'piscines', 'tracks'];
+function show(tab) {
+  if (!TABS.includes(tab)) tab = 'overview';
+  for (const t of TABS) { $('t-' + t).setAttribute('aria-selected', String(t === tab)); $('p-' + t).hidden = t !== tab; }
+  history.replaceState(null, '', tab === 'overview' ? location.pathname : `?tab=${tab}`);
+}
+for (const t of TABS) $('t-' + t).onclick = () => show(t);
+
+function status(c, n, locked) {
+  if (!n) return '<span class="status todo">—</span>';
+  if (c === n) return `<span class="status done">${icon('checkCircle')}Completed</span>`;
+  if (c >= Math.ceil(0.8 * n)) return `<span class="status done">${icon('checkCircle')}Passed (${c}/${n})</span>`;
+  if (locked) return `<span class="status todo">${icon('shield')}Locked</span>`;
+  if (c) return `<span class="status active">${icon('dotCircle')}In progress (${c}/${n})</span>`;
+  return `<span class="status todo">${icon('circle')}Not started</span>`;
+}
+const bar = (c, n) => `<div class="mini"><div class="progress"><i style="width:${n ? Math.round(100 * c / n) : 0}%"></i></div></div>`;
+
+loadPath().then(path => {
+  const { idx } = path, c = idx.counts;
+  const unitDone = items => items.filter(p => done[p]).length;
+  const L = locks(path, done);
+  const lockedUnit = items => { const st = [...path.core, ...path.specs].find(x => x.items.some(i => items.includes(i.p))); return !!(st && L.get(st)?.locked); };
+  const piscines = idx.piscines.map(p => {
+    const items = p.quests.flatMap(q => q.exercises.map(e => e.path));
+    return { ...p, done: unitDone(items), n: items.length, locked: lockedUnit(items) };
+  });
+  const tracks = idx.tracks.map(t => {
+    const items = t.projects.filter(x => !x.reference).map(x => x.path);
+    return { ...t, done: unitDone(items), n: items.length, locked: lockedUnit(items) };
+  });
+  $('t-piscines').textContent = `Piscines (${c.piscines})`;
+  $('t-tracks').textContent = `Tracks (${c.tracks})`;
+
+  const nx = nextUp(path, done);
+  const cur = nx && path.core.includes(nx.step) ? nx.step : null;
+  const guided = c.piscine_exercises + c.track_projects;
+  $('p-overview').innerHTML = `<div class="statstrip">
+      <div class="statchip"><span class="ic">${icon('file')}</span><span><b>${c.piscine_exercises}</b><span>Piscine exercises</span></span></div>
+      <div class="statchip"><span class="ic">${icon('waves')}</span><span><b>${c.piscines}</b><span>Piscines</span></span></div>
+      <div class="statchip"><span class="ic">${icon('code')}</span><span><b>${c.track_projects}</b><span>Track projects</span></span></div>
+      <div class="statchip"><span class="ic">${icon('layers')}</span><span><b>${c.tracks}</b><span>Tracks</span></span></div>
+      <div class="statchip"><span class="ic" style="background:var(--ok-soft);color:var(--ok)">${icon('checkCircle')}</span><span><b>${guided} / ${guided}</b><span>Guides (100%)</span></span></div>
+    </div>
+    <div class="ov">
+      <section class="card"><h2>Learning Path (Recommended)</h2>
+        <ol class="path">${path.core.map(s => {
+          if (s.unmapped) return `<li><span class="n">${s.step}</span><span class="t">${esc(s.label)}<small>Set aside: no track in this repository</small></span><span></span></li>`;
+          const st = stepState(s, done), lk = L.get(s)?.locked, fin = st.status === 'done' || st.status === 'passed';
+          return `<li class="${s === cur ? 'cur' : fin ? 'done' : ''}"><span class="n">${fin ? icon('check') : lk ? icon('shield') : s.step}</span>
+            <span class="t">${esc(s.label)}<small>${s.kind === 'piscine' ? 'Piscine' : 'Track'}${s.optional ? ' · optional' : ''} · ${st.n} items</small></span>
+            ${s === cur ? '<span class="badge">Next</span>' : lk ? '<span class="badge mute">Locked</span>' : fin ? '<span class="badge ok">Passed</span>' : '<span></span>'}</li>`;
+        }).join('')}
+          <li><span class="n">★</span><span class="t">Specialisations<small>${path.specs.map(s => esc(s.label)).join(' · ')}</small></span><span></span></li>
+        </ol></section>
+      <section class="card"><h2>Piscines</h2><p class="muted" style="margin:-6px 0 10px">Intensive, project-based foundation programmes.</p>
+        <div class="tablewrap"><table class="table"><thead><tr><th>#</th><th>Piscine</th><th class="num">Exercises</th><th>Status</th></tr></thead><tbody>
+        ${piscines.map((p, i) => `<tr><td class="muted">${String(i + 1).padStart(2, '0')}</td>
+          <td><a href="${esc(href(p.path + '/QUESTS.md'))}">Piscine ${esc(p.label)}</a></td><td class="num">${p.n}</td><td>${status(p.done, p.n, p.locked)}</td></tr>`).join('')}
+        </tbody></table></div></section>
+    </div>`;
+
+  $('p-piscines').innerHTML = `<section class="card"><div class="tablewrap"><table class="table">
+    <thead><tr><th>Piscine</th><th class="num">Quests</th><th class="num">Exercises</th><th class="num">Exam bank</th><th class="num">Raids</th><th>Progress</th><th>Status</th></tr></thead><tbody>
+    ${piscines.map(p => `<tr><td><a href="${esc(href(p.path + '/QUESTS.md'))}">Piscine ${esc(p.label)}</a></td>
+      <td class="num">${p.quests.length}</td><td class="num">${p.n}</td><td class="num">${p.exams}</td><td class="num">${p.raids}</td>
+      <td>${bar(p.done, p.n)}</td><td>${status(p.done, p.n, p.locked)}</td></tr>`).join('')}
+    </tbody></table></div></section>`;
+
+  $('p-tracks').innerHTML = `<section class="card"><div class="tablewrap"><table class="table">
+    <thead><tr><th>Track</th><th class="num">Projects</th><th>Progress</th><th>Status</th></tr></thead><tbody>
+    ${tracks.map(t => `<tr><td><a href="${esc(href(t.path + '/INDEX.md'))}">${esc(t.slug.replace(/^(\d+)-.*/, '$1'))} · ${esc(t.label)}</a></td>
+      <td class="num">${t.n}</td><td>${bar(t.done, t.n)}</td><td>${status(t.done, t.n, t.locked)}</td></tr>`).join('')}
+    </tbody></table></div></section>`;
+
+  show(new URLSearchParams(location.search).get('tab'));
+}).catch(e => { $('p-overview').innerHTML = `<p class="muted">Could not load the curriculum (${esc(e.message)}). Serve the repository root over http.</p>`; show('overview'); });
+</script>
+<script type="module" src="./js/sync.js"></script>
+</body>
+</html>

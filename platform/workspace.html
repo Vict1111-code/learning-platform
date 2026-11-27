@@ -1,478 +1,525 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workspace</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Workspace · 01Edu Galaxy</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('galaxy-theme') || 'light'; } catch (e) {}</script>
+<link rel="stylesheet" href="./css/app.css">
 <style>
-  /* Layout: exercise picker, then the statement beside an editor with the test results under it. */
-  :root {
-    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
-    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f; --bad: #f07178; --bad-dim: #5a2a2e;
-    --font-display: "Space Grotesk", system-ui, sans-serif;
-    --font-body: Inter, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    color-scheme: dark;
-  }
-  [hidden] { display: none !important; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
-  .wrap {
-    max-width: 78rem; margin: 0 auto; padding-block: 1.6rem 4rem;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  h1, h2 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-  h1 { font-size: 1.4rem; font-weight: 700; }
-  h2 { font-size: 1.05rem; }
-  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
-  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
-  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
-  nav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
-  nav a[data-sync="ok"]::after { color: var(--accent); }
-  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: var(--warn); }
-  nav a[data-sync="off"]::after { content: ""; }
-  a { color: var(--accent); }
-  .lede { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; max-width: 48rem; }
-  .pick { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; margin-top: 1rem; }
-  .pick label { display: grid; gap: 0.2rem; color: var(--muted); font-size: 0.78rem; flex: 1 1 22rem; min-width: 0; }
-  select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px;
-           font: inherit; font-size: 0.88rem; padding: 0.42rem 0.55rem; min-width: 0; max-width: 100%; }
-  :is(select, textarea, button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1rem; margin-top: 1rem; align-items: start; }
-  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 1rem; min-width: 0; }
-  .meta { color: var(--muted); font-size: 0.8rem; margin-top: 0.2rem; overflow-wrap: anywhere; }
-  .statement { max-height: 75vh; overflow: auto; }
-  .md { font-size: 0.88rem; color: #c7cdda; overflow-wrap: anywhere; }
-  .md .mdh { font-family: var(--font-display); color: var(--ink); margin: 1rem 0 0.3rem; font-size: 0.98rem; }
-  .md h3.mdh { font-size: 1.1rem; margin-top: 0.4rem; }
-  .md p { margin: 0.35rem 0; }
-  .md p.step { color: var(--ink); }
-  .md pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; overflow: auto;
-            font-size: 0.78rem; line-height: 1.4; }
-  .md code { font-family: var(--font-mono); font-size: 0.82em; }
-  .md :not(pre) > code { background: #0a0c10; border: 1px solid var(--line); border-radius: 4px; padding: 0 0.25rem; }
-  .md blockquote { margin: 0.35rem 0; padding-left: 0.7rem; border-left: 3px solid var(--line); color: var(--muted); }
-  .md ul, .md ol { padding-left: 1.3rem; }
-  .file { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
-  .file code { font-family: var(--font-mono); font-size: 0.85rem; }
-  .hint { color: var(--muted); font-size: 0.74rem; }
-  textarea { display: block; width: 100%; box-sizing: border-box; min-height: 22rem; margin-top: 0.5rem; resize: vertical;
-             background: #0a0c10; color: var(--ink); border: 1px solid var(--line); border-radius: 7px;
-             font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.5; padding: 0.7rem; tab-size: 2; }
-  .btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.7rem; align-items: center; }
-  button { background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 0.84rem;
-           padding: 0.42rem 0.85rem; border-radius: 7px; cursor: pointer; }
-  button:hover:not(:disabled) { border-color: var(--accent-dim); color: var(--accent); }
-  button.primary { background: var(--accent); color: #062417; border-color: var(--accent); font-weight: 600; }
-  button.primary:hover:not(:disabled) { color: #062417; filter: brightness(1.08); }
-  button:disabled { opacity: 0.5; cursor: wait; }
-  .badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.06rem 0.5rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
-  .badge.pass { color: var(--accent); border-color: var(--accent-dim); }
-  .badge.fail { color: var(--bad); border-color: var(--bad-dim); }
-  .badge.node { color: var(--warn); border-color: #4a3c1c; }
-  .out { margin-top: 0.9rem; border-top: 1px solid var(--line); padding-top: 0.7rem; font-size: 0.84rem; }
-  .out ol { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.15rem; }
-  .out li { font-family: var(--font-mono); font-size: 0.78rem; overflow-wrap: anywhere; }
-  .out li.ok::before { content: "✓ "; color: var(--accent); }
-  .out li.bad::before { content: "✗ "; color: var(--bad); }
-  .out pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; overflow: auto;
-             font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.4; max-height: 18rem; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.4rem 0; }
-  .out pre.err { border-color: var(--bad-dim); color: #ffc3c6; }
-  .out h3 { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin: 0.7rem 0 0; font-family: var(--font-mono); }
-  .msg { font-size: 0.84rem; margin-top: 0.5rem; color: var(--muted); }
-  .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
-  .local { margin-top: 0.8rem; font-size: 0.84rem; color: #c7cdda; }
-  .local pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; overflow: auto; font-size: 0.78rem; }
-  .ghs { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; overflow-wrap: anywhere; }
-  .ghs .ok { color: var(--accent); } .ghs .warn { color: var(--warn); }
-  .ghs code { font-family: var(--font-mono); }
-  .repoform { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem; }
-  .repoform label { display: grid; gap: 0.2rem; font-size: 0.78rem; color: var(--muted); }
-  .repoform label.inline { display: inline-flex; gap: 0.35rem; align-items: center; padding-bottom: 0.45rem; }
-  .repoform input:not([type]) { background: #0a0c10; color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
-                                font-family: var(--font-mono); font-size: 0.84rem; padding: 0.35rem 0.5rem; min-width: 12rem; }
-  .repoform .hint { flex-basis: 100%; }
-  .tutor { grid-column: 1 / -1; }
-  .tutor .chat { display: grid; gap: 0.6rem; margin-top: 0.7rem; }
+  /* Layout: breadcrumb and actions; tabs; the Workspace tab is files | editor | tutor, with a status bar under the editor. */
+  .crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); }
+  .crumbs b { color: var(--ink); font-size: 1.05rem; }
+  .crumbs button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .crumbs button.link:hover { color: var(--accent); }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .banner { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; margin-bottom: 14px; }
+  .banner.lock { background: var(--warn-soft); color: var(--warn); }
+  .banner.done { background: var(--ok-soft); color: var(--ok); }
+  .banner a { color: inherit; font-weight: 600; }
+  .ws { display: grid; grid-template-columns: 210px minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+  @media (max-width: 1250px) { .ws { grid-template-columns: 190px minmax(0, 1fr); } .ws .side-tutor { display: none; } }
+  @media (max-width: 760px) { .ws { grid-template-columns: minmax(0, 1fr); } }
+  .files h3 { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px; }
+  .tree { list-style: none; margin: 0; padding: 0; font-size: 0.84rem; font-family: var(--mono); }
+  .tree li { display: flex; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+  .tree li.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .tree .i { width: 15px; height: 15px; flex: none; }
+  .pathedit { margin-top: 10px; display: grid; gap: 4px; font-size: 0.76rem; color: var(--muted); }
+  .pathedit input { font-family: var(--mono); font-size: 0.78rem; padding: 6px 8px; }
+  .editor { background: var(--code-bg); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  .editor .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #2a2758; }
+  .editor .filetab { font-family: var(--mono); font-size: 0.8rem; color: #e4e1ff; background: #221f4a; border-radius: 6px; padding: 3px 10px; }
+  .editor .hint { color: #8d89b8; font-size: 0.74rem; }
+  .code { display: grid; grid-template-columns: 46px minmax(0, 1fr); height: 460px; }
+  .gutter { margin: 0; padding: 12px 8px 12px 0; text-align: right; color: #5f5b8f; font: 0.84rem/1.6 var(--mono); overflow: hidden; user-select: none; white-space: pre; }
+  .code textarea { margin: 0; border: 0; border-radius: 0; resize: none; background: transparent; color: var(--code-ink); height: 100%;
+                   font: 0.84rem/1.6 var(--mono); padding: 12px 12px 12px 4px; white-space: pre; overflow: auto; tab-size: 2; outline: none; }
+  .code textarea:disabled { opacity: 0.55; }
+  .status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid #2a2758; color: #d6d2ff; font-size: 0.84rem; }
+  .status b { color: #fff; }
+  .status .grow { flex: 1; }
+  .status .ok { color: #3ed27a; } .status .bad { color: #ff7b82; } .status .warn { color: #f0b75a; }
+  .side-tutor { position: sticky; top: 76px; }
+  .doc { font-size: 0.92rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .doc .mdh { margin: 18px 0 6px; } .doc h3.mdh { font-size: 1.2rem; margin-top: 0; }
+  .doc pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow: auto; font-size: 0.82rem; }
+  .doc :not(pre) > code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; font-size: 0.86em; }
+  .doc blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--line-2); color: var(--muted); }
+  .doc p.step::before { content: "→ "; color: var(--muted); }
+  .results { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-family: var(--mono); font-size: 0.8rem; }
+  .results li.ok::before { content: "✓ "; color: var(--ok); } .results li.bad::before { content: "✗ "; color: var(--bad); }
+  pre.out { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow: auto; font-size: 0.8rem; white-space: pre-wrap; max-height: 320px; }
+  pre.out.err { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+  .checklist { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 10px; }
+  .checklist label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 0.9rem; }
+  .checklist input { accent-color: var(--accent); width: 17px; height: 17px; margin-top: 2px; flex: none; }
+  .req { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 0.88rem; }
+  .req li { display: flex; gap: 8px; align-items: center; }
+  .req .ok { color: var(--ok); } .req .todo { color: var(--muted); }
+  .tutor .chat { display: grid; gap: 10px; margin: 10px 0; max-height: 420px; overflow: auto; }
   .tutor .chat:empty { display: none; }
-  .tutor .q, .tutor .a { border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.86rem; }
-  .tutor .q { background: #10141c; }
-  .tutor .q p { margin: 0.2rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .tutor .a b, .tutor .q b { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
-  .tutor .a.err { color: var(--bad); border-color: var(--bad-dim); }
-  .tutor .tq { min-height: 4.5rem; font-family: var(--font-body); font-size: 0.88rem; }
-  .tutor .share { display: inline-flex; gap: 0.4rem; align-items: center; color: var(--muted); font-size: 0.8rem; cursor: pointer; }
-  .tutor .tmsg { font-size: 0.86rem; margin: 0.6rem 0 0; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; max-width: 60rem; }
-  /* Code must show exactly what was typed: no => or != ligatures. */
-  textarea, code, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  .tutor .q, .tutor .a { border-radius: 12px; padding: 10px 12px; font-size: 0.86rem; overflow-wrap: anywhere; }
+  .tutor .q { background: var(--accent-soft); margin-left: 24px; }
+  .tutor .a { background: var(--surface-2); border: 1px solid var(--line); }
+  .tutor .a.err { color: var(--bad); }
+  .tutor .a pre { background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 8px 10px; overflow: auto; font-size: 0.78rem; }
+  .tutor textarea { min-height: 70px; }
+  .tutor .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
+  .picker { position: fixed; inset: 0; z-index: 60; background: rgba(12, 10, 35, 0.45); display: grid; place-items: start center; padding: 8vh 16px; }
+  .picker .box { width: min(640px, 100%); max-height: 80vh; display: flex; flex-direction: column; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-pop); overflow: hidden; }
+  .picker .top { padding: 14px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
+  .picker .top input { flex: 1; }
+  .picker .list { overflow: auto; padding: 6px 8px 12px; }
+  .picker .grp { font-size: 0.76rem; font-weight: 600; color: var(--muted); margin: 12px 6px 4px; }
+  .picker a { display: flex; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 0.88rem; }
+  .picker a:hover, .picker a.on { background: var(--accent-soft); }
+  .picker a .i { width: 15px; height: 15px; }
+  .picker .ok { color: var(--ok); } .picker .lk { color: var(--muted); }
+  .picker .tag { margin-left: auto; }
 </style>
-
-<div class="wrap">
-  <nav>
-    <a href="./index.html">Galaxy</a>
-    <a href="./dashboard.html">Dashboard</a>
-    <a href="./workspace.html" class="on">Workspace</a>
-    <a href="./competencies.html">Competencies</a>
-    <a href="./audits.html">Audits</a>
-    <a href="./portfolio.html">Portfolio</a>
-    <a href="./library.html">Library</a>
-    <a href="./account.html">Account</a>
-  </nav>
-  <h1>Workspace</h1>
-  <p class="lede">Write a JavaScript exercise and run its official 01Edu tests in your browser.</p>
-  <div class="pick"><label>Exercise<select id="ex"></select></label></div>
-  <div id="main"></div>
-  <div class="foot" id="foot"></div>
+</head>
+<body data-page="workspace">
+<main class="page">
+  <div id="view"><p class="muted">Loading…</p></div>
+  <details class="page-foot">
+    <summary>About the workspace</summary>
+    <p id="about"></p>
+  </details>
+</main>
+<div class="picker" id="picker" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="pk-h">
+    <div class="top"><h2 id="pk-h" class="sr">Choose an exercise</h2>
+      <input type="search" id="pkq" placeholder="Find an exercise…" aria-label="Find an exercise"><button class="btn" id="pkclose">Close</button></div>
+    <div class="list" id="pklist"></div>
+  </div>
 </div>
 
 <script type="module">
-import { loadDone, loadData, esc, href, PROGRESS_KEY } from './js/progress.js';
+import { icon } from './js/shell.js';
+import { loadDone, loadData, esc, href, WORKSPACE_KEY } from './js/progress.js';
 import { md } from './js/markdown.js';
 import { session, enabled as syncEnabled, accessToken } from './js/sync.js';
 import { BACKEND } from './js/backend.js';
 import { ghAuth, ensureRepo, putFile, gitBlobSha, validRepoName, shortSha } from './js/github.js';
+import { loadPath, itemLock, stepState, UNLOCK_SHARE } from './js/path.js';
 const $ = id => document.getElementById(id);
-const KEY = 'galaxy-workspace-v1';
 const TIME_LIMIT = 20000;
-const done = loadDone();
-let W, byPath, cur = null, worker = null;
-// Tutor state for the open exercise: statement text, last test result, and the conversation so far.
-let statementText = '', lastTests = '', chat = [];
-// The last test run in this session for the open exercise: { code, ok, total }.
-let lastRun = null;
+let W, byPath, PATH, cur = null, worker = null, tab = 'workspace';
+let done = loadDone();
+// Tutor and test state for the open exercise.
+let statementText = '', guideText = '', lastTests = '', chat = [], lastRun = null, testHtml = '', shownFor = null;
 
+// ---- Store: code, tests passed, checklists confirmed, GitHub saves ----
 function loadStore() {
-  let s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
+  let s; try { s = JSON.parse(localStorage.getItem(WORKSPACE_KEY) || '{}'); } catch (e) { s = {}; }
   if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
-  for (const k of ['code', 'passed', 'gh']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
-  // gh.repos: { piscineSlug: { name, private } }; gh.pushed: { exercisePath: { repo, url, blob, commit, at } }
-  for (const k of ['repos', 'pushed']) if (!s.gh[k] || typeof s.gh[k] !== 'object' || Array.isArray(s.gh[k])) s.gh[k] = {};
+  for (const k of ['code', 'passed', 'checks', 'gh']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+  // gh.repos: { piscineSlug: { name, private } }; gh.pushed: { path: { repo, url, blob, commit, at, file } }; gh.files: { path: custom file path }
+  for (const k of ['repos', 'pushed', 'files']) if (!s.gh[k] || typeof s.gh[k] !== 'object' || Array.isArray(s.gh[k])) s.gh[k] = {};
   return s;
 }
 let store = loadStore();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { say('Could not save: browser storage is full or disabled.', 'err'); } };
+const save = () => { try { localStorage.setItem(WORKSPACE_KEY, JSON.stringify(store)); } catch (e) { say('Could not save: browser storage is full or disabled.', 'err'); } done = loadDone(); };
 function say(t, k = '') { const m = $('msg'); if (m) { m.textContent = t; m.className = 'msg ' + k; } }
 
-function renderPicker() {
-  const groups = new Map();
-  for (const e of W.exercises) {
-    const g = `${e.piscine} Piscine · ${e.quest}`;
-    if (!groups.has(g)) groups.set(g, []);
-    groups.get(g).push(e);
-  }
-  $('ex').innerHTML = '<option value="">Choose an exercise…</option>' + [...groups].map(([g, es]) =>
-    `<optgroup label="${esc(g)}">${es.map(e => `<option value="${esc(e.p)}">${esc(e.n)}`
-      + `${store.passed[e.p] ? ' ✓' : ''}${e.mode === 'node' ? ' (run locally)' : ''}</option>`).join('')}</optgroup>`).join('');
-  $('ex').value = cur ? cur.p : '';
-}
+const runsHere = e => e.mode === 'function' || e.mode === 'inline';
+const usesChecklist = e => !runsHere(e);
+const fileOf = e => store.gh.files[e.p] || e.file;
+const validFile = f => /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+){0,4}$/.test(f) && !f.split('/').some(s => /^\.+$/.test(s)) && f.length <= 200;
+const evidenceText = e => store.passed[e.p] ? `all official tests passed on ${String(store.passed[e.p]).slice(0, 10)}`
+  : store.checks[e.p] && store.gh.pushed[e.p] ? `checklist confirmed and solution saved to GitHub` : '';
 
-// Show the statement only. Every editorial guide starts at one of these level-2 headings (checked
-// across all exercises with tests); the guide is one click away.
+// ---- Statement and guide ----
 const GUIDE = /^## (?:Overview|Learning Objectives|Prerequisites|Skills, Tech Stack|Reconstruction learning guide|(?:Curated )?Learning Resources)/m;
-async function loadStatement(e) {
-  const box = $('statement');
+async function loadDoc(e) {
   try {
     const r = await fetch(href(e.p));
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    let text = await r.text();
+    const text = await r.text();
     const cut = text.search(GUIDE);
-    if (cut > 0) text = text.slice(0, cut);
     if (cur !== e) return;
-    statementText = text.slice(0, 12000);
-    box.innerHTML = md(text, new URL(href(e.p), location.href).href, { headings: true });
-  } catch (err) {
-    box.innerHTML = `<p class="hint">Could not load the statement (${esc(err.message)}).</p>`;
-  }
+    statementText = (cut > 0 ? text.slice(0, cut) : text).slice(0, 12000);
+    guideText = cut > 0 ? text.slice(cut).replace(/\n---\s*\n+\*\*Navigation:\*\*[^\n]*\n?$/, '') : '';
+  } catch (err) { statementText = ''; guideText = ''; }
+  if (cur === e && (tab === 'statement' || tab === 'guide')) renderTab();
 }
 
+// ---- Page ----
 function render() {
-  renderPicker();
   if (!cur) {
-    $('main').innerHTML = `<div class="panel" style="margin-top:1rem"><p class="hint" style="font-size:0.86rem;margin:0">Choose an exercise.
-      ${W.counts.browser} of the ${W.counts.exercises} exercises with official tests run here; the others need Node and are run locally.</p></div>`;
+    $('view').innerHTML = `<div class="page-head"><div><h1>Workspace</h1><p>Write a solution, test it, and save it to your GitHub.</p></div></div>
+      <section class="card"><p style="margin:0 0 12px">Choose an exercise to start. Exercises with official tests run them here; the others
+        complete with a short checklist and your solution saved to GitHub.</p><button class="btn primary" id="browse">${icon('search')}Browse exercises</button></section>`;
+    $('browse').onclick = openPicker;
     return;
   }
-  const e = cur, file = `${e.n}.js`, node = e.mode === 'node';
-  statementText = ''; lastTests = ''; chat = []; lastRun = null;
-  $('main').innerHTML = `<div class="grid">
-    <section class="panel"><h2>${esc(e.n)}</h2>
-      <div class="meta">${esc(e.piscine)} Piscine · ${esc(e.quest)} ·
-        <a href="${href(e.p)}" target="_blank" rel="noopener">statement and guide</a> ·
-        <a href="${href(e.test)}" target="_blank" rel="noopener">test file</a></div>
-      <div class="statement md" id="statement"><p class="hint">Loading the statement…</p></div></section>
-    <section class="panel">
-      <div class="file"><code>${esc(file)}</code>
-        <span>${node ? '<span class="badge node">run locally</span>' : store.passed[e.p] ? `<span class="badge pass">passed ${esc(String(store.passed[e.p]).slice(0, 10))}</span>` : ''}</span></div>
-      <label for="code" class="hint">Your solution. Tab indents; press Esc, then Tab, to leave the editor. Ctrl+Enter runs the tests.</label>
-      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">${esc(store.code[e.p] || '')}</textarea>
-      <div class="btns">
-        ${node ? '' : '<button class="primary" id="run">Run tests</button>'}
-        <button id="reset">Clear</button>
-        ${ghAuth() ? '<button id="push">Save to GitHub</button>' : '<a class="hint" href="./account.html">Connect GitHub to save your solution</a>'}
-        ${node ? '' : '<span class="hint" id="state"></span>'}
+  const e = cur, lock = itemLock(PATH, done, e.p), ev = evidenceText(e);
+  const fresh = shownFor !== e.p;      // re-rendering the same exercise keeps its results and conversation
+  const keepMsg = !fresh && $('msg') ? [$('msg').textContent, $('msg').className] : null;
+  if (fresh) { statementText = ''; guideText = ''; lastTests = ''; chat = []; lastRun = null; testHtml = ''; shownFor = e.p; }
+  $('view').innerHTML = `
+    <div class="head">
+      <div class="crumbs"><button class="link" id="browse">${icon('back')}${esc(e.piscine)} Piscine</button><span>›</span>
+        <span>${esc(e.quest.replace(/^Quest \d+ — /, ''))}</span><span>›</span><b>${esc(e.n)}</b></div>
+      <div class="actions">
+        ${ghAuth() ? `<button class="btn" id="push" ${lock ? 'disabled' : ''}>${icon('github')}Save</button>` : `<a class="btn" href="./account.html">${icon('github')}Connect GitHub to save</a>`}
+        ${runsHere(e) ? `<button class="btn primary" id="run" ${lock ? 'disabled' : ''}>${icon('play')}Run Tests</button>`
+          : `<button class="btn primary" id="gocheck" ${lock ? 'disabled' : ''}>${icon('checkCircle')}Checklist</button>`}
       </div>
-      <div class="ghs" id="ghs" aria-live="polite"></div>
-      <div class="msg" id="msg" role="status" aria-live="polite"></div>
-      ${node ? `<div class="local"><p>${esc(e.why)} Run them with the official tester:</p>
-<pre>git clone https://github.com/01-edu/public.git
-cd public/js/tests &amp;&amp; npm install puppeteer
-# put ${esc(file.replace(/\.js$/, e.test.endsWith('.mjs') ? '.mjs' : '.js'))} in a folder, then:
-node test.mjs /path/to/that/folder ${esc(e.n)}</pre></div>` : '<div class="out" id="out" hidden></div>'}
-    </section>
-    <section class="panel tutor" id="tutor" aria-labelledby="tutor-h">${tutorHtml()}</section></div>`;
-  wire();
-  wireTutor();
-  loadStatement(e);
+    </div>
+    ${lock ? `<div class="banner lock">${icon('shield')}<span>Locked. This exercise opens when <b>${esc(lock.by.label)}</b> reaches ${Math.round(UNLOCK_SHARE * 100)}%
+       (${stepState(lock.by, done).c} of ${stepState(lock.by, done).need} completed). You can read it now.
+       <a href="./galaxy.html">See the galaxy</a></span></div>` : ''}
+    ${ev ? `<div class="banner done">${icon('checkCircle')}<span>Completed: ${esc(ev)}. It counts toward unlocking the next step.</span></div>` : ''}
+    <nav class="tabs" role="tablist">
+      ${[['statement', 'Statement'], ['guide', 'Guide'], ['workspace', 'Workspace'], ['tests', runsHere(e) ? 'Tests' : 'Checklist'], ['tutor', 'AI Tutor']]
+        .map(([id, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}">${l}</button>`).join('')}
+    </nav>
+    <div id="tabbody"></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>`;
+  $('browse').onclick = openPicker;
+  for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => { tab = b.dataset.tab; renderTab(); };
+  if ($('run')) $('run').onclick = () => { if (tab !== 'workspace' && tab !== 'tests') { tab = 'workspace'; renderTab(); } run(); };
+  if ($('gocheck')) $('gocheck').onclick = () => { tab = 'tests'; renderTab(); };
+  if ($('push')) $('push').onclick = () => saveToGitHub();
+  renderTab();
+  if (keepMsg && !$('rf')) { $('msg').textContent = keepMsg[0]; $('msg').className = keepMsg[1]; }
+  if (fresh) loadDoc(e);
 }
 
-function wire() {
-  const ta = $('code');
-  let escaped = false, timer = null;
+function renderTab() {
+  for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+  const e = cur, body = $('tabbody'), base = new URL(href(e.p), location.href).href;
+  // Keep unsaved editor text when switching tabs.
+  if ($('code')) { store.code[e.p] = $('code').value.slice(0, 200000); save(); }
+  if (tab === 'statement') {
+    body.innerHTML = `<section class="card doc">${statementText ? md(statementText, base, { headings: true }) : '<p class="muted">Loading the statement…</p>'}
+      <p style="margin-top:16px"><a href="${href(e.p)}" target="_blank" rel="noopener">Open the original statement</a></p></section>`;
+  } else if (tab === 'guide') {
+    body.innerHTML = `<section class="card doc">${guideText ? md(guideText, base, { headings: true }) : '<p class="muted">No study guide found for this exercise.</p>'}</section>`;
+  } else if (tab === 'tests') {
+    body.innerHTML = runsHere(e) ? `<section class="card"><div class="card-head"><h2>Official tests</h2>
+        <a href="${href(e.test)}" target="_blank" rel="noopener" style="font-size:0.84rem">View the test file</a></div>
+        <div id="out">${testHtml || '<p class="muted">Run the tests to see each result here.</p>'}</div></section>`
+      : checklistHtml(e);
+    if (!runsHere(e)) wireChecklist(e);
+  } else if (tab === 'tutor') {
+    body.innerHTML = `<section class="card tutor">${tutorHtml()}</section>`;
+    wireTutor(); renderChat();
+  } else {
+    body.innerHTML = workspaceHtml(e);
+    wireEditor(e);
+    if ($('ask')) { wireTutor(); renderChat(); }
+  }
+}
+
+function workspaceHtml(e) {
+  const lock = itemLock(PATH, done, e.p), f = fileOf(e), parts = f.split('/');
+  const repo = (store.gh.repos[e.ps] && store.gh.repos[e.ps].name) || `piscine-${e.ps}`;
+  const tree = [`<li>${icon('layers')}${esc(repo)}/</li>`]
+    .concat(parts.slice(0, -1).map((d, i) => `<li style="padding-left:${14 + i * 12}px">${icon('book')}${esc(d)}/</li>`))
+    .concat([`<li class="on" style="padding-left:${14 + (parts.length - 1) * 12}px">${icon('file')}${esc(parts[parts.length - 1])}</li>`]);
+  return `<div class="ws">
+    <section class="card files"><h3>Files</h3><ul class="tree">${tree.join('')}</ul>
+      ${runsHere(e) ? '<p class="muted" style="font-size:0.76rem;margin:10px 0 0">The official tester reads this file name.</p>'
+        : `<label class="pathedit">Solution path in the repository<input id="fpath" value="${esc(f)}" spellcheck="false" ${lock ? 'disabled' : ''}></label>`}
+    </section>
+    <div>
+      <div class="editor">
+        <div class="bar"><span class="filetab">${esc(parts[parts.length - 1])}</span><span class="hint">Tab indents · Esc then Tab leaves · Ctrl+Enter ${runsHere(e) ? 'runs tests' : 'saves to GitHub'}</span></div>
+        <div class="code"><pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Your solution" ${lock ? 'disabled' : ''}>${esc(store.code[e.p] || '')}</textarea></div>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="ghs" id="ghs" style="margin-top:8px;font-size:0.82rem;color:var(--muted)"></div>
+    </div>
+    <section class="card tutor side-tutor">${tutorHtml()}</section>
+  </div>`;
+}
+
+function statusBar() {
+  const e = cur, box = $('status');
+  if (!box) return;
+  if (runsHere(e)) {
+    box.innerHTML = `<b>Tests</b><span class="grow" id="tstate">${lastRun ? (lastRun.ok ? `<span class="ok">✓ ${lastRun.total} / ${lastRun.total} tests passed</span>`
+        : `<span class="bad">✗ ${lastRun.passed} / ${lastRun.total || '?'} passed</span>`) : store.passed[e.p] ? `<span class="ok">✓ passed before (${esc(String(store.passed[e.p]).slice(0, 10))})</span>` : 'Not run yet'}</span>
+      ${lastRun && lastRun.ms ? `<span>Execution ${(lastRun.ms / 1000).toFixed(2)} s</span>` : ''}<button class="btn sm" id="seeTests">Details</button>`;
+    $('seeTests').onclick = () => { tab = 'tests'; renderTab(); };
+  } else {
+    const c = !!store.checks[e.p], g = !!store.gh.pushed[e.p];
+    box.innerHTML = `<b>Completion</b><span class="grow">${c ? '<span class="ok">✓ checklist</span>' : '<span class="warn">○ checklist</span>'} · ${g ? '<span class="ok">✓ on GitHub</span>' : '<span class="warn">○ save to GitHub</span>'}</span>
+      ${e.mode === 'node' ? '<span>Official tests run locally</span>' : '<span>No automated tests for this exercise</span>'}`;
+  }
+}
+
+function wireEditor(e) {
+  const ta = $('code'), gut = $('gutter');
+  const lines = () => { const n = ta.value.split('\n').length; gut.textContent = Array.from({ length: Math.max(n, 1) }, (_, i) => i + 1).join('\n'); };
+  lines(); statusBar(); ghStatus();
+  ta.addEventListener('scroll', () => { gut.scrollTop = ta.scrollTop; });
+  let escaped = false, timer = null, ghTimer = null;
   ta.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') { escaped = true; return; }
-    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && $('run')) { ev.preventDefault(); run(); return; }
-    if (ev.key === 'Tab' && !ev.shiftKey && !escaped) {
-      ev.preventDefault();
-      const s = ta.selectionStart, end = ta.selectionEnd;
-      ta.setRangeText('  ', s, end, 'end');
-      ta.dispatchEvent(new Event('input'));
-    }
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); runsHere(e) ? run() : saveToGitHub(); return; }
+    if (ev.key === 'Tab' && !ev.shiftKey && !escaped) { ev.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); }
     if (ev.key !== 'Tab') escaped = false;
   });
   ta.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (ta.value) store.code[cur.p] = ta.value.slice(0, 200000); else delete store.code[cur.p];
-      save();
-    }, 300);
+    lines();
+    clearTimeout(timer); timer = setTimeout(() => { if (ta.value) store.code[e.p] = ta.value.slice(0, 200000); else delete store.code[e.p]; save(); }, 300);
+    clearTimeout(ghTimer); ghTimer = setTimeout(ghStatus, 500);
   });
-  if ($('run')) $('run').onclick = run;
-  if ($('push')) $('push').onclick = () => saveToGitHub();
-  ta.addEventListener('input', () => { clearTimeout(ghTimer); ghTimer = setTimeout(ghStatus, 500); });
-  ghStatus();
-  $('reset').onclick = () => {
-    if (ta.value && !confirm('Clear your code for this exercise?')) return;
-    ta.value = ''; delete store.code[cur.p]; save(); ta.focus();
-  };
+  if ($('fpath')) $('fpath').addEventListener('change', ev => {
+    const v = ev.target.value.trim();
+    if (!validFile(v)) { ev.target.value = fileOf(e); say('Use a path like folder/file.ext: letters, digits, ".", "-" and "_".', 'err'); return; }
+    if (v === e.file) delete store.gh.files[e.p]; else store.gh.files[e.p] = v;
+    save(); renderTab();
+  });
 }
 
+// ---- Official tests (exercises that run them here) ----
 function run() {
-  const e = cur, code = $('code').value;
+  const e = cur;
+  if (itemLock(PATH, done, e.p)) return;
+  const code = $('code') ? $('code').value : (store.code[e.p] || '');
   store.code[e.p] = code; save();
   if (worker) worker.terminate();
-  const out = $('out'), btn = $('run');
-  out.hidden = false;
-  out.innerHTML = '<div><span class="badge">running</span></div><ol id="res"></ol><div id="fail"></div><h3 hidden id="logh">console</h3><pre hidden id="logs"></pre>';
-  btn.disabled = true; say('');
-  const logs = [];
-  let finished = false;
+  const btn = $('run'); btn.disabled = true; say('Running the official tests…');
+  const res = [], logs = []; let fail = '', finished = false; const t0 = performance.now();
+  const paint = (badge) => {
+    testHtml = `<p>${badge}</p><ol class="results">${res.map(r => `<li class="${r.ok ? 'ok' : 'bad'}">${esc(r.label)}</li>`).join('')}</ol>${fail}`
+      + (logs.length ? `<h3 style="margin-top:12px">Console</h3><pre class="out">${esc(logs.slice(-200).join('\n'))}</pre>` : '');
+    if ($('out')) $('out').innerHTML = testHtml;
+  };
   const finish = () => { finished = true; btn.disabled = false; clearTimeout(limit); worker && worker.terminate(); worker = null; };
   const limit = setTimeout(() => {
     if (finished) return;
-    finish();
-    out.querySelector('.badge').outerHTML = '<span class="badge fail">stopped</span>';
-    $('fail').innerHTML = `<pre class="err">Stopped after ${TIME_LIMIT / 1000} seconds. Is there an infinite loop, or a promise that never settles?</pre>`;
+    finish(); fail = `<pre class="out err">Stopped after ${TIME_LIMIT / 1000} seconds. Is there an infinite loop, or a promise that never settles?</pre>`;
+    lastRun = { code, ok: false, passed: res.filter(r => r.ok).length, total: 0 }; paint('<span class="badge bad">stopped</span>'); statusBar(); say('');
   }, TIME_LIMIT);
   fetch(href(e.test)).then(r => { if (!r.ok) throw new Error('could not load the test file'); return r.text(); }).then(test => {
     worker = new Worker('./js/runner.js', { type: 'module' });
-    worker.onerror = err => { if (finished) return; finish(); $('fail').innerHTML = `<pre class="err">${esc(err.message || 'The test runner crashed.')}</pre>`; };
+    worker.onerror = err => { if (finished) return; finish(); fail = `<pre class="out err">${esc(err.message || 'The test runner crashed.')}</pre>`; paint('<span class="badge bad">error</span>'); say(''); };
     worker.onmessage = ({ data: m }) => {
       if (finished) return;
-      if (m.type === 'log') {
-        logs.push(m.text);
-        $('logh').hidden = $('logs').hidden = false;
-        $('logs').textContent = logs.slice(-200).join('\n');
-      } else if (m.type === 'result') {
-        $('res').insertAdjacentHTML('beforeend', `<li class="${m.ok ? 'ok' : 'bad'}">${esc(m.desc || `test #${m.i + 1}`)}</li>`);
-        if (!m.ok) $('fail').innerHTML = `<pre class="err">${esc(m.error)}</pre>`
-          + `<h3>failing test</h3><pre>${esc(m.source)}</pre>`;
+      if (m.type === 'log') logs.push(m.text);
+      else if (m.type === 'result') {
+        res.push({ ok: m.ok, label: m.desc || `test #${m.i + 1}` });
+        if (!m.ok) fail = `<pre class="out err">${esc(m.error)}</pre><h3 style="margin-top:12px">Failing test</h3><pre class="out">${esc(m.source)}</pre>`;
       } else if (m.type === 'done') {
         finish();
-        const ok = m.ok;
-        out.querySelector('.badge').outerHTML = ok ? `<span class="badge pass">passed ${m.total}/${m.total}</span>`
-          : `<span class="badge fail">${m.total ? `failed · ${m.passed}/${m.total} passed` : 'failed'}</span>`;
-        if (m.error) $('fail').innerHTML = `<pre class="err">${esc(m.error)}</pre>`;
-        lastRun = { code, ok, total: m.total };
-        lastTests = (out.querySelector('.badge').textContent + '\n' + $('fail').textContent).slice(0, 4000);
-        if (ok) passed(e);
+        if (m.error) fail = `<pre class="out err">${esc(m.error)}</pre>`;
+        lastRun = { code, ok: m.ok, passed: m.passed || 0, total: m.total || 0, ms: performance.now() - t0 };
+        paint(m.ok ? `<span class="badge ok">passed ${m.total}/${m.total}</span>` : `<span class="badge bad">${m.total ? `failed · ${m.passed}/${m.total} passed` : 'failed'}</span>`);
+        lastTests = (`${m.ok ? 'passed' : 'failed'} ${m.passed || 0}/${m.total || 0}\n` + fail.replace(/<[^>]+>/g, '')).slice(0, 4000);
+        statusBar();
+        if (m.ok) {
+          const first = !store.passed[e.p];
+          store.passed[e.p] = new Date().toISOString(); save();
+          say(first ? 'All official tests pass. This exercise is now complete.' : 'All official tests pass again.', 'ok');
+          if (first) render();
+        } else say('Some tests failed. Open the Tests tab for details.', 'err');
       }
     };
     worker.postMessage({ mode: e.mode, name: e.n, test, code });
-  }).catch(err => { finish(); $('fail').innerHTML = `<pre class="err">${esc(err.message)}</pre>`; });
+  }).catch(err => { finish(); fail = `<pre class="out err">${esc(err.message)}</pre>`; paint('<span class="badge bad">error</span>'); say(''); });
 }
 
-function passed(e) {
-  const first = !store.passed[e.p];
-  store.passed[e.p] = new Date().toISOString(); save();
-  renderPicker();
-  if (!done[e.p]) {
-    const m = $('msg'); m.className = 'msg ok';
-    m.innerHTML = 'All tests pass. This exercise is not ticked on your dashboard yet. <button id="tick">Tick it</button>';
-    $('tick').onclick = () => {
-      done[e.p] = true;
-      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(done)); say('Ticked on your dashboard.', 'ok'); }
-      catch (err) { say('Could not save the tick.', 'err'); }
-    };
-  } else say(first ? 'All tests pass.' : 'All tests pass again.', 'ok');
+// ---- Checklist (exercises without in-browser tests) ----
+const CHECKS = e => [
+  ['does', 'My solution does what the statement asks, including every example it shows.'],
+  ['rules', 'I followed the statement’s rules: allowed functions or packages, names and file layout.'],
+  ['ran', e.mode === 'node' ? 'I ran the official tests locally and they pass.' : 'I ran my solution myself and checked its output.'],
+  ...(e.audit ? [['audit', 'I checked it against the exercise’s audit questions.']] : []),
+];
+function checklistHtml(e) {
+  const lock = itemLock(PATH, done, e.p), c = store.checks[e.p], g = store.gh.pushed[e.p];
+  return `<section class="card"><h2>Complete this exercise</h2>
+    <p class="muted" style="margin:4px 0 0">This exercise has no official tests that run in the browser. It is complete when you confirm the checklist
+      and your solution is saved to your GitHub.${e.audit ? ` Its <a href="${href(e.audit)}" target="_blank" rel="noopener">audit</a> lists what a reviewer checks.` : ''}</p>
+    ${e.mode === 'node' ? `<pre class="out" style="margin-top:12px">git clone https://github.com/01-edu/public.git
+cd public/js/tests &amp;&amp; npm install puppeteer
+node test.mjs /path/to/your/solutions ${esc(e.n)}</pre>` : ''}
+    <ul class="checklist">${CHECKS(e).map(([id, t]) => `<li><label><input type="checkbox" data-ck="${id}" ${c && c.items && c.items.includes(id) ? 'checked' : ''} ${lock || c ? 'disabled' : ''}> ${esc(t)}</label></li>`).join('')}</ul>
+    ${c ? `<p class="muted">Checklist confirmed on ${esc(String(c.at).slice(0, 10))}.</p>` : `<button class="btn primary" id="confirm" ${lock ? 'disabled' : ''}>Confirm checklist</button>`}
+    <ul class="req"><li>${c ? icon('checkCircle', 'ok') : icon('circle', 'todo')} Checklist confirmed</li>
+      <li>${g ? icon('checkCircle', 'ok') : icon('circle', 'todo')} Solution saved to GitHub${g ? ` (<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.repo)}</a>)` : ghAuth() ? ' — use Save above' : ' — <a href="./account.html">connect GitHub</a>'}</li></ul>
+  </section>`;
+}
+function wireChecklist(e) {
+  if (!$('confirm')) return;
+  $('confirm').onclick = () => {
+    const boxes = [...document.querySelectorAll('[data-ck]')];
+    if (boxes.some(b => !b.checked)) { say('Tick every item to confirm.', 'err'); return; }
+    store.checks[e.p] = { at: new Date().toISOString(), mode: 'none', items: boxes.map(b => b.dataset.ck) }; save();
+    say(store.gh.pushed[e.p] ? 'Checklist confirmed. This exercise is now complete.' : 'Checklist confirmed. Save your solution to GitHub to complete the exercise.', 'ok');
+    render(); tab = 'tests'; renderTab();
+  };
 }
 
-// ---- Saving solutions to the learner's GitHub ----
-// One repository per Piscine (default piscine-<slug>), one file per exercise at its root: <name>.js.
-// That is the layout the official tester reads: node test.mjs <repo folder> <name>.
-let ghTimer = null;
-const defaultRepo = e => `piscine-${e.ps}`;
-// Files on GitHub end with a newline; compare and save the same text.
+// ---- GitHub ----
 const fileText = c => (c.endsWith('\n') ? c : c + '\n');
-
 async function ghStatus() {
   const box = $('ghs'), e = cur;
   if (!box || !e) return;
   const rec = store.gh.pushed[e.p];
   if (!rec) { box.innerHTML = ''; return; }
-  const now = await gitBlobSha(fileText($('code').value));
-  if (cur !== e) return;
-  box.innerHTML = `On GitHub: <a href="${esc(rec.url)}" target="_blank" rel="noopener">${esc(rec.repo)}/${esc(e.n)}.js</a>`
+  const now = await gitBlobSha(fileText($('code') ? $('code').value : ''));
+  if (cur !== e || !$('ghs')) return;
+  box.innerHTML = `On GitHub: <a href="${esc(rec.url)}" target="_blank" rel="noopener">${esc(rec.repo)}/${esc(rec.file || fileOf(e))}</a>`
     + `${rec.commit ? ` · commit <code>${esc(shortSha(rec.commit))}</code>` : ''} · ${esc(String(rec.at).slice(0, 10))}`
-    + (now === rec.blob ? ' · <span class="ok">up to date</span>' : ' · <span class="warn">changed since</span>');
+    + (now === rec.blob ? ' · <span style="color:var(--ok)">up to date</span>' : ' · <span style="color:var(--warn)">changed since</span>');
 }
-
 function repoForm(e, then) {
-  const cfg = store.gh.repos[e.ps] || { name: defaultRepo(e), private: true };
-  $('ghs').innerHTML = `<form class="repoform" id="rf">
-      <label>Repository for the ${esc(e.piscine)} Piscine
-        <input id="rname" value="${esc(cfg.name)}" maxlength="100" spellcheck="false" autocomplete="off"></label>
-      <label class="inline"><input type="checkbox" id="rpriv" ${cfg.private ? 'checked' : ''}> Private</label>
-      <button class="primary" type="submit">Save</button> <button type="button" id="rcancel">Cancel</button>
-      <div class="hint">Created in your GitHub account if it does not exist. Each exercise is one file at its root.</div></form>`;
+  const cfg = store.gh.repos[e.ps] || { name: `piscine-${e.ps}`, private: true };
+  const box = $('msg');
+  box.className = 'msg';
+  box.innerHTML = `<form class="card" id="rf" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px">
+      <label class="field">Repository for the ${esc(e.piscine)} Piscine<input id="rname" value="${esc(cfg.name)}" maxlength="100" spellcheck="false" autocomplete="off"></label>
+      <label style="display:flex;gap:6px;align-items:center;padding-bottom:8px"><input type="checkbox" id="rpriv" ${cfg.private ? 'checked' : ''}> Private</label>
+      <button class="btn primary" type="submit">Save to GitHub</button> <button class="btn" type="button" id="rcancel">Cancel</button>
+      <span class="muted" style="flex-basis:100%;font-size:0.8rem">Created in your GitHub account if it does not exist.</span></form>`;
   $('rname').focus();
-  $('rcancel').onclick = () => ghStatus();
+  $('rcancel').onclick = () => say('');
   $('rf').onsubmit = ev => {
     ev.preventDefault();
     const name = $('rname').value.trim();
-    if (!validRepoName(name)) { say('Repository names use letters, digits, ".", "-" and "_".', 'err'); return; }
-    store.gh.repos[e.ps] = { name, private: $('rpriv').checked }; save();
+    if (!validRepoName(name)) { alert('Repository names use letters, digits, ".", "-" and "_".'); return; }
+    store.gh.repos[e.ps] = { name, private: $('rpriv').checked }; save(); say('');
     then();
   };
 }
-
 async function saveToGitHub() {
-  const e = cur, code = $('code').value;
-  if (!code.trim()) { say('Write some code first.', 'err'); return; }
+  const e = cur;
+  if (itemLock(PATH, done, e.p)) return;
+  const code = $('code') ? $('code').value : (store.code[e.p] || '');
+  if (!code.trim()) { say('Write your solution in the Workspace tab first.', 'err'); return; }
   const cfg = store.gh.repos[e.ps];
   if (!cfg) { repoForm(e, saveToGitHub); return; }
   const btn = $('push'); btn.disabled = true; say('Saving to GitHub…');
+  const file = fileOf(e);
   try {
     const repo = await ensureRepo(cfg.name, { priv: cfg.private,
       description: `My solutions to the ${e.piscine} Piscine exercises`,
-      readme: `# ${e.piscine} Piscine\n\nMy solutions to the ${e.piscine} Piscine exercises of the 01Edu curriculum, saved from the learning platform.\n\n`
-        + 'Each exercise is one file at the root, `<exercise>.js`. That is the layout the official 01Edu tester reads:\n\n'
-        + '```sh\ngit clone https://github.com/01-edu/public.git\ncd public/js/tests\nnode test.mjs /path/to/this/repository <exercise>\n```\n' });
+      readme: `# ${e.piscine} Piscine\n\nMy solutions to the ${e.piscine} Piscine exercises of the 01Edu curriculum, saved from the learning platform.\n`
+        + (['js', 'legacy-beginner', 'ai-go'].includes(e.ps) ? '\nExercises with official tests are one file at the root, `<exercise>.js`, the layout the official 01Edu tester reads:\n\n'
+          + '```sh\ngit clone https://github.com/01-edu/public.git\ncd public/js/tests\nnode test.mjs /path/to/this/repository <exercise>\n```\n' : '') });
     const passing = lastRun && lastRun.ok && lastRun.code === code;
-    const r = await putFile(repo, `${e.n}.js`, fileText(code),
-      passing ? `${e.n}: passes all ${lastRun.total} official tests` : `Save ${e.n}`, { retry: repo.created });
+    const r = await putFile(repo, file, fileText(code),
+      passing ? `${e.n}: passes all ${lastRun.total} official tests` : store.checks[e.p] ? `${e.n}: checklist confirmed` : `Save ${e.n}`, { retry: repo.created });
     const prev = store.gh.pushed[e.p];
-    store.gh.pushed[e.p] = { repo: repo.full, url: r.url, blob: await gitBlobSha(fileText(code)),
+    const firstComplete = !evidenceText(e);
+    store.gh.pushed[e.p] = { repo: repo.full, url: r.url, file, blob: await gitBlobSha(fileText(code)),
       commit: r.unchanged ? (prev && prev.commit) || '' : r.commit, at: r.unchanged && prev ? prev.at : new Date().toISOString() };
     save();
-    say(r.unchanged ? 'Already up to date on GitHub.' : `Saved to ${repo.full}${repo.created ? ' (new ' + (repo.private ? 'private' : 'public') + ' repository)' : ''}.`, 'ok');
+    const nowComplete = usesChecklist(e) && store.checks[e.p];
+    say(r.unchanged ? 'Already up to date on GitHub.' : `Saved to ${repo.full}${repo.created ? ` (new ${repo.private ? 'private' : 'public'} repository)` : ''}.`
+      + (firstComplete && nowComplete ? ' This exercise is now complete.' : usesChecklist(e) && !store.checks[e.p] ? ' Confirm the checklist to complete it.' : ''), 'ok');
+    if (firstComplete && nowComplete) render();
   } catch (err) {
     say(err.message, 'err');
-    if (err.code === 'auth') render();
   } finally {
     if (btn.isConnected) btn.disabled = false;
-    ghStatus();
+    ghStatus(); statusBar();
   }
 }
 
-// ---- AI tutor: hints from the "tutor" Edge Function, which holds the model key server-side ----
+// ---- AI tutor ----
 function tutorHtml() {
-  const head = `<h2 id="tutor-h">Ask the tutor</h2><p class="hint" style="margin:0.2rem 0 0">Hints and explanations, not answers.
-    It sees the statement, and your code and last test result only if you tick the box.
-    It runs on Google Gemini's free tier, where Google may use and have people review what is sent to improve its products,
-    so do not include personal information.</p>`;
-  if (!syncEnabled) return head + '<p class="hint">The tutor needs the platform backend, which is turned off in this copy.</p>';
-  if (!session()) return head + '<p class="tmsg">Sign in on the <a href="./account.html">Account page</a> to ask the tutor (20 questions a day).</p>';
+  const head = `<div class="card-head" style="margin-bottom:4px"><h2>${icon('sparkles')} AI Tutor</h2><span class="badge mute">Gemini</span></div>
+    <p class="muted" style="font-size:0.78rem;margin:0">Hints and explanations, not answers. It sees the statement, and your code and last
+      result only if you tick the box. On Gemini’s free tier Google may use and review what is sent, so share no personal information.</p>`;
+  if (!syncEnabled) return head + '<p class="muted">The tutor needs the platform backend, which is turned off in this copy.</p>';
+  if (!session()) return head + '<p style="margin:10px 0 0">Sign in on the <a href="./account.html">Account page</a> to ask the tutor (20 questions a day).</p>';
   return head + `<div class="chat" id="chat" aria-live="polite"></div>
     <label for="tq" class="sr">Your question</label>
-    <textarea id="tq" class="tq" maxlength="1500" placeholder="What are you stuck on?"></textarea>
-    <div class="btns"><button class="primary" id="ask">Ask</button>
-      <label class="share"><input type="checkbox" id="share"> Share my code and last test result</label>
-      <span class="hint" id="tleft"></span></div>`;
+    <textarea id="tq" maxlength="1500" placeholder="How should I start?"></textarea>
+    <div class="row"><button class="btn primary sm" id="ask">Ask</button>
+      <label><input type="checkbox" id="share"> Share my code and last result</label><span id="tleft"></span></div>`;
 }
-
 function renderChat() {
   const box = $('chat');
   if (!box) return;
   const base = new URL(href(cur.p), location.href).href;
-  box.innerHTML = chat.map(m => m.role === 'user'
-    ? `<div class="q"><b>You</b><p>${esc(m.content)}</p></div>`
-    : m.role === 'assistant' ? `<div class="a md"><b>Tutor</b>${md(m.content, base)}</div>`
-    : `<div class="a err">${esc(m.content)}</div>`).join('');
+  box.innerHTML = chat.map(m => m.role === 'user' ? `<div class="q">${esc(m.content)}</div>`
+    : m.role === 'assistant' ? `<div class="a doc">${md(m.content, base)}</div>` : `<div class="a err">${esc(m.content)}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
 }
-
 function wireTutor() {
   if (!$('ask')) return;
   const ask = async () => {
     const q = $('tq').value.trim();
     if (!q) { $('tq').focus(); return; }
-    const share = $('share').checked;
-    const history = chat.filter(m => m.role !== 'error').slice(-6);
-    chat.push({ role: 'user', content: q });
-    renderChat();
+    const share = $('share').checked, history = chat.filter(m => m.role !== 'error').slice(-6);
+    chat.push({ role: 'user', content: q }); renderChat();
     $('tq').value = ''; $('ask').disabled = true; $('tleft').textContent = 'Thinking…';
     try {
-      const r = await fetch(`${BACKEND.url}/functions/v1/tutor`, {
-        method: 'POST',
+      const code = $('code') ? $('code').value : (store.code[cur.p] || '');
+      const r = await fetch(`${BACKEND.url}/functions/v1/tutor`, { method: 'POST',
         headers: { apikey: BACKEND.key, Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ exercise: cur.n, statement: statementText, question: q, history,
-          code: share ? $('code').value.slice(0, 8000) : '', tests: share ? lastTests : '' }),
-      });
+          code: share ? code.slice(0, 8000) : '', tests: share ? lastTests : '' }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw Object.assign(new Error(j.error || `The tutor could not answer (HTTP ${r.status}).`), { left: j.remaining });
       chat.push({ role: 'assistant', content: String(j.answer) });
-      $('tleft').textContent = `${j.remaining} question${j.remaining === 1 ? '' : 's'} left today`;
+      $('tleft').textContent = `${j.remaining} left today`;
     } catch (err) {
       chat.push({ role: 'error', content: err.message });
       $('tleft').textContent = typeof err.left === 'number' ? `${err.left} left today` : '';
-    } finally {
-      $('ask').disabled = false;
-      renderChat();
-    }
+    } finally { $('ask').disabled = false; renderChat(); }
   };
   $('ask').onclick = ask;
   $('tq').addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ask(); } });
 }
 
-$('ex').onchange = ev => {
+// ---- Exercise picker ----
+function openPicker() {
+  $('picker').hidden = false; $('pkq').value = ''; listPicker(''); $('pkq').focus();
+}
+function closePicker() { $('picker').hidden = true; }
+function listPicker(q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = W.exercises.filter(e => words.every(w => `${e.n} ${e.piscine} ${e.quest}`.toLowerCase().includes(w)));
+  let grp = null, html = '';
+  for (const e of hits.slice(0, 250)) {
+    const g = `${e.piscine} Piscine · ${e.quest}`;
+    if (g !== grp) { grp = g; html += `<div class="grp">${esc(g)}</div>`; }
+    const lk = itemLock(PATH, done, e.p);
+    html += `<a href="?p=${encodeURIComponent(e.p)}" data-p="${esc(e.p)}">${done[e.p] ? icon('checkCircle', 'ok') : lk ? icon('shield', 'lk') : icon('circle', 'lk')}
+      ${esc(e.n)}<span class="tag badge ${runsHere(e) ? 'info' : 'mute'}">${runsHere(e) ? 'tests' : 'checklist'}</span></a>`;
+  }
+  $('pklist').innerHTML = html || '<p class="empty">No exercise matches.</p>';
+  if (hits.length > 250) $('pklist').insertAdjacentHTML('beforeend', `<p class="empty">${hits.length - 250} more: refine the search.</p>`);
+}
+$('pkq').addEventListener('input', ev => listPicker(ev.target.value));
+$('pkclose').onclick = closePicker;
+$('picker').addEventListener('click', ev => { if (ev.target === $('picker')) closePicker(); });
+$('pklist').addEventListener('click', ev => {
+  const a = ev.target.closest('a[data-p]'); if (!a) return;
+  ev.preventDefault(); closePicker(); open(a.dataset.p);
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('picker').hidden) closePicker(); });
+
+function open(p) {
   if (worker) { worker.terminate(); worker = null; }
-  cur = byPath.get(ev.target.value) || null;
+  cur = byPath.get(p) || null; tab = 'workspace';
   history.replaceState(null, '', cur ? '?p=' + encodeURIComponent(cur.p) : location.pathname);
   render();
-};
+}
 
-loadData(['workspace']).then(([w]) => {
-  W = w; byPath = new Map(w.exercises.map(e => [e.p, e]));
+Promise.all([loadData(['workspace']), loadPath()]).then(([[w], path]) => {
+  W = w; PATH = path; byPath = new Map(w.exercises.map(e => [e.p, e]));
   cur = byPath.get(new URLSearchParams(location.search).get('p')) || null;
-  $('foot').innerHTML = `<b>Where the tests come from.</b> They are the official 01Edu tests, copied byte for byte from `
-    + `<a href="${esc(w.source.repository)}" target="_blank" rel="noopener">01-edu/public</a> at commit <code>${esc(w.source.commit.slice(0, 7))}</code> `
-    + `(<a href="${href('platform/tests/js/SOURCE-MANIFEST.json')}">manifest</a>). ${w.counts.exercises} exercises in the JS, `
-    + `Legacy Beginner and AI.GO Piscines have one.<br>`
-    + `<b>How they run.</b> The upstream tester runs under Node. This page re-implements its two modes that work without Node, `
-    + `in a background worker with a ${TIME_LIMIT / 1000}-second limit: ${w.counts.browser} exercises run here. Like the official tester, `
-    + `a run stops at the first failing test and refuses code containing the word <code>import</code>. `
-    + `The other ${w.counts.node_only} need Node (file access or a headless browser) and show how to run them locally.<br>`
-    + `<b>Your code</b> is saved in this browser as you type. Passing every test is not the same as a peer audit: the tests check behaviour, not how the code is written.<br>`
-    + `<b>The tutor</b> is an AI model (Google Gemini, free tier), reached through the platform's server so no key is in this page. `
-    + `It is told to give hints, not solutions, and the server removes any code that defines what the exercise asks you to write; `
-    + `it can still be wrong. It receives the statement and your question, plus your code and last test result only when you tick `
-    + `the box. Under the free tier's <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">terms</a>, `
-    + `Google may use and review that content to improve its products. Signed-in learners get 20 questions a day; the platform `
-    + `does not store conversations.`;
+  $('about').innerHTML = `${w.counts.exercises} Piscine exercises open here. ${w.counts.browser} run their <b>official 01Edu tests</b> in your browser, copied byte for byte from `
+    + `<a href="${esc(w.source.repository)}" target="_blank" rel="noopener">01-edu/public</a> at commit <code>${esc(w.source.commit.slice(0, 7))}</code>; they run in a background worker `
+    + `with a ${TIME_LIMIT / 1000}-second limit, and passing them all completes the exercise. The other ${w.counts.checklist + w.counts.node_only} have no tests that run in a browser `
+    + `(${w.counts.node_only} have official tests that run locally); they complete when you confirm a short checklist and save your solution to GitHub. `
+    + `Steps unlock along the recommended path once each earlier required step reaches ${Math.round(UNLOCK_SHARE * 100)}%. Your code is saved as you type.`;
   render();
-}).catch(err => { $('main').innerHTML = `<div class="panel" style="margin-top:1rem">Could not load data (${esc(err.message)}). `
-  + 'Serve the repository root over http; see platform/README.md.</div>'; });
+}).catch(err => { $('view').innerHTML = `<p class="muted">Could not load the workspace (${esc(err.message)}). Serve the repository root over http.</p>`; });
 </script>
 <script type="module" src="./js/sync.js"></script>
+</body>
+</html>

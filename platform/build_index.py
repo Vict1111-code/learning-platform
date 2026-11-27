@@ -28,6 +28,7 @@ LIBRARY = ROOT / "platform" / "data" / "library.json"
 COMPETENCIES = ROOT / "platform" / "data" / "competencies.json"
 COMPETENCY_MAP = ROOT / "platform" / "data" / "competency-map.json"
 AUDITS = ROOT / "platform" / "data" / "audits.json"
+AUDIT_MANIFEST = ROOT / "supabase" / "functions" / "audit" / "manifest.ts"
 WORKSPACE = ROOT / "platform" / "data" / "workspace.json"
 JS_TESTS = ROOT / "platform" / "tests" / "js"
 # Piscines whose exercises are written in JavaScript and tested by the official js/tests runner.
@@ -305,7 +306,10 @@ def build_audits(tracks, library):
             audit = path.parent / "audit" / "README.md"
             raw = audit.read_bytes()
             intro, sections = parse_audit(raw.decode("utf-8"))
-            entry = {"n": x["name"], "title": titles.get(x["path"], x["name"]),
+            # Fingerprint of the questions exactly as served, so the "Audit me" server function can
+            # check that a browser sent the real audit (see supabase/functions/audit/manifest.json).
+            qh = hashlib.sha256(json.dumps(sections, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+            entry = {"n": x["name"], "title": titles.get(x["path"], x["name"]), "qh": qh,
                      "track": t["label"], "p": x["path"], "a": str(audit.relative_to(CUR.parent)),
                      # Results recorded against one version of an audit are flagged if it changes.
                      "v": hashlib.sha256(raw).hexdigest()[:12], "sections": sections}
@@ -330,37 +334,61 @@ def build_audits(tracks, library):
     }
 
 
+# Default solution file for exercises without official tests, per Piscine. A statement that names
+# the exercise's own file (e.g. "hello.sh") overrides it; learners can still edit the path.
+SOLUTION_EXT = {"go": "go", "rust": "rs", "java": "java", "js": "js", "legacy-beginner": "js", "ai-go": "js",
+                "ai": "py", "devops": "sh", "flutter": "dart", "blockchain": "js", "ui": "md", "ux": "md"}
+STATEMENT_END = re.compile(r"^## (?:Overview|Learning Objectives|Prerequisites|Skills, Tech Stack|"
+                           r"Reconstruction learning guide|(?:Curated )?Learning Resources)", re.M)
+
+
 def build_workspace(piscines):
-    """Exercises the coding workspace can test, each tied to its official 01Edu test file."""
+    """Every Piscine exercise the workspace can open. Exercises with an official 01Edu test run it
+    (function / inline mode in the browser, node mode locally); the rest have mode "none" and are
+    completed with a checklist plus a solution saved to GitHub."""
     manifest = json.loads((JS_TESTS / "SOURCE-MANIFEST.json").read_text(encoding="utf-8"))
     items = []
     for p in piscines:
-        if p["slug"] not in JS_PISCINES:
-            continue
+        ext = SOLUTION_EXT.get(p["slug"], "txt")
         for q in p["quests"]:
             for e in q["exercises"]:
-                for suffix, mode in (("_test.js", "function"), (".json", "inline"), ("_test.mjs", "node")):
-                    f = JS_TESTS / f"{e['name']}{suffix}"
-                    if f.is_file():
-                        break
-                else:
-                    continue
-                why = ""
+                mode, why, test = "none", "", None
+                if p["slug"] in JS_PISCINES:
+                    for suffix, m in (("_test.js", "function"), (".json", "inline"), ("_test.mjs", "node")):
+                        f = JS_TESTS / f"{e['name']}{suffix}"
+                        if f.is_file():
+                            mode, test = m, f
+                            break
                 if mode == "node":
                     why = "These tests run under Node with Puppeteer, which a browser cannot do."
-                elif mode == "function" and re.search(r"^import ", f.read_text(encoding="utf-8"), re.M):
+                elif mode == "function" and re.search(r"^import ", test.read_text(encoding="utf-8"), re.M):
                     mode, why = "node", "These tests read files through Node's fs module."
+                statement = STATEMENT_END.split((ROOT / e["path"]).read_text(encoding="utf-8"))[0]
+                named = re.search(r"`(" + re.escape(e["name"]) + r"\.[a-z]{1,6})`", statement)
+                if test is not None and p["slug"] in JS_PISCINES:
+                    file = f"{e['name']}.js"                      # the official tester's layout
+                elif named:
+                    file = f"{e['name']}/{named.group(1)}"
+                else:
+                    file = f"{e['name']}/{e['name']}.{ext}"
                 item = {"n": e["name"], "p": e["path"], "piscine": p["label"], "ps": p["slug"], "quest": q["title"],
-                        "test": str(f.relative_to(ROOT)), "mode": mode}
+                        "mode": mode, "file": file}
+                if test is not None:
+                    item["test"] = str(test.relative_to(ROOT))
                 if why:
                     item["why"] = why
+                if (ROOT / e["path"]).parent.joinpath("audit", "README.md").is_file():
+                    item["audit"] = str((ROOT / e["path"]).parent.joinpath("audit", "README.md").relative_to(ROOT))
                 items.append(item)
     return {
-        "schema": 1,
-        "generated_from": "platform/tests/js (official 01Edu tests, see its SOURCE-MANIFEST.json) matched by exercise name",
+        "schema": 2,
+        "generated_from": "curriculum Piscines; tests from platform/tests/js (official 01Edu tests, see its SOURCE-MANIFEST.json)",
         "source": manifest["source"],
-        "counts": {"exercises": len(items), "browser": sum(1 for i in items if i["mode"] != "node"),
-                   "node_only": sum(1 for i in items if i["mode"] == "node")},
+        "counts": {"exercises": len(items),
+                   "with_tests": sum(1 for i in items if "test" in i),
+                   "browser": sum(1 for i in items if i["mode"] in ("function", "inline")),
+                   "node_only": sum(1 for i in items if i["mode"] == "node"),
+                   "checklist": sum(1 for i in items if i["mode"] == "none")},
         "exercises": items,
     }
 
@@ -483,6 +511,13 @@ def main() -> int:
 
     audits = build_audits(tracks, library)
     AUDITS.write_text(json.dumps(audits, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    # Compact on purpose: "<track>/<project>" -> first 32 hex of the questions' SHA-256 (128 bits).
+    AUDIT_MANIFEST.write_text(
+        "// Generated by platform/build_index.py from platform/data/audits.json. Do not edit.\n"
+        "// \"<track>/<project>\" -> first 32 hex of the SHA-256 of that project's audit questions.\n"
+        "export const MANIFEST: Record<string, string> = "
+        + json.dumps({a["p"][len("curriculum/"):-len("/README.md")]: a["qh"][:32] for a in audits["projects"]}, separators=(",", ":"))
+        + ";\n", encoding="utf-8")
 
     print(json.dumps(index["counts"], indent=1))
     print("competencies:", json.dumps(cmap["counts"]))
