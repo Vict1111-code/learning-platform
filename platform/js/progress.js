@@ -4,10 +4,13 @@
 // Learners no longer tick items done: completion comes from evidence the platform recorded.
 //   Exercise with official tests: every official test passed in the workspace.
 //   Exercise without tests: the checklist confirmed AND the solution saved to the learner's GitHub.
-//   Track project: a passed audit of the project.
+//   Track project: a platform-verified audit ("Audit me", recorded on the server). Peer reviews
+//   exchanged as files cannot be verified, so they are shown but do not complete a project.
 // The old manual ticks are kept, read-only, as "self-marked"; they no longer count.
 export const PROGRESS_KEY = 'galaxy-progress-v1';
 export const WORKSPACE_KEY = 'galaxy-workspace-v1';
+// Copy of the learner's server-recorded "Audit me" results (see js/verified.js).
+export const VERIFIED_KEY = 'galaxy-verified-v1';
 const readKey = k => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : null; } catch (e) { return null; } };
 
 export function loadSelfMarked() { return readKey(PROGRESS_KEY) || {}; }
@@ -25,9 +28,12 @@ export function loadEvidence() {
       out[p] = { kind: 'checklist', at: c.at > pushed[p].at ? c.at : pushed[p].at };
     }
   }
-  for (const r of loadAuditStore().reviews) {
-    const ok = (r.kind === 'received' || r.kind === 'verified') && r.verdict && r.verdict.status === 'pass';
-    if (ok && typeof r.p === 'string' && (!out[r.p] || out[r.p].kind !== 'audit')) out[r.p] = { kind: 'audit', at: String(r.date) };
+  const v = readKey(VERIFIED_KEY);
+  const sess = readKey('galaxy-session-v1');
+  if (v && Array.isArray(v.rows) && sess && v.user === sess.id) {
+    for (const r of v.rows) {
+      if (r && r.verdict === 'verified' && typeof r.project === 'string' && !out[r.project]) out[r.project] = { kind: 'audit', at: String(r.created_at) };
+    }
   }
   return out;
 }

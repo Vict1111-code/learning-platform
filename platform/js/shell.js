@@ -121,6 +121,18 @@ function mount() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { app.classList.remove('open'); closePops(); } });
 
   wireBell(); wireMe(s); wireSearch();
+  // Verified project audits live on the server: refresh this browser's copy in the background.
+  // The audits page refreshes itself; elsewhere, new results reload the page once.
+  if (s && page !== 'audits') {
+    import('./verified.js').then(async m => {
+      const before = localStorage.getItem('galaxy-verified-v1');
+      await m.refreshVerified();
+      const k = 'galaxy-verified-reloaded';
+      if (localStorage.getItem('galaxy-verified-v1') !== before && before !== null && Date.now() - Number(sessionStorage.getItem(k) || 0) > 10000) {
+        sessionStorage.setItem(k, String(Date.now())); location.reload();
+      }
+    }).catch(() => { /* offline: keep the cached copy */ });
+  }
 }
 
 function closePops(except) {

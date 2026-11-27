@@ -33,6 +33,7 @@ COMPETENCY_MAP = ROOT / "platform" / "data" / "competency-map.json"
 AUDITS = ROOT / "platform" / "data" / "audits.json"
 BACKEND = ROOT / "platform" / "js" / "backend.js"
 WORKSPACE = ROOT / "platform" / "data" / "workspace.json"
+AUDIT_MANIFEST = ROOT / "supabase" / "functions" / "audit" / "manifest.ts"
 JS_TESTS = ROOT / "platform" / "tests" / "js"
 
 
@@ -47,6 +48,7 @@ def main() -> int:
     committed_cmap = COMPETENCY_MAP.read_text(encoding="utf-8") if COMPETENCY_MAP.is_file() else None
     committed_audits = AUDITS.read_text(encoding="utf-8") if AUDITS.is_file() else None
     committed_ws = WORKSPACE.read_text(encoding="utf-8") if WORKSPACE.is_file() else None
+    committed_man = AUDIT_MANIFEST.read_text(encoding="utf-8") if AUDIT_MANIFEST.is_file() else None
     subprocess.run([sys.executable, str(ROOT / "platform" / "build_index.py")],
                    check=True, capture_output=True, cwd=ROOT)
     rebuilt = INDEX.read_text(encoding="utf-8")
@@ -67,6 +69,11 @@ def main() -> int:
         AUDITS.write_text(committed_audits, encoding="utf-8")
         errors.append("audits.json is stale; run `python3 platform/build_index.py` and commit")
 
+    rebuilt_man = AUDIT_MANIFEST.read_text(encoding="utf-8")
+    if committed_man != rebuilt_man:
+        if committed_man is not None:
+            AUDIT_MANIFEST.write_text(committed_man, encoding="utf-8")
+        errors.append("supabase/functions/audit/manifest.ts is stale or missing; rebuild, commit, and redeploy the audit function")
     rebuilt_ws = WORKSPACE.read_text(encoding="utf-8")
     if committed_ws is None:
         errors.append("platform/data/workspace.json is missing; run platform/build_index.py and commit")

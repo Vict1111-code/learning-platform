@@ -1,399 +1,335 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peer audits</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Peer Audits · 01Edu Galaxy</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('galaxy-theme') || 'light'; } catch (e) {}</script>
+<link rel="stylesheet" href="./css/app.css">
 <style>
-  /* Layout: project picker, the project's recorded reviews, then its audit as a form with a sticky verdict bar. */
-  :root {
-    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
-    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f; --bad: #f07178; --bad-dim: #5a2a2e;
-    --font-display: "Space Grotesk", system-ui, sans-serif;
-    --font-body: Inter, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    color-scheme: dark;
-  }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
-  .wrap {
-    max-width: 60rem; margin: 0 auto; padding-block: 1.6rem 4rem;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-  h1 { font-size: 1.4rem; font-weight: 700; }
-  h2 { font-size: 1.1rem; }
-  h3 { font-size: 0.95rem; margin-top: 1.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
-  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
-  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
-  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
-  .lede { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; max-width: 46rem; }
-  a { color: var(--accent); }
-  .pick { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; margin-top: 1.1rem; }
-  .pick label { display: grid; gap: 0.2rem; color: var(--muted); font-size: 0.78rem; min-width: 0; }
-  .pick label.grow { flex: 1 1 20rem; }
-  select, input[type=text], textarea {
-    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px;
-    font: inherit; font-size: 0.88rem; padding: 0.42rem 0.55rem; min-width: 0; max-width: 100%; box-sizing: border-box; }
-  textarea { width: 100%; min-height: 4.2rem; resize: vertical; }
-  :is(select, input, textarea, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  button { background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 0.82rem;
-           padding: 0.38rem 0.75rem; border-radius: 7px; cursor: pointer; }
-  button:hover:not(:disabled) { border-color: var(--accent-dim); color: var(--accent); }
-  button.primary { background: var(--accent); color: #062417; border-color: var(--accent); font-weight: 600; }
-  button.primary:hover:not(:disabled) { color: #062417; filter: brightness(1.08); }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 1rem; margin-top: 1rem; min-width: 0; }
-  .after, .md, .md pre { max-width: 100%; box-sizing: border-box; }
-  .meta { color: var(--muted); font-size: 0.8rem; margin-top: 0.25rem; overflow-wrap: anywhere; }
-  .meta code { font-family: var(--font-mono); font-size: 0.76rem; }
-  .badge { font-family: var(--font-mono); font-size: 0.68rem; padding: 0.06rem 0.45rem; border-radius: 99px;
-           border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
-  .badge.pass { color: var(--accent); border-color: var(--accent-dim); }
-  .badge.fail { color: var(--bad); border-color: var(--bad-dim); }
-  .badge.incomplete, .badge.old { color: var(--warn); border-color: #4a3c1c; }
-  .reviews { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
-  .reviews li { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; align-items: center; font-size: 0.84rem;
-                border-top: 1px solid var(--line); padding-top: 0.45rem; }
-  .reviews li .who { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
-  .reviews li .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-  .reviews li button { font-size: 0.74rem; padding: 0.2rem 0.5rem; }
-  .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; margin-top: 0.7rem; }
-  .who-grid .opt { color: var(--muted); font-size: 0.72rem; }
-  .who-grid .row { display: flex; gap: 0.35rem; }
-  .who-grid .row input { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); }
-  .who-grid .row button { padding: 0.3rem 0.6rem; }
-  #ghs { color: var(--muted); font-size: 0.78rem; margin-top: 0.35rem; min-height: 1em; overflow-wrap: anywhere; }
-  .who-grid label { display: grid; gap: 0.2rem; color: var(--muted); font-size: 0.78rem; align-content: start; }
-  [hidden] { display: none !important; }
-  .check { padding: 0.75rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+  /* Layout: tabs. Audit me and To Review show a project list, then the chosen project's audit as a form with a sticky bar. */
+  .plist { display: grid; gap: 10px; }
+  .pcard { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; }
+  .pcard .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .pcard .t { font-weight: 650; overflow-wrap: anywhere; }
+  .pcard .s { color: var(--muted); font-size: 0.8rem; }
+  @media (max-width: 640px) { .pcard { grid-template-columns: 44px minmax(0, 1fr); } .pcard > :nth-child(3), .pcard > :nth-child(4) { grid-column: 2; justify-self: start; } }
+  .filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filter input { flex: 1 1 260px; }
+  .grp { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin: 14px 0 2px; }
+  .back { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+  .banner { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; margin: 12px 0; }
+  .banner.lock { background: var(--warn-soft); color: var(--warn); }
+  .banner.info { background: var(--info-soft); color: var(--info); }
+  .banner.ok { background: var(--ok-soft); color: var(--ok); }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+  .row { display: flex; gap: 6px; } .row input { flex: 1; min-width: 0; font-family: var(--mono); }
+  .sec h3 { margin: 22px 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .check { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
   .check:last-child { border-bottom: 0; }
-  .check .q { font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
-  .check .tag { font-family: var(--font-mono); font-size: 0.66rem; color: var(--warn); margin-right: 0.4rem; font-weight: 400; }
-  .check .tag.added { color: #7fb4ff; }
-  .ans { display: flex; gap: 0.4rem; border: 0; padding: 0; margin: 0; flex-wrap: wrap; align-items: center; }
-  .ans label { border: 1px solid var(--line); border-radius: 7px; padding: 0.25rem 0.8rem; font-size: 0.82rem; cursor: pointer;
-               display: inline-flex; gap: 0.35rem; align-items: center; }
+  .check .q { font-weight: 600; overflow-wrap: anywhere; }
+  .tag { font-size: 0.68rem; font-weight: 700; color: var(--warn); margin-right: 6px; letter-spacing: 0.02em; }
+  .tag.added { color: var(--info); }
+  .ans { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+  .ans label { border: 1px solid var(--line-2); border-radius: 8px; padding: 4px 14px; font-size: 0.84rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
   .ans input { accent-color: var(--accent); margin: 0; }
-  .ans label:has(input[value=y]:checked) { border-color: var(--accent); color: var(--accent); }
-  .ans label:has(input[value=n]:checked) { border-color: var(--bad); color: var(--bad); }
-  .ans details { margin-left: 0.3rem; font-size: 0.8rem; color: var(--muted); flex: 1 1 100%; }
+  .ans label:has(input[value=y]:checked) { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+  .ans label:has(input[value=n]:checked) { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+  .ans details { flex: 1 1 100%; font-size: 0.8rem; color: var(--muted); }
   .ans details summary { cursor: pointer; width: max-content; }
-  .ans details textarea { margin-top: 0.35rem; min-height: 3rem; }
-  .md { font-size: 0.84rem; color: #c7cdda; overflow-wrap: anywhere; min-width: 0; }
-  .md p { margin: 0.3rem 0; }
-  .md p.step { color: var(--ink); }
-  .md p.step::before { content: "→ "; color: var(--muted); }
-  .md pre { background: #0a0c10; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; margin: 0.35rem 0;
-            overflow: auto; max-height: 20rem; font-size: 0.76rem; line-height: 1.35; }
-  .md code { font-family: var(--font-mono); font-size: 0.8em; }
-  .md :not(pre) > code { background: #0a0c10; border: 1px solid var(--line); border-radius: 4px; padding: 0 0.25rem; }
-  .md blockquote { margin: 0.35rem 0; padding-left: 0.7rem; border-left: 3px solid var(--line); color: var(--muted); }
-  .md ul, .md ol { margin: 0.3rem 0; padding-left: 1.3rem; }
-  .after { margin-top: 0.6rem; padding: 0.6rem 0.75rem; border: 1px dashed var(--line); border-radius: 7px; }
-  .after > .lbl { font-size: 0.74rem; color: var(--muted); font-family: var(--font-mono); }
-  .bar { position: sticky; bottom: 0; margin-top: 1rem; background: rgba(20, 24, 33, 0.97); border: 1px solid var(--line);
-         border-radius: 9px; padding: 0.65rem 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center;
-         box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.35); }
-  .bar .stat { flex: 1 1 16rem; font-size: 0.84rem; font-variant-numeric: tabular-nums; min-width: 0; }
-  .bar .stat small { color: var(--muted); display: block; font-size: 0.74rem; }
-  .bar .btns { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-  .msg { font-size: 0.82rem; margin-top: 0.6rem; min-height: 1.2em; color: var(--muted); }
-  .msg.ok { color: var(--accent); } .msg.err { color: var(--bad); }
-  .empty { color: var(--muted); font-size: 0.86rem; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
-  nav a[data-sync]::after, .topnav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
-  nav a[data-sync="ok"]::after { color: var(--accent); }
-  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: #e2b45f; }
-  nav a[data-sync="off"]::after { content: ""; }
-  /* Code must show exactly what was typed: no => or != ligatures. */
-  textarea, code, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  .ans details textarea { margin-top: 6px; min-height: 3rem; }
+  .doc { font-size: 0.86rem; color: var(--ink-2); overflow-wrap: anywhere; min-width: 0; }
+  .doc p { margin: 4px 0; } .doc p.step::before { content: "→ "; color: var(--muted); }
+  .doc pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; overflow: auto; max-height: 18rem; font-size: 0.78rem; line-height: 1.35; }
+  .doc :not(pre) > code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; font-size: 0.86em; }
+  .doc blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--line-2); color: var(--muted); }
+  .after { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--line-2); border-radius: 10px; }
+  .bar { position: sticky; bottom: 0; margin-top: 14px; background: color-mix(in srgb, var(--surface) 96%, transparent); border: 1px solid var(--line);
+         border-radius: 14px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; box-shadow: var(--shadow-pop); z-index: 5; }
+  .bar .grow { flex: 1 1 260px; font-size: 0.86rem; }
+  .bar small { display: block; color: var(--muted); font-size: 0.78rem; }
+  .result .head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .result ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+  .result li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; font-size: 0.86rem; }
+  .result li .i { width: 18px; height: 18px; margin-top: 1px; }
+  .result .ok { color: var(--ok); } .result .bad { color: var(--bad); } .result .self { color: var(--muted); }
+  .result small { color: var(--muted); display: block; }
 </style>
-
-<div class="wrap">
-  <nav>
-    <a href="./index.html">Galaxy</a>
-    <a href="./dashboard.html">Dashboard</a>
-    <a href="./workspace.html">Workspace</a>
-    <a href="./competencies.html">Competencies</a>
-    <a href="./audits.html" class="on">Audits</a>
-    <a href="./portfolio.html">Portfolio</a>
-    <a href="./library.html">Library</a>
-    <a href="./account.html">Account</a>
-  </nav>
-  <h1>Peer audits</h1>
-  <p class="lede">Each track project's audit, turned into a form. Answer every question while you review the work,
-    record the result, and export it for the learner whose work you audited.</p>
-
-  <div class="pick">
-    <label class="grow">Project
-      <select id="project"></select></label>
-    <label>Import a review file
-      <input type="file" id="import" accept="application/json,.json"></label>
+</head>
+<body data-page="audits">
+<main class="page">
+  <div class="page-head">
+    <div><h1>Peer Audits</h1><p>Get your projects audited, and review others' work.</p></div>
+    <button class="btn primary" id="newsub">New Submission</button>
   </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="me">Audit me</button>
+    <button role="tab" data-tab="review">To Review</button>
+    <button role="tab" data-tab="mine">My Submissions</button>
+    <button role="tab" data-tab="history">History</button>
+  </nav>
+  <div id="view"><p class="muted">Loading…</p></div>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
-
-  <div id="main"></div>
-  <div class="foot" id="foot"></div>
-</div>
+  <details class="page-foot">
+    <summary>How audits work</summary>
+    <p id="about"></p>
+  </details>
+</main>
 
 <script type="module">
+import { icon } from './js/shell.js';
 import { md, inline } from './js/markdown.js';
+import { loadDone, loadData, esc, href, REVIEW_KINDS, loadAuditStore, saveAuditStore, auditChecks, auditVerdict, VERIFIED_KEY } from './js/progress.js';
 import { parseRepo, repoInfo, shortSha, isSha, commitUrl } from './js/github.js';
-import { loadDone, loadData, esc, href, REVIEW_KINDS, loadAuditStore, saveAuditStore,
-         auditChecks, auditVerdict } from './js/progress.js';
+import { session, enabled as backendOn } from './js/sync.js';
+import { refreshVerified, auditMe } from './js/verified.js';
+import { loadPath, itemLock, stepState, UNLOCK_SHARE } from './js/path.js';
 const $ = id => document.getElementById(id);
-let A, byPath, cur = null, store = loadAuditStore();
-const done = loadDone();
 const LIMITS = { name: 80, note: 2000, summary: 4000, repo: 300 };
-// Only http(s) repository links are kept; a commit is 7 to 40 hex characters.
-const safeRepo = u => { try { const x = new URL(String(u || '').trim()); return /^https?:$/.test(x.protocol) ? x.href.slice(0, LIMITS.repo) : ''; } catch (e) { return ''; } };
 const clip = (s, n) => String(s ?? '').slice(0, n);
 const STATUS = { pass: 'Passed', fail: 'Failed', incomplete: 'Incomplete' };
-
-function say(text, kind = '') { const m = $('msg'); m.textContent = text; m.className = 'msg ' + kind; }
-
-// ---- Drafts and reviews ----
+const safeRepo = u => { try { const x = new URL(String(u || '').trim()); return /^https?:$/.test(x.protocol) ? x.href.slice(0, LIMITS.repo) : ''; } catch (e) { return ''; } };
+let A, byPath, PATH, store = loadAuditStore(), done = loadDone(), tab = 'me', cur = null, busy = false;
+const say = (t, k = '') => { $('msg').textContent = t; $('msg').className = 'msg ' + k; };
 const save = () => { if (!saveAuditStore(store)) say('Could not save: browser storage is full or disabled.', 'err'); };
-function draft() {
-  let d = store.drafts[cur.p];
-  if (!d || typeof d !== 'object' || d.v !== cur.v) d = store.drafts[cur.p] = { v: cur.v, kind: 'received', auditor: '', learner: '', repo: '', commit: '', answers: {}, notes: {}, summary: '' };
-  for (const k of ['answers', 'notes']) if (!d[k] || typeof d[k] !== 'object') d[k] = {};
-  if (!REVIEW_KINDS[d.kind]) d.kind = 'received';
-  for (const k of ['repo', 'commit']) if (typeof d[k] !== 'string') d[k] = '';
+const verifiedRows = () => { try { const v = JSON.parse(localStorage.getItem(VERIFIED_KEY) || 'null'); const s = session(); return v && s && v.user === s.id && Array.isArray(v.rows) ? v.rows : []; } catch (e) { return []; } };
+const latestServer = p => verifiedRows().find(r => r.project === p) || null;
+const portfolioRepo = p => { try { const f = JSON.parse(localStorage.getItem('galaxy-portfolio-v1') || '{}'); return (f.projects && f.projects[p] && f.projects[p].repo) || ''; } catch (e) { return ''; } };
+const day = s => String(s || '').slice(0, 10);
+
+// ---- Drafts: one per mode and project ----
+function draft(mode, p) {
+  const k = `${mode}:${p}`, pj = byPath.get(p);
+  let d = store.drafts[k];
+  if (!d || typeof d !== 'object' || d.v !== pj.v) d = store.drafts[k] = { v: pj.v, auditor: '', learner: '', repo: mode === 'me' ? portfolioRepo(p) : '', commit: '', answers: {}, notes: {}, summary: '' };
+  for (const x of ['answers', 'notes']) if (!d[x] || typeof d[x] !== 'object') d[x] = {};
+  for (const x of ['auditor', 'learner', 'repo', 'commit', 'summary']) if (typeof d[x] !== 'string') d[x] = '';
   return d;
 }
-const reviewsOf = p => store.reviews.filter(r => r.p === p).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 
-// ---- Rendering ----
-function renderPicker() {
-  const ticked = A.projects.filter(p => done[p.p]);  // completed projects
-  const tracks = [...new Set(A.projects.map(p => p.track))];
-  const opt = p => `<option value="${esc(p.p)}">${esc(p.title)}${done[p.p] ? ' ✓' : ''}</option>`;
-  $('project').innerHTML = '<option value="">Choose a project…</option>'
-    + (ticked.length ? `<optgroup label="Ticked on your dashboard">${ticked.map(opt).join('')}</optgroup>` : '')
-    + tracks.map(t => `<optgroup label="${esc(t)}">${A.projects.filter(p => p.track === t).map(opt).join('')}</optgroup>`).join('');
-  $('project').value = cur ? cur.p : '';
+// ---- Tabs ----
+function setTab(t, p) {
+  tab = ['me', 'review', 'mine', 'history'].includes(t) ? t : 'me';
+  cur = p && byPath.has(p) ? byPath.get(p) : null;
+  for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+  const q = new URLSearchParams(); if (tab !== 'me') q.set('tab', tab); if (cur) q.set('p', cur.p);
+  history.replaceState(null, '', q.toString() ? '?' + q : location.pathname);
+  say(''); render();
 }
+for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);
+$('newsub').onclick = () => setTab('me');
 
-function renderReviews() {
-  const rs = reviewsOf(cur.p);
-  if (!rs.length) return '<p class="empty" style="margin:0.4rem 0 0">No reviews recorded for this project yet.</p>';
-  return '<ul class="reviews">' + rs.map(r => {
-    const v = r.verdict || {};
-    const who = r.kind === 'given' ? `You audited ${esc(r.learner || 'a learner')}`
-      : r.kind === 'self' ? 'Self-check' : `Audited by ${esc(r.auditor || 'a peer')}`;
-    return `<li><span class="badge ${esc(v.status)}">${esc(STATUS[v.status] || '?')}</span>`
-      + (r.v !== cur.v ? '<span class="badge old" title="The audit file changed after this review was recorded">older audit</span>' : '')
-      + `<span class="who">${who} · ${esc(String(r.date).slice(0, 10))} · ${v.yes}/${v.required} required, ${v.bonusYes}/${v.bonus} bonus`
-      + (r.imported ? ' · imported' : '') + submission(r) + `</span>`
-      + `<span class="acts"><button data-act="json" data-id="${esc(r.id)}">Export file</button>`
-      + `<button data-act="md" data-id="${esc(r.id)}">Markdown</button>`
-      + `<button data-act="del" data-id="${esc(r.id)}">Delete</button></span></li>`;
-  }).join('') + '</ul>';
-}
-
-// The repository and commit a review was made against, linked when they are on GitHub.
-function submission(r) {
-  const repo = safeRepo(r.repo);
-  if (!repo) return '';
-  const id = parseRepo(repo), label = id ? `${id.owner}/${id.repo}` : repo;
-  const c = isSha(r.commit) ? ` @ <a href="${esc(commitUrl(repo, r.commit) || repo)}" target="_blank" rel="noopener"><code>${esc(shortSha(r.commit))}</code></a>` : '';
-  return ` · <a href="${esc(repo)}" target="_blank" rel="noopener">${esc(label)}</a>${c}`;
-}
-
-function checkHtml(id, text, bonus, added, ctx, base, d) {
-  const a = d.answers[id], note = d.notes[id] || '';
-  return `<div class="check" data-id="${id}">`
-    + (ctx ? `<div class="md">${md(ctx, base)}</div>` : '')
-    + `<div class="q">${bonus ? '<span class="tag">BONUS</span>' : ''}${added ? '<span class="tag added">PLATFORM-ADDED</span>' : ''}`
-    + `${added ? 'Does the work meet the criteria stated in this section?' : inline(text, base)}</div>`
-    + `<fieldset class="ans"><legend class="sr">Answer</legend>`
-    + `<label><input type="radio" name="${id}" value="y" ${a === 'y' ? 'checked' : ''}> Yes</label>`
-    + `<label><input type="radio" name="${id}" value="n" ${a === 'n' ? 'checked' : ''}> No</label>`
-    + `<details ${note ? 'open' : ''}><summary>${note ? 'Note' : 'Add a note'}</summary>`
-    + `<textarea data-note="${id}" maxlength="${LIMITS.note}" aria-label="Note on this question">${esc(note)}</textarea></details>`
-    + `</fieldset></div>`;
+function statusOf(p) {
+  const lock = itemLock(PATH, done, p), s = latestServer(p);
+  if (done[p]) return '<span class="badge ok">Verified</span>';
+  if (lock) return '<span class="badge mute">Locked</span>';
+  if (s && s.verdict === 'failed') return '<span class="badge bad">Last audit failed</span>';
+  return '<span class="badge">Not audited</span>';
 }
 
 function render() {
-  renderPicker();
-  if (!cur) { $('main').innerHTML = `<div class="panel empty">Choose a project to audit. Projects you ticked on the dashboard are listed first.</div>`; return; }
-  const d = draft(), base = new URL(href(cur.a), location.href).href;
-  const body = cur.sections.map((s, si) => `<h3>${esc(s.h || 'Audit')}</h3>`
-    + s.q.map((q, qi) => checkHtml(`s${si}q${qi}`, q.t, !!q.b, false, q.c, base, d)).join('')
-    + (s.after ? `<div class="after"><div class="lbl">${s.q.length ? 'Notes after these questions' : 'Criteria stated in this section'}</div><div class="md">${md(s.after, base)}</div></div>` : '')
-    + (s.x ? checkHtml(`s${si}x`, '', s.x === 2, true, '', base, d) : '')).join('');
-  $('main').innerHTML = `<div class="panel">
-      <h2>${esc(cur.title)}</h2>
-      <div class="meta">${esc(cur.track)} · <a href="${href(cur.p)}" target="_blank" rel="noopener">statement</a> ·
-        <a href="${href(cur.a)}" target="_blank" rel="noopener">audit file</a> · audit version <code>${esc(cur.v)}</code>
-        ${done[cur.p] ? ' · completed' : ''}</div>
-      ${renderReviews()}
-    </div>
-    <form class="panel" id="form" autocomplete="off">
-      <h2>New review</h2>
-      <div class="who-grid">
-        <label>This review is
-          <select id="kind">${Object.entries(REVIEW_KINDS).map(([k, l]) => `<option value="${k}" ${d.kind === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
-        <label id="aud-l">Auditor's name<input type="text" id="auditor" maxlength="${LIMITS.name}" value="${esc(d.auditor)}"></label>
-        <label id="lrn-l">Learner's name<input type="text" id="learner" maxlength="${LIMITS.name}" value="${esc(d.learner)}"></label>
-        <label>Repository audited <span class="opt">(optional)</span><input type="url" id="repo" maxlength="${LIMITS.repo}" placeholder="https://github.com/learner/project" value="${esc(d.repo)}"></label>
-        <label>Commit audited <span class="opt">(optional)</span><span class="row"><input type="text" id="commit" maxlength="40" placeholder="e.g. 3f2a9c1" value="${esc(d.commit)}" spellcheck="false">
-          <button type="button" id="latest" title="Fill in the latest commit of a public GitHub repository">Latest</button></span></label>
+  if (tab === 'mine') return renderMine();
+  if (tab === 'history') return renderHistory();
+  if (!cur) return renderPicker();
+  return renderForm(tab === 'me' ? 'me' : 'given');
+}
+
+// ---- Project list ----
+function renderPicker() {
+  const me = tab === 'me';
+  $('view').innerHTML = `<div class="filter"><input type="search" id="pq" placeholder="Find a project…" aria-label="Find a project">
+      ${me ? '' : '<label class="btn" style="cursor:pointer">' + icon('file') + 'Import a review file<input type="file" id="import" accept="application/json,.json" hidden></label>'}</div>
+    <p class="muted" style="margin:0 0 6px">${me ? 'Choose one of your projects. Its audit opens as a form; answer it, then ask the platform to verify it.'
+      : 'Reviewing a fellow learner? Choose their project, audit their work, then export the review and send it to them.'}</p>
+    <div id="plist"></div>`;
+  const list = q => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = A.projects.filter(p => words.every(w => `${p.title} ${p.track}`.toLowerCase().includes(w)));
+    let g = null, html = '';
+    for (const p of hits) {
+      if (p.track !== g) { g = p.track; html += `<div class="grp">${esc(g)}</div>`; }
+      const n = auditChecks(p).filter(c => !c.bonus).length;
+      html += `<section class="card pcard"><span class="ic">${icon('code')}</span>
+        <div><div class="t">${esc(p.title)}</div><div class="s">${n} required questions</div></div>
+        ${me ? statusOf(p.p) : '<span></span>'}
+        <button class="btn primary sm" data-open="${esc(p.p)}">${me ? 'Audit me' : 'Review'}</button></section>`;
+    }
+    $('plist').innerHTML = `<div class="plist">${html || '<p class="empty">No project matches.</p>'}</div>`;
+  };
+  list('');
+  $('pq').oninput = e => list(e.target.value);
+  $('plist').onclick = e => { const b = e.target.closest('[data-open]'); if (b) setTab(tab, b.dataset.open); };
+  if ($('import')) $('import').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); };
+}
+
+// ---- The audit form ----
+function checkHtml(id, text, bonus, added, ctx, base, d, disabled) {
+  const a = d.answers[id], note = d.notes[id] || '';
+  return `<div class="check">${ctx ? `<div class="doc">${md(ctx, base)}</div>` : ''}
+    <div class="q">${bonus ? '<span class="tag">BONUS</span>' : ''}${added ? '<span class="tag added">PLATFORM-ADDED</span>' : ''}${added ? 'Does the work meet the criteria stated in this section?' : inline(text, base)}</div>
+    <fieldset class="ans"><legend class="sr">Answer</legend>
+      <label><input type="radio" name="${id}" value="y" ${a === 'y' ? 'checked' : ''} ${disabled}> Yes</label>
+      <label><input type="radio" name="${id}" value="n" ${a === 'n' ? 'checked' : ''} ${disabled}> No</label>
+      <details ${note ? 'open' : ''}><summary>${note ? 'Note' : 'Add a note'}</summary><textarea data-note="${id}" maxlength="${LIMITS.note}" aria-label="Note" ${disabled}>${esc(note)}</textarea></details>
+    </fieldset></div>`;
+}
+
+function renderForm(mode) {
+  const p = cur, d = draft(mode, p.p), base = new URL(href(p.a), location.href).href;
+  const lock = mode === 'me' ? itemLock(PATH, done, p.p) : null, dis = lock ? 'disabled' : '';
+  const body = p.sections.map((s, si) => `<div class="sec"><h3>${esc(s.h || 'Audit')}</h3>`
+    + s.q.map((q, qi) => checkHtml(`s${si}q${qi}`, q.t, !!q.b, false, q.c, base, d, dis)).join('')
+    + (s.after ? `<div class="after"><small class="muted">${s.q.length ? 'Notes after these questions' : 'Criteria stated in this section'}</small><div class="doc">${md(s.after, base)}</div></div>` : '')
+    + (s.x ? checkHtml(`s${si}x`, '', s.x === 2, true, '', base, d, dis) : '') + '</div>').join('');
+  const res = mode === 'me' ? latestServer(p.p) : null;
+  $('view').innerHTML = `<button class="back" id="back">${icon('back')}All projects</button>
+    <section class="card">
+      <div class="card-head"><div><h2>${esc(p.title)}</h2><div class="muted" style="font-size:0.82rem">${esc(p.track)} ·
+        <a href="${href(p.p)}" target="_blank" rel="noopener">statement</a> · <a href="${href(p.a)}" target="_blank" rel="noopener">audit file</a> · audit version <code>${esc(p.v)}</code></div></div>
+        ${mode === 'me' ? statusOf(p.p) : '<span class="badge info">Reviewing a peer</span>'}</div>
+      ${lock ? `<div class="banner lock">${icon('shield')}<span>Locked. This project opens when <b>${esc(lock.by.label)}</b> reaches ${Math.round(UNLOCK_SHARE * 100)}%
+        (${stepState(lock.by, done).c} of ${stepState(lock.by, done).need} completed).</span></div>` : ''}
+      ${mode === 'me' ? `<div class="banner info">${icon('sparkles')}<span>When you click <b>Audit me</b>, the platform checks your repository and commit on GitHub,
+        then an AI review (Google Gemini, free tier) reads your code and judges every question that can be judged from code. Questions that need the program
+        to run stay your own answers and are marked self-answered. Your code is sent to Google for this review, and on the free tier Google may use it to improve
+        its products.</span></div>` : ''}
+      <div class="fields">
+        ${mode === 'given' ? `<label class="field">Your name (auditor)<input type="text" id="auditor" maxlength="${LIMITS.name}" value="${esc(d.auditor)}"></label>
+          <label class="field">Learner's name<input type="text" id="learner" maxlength="${LIMITS.name}" value="${esc(d.learner)}"></label>` : ''}
+        <label class="field">Repository on GitHub<input type="url" id="repo" maxlength="${LIMITS.repo}" placeholder="https://github.com/you/${esc(p.n)}" value="${esc(d.repo)}" ${dis}></label>
+        <label class="field">Commit <span class="muted" style="font-weight:400">(empty: latest on the default branch)</span>
+          <span class="row"><input type="text" id="commit" maxlength="40" placeholder="e.g. 3f2a9c1" value="${esc(d.commit)}" spellcheck="false" ${dis}><button type="button" class="btn sm" id="latest" ${dis}>Latest</button></span></label>
       </div>
-      <div class="hint" id="ghs" role="status" aria-live="polite"></div>
-      ${cur.intro ? `<div class="md" style="margin-top:0.8rem">${md(cur.intro, base)}</div>` : ''}
-      ${body}
-      <h3>Overall comment</h3>
-      <textarea id="summary" maxlength="${LIMITS.summary}" style="margin-top:0.5rem" aria-label="Overall comment">${esc(d.summary)}</textarea>
-      <div class="bar"><div class="stat" id="stat"></div>
-        <div class="btns"><button type="button" id="discard">Clear answers</button>
-        <button type="button" class="primary" id="record">Record review</button></div></div>
-    </form>`;
-  wire();
-  update();
+      <div class="muted" id="ghs" style="font-size:0.8rem;margin-top:6px"></div>
+    </section>
+    ${res ? resultHtml(res, p) : ''}
+    <section class="card" style="margin-top:16px"><form id="form" autocomplete="off">${p.intro ? `<div class="doc">${md(p.intro, base)}</div>` : ''}${body}
+      ${mode === 'given' ? `<h3 style="margin-top:20px">Overall comment</h3><textarea id="summary" maxlength="${LIMITS.summary}" style="margin-top:8px">${esc(d.summary)}</textarea>` : ''}
+      <div class="bar"><div class="grow" id="stat"></div>
+        <button type="button" class="btn" id="clear">Clear answers</button>
+        <button type="button" class="btn primary" id="go">${mode === 'me' ? icon('shield') + 'Audit me' : 'Record review'}</button></div></form></section>`;
+  $('back').onclick = () => setTab(tab);
+  wireForm(mode);
+  update(mode);
 }
 
-function whoFields() {
-  const d = draft();
-  $('aud-l').hidden = d.kind === 'self';
-  $('lrn-l').hidden = d.kind !== 'given';
-}
-
-function missing(d, v) {
-  if (v.open) return `${v.open} required question${v.open === 1 ? '' : 's'} still unanswered`;
-  if (d.kind === 'received' && !d.auditor.trim()) return "add the auditor's name";
-  if (d.kind === 'given' && (!d.auditor.trim() || !d.learner.trim())) return "add both names";
-  if (d.repo.trim() && !safeRepo(d.repo)) return 'use an http(s) link for the repository';
+function missing(mode, d) {
+  const v = auditVerdict(cur, d.answers);
+  if (mode === 'me') {
+    if (!backendOn) return 'the platform backend is turned off in this copy';
+    if (!session()) return 'sign in on the Account page';
+    if (itemLock(PATH, done, cur.p)) return 'this project is locked';
+    if (!parseRepo(d.repo)) return 'give the GitHub repository link';
+  } else {
+    if (!d.auditor.trim() || !d.learner.trim()) return 'add both names';
+    if (d.repo.trim() && !safeRepo(d.repo)) return 'use an http(s) repository link';
+  }
   if (d.commit.trim() && !isSha(d.commit)) return 'a commit is 7 to 40 hexadecimal characters';
+  if (v.open) return `answer ${v.open} more required question${v.open === 1 ? '' : 's'}`;
   return '';
 }
 
-function update() {
-  const d = draft(), v = auditVerdict(cur, d.answers);
-  const need = missing(d, v);
-  $('stat').innerHTML = `<span class="badge ${v.status}">${STATUS[v.status]}</span> `
-    + `Required ${v.yes + v.no}/${v.required} answered${v.no ? ` · <b style="color:var(--bad)">${v.no} No</b>` : ''}`
-    + ` · bonus ${v.bonusYes}/${v.bonus} Yes`
-    + `<small>${need ? 'To record: ' + esc(need) + '.' : v.status === 'pass' ? 'Every required question is Yes.' : 'A required No fails the review.'}</small>`;
-  $('record').disabled = !!need;
-  whoFields();
+function update(mode) {
+  const d = draft(mode, cur.p), v = auditVerdict(cur, d.answers), need = missing(mode, d);
+  $('stat').innerHTML = `<b>Required ${v.yes + v.no}/${v.required} answered</b>${v.no ? ` · <span style="color:var(--bad)">${v.no} No</span>` : ''} · bonus ${v.bonusYes}/${v.bonus}
+    <small>${need ? `To continue: ${esc(need)}.` : mode === 'me' ? (v.no ? 'A required No fails the audit.' : 'Ready. The platform will verify what it can.') : 'Ready to record.'}</small>`;
+  $('go').disabled = !!need || busy;
 }
 
-function wire() {
-  const f = $('form');
+function wireForm(mode) {
+  const f = $('form'), d = () => draft(mode, cur.p);
   f.addEventListener('submit', e => e.preventDefault());
-  f.addEventListener('change', e => {
-    const t = e.target, d = draft();
-    if (t.type === 'radio') d.answers[t.name] = t.value;
-    else if (t.id === 'kind') d.kind = REVIEW_KINDS[t.value] ? t.value : 'received';
-    save(); update();
-  });
-  f.addEventListener('input', e => {
-    const t = e.target, d = draft();
-    if (t.dataset.note) { if (t.value) d.notes[t.dataset.note] = clip(t.value, LIMITS.note); else delete d.notes[t.dataset.note]; }
-    else if (t.id === 'auditor' || t.id === 'learner') d[t.id] = clip(t.value, LIMITS.name);
-    else if (t.id === 'repo') d.repo = clip(t.value, LIMITS.repo);
-    else if (t.id === 'commit') d.commit = clip(t.value.trim(), 40);
-    else if (t.id === 'summary') d.summary = clip(t.value, LIMITS.summary);
+  f.addEventListener('change', e => { if (e.target.type === 'radio') { d().answers[e.target.name] = e.target.value; save(); update(mode); } });
+  $('view').oninput = e => {
+    const t = e.target, x = d();
+    if (t.dataset && t.dataset.note) { if (t.value) x.notes[t.dataset.note] = clip(t.value, LIMITS.note); else delete x.notes[t.dataset.note]; }
+    else if (['auditor', 'learner'].includes(t.id)) x[t.id] = clip(t.value, LIMITS.name);
+    else if (t.id === 'repo') x.repo = clip(t.value.trim(), LIMITS.repo);
+    else if (t.id === 'commit') x.commit = clip(t.value.trim(), 40);
+    else if (t.id === 'summary') x.summary = clip(t.value, LIMITS.summary);
     else return;
-    save(); update();
-  });
-  $('discard').onclick = () => {
-    if (!confirm('Clear every answer and note in this draft?')) return;
-    const d = draft(); d.answers = {}; d.notes = {}; d.summary = ''; save(); render();
+    save(); update(mode);
   };
-  $('record').onclick = record;
+  $('clear').onclick = () => { if (!confirm('Clear every answer and note?')) return; const x = d(); x.answers = {}; x.notes = {}; x.summary = ''; save(); renderForm(mode); };
   $('latest').onclick = async () => {
-    const d = draft(), b = $('latest');
-    if (!parseRepo(d.repo)) { $('ghs').textContent = 'Enter a public GitHub repository link first.'; return; }
-    b.disabled = true; $('ghs').textContent = 'Asking GitHub…';
+    const x = d();
+    if (!parseRepo(x.repo)) { $('ghs').textContent = 'Enter a GitHub repository link first.'; return; }
+    $('ghs').textContent = 'Asking GitHub…';
     try {
-      const info = await repoInfo(d.repo, { fresh: true });
+      const info = await repoInfo(x.repo, { fresh: true });
       if (!info.head) throw new Error('The repository has no commits yet.');
-      d.commit = info.head.sha; $('commit').value = d.commit; save(); update();
-      $('ghs').textContent = `Latest commit on ${info.branch}: ${shortSha(info.head.sha)}, ${String(info.head.date).slice(0, 10)}, "${info.head.message}".`;
-    } catch (e) { $('ghs').textContent = e.message; }
-    finally { b.disabled = false; }
+      x.commit = info.head.sha; $('commit').value = x.commit; save(); update(mode);
+      $('ghs').textContent = `Latest on ${info.branch}: ${shortSha(info.head.sha)}, ${day(info.head.date)}, "${info.head.message}".`;
+    } catch (err) { $('ghs').textContent = err.message; }
   };
-  for (const b of document.querySelectorAll('.reviews button')) b.onclick = () => reviewAction(b.dataset.act, b.dataset.id);
+  $('go').onclick = () => mode === 'me' ? submitAuditMe() : recordGiven();
 }
 
-function record() {
-  const d = draft(), v = auditVerdict(cur, d.answers);
-  if (missing(d, v)) return;
-  const ids = new Set(auditChecks(cur).map(c => c.id));
-  const keep = o => Object.fromEntries(Object.entries(o).filter(([k]) => ids.has(k)));
-  const r = { id: newId(), p: cur.p, v: cur.v, kind: d.kind, date: new Date().toISOString(),
-              auditor: d.kind === 'self' ? '' : d.auditor.trim(), learner: d.kind === 'given' ? d.learner.trim() : '',
-              repo: safeRepo(d.repo), commit: isSha(d.commit) ? d.commit.trim().toLowerCase() : '',
-              answers: keep(d.answers), notes: keep(d.notes), summary: d.summary.trim(), verdict: v };
-  store.reviews.push(r);
-  delete store.drafts[cur.p];
-  save(); render();
-  if (r.kind === 'given') say(`Recorded. Use "Export file" and send it to ${r.learner}; they import it on this page.`, 'ok');
-  else if (r.kind === 'received' && v.status === 'pass') say('Recorded: passed. The project now counts as completed.', 'ok');
-  else say(`Recorded: ${STATUS[v.status].toLowerCase()}.`, 'ok');
-}
-
-
-// ---- Export and import ----
-function download(name, text, type) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type }));
-  a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-const mdText = s => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-function reviewAction(act, id) {
-  const r = store.reviews.find(x => x.id === id);
-  if (!r) return;
-  const p = byPath.get(r.p), slug = p.n + '-' + String(r.date).slice(0, 10);
-  if (act === 'del') {
-    if (!confirm('Delete this review from this browser?')) return;
-    store.reviews = store.reviews.filter(x => x.id !== id); save(); render(); say('Review deleted.');
-  } else if (act === 'json') {
-    download(`audit-${slug}.json`, JSON.stringify({ format: 'galaxy-peer-audit', schema: 1, project: p.title, audit: p.a, ...r }, null, 1) + '\n', 'application/json');
-  } else if (act === 'md') {
-    download(`audit-${slug}.md`, reviewMarkdown(r, p), 'text/markdown');
+// ---- Audit me ----
+async function submitAuditMe() {
+  const p = cur, d = draft('me', p.p);
+  if (missing('me', d) || busy) return;
+  busy = true; $('go').disabled = true; $('go').innerHTML = `${icon('clock')}Auditing… (up to a minute)`; say('Checking GitHub and reviewing your code…');
+  try {
+    const r = await auditMe({ project: p.p, version: p.v, sections: p.sections, repo: d.repo, commit: d.commit, answers: d.answers });
+    done = loadDone();
+    const text = r.verdict === 'verified' ? `Verified. ${p.title} is now complete. ${r.remaining} audits left today.` : `The audit failed; see why below. ${r.remaining} audits left today.`;
+    renderForm('me');
+    say(text, r.verdict === 'verified' ? 'ok' : 'err');
+    document.querySelector('.result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    say(err.message, 'err');
+  } finally {
+    busy = false; if ($('go')) { $('go').innerHTML = `${icon('shield')}Audit me`; update('me'); }
   }
 }
 
-function reviewMarkdown(r, p) {
-  const v = r.verdict, L = [];
-  L.push(`# Audit: ${mdText(p.title)}`, '');
-  L.push(`- Project: ${mdText(p.title)} (${mdText(p.track)}), \`${p.p}\``);
-  L.push(`- Review: ${REVIEW_KINDS[r.kind]}`);
-  if (r.auditor) L.push(`- Auditor: ${mdText(r.auditor)}`);
-  if (r.learner) L.push(`- Learner: ${mdText(r.learner)}`);
-  L.push(`- Date: ${String(r.date).slice(0, 10)}`);
-  if (safeRepo(r.repo)) L.push(`- Repository: <${safeRepo(r.repo)}>`);
-  if (isSha(r.commit)) L.push(`- Commit: \`${r.commit}\``);
-  L.push(`- Audit version: \`${r.v}\`${r.v !== p.v ? ' (the audit file has changed since)' : ''}`);
-  L.push(`- Result: **${STATUS[v.status]}**, ${v.yes}/${v.required} required questions Yes, ${v.bonusYes}/${v.bonus} bonus Yes`, '');
-  const sameVersion = r.v === p.v;
-  if (sameVersion) p.sections.forEach((s, si) => {
-    L.push(`## ${mdText(s.h || 'Audit')}`, '');
-    const row = (id, text, bonus) => {
-      const a = r.answers[id];
-      L.push(`- ${a === 'y' ? '[x] Yes' : a === 'n' ? '[ ] **No**' : '[ ] not answered'}${bonus ? ' (bonus)' : ''}: ${mdText(text)}`);
-      if (r.notes[id]) L.push(`  > ${mdText(r.notes[id]).replace(/\n/g, '\n  > ')}`);
-    };
-    s.q.forEach((q, qi) => row(`s${si}q${qi}`, q.t, q.b));
-    if (s.x) row(`s${si}x`, "Does the work meet the criteria stated in this section? (check added by the platform)", s.x === 2);
-    L.push('');
-  });
-  else L.push('Answers were recorded against an older version of the audit, so they are not listed question by question.', '');
-  if (r.summary) L.push('## Overall comment', '', mdText(r.summary), '');
-  L.push('---', '', 'Recorded with the peer-audit page of a reconstruction of the 01Edu software-engineering curriculum. '
-    + 'Pass rule: every required question answered Yes; bonus questions never fail a review.');
-  return L.join('\n') + '\n';
+const OUT = {
+  verified: ['checkCircle', 'ok', 'Checked by AI review'],
+  self: ['circle', 'self', 'Self-answered'],
+  'fail-answer': ['circle', 'bad', 'You answered No'],
+  'fail-review': ['shield', 'bad', 'AI review found a problem'],
+  'bonus-fail': ['circle', 'self', 'Bonus: AI review found a problem'],
+};
+function resultHtml(r, p) {
+  const s = r.summary || {}, texts = {};
+  p.sections.forEach((sec, si) => { sec.q.forEach((q, qi) => { texts[`s${si}q${qi}`] = q.t; }); if (sec.x) texts[`s${si}x`] = `Criteria stated in "${sec.h}"`; });
+  const ok = r.verdict === 'verified';
+  return `<section class="card result" style="margin-top:16px">
+    <div class="head"><h2>Last audit · ${esc(day(r.created_at))}</h2><span class="badge ${ok ? 'ok' : 'bad'}">${ok ? 'Verified' : 'Failed'}</span></div>
+    <p class="muted" style="margin:6px 0 0;font-size:0.84rem"><a href="${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.repo.replace('https://github.com/', ''))}</a>
+      ${/^[0-9a-f]{40}$/.test(r.commit_sha) && !/^0+$/.test(r.commit_sha) ? `@ <a href="${esc(commitUrl(r.repo, r.commit_sha))}" target="_blank" rel="noopener"><code>${esc(shortSha(r.commit_sha))}</code></a>` : ''}
+      ${r.model ? ` · reviewed by ${esc(r.model)}` : ''}</p>
+    ${s.required ? `<p style="margin:10px 0 0">${s.verified_by_review} of ${s.required} required questions checked by AI review · ${s.self_answered} self-answered · ${s.failed} failed</p>` : ''}
+    <h3 style="margin-top:14px">Automated checks</h3>
+    <ul>${(r.checks || []).map(c => `<li>${icon(c.ok ? 'checkCircle' : 'circle', c.ok ? 'ok' : 'bad')}<span>${esc(c.label)}<small>${esc(c.detail)}</small></span></li>`).join('')}</ul>
+    ${(r.review || []).length ? `<h3 style="margin-top:14px">Questions</h3>
+      <ul>${r.review.map(q => { const [ic, cls, lbl] = OUT[q.outcome] || OUT.self;
+        return `<li>${icon(ic, cls)}<span>${q.bonus ? '<span class="tag">BONUS</span>' : ''}${inline(String(texts[q.id] || q.id).slice(0, 220), '')}
+          <small>${esc(lbl)}${q.reason ? ` — ${esc(q.reason)}` : ''}</small></span></li>`; }).join('')}</ul>` : ''}
+  </section>`;
 }
 
+// ---- Peer review (file-based) ----
+function recordGiven() {
+  const p = cur, d = draft('given', p.p), v = auditVerdict(p, d.answers);
+  if (missing('given', d)) return;
+  const ids = new Set(auditChecks(p).map(c => c.id));
+  const keep = o => Object.fromEntries(Object.entries(o).filter(([k]) => ids.has(k)));
+  const r = { id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2), p: p.p, v: p.v, kind: 'given',
+    date: new Date().toISOString(), auditor: d.auditor.trim(), learner: d.learner.trim(), repo: safeRepo(d.repo), commit: isSha(d.commit) ? d.commit.trim().toLowerCase() : '',
+    answers: keep(d.answers), notes: keep(d.notes), summary: d.summary.trim(), verdict: v };
+  store.reviews.push(r); delete store.drafts[`given:${p.p}`]; save();
+  download(`audit-${p.n}-${day(r.date)}.json`, JSON.stringify({ format: 'galaxy-peer-audit', schema: 1, project: p.title, audit: p.a, ...r }, null, 1) + '\n', 'application/json');
+  setTab('history');
+  say(`Recorded and downloaded. Send the file to ${r.learner}; they import it on their Peer Audits page.`, 'ok');
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 async function importFile(file) {
   try {
     if (file.size > 1_000_000) throw new Error('the file is larger than 1 MB');
@@ -402,58 +338,85 @@ async function importFile(file) {
     const p = byPath.get(x.p);
     if (!p) throw new Error('it is for a project this curriculum does not have');
     if (!REVIEW_KINDS[x.kind]) throw new Error('unknown review kind');
-    const ids = new Set(auditChecks(p).map(c => c.id));
-    const sameVersion = x.v === p.v;
-    const answers = {}, notes = {};
-    for (const [k, a] of Object.entries(x.answers || {})) if ((!sameVersion || ids.has(k)) && (a === 'y' || a === 'n')) answers[k] = a;
-    for (const [k, n] of Object.entries(x.notes || {})) if ((!sameVersion || ids.has(k)) && typeof n === 'string') notes[k] = clip(n, LIMITS.note);
-    // Never trust a verdict from a file: recompute it when the audit version matches.
+    const ids = new Set(auditChecks(p).map(c => c.id)), same = x.v === p.v, answers = {}, notes = {};
+    for (const [k, a] of Object.entries(x.answers || {})) if ((!same || ids.has(k)) && (a === 'y' || a === 'n')) answers[k] = a;
+    for (const [k, n] of Object.entries(x.notes || {})) if ((!same || ids.has(k)) && typeof n === 'string') notes[k] = clip(n, LIMITS.note);
     let verdict;
-    if (sameVersion) verdict = auditVerdict(p, answers);
-    else {
-      const f = x.verdict || {}, num = n => Number.isInteger(n) && n >= 0 ? n : 0;
-      verdict = { status: STATUS[f.status] ? f.status : 'incomplete', required: num(f.required), yes: num(f.yes), no: num(f.no),
-                  open: num(f.open), bonus: num(f.bonus), bonusYes: num(f.bonusYes) };
-    }
-    // A review someone gave me becomes a peer audit of my project once I import it.
-    const kind = x.kind === 'given' ? 'received' : x.kind;
-    const date = /^\d{4}-\d{2}-\d{2}/.test(String(x.date)) ? clip(x.date, 40) : new Date().toISOString();
-    const id = typeof x.id === 'string' && x.id.length <= 64 ? x.id : newId();
+    if (same) verdict = auditVerdict(p, answers);
+    else { const f = x.verdict || {}, num = n => Number.isInteger(n) && n >= 0 ? n : 0;
+      verdict = { status: STATUS[f.status] ? f.status : 'incomplete', required: num(f.required), yes: num(f.yes), no: num(f.no), open: num(f.open), bonus: num(f.bonus), bonusYes: num(f.bonusYes) }; }
+    const id = typeof x.id === 'string' && x.id.length <= 64 ? x.id : crypto.randomUUID();
     if (store.reviews.some(r => r.id === id)) throw new Error('this review is already recorded here');
-    store.reviews.push({ id, p: p.p, v: clip(x.v, 40), kind, date, auditor: clip(x.auditor, LIMITS.name), learner: '',
-                         repo: safeRepo(x.repo), commit: isSha(x.commit) ? String(x.commit).trim().toLowerCase() : '',
-                         answers, notes, summary: clip(x.summary, LIMITS.summary), verdict, imported: true });
-    save();
-    cur = p; history.replaceState(null, '', '?p=' + encodeURIComponent(p.p));
-    render();
-    say(`Imported a ${STATUS[verdict.status].toLowerCase()} review of ${p.title}${sameVersion ? '' : ', made against an older version of the audit'}.`,
-        verdict.status === 'fail' ? 'err' : 'ok');
-  } catch (e) {
-    say(`Could not import: ${e.message}.`, 'err');
-  }
+    store.reviews.push({ id, p: p.p, v: clip(x.v, 40), kind: x.kind === 'given' ? 'received' : x.kind, date: /^\d{4}-\d{2}-\d{2}/.test(String(x.date)) ? clip(x.date, 40) : new Date().toISOString(),
+      auditor: clip(x.auditor, LIMITS.name), learner: '', repo: safeRepo(x.repo), commit: isSha(x.commit) ? String(x.commit).trim().toLowerCase() : '',
+      answers, notes, summary: clip(x.summary, LIMITS.summary), verdict, imported: true });
+    save(); setTab('mine');
+    say(`Imported a peer review of ${p.title} (${STATUS[verdict.status].toLowerCase()}). Peer reviews are feedback; use Audit me to complete the project.`, 'ok');
+  } catch (err) { say(`Could not import: ${err.message}.`, 'err'); }
 }
 
-$('import').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); };
-$('project').onchange = e => {
-  cur = byPath.get(e.target.value) || null;
-  history.replaceState(null, '', cur ? '?p=' + encodeURIComponent(cur.p) : location.pathname);
-  say(''); render();
-};
+// ---- My Submissions and History ----
+function serverCard(r) {
+  const p = byPath.get(r.project); if (!p) return '';
+  const ok = r.verdict === 'verified', s = r.summary || {};
+  return `<section class="card pcard"><span class="ic" style="${ok ? 'background:var(--ok-soft);color:var(--ok)' : 'background:var(--bad-soft);color:var(--bad)'}">${icon(ok ? 'checkCircle' : 'shield')}</span>
+    <div><div class="t">${esc(p.title)}</div><div class="s">Audit me · ${esc(day(r.created_at))}${s.required ? ` · ${s.verified_by_review}/${s.required} checked by AI review, ${s.self_answered} self-answered` : ''}</div></div>
+    <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? 'Verified' : 'Failed'}</span>
+    <button class="btn sm" data-goto="${esc(r.project)}">Open</button></section>`;
+}
+function reviewCard(r) {
+  const p = byPath.get(r.p); if (!p) return '';
+  const v = r.verdict || {}, who = r.kind === 'given' ? `You reviewed ${r.learner || 'a learner'}` : r.kind === 'self' ? 'Self-check' : `Peer review by ${r.auditor || 'a peer'}`;
+  return `<section class="card pcard"><span class="ic">${icon('users')}</span>
+    <div><div class="t">${esc(p.title)}</div><div class="s">${esc(who)} · ${esc(day(r.date))} · ${v.yes || 0}/${v.required || 0} required${r.kind === 'received' ? ' · unverified' : ''}</div></div>
+    <span class="badge ${v.status === 'pass' ? 'ok' : v.status === 'fail' ? 'bad' : 'warn'}">${esc(STATUS[v.status] || '?')}</span>
+    <span style="display:flex;gap:6px"><button class="btn sm" data-export="${esc(r.id)}">Export</button><button class="btn sm" data-del="${esc(r.id)}">Delete</button></span></section>`;
+}
+function wireCards() {
+  $('view').onclick = e => {
+    const g = e.target.closest('[data-goto]'); if (g) return setTab('me', g.dataset.goto);
+    const x = e.target.closest('[data-export]');
+    if (x) { const r = store.reviews.find(y => y.id === x.dataset.export), p = r && byPath.get(r.p);
+      if (r && p) download(`audit-${p.n}-${day(r.date)}.json`, JSON.stringify({ format: 'galaxy-peer-audit', schema: 1, project: p.title, audit: p.a, ...r }, null, 1) + '\n', 'application/json'); }
+    const del = e.target.closest('[data-del]');
+    if (del && confirm('Delete this review from this browser?')) { store.reviews = store.reviews.filter(y => y.id !== del.dataset.del); save(); render(); }
+  };
+}
+function renderMine() {
+  const rows = verifiedRows(), seen = new Set(), latest = rows.filter(r => !seen.has(r.project) && seen.add(r.project));
+  const received = store.reviews.filter(r => r.kind === 'received' || r.kind === 'self');
+  $('view').innerHTML = (!session() ? `<div class="banner info">${icon('user')}<span><a href="./account.html">Sign in</a> to see your verified audits.</span></div>` : '')
+    + `<h2 style="margin:6px 0 10px">Audit me results</h2><div class="plist">${latest.map(serverCard).join('') || '<p class="empty">No project audited yet. Use Audit me.</p>'}</div>
+    <div class="filter" style="margin-top:22px;align-items:center"><h2 style="margin:0;flex:1">Peer reviews of my work</h2>
+      <label class="btn" style="cursor:pointer">${icon('file')}Import a review file<input type="file" id="import" accept="application/json,.json" hidden></label></div>
+    <div class="plist">${received.map(reviewCard).join('') || '<p class="empty">None yet. A peer who reviews your project sends you a file to import here.</p>'}</div>`;
+  $('import').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); };
+  wireCards();
+}
+function renderHistory() {
+  const items = [...verifiedRows().map(r => ({ at: r.created_at, html: serverCard(r) })), ...store.reviews.map(r => ({ at: r.date, html: reviewCard(r) }))]
+    .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  $('view').innerHTML = `<div class="plist">${items.map(i => i.html).join('') || '<p class="empty">Nothing yet.</p>'}</div>`;
+  wireCards();
+}
 
-loadData(['audits']).then(([a]) => {
-  A = a; byPath = new Map(a.projects.map(p => [p.p, p]));
-  cur = byPath.get(new URLSearchParams(location.search).get('p')) || null;
-  $('foot').innerHTML = `<b>Where the questions come from.</b> Every question is read from the project's own audit file `
-    + `(${a.counts.projects} projects, ${a.counts.required} required and ${a.counts.bonus} bonus questions). `
-    + `${a.counts.platform_checks} sections state their criteria only as text; each gets one check marked <i>platform-added</i>.<br>`
-    + `<b>Pass rule.</b> ${esc(a.pass_rule)}<br>`
-    + `<b>How a peer audit works here.</b> The auditor opens this page on their own copy of the curriculum, chooses `
-    + `"I audited another learner", records the review and exports the file. The learner imports it, and it then counts `
-    + `as a peer audit of their project on the competencies and portfolio pages. Self-checks are kept but never count as evidence.<br>`
-    + `<b>Stored in this browser only.</b> Nothing is uploaded. Reviews are self-reported: the platform cannot confirm who `
-    + `filled a form, only that its answers match the audit.`;
-  render();
-}).catch(e => { $('main').innerHTML = `<div class="panel empty">Could not load data (${esc(e.message)}). `
-  + 'Serve the repository root over http; see platform/README.md.</div>'; });
+Promise.all([loadData(['audits']), loadPath()]).then(async ([[a], path]) => {
+  A = a; PATH = path; byPath = new Map(a.projects.map(p => [p.p, p]));
+  const q = new URLSearchParams(location.search);
+  $('about').innerHTML = `Every question comes from the project's own audit file (${a.counts.projects} projects, ${a.counts.required} required and ${a.counts.bonus} bonus
+    questions; ${a.counts.platform_checks} sections that state criteria only as text get one check marked platform-added). <b>Audit me</b> is recorded on the
+    platform's server, where it cannot be edited: it passes when the repository and commit exist with real content in the expected language, every required
+    question is answered Yes, and the AI review finds no problem in any question it can judge from code. A verified audit completes the project and counts
+    toward unlocking the next step. Up to 10 audits a day. <b>Peer reviews</b> are exchanged as files between learners; they are useful feedback but cannot be
+    verified, so they do not complete a project.`;
+  setTab(q.get('tab'), q.get('p'));
+  if (session()) {
+    const before = JSON.stringify(verifiedRows());
+    try { await refreshVerified(); } catch (e) { /* offline: keep the cached copy */ }
+    if (JSON.stringify(verifiedRows()) !== before) { done = loadDone(); render(); }
+  }
+}).catch(err => { $('view').innerHTML = `<p class="muted">Could not load the audits (${esc(err.message)}). Serve the repository root over http.</p>`; });
 </script>
 <script type="module" src="./js/sync.js"></script>
+</body>
+</html>
