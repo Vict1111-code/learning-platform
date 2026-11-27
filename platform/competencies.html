@@ -49,6 +49,12 @@
   .unit li a:hover { color: var(--accent); }
   .unit li .why { color: var(--muted); font-size: 0.74rem; font-family: var(--mono); }
   @media (max-width: 560px) { .unit li { grid-template-columns: 18px minmax(0, 1fr); } .unit li .why { grid-column: 2; } }
+  .recgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+  .rec { display: grid; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; background: var(--surface); }
+  .rec:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  .rec .rc { font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
+  .rec .rs, .rec .ru { font-size: 0.78rem; color: var(--muted); } .rec b { font-size: 1rem; margin-top: 4px; }
+  .rec .rw { font-size: 0.76rem; color: var(--muted); font-style: italic; }
 </style>
 </head>
 <body data-page="competencies">
@@ -72,7 +78,7 @@
 <script type="module">
 import { icon } from './js/shell.js';
 import { loadDone, loadData, esc, href, isProject, unitLabel, assess, levelLabels, loadEvidence } from './js/progress.js';
-import { timeAgo } from './js/path.js';
+import { timeAgo, loadPath, skillGaps, itemHref } from './js/path.js';
 const $ = id => document.getElementById(id);
 const done = loadDone(), evidence = loadEvidence();
 const EV = { tests: 'official tests passed', checklist: 'checklist + GitHub', audit: 'verified audit' };
@@ -82,7 +88,7 @@ const SHORT = { 'computational-thinking': 'Comp. thinking', 'multi-paradigm-prog
   'systems-concepts': 'Systems & OS', 'maintainable-architecture': 'Architecture', 'backend-apis': 'Backend APIs', 'interactive-frontend': 'Frontend',
   databases: 'Databases', testing: 'Testing', 'secure-engineering': 'Security', devops: 'DevOps', 'git-collaboration': 'Git & teams',
   'ai-and-specialization': 'AI tooling', 'independent-research-delivery': 'Research' };
-let SPEC, MAP, LIB, ROWS, tab = 'overview', selected = null;
+let SPEC, MAP, LIB, ROWS, PATH, tab = 'overview', selected = null;
 
 function setTab(t) {
   tab = ['overview', 'track', 'evidence'].includes(t) ? t : 'overview';
@@ -131,6 +137,23 @@ function recent() {
       → ${esc(m.comps.slice(0, 3).join(', '))}${m.comps.length > 3 ? ` +${m.comps.length - 3}` : ''}</span><span class="when">${esc(timeAgo(ev.at))}</span></li>`; }).join('');
 }
 
+// "Recommended for you": the weakest competencies' next open item (js/path.js skillGaps).
+// The mapping rule that matched, in words (competency-map.json uses unit / keyword: x / project).
+const whyText = w => w.startsWith('keyword:') ? `Practises ${w.slice(8).trim()}` : w === 'project' ? 'A project that applies this competency' : 'Part of this competency’s core units';
+function recHtml() {
+  if (!PATH) return '';
+  const recs = skillGaps(PATH, done, ROWS, 3);
+  if (!recs.length) return '';
+  return `<section class="card recs" style="margin-top:16px"><div class="card-head"><h2>${icon('sparkles')} Recommended for you</h2>
+      <span class="muted" style="font-size:0.78rem">Your least-practised competencies, and the next open work that builds each</span></div>
+    <div class="recgrid">${recs.map(r => `<a class="rec" href="${esc(itemHref(PATH, r.item.p))}">
+      <span class="rc">${esc(r.c.label)}</span>
+      <span class="progress"><i style="width:${Math.round(100 * r.share)}%"></i></span>
+      <span class="rs">${r.a.fin} of ${r.a.items.length} mapped items done</span>
+      <b>${esc(r.item.n)}</b><span class="ru">${esc(unitLabel(r.item))}${isProject(r.item) ? ' · project' : ''}</span>
+      <span class="rw">${esc(whyText(r.why))}</span></a>`).join('')}</div></section>`;
+}
+
 function renderOverview() {
   const counts = {}; for (const l of SPEC.levels) counts[l.id] = ROWS.filter(r => r.a.level === l.id).length;
   const strong = counts.practised + counts.demonstrated, LL = levelLabels(SPEC);
@@ -141,6 +164,7 @@ function renderOverview() {
         <p class="muted" style="font-size:0.8rem;margin:14px 0 0">${SPEC.levels.map(l => `<b>${esc(l.label)}:</b> ${esc(l.rule)}`).join(' ')}</p></section>
       <section class="card"><h2>Coverage</h2>${radar()}</section>
     </div>
+    ${recHtml()}
     <section class="card" style="margin-top:16px"><h2>Recent Progress</h2>
       <ul class="list" style="margin-top:8px">${rec || '<li class="empty" style="display:block">Nothing completed yet. Pass an exercise’s tests, finish a checklist, or verify a project audit.</li>'}</ul></section>`;
   const tip = $('tip');
@@ -174,7 +198,7 @@ function renderTrack() {
   $('detail').innerHTML = `<section class="card detail"><div class="card-head"><h2>${esc(row.c.label)}</h2><button class="btn sm" id="close">Close</button></div>
     <p class="muted" style="margin:0;font-size:0.84rem">Mapped by editorial rule; each item shows the rule that matched it. Listed in the recommended order.</p>
     ${[...groups].map(([u, xs]) => `<div class="unit"><h3>${esc(u)} · ${xs.filter(x => done[x.it.p]).length}/${xs.length}</h3><ul>${xs.map(x =>
-      `<li>${done[x.it.p] ? icon('checkCircle', 'ok') : icon('circle', 'todo')}<a href="${isProject(x.it) ? `./audits.html?p=${encodeURIComponent(x.it.p)}` : `./workspace.html?p=${encodeURIComponent(x.it.p)}`}">${esc(x.it.n)}${isProject(x.it) ? ' <span class="badge info">project</span>' : ''}</a>
+      `<li>${done[x.it.p] ? icon('checkCircle', 'ok') : icon('circle', 'todo')}<a href="${esc(PATH ? itemHref(PATH, x.it.p) : href(x.it.p))}">${esc(x.it.n)}${isProject(x.it) ? ' <span class="badge info">project</span>' : ''}</a>
         <span class="why">${esc(x.why)}</span></li>`).join('')}</ul></div>`).join('')}</section>`;
   $('close').onclick = () => { selected = null; renderTrack(); };
 }
@@ -185,14 +209,14 @@ function renderEvidence() {
   const rows = Object.entries(evidence).filter(([p]) => comps.has(p)).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at)));
   $('view').innerHTML = `<section class="card"><div class="tablewrap"><table class="table">
     <thead><tr><th>Completed</th><th>Evidence</th><th>When</th><th>Builds</th></tr></thead><tbody>
-    ${rows.map(([p, ev]) => { const m = comps.get(p); return `<tr><td><a href="${href(p)}" target="_blank" rel="noopener">${esc(m.it.n)}</a><div class="muted" style="font-size:0.76rem">${esc(unitLabel(m.it))}</div></td>
+    ${rows.map(([p, ev]) => { const m = comps.get(p); return `<tr><td><a href="${esc(PATH ? itemHref(PATH, p) : href(p))}">${esc(m.it.n)}</a><div class="muted" style="font-size:0.76rem">${esc(unitLabel(m.it))}</div></td>
       <td><span class="badge ${ev.kind === 'audit' ? 'ok' : ev.kind === 'tests' ? 'info' : ''}">${esc(EV[ev.kind])}</span></td><td>${esc(String(ev.at).slice(0, 10))}</td>
       <td style="font-size:0.8rem">${esc(m.c.join(', '))}</td></tr>`; }).join('') || '<tr><td colspan="4" class="empty">Nothing completed with evidence yet.</td></tr>'}
     </tbody></table></div></section>`;
 }
 
-loadData(['competencies', 'competency-map', 'library']).then(([spec, map, lib]) => {
-  SPEC = spec; MAP = map; LIB = lib;
+Promise.all([loadData(['competencies', 'competency-map', 'library']), loadPath().catch(() => null)]).then(([[spec, map, lib], path]) => {
+  SPEC = spec; MAP = map; LIB = lib; PATH = path;
   ROWS = MAP.competencies.map(c => ({ c, a: assess(SPEC, LIB, c, done) }));
   $('about').innerHTML = `<b>The names</b> of the fourteen competencies are quoted from section 14 of the project overview. <b>Which work builds which competency is
     editorial inference</b>, not 01Edu metadata: rules in <a href="${href('platform/data/competencies.json')}">competencies.json</a> match each guide's concepts and

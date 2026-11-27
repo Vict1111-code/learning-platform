@@ -27,10 +27,13 @@ export function md(text, base, { headings = false } = {}) {
   const flush = () => { if (para.length) out.push(`<p>${inline(para.join(' '), base)}</p>`); para = []; };
   const LIST = /^\s*([-*+]|\d+\.)\s+/;
   while (i < lines.length) {
-    const l = lines[i], f = l.match(/^\s*(```|~~~)/);
+    // A fence closes only on a line of at least as many of the same character, and nothing else
+    // (CommonMark), so a 4+ backtick fence can contain lines that start with ```.
+    const l = lines[i], f = l.match(/^\s*(`{3,}|~{3,})/);
     if (f) {
       flush(); const buf = []; i++;
-      while (i < lines.length && !lines[i].trimStart().startsWith(f[1])) buf.push(lines[i++]);
+      const close = new RegExp(`^\\s*${f[1][0] === '`' ? '`' : '~'}{${f[1].length},}\\s*$`);
+      while (i < lines.length && !close.test(lines[i])) buf.push(lines[i++]);
       i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue;
     }
     if (!l.trim()) { flush(); i++; continue; }
@@ -64,4 +67,11 @@ export function md(text, base, { headings = false } = {}) {
   }
   flush();
   return out.join('');
+}
+
+// Statement and study guide live in one README: the guide starts at its first known heading.
+const GUIDE = /^## (?:Overview|Learning Objectives|Prerequisites|Skills, Tech Stack|Reconstruction learning guide|(?:Curated )?Learning Resources)/m;
+export function splitGuide(text) {
+  const cut = text.search(GUIDE);
+  return [cut > 0 ? text.slice(0, cut) : text, cut > 0 ? text.slice(cut).replace(/\n---\s*\n+\*\*Navigation:\*\*[^\n]*\n?$/, '') : ''];
 }

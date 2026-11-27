@@ -95,7 +95,9 @@ export function requiredProgress(path, done) {
   return { c, n, pct: n ? Math.round(100 * c / n) : 0 };
 }
 
-export const itemHref = (path, p) => path.testable.has(p) ? `./workspace.html?p=${encodeURIComponent(p)}` : '../' + p.split('/').map(encodeURIComponent).join('/');
+// Exercises open in the Workspace, track projects on their project page.
+export const itemHref = (path, p) => path.testable.has(p) ? `./workspace.html?p=${encodeURIComponent(p)}`
+  : /^curriculum\/(?!00-Piscines\/)/.test(p) ? `./project.html?p=${encodeURIComponent(p)}` : '../' + p.split('/').map(encodeURIComponent).join('/');
 const nameOf = p => String(p || '').split('/').slice(-2, -1)[0] || p;
 
 // ---- Recent activity ----
@@ -131,4 +133,28 @@ export function timeAgo(iso) {
   if (s < 172800) return 'yesterday';
   if (s < 30 * 86400) return `${Math.floor(s / 86400)} days ago`;
   return String(iso).slice(0, 10);
+}
+
+// Skill-gap recommendations ("adaptive learning"): for the competencies with the smallest share of
+// their mapped work completed, the next item the learner can open now (not locked, not done), in
+// the recommended order. rows: [{ c: competency, a: assess(...) }]. Returns up to n suggestions.
+export function skillGaps(path, done, rows, n = 3) {
+  // Position on the path, required steps first, so ties favour the main line over optional warm-ups.
+  const order = new Map(); let k = 0;
+  for (const st of [...path.core.filter(x => x.required), ...path.core.filter(x => !x.required), ...path.specs]) for (const it of st.items) if (!order.has(it.p)) order.set(it.p, k++);
+  const rank = p => (order.has(p) ? order.get(p) : 1e9);
+  const out = [], seen = new Set();
+  const cands = rows.filter(r => r.a.items.length).map(r => {
+    const open = r.a.items.filter(x => !done[x.it.p] && !itemLock(path, done, x.it.p));
+    return { ...r, share: r.a.fin / r.a.items.length, open: open.sort((x, y) => rank(x.it.p) - rank(y.it.p)) };
+  }).filter(r => r.open.length)
+    .sort((x, y) => x.share - y.share || rank(x.open[0].it.p) - rank(y.open[0].it.p));
+  for (const r of cands) {
+    const pick = r.open.find(x => !seen.has(x.it.p));
+    if (!pick) continue;
+    seen.add(pick.it.p);
+    out.push({ c: r.c, a: r.a, share: r.share, item: pick.it, why: pick.why });
+    if (out.length >= n) break;
+  }
+  return out;
 }
