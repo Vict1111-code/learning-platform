@@ -1,256 +1,209 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learner Dashboard</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Dashboard · 01Edu Galaxy</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('galaxy-theme') || 'light'; } catch (e) {}</script>
+<link rel="stylesheet" href="./css/app.css">
 <style>
-  /* Layout: progress summary, then the recommended path as expandable steps with per-item checkboxes. */
-  :root {
-    --bg: #0c0e13; --panel: #141821; --ink: #e9ecf3; --muted: #8b94a7; --line: #262c3a;
-    --accent: #3ddc97; --accent-dim: #1d6b4c; --warn: #e2b45f;
-    --font-display: "Space Grotesk", system-ui, sans-serif;
-    --font-body: Inter, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    color-scheme: dark;
-  }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0; line-height: 1.5; }
-  .wrap {
-    max-width: 60rem; margin: 0 auto; padding-block: 1.6rem 4rem;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-  h1 { font-size: 1.4rem; font-weight: 700; }
-  nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; }
-  nav a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 0.3rem 0.65rem; }
-  nav a.on, nav a:hover { color: var(--accent); border-color: var(--accent-dim); }
+  /* Layout: four headline numbers; Continue Learning and Recent Activity beside Your Journey; then the full tick list. */
+  .datechip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface);
+              border-radius: 10px; padding: 7px 12px; font-size: 0.84rem; color: var(--ink-2); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .stack { display: grid; gap: 16px; }
+  .cont { display: flex; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--surface-2); }
+  .cont .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+  .cont .ic .i { width: 22px; height: 22px; }
+  .cont .t { font-weight: 650; font-size: 1rem; overflow-wrap: anywhere; }
+  .cont .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .journey { list-style: none; margin: 0; padding: 0; display: grid; }
+  .journey li { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 8px; border-radius: 10px; position: relative; }
+  .journey li:not(:last-child)::after { content: ""; position: absolute; left: 20px; top: 32px; bottom: -8px; width: 2px; background: var(--line); }
+  .journey li.cur { background: var(--accent-soft); }
+  .journey .st { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; z-index: 1; background: var(--surface); }
+  .journey .st.done { color: #fff; background: var(--ok); }
+  .journey .st.active { color: #fff; background: var(--accent); }
+  .journey .st.todo { color: var(--muted); box-shadow: inset 0 0 0 2px var(--line-2); }
+  .journey .st .i { width: 15px; height: 15px; }
+  .journey .nm { font-weight: 600; font-size: 0.88rem; }
+  .journey .nm small { display: block; color: var(--muted); font-weight: 400; font-size: 0.76rem; }
+  .journey .state { font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
+  .act .i { color: var(--ok); }
+  .act .i.gh { color: var(--ink-2); }
 
-  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin-top: 1rem; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 0.85rem 0.95rem; min-width: 0; }
-  .card b { font-family: var(--font-display); font-size: 1.5rem; display: block; font-variant-numeric: tabular-nums; }
-  .card span { color: var(--muted); font-size: 0.76rem; }
-
-  .bar { height: 7px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 0.45rem; }
-  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
-
-  .next { background: var(--panel); border: 1px solid var(--accent-dim); border-left: 3px solid var(--accent);
-          border-radius: 9px; padding: 0.9rem 1rem; margin-top: 1.2rem; }
-  .next h2 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.2rem; }
-  .next p { margin: 0; color: var(--muted); font-size: 0.86rem; }
-
-  section { margin-top: 2rem; }
-  h2.sec { font-size: 1.05rem; margin-bottom: 0.7rem; }
-  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; margin-bottom: 0.5rem; overflow: hidden; }
-  .step.done { border-color: var(--accent-dim); }
-  .step > summary {
-    cursor: pointer; list-style: none; padding: 0.7rem 0.9rem; display: grid;
-    grid-template-columns: 1.8rem 1fr auto; gap: 0.7rem; align-items: center;
-  }
+  /* Full progress list */
+  .sec { margin: 28px 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+  .step > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2rem 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; }
   .step > summary::-webkit-details-marker { display: none; }
-  .step .sn { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .step .nm { font-weight: 600; font-size: 0.92rem; min-width: 0; }
-  .step .nm small { display: block; color: var(--muted); font-weight: 400; font-size: 0.75rem; font-family: var(--font-mono); }
-  .step .pct { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .tag { font-family: var(--font-mono); font-size: 0.64rem; padding: 0.05rem 0.38rem; border-radius: 99px;
-         border: 1px solid var(--line); color: var(--muted); margin-left: 0.35rem; }
-  .tag.req { color: var(--accent); border-color: var(--accent-dim); }
-  .tag.park { color: var(--warn); border-color: #4a3c1c; }
-  .items { border-top: 1px solid var(--line); padding: 0.6rem 0.9rem 0.8rem; display: grid; gap: 0.1rem; }
-  .items .grp { color: var(--muted); font-size: 0.74rem; font-family: var(--font-mono); margin-top: 0.5rem; }
-  .it { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem; align-items: center; padding: 0.12rem 0; }
-  .it label { font-size: 0.85rem; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
-  .it input { accent-color: var(--accent); width: 0.95rem; height: 0.95rem; cursor: pointer; }
-  .it a { color: var(--muted); font-size: 0.7rem; font-family: var(--font-mono); text-decoration: none; }
-  .it a:hover { color: var(--accent); }
-  .it .lk { display: flex; gap: 0.6rem; }
+  .step.done > summary .sn { background: var(--ok); color: #fff; }
+  .step .sn { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700;
+              background: var(--accent-soft); color: var(--accent-soft-ink); font-variant-numeric: tabular-nums; }
+  .step .nm { font-weight: 600; min-width: 0; }
+  .step .nm small { color: var(--muted); font-weight: 400; font-size: 0.78rem; margin-left: 6px; }
+  .step .pct { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+  .step .pct .progress { width: 90px; margin: 0; }
+  .items { border-top: 1px solid var(--line); padding: 10px 16px 12px; display: grid; gap: 2px; }
+  .items .grp { color: var(--muted); font-size: 0.76rem; font-weight: 600; margin-top: 8px; }
+  .it { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 3px 0; }
+  .it label { font-size: 0.88rem; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+  .it input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
   .it.on label { color: var(--muted); text-decoration: line-through; }
-  .rowbtns { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
-  button.mini {
-    background: transparent; border: 1px solid var(--line); color: var(--muted); font: inherit;
-    font-size: 0.74rem; padding: 0.22rem 0.55rem; border-radius: 6px; cursor: pointer;
-  }
-  button.mini:hover { color: var(--accent); border-color: var(--accent-dim); }
-  .foot { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
-  .foot button.mini { margin-right: 0.4rem; }
-  nav a[data-sync]::after, .topnav a[data-sync]::after { content: " ●"; font-size: 0.7em; }
-  nav a[data-sync="ok"]::after { color: var(--accent); }
-  nav a[data-sync="stale"]::after, nav a[data-sync="error"]::after { color: #e2b45f; }
-  nav a[data-sync="off"]::after { content: ""; }
+  .it .lk { display: flex; gap: 12px; font-size: 0.78rem; }
+  .it .lk a { color: var(--muted); text-decoration: none; }
+  .it .lk a:hover { color: var(--accent); }
+  .rowbtns { display: flex; gap: 8px; margin-top: 10px; }
+  @media (max-width: 560px) { .step .pct .progress { display: none; } }
 </style>
+</head>
+<body data-page="dashboard">
+<main class="page">
+  <div class="page-head">
+    <div><h1>Dashboard</h1><p>Your learning journey at a glance.</p></div>
+    <span class="datechip" id="today"></span>
+  </div>
 
-<div class="wrap">
-  <nav>
-    <a href="./index.html">Galaxy</a>
-    <a href="./dashboard.html" class="on">Dashboard</a>
-    <a href="./workspace.html">Workspace</a>
-    <a href="./competencies.html">Competencies</a>
-    <a href="./audits.html">Audits</a>
-    <a href="./portfolio.html">Portfolio</a>
-    <a href="./library.html">Library</a>
-    <a href="./account.html">Account</a>
-  </nav>
-  <h1>Learner dashboard</h1>
-  <p style="color:var(--muted);font-size:0.88rem;margin:0.3rem 0 0">
-    Progress along the recommended path. Ticks are stored in this browser only.</p>
+  <div class="grid g4 stats" id="stats"></div>
 
-  <div class="summary" id="summary"></div>
-  <div class="next" id="next"></div>
-  <section><h2 class="sec">Core sequence</h2><div id="core"></div></section>
-  <section><h2 class="sec">Specialisations</h2><div id="spec"></div></section>
-  <div class="foot" id="foot"></div>
-</div>
+  <div class="cols">
+    <div class="stack">
+      <section class="card"><div class="card-head"><h2>Continue Learning</h2></div><div id="continue"><p class="muted">Loading…</p></div></section>
+      <section class="card"><div class="card-head"><h2>Recent Activity</h2></div><ul class="list act" id="activity"></ul></section>
+    </div>
+    <section class="card"><div class="card-head"><h2>Your Journey</h2><a href="./curriculum.html" style="font-size:0.84rem">View curriculum</a></div>
+      <ol class="journey" id="journey"></ol></section>
+  </div>
 
-<script>
-const KEY = 'galaxy-progress-v1';
-let done = {};
-try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  <div class="sec"><h2>Track your progress</h2><span class="muted" style="font-size:0.84rem">Tick what you have finished. Open a step to see its items.</span></div>
+  <div id="core"></div>
+  <div class="sec"><h2>Specialisations</h2><span class="muted" style="font-size:0.84rem">Open after the core path: Piscine first, then its track.</span></div>
+  <div id="spec"></div>
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
-const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  <details class="page-foot">
+    <summary>About this data</summary>
+    <p>Ticks are self-reported. They live in this browser and sync to your account when you sign in.
+      The recommended order is the repository owner's, not official Galaxy unlock metadata; nothing on the path is locked.
+      "Graphics" appears on the Galaxy image but has no track in this repository, so it is set aside.</p>
+    <button class="btn sm" id="reset" type="button">Reset all progress</button>
+  </details>
+</main>
 
-// Exercises the workspace can test get a "code" link; the dashboard still works if this file is missing.
-let WS = new Map();
-Promise.all([
-  fetch('./data/curriculum-index.json').then(r => r.json()),
-  fetch('./data/learning-path.json').then(r => r.json()),
-  fetch('./data/workspace.json').then(r => r.ok ? r.json() : null).catch(() => null),
-]).then(([idx, lp, ws]) => { if (ws) WS = new Map(ws.exercises.map(e => [e.p, e])); render(idx, lp); }).catch(() => {
-  document.getElementById('core').innerHTML =
-    '<p style="color:var(--warn)">Could not load the index. Run <code>python3 platform/build_index.py</code> and serve this directory over http.</p>';
-});
+<script type="module">
+import { icon } from './js/shell.js';
+import { loadDone, loadData, esc, assess, PROGRESS_KEY } from './js/progress.js';
+import { loadPath, stepState, nextUp, requiredProgress, recentActivity, timeAgo, itemHref } from './js/path.js';
+const $ = id => document.getElementById(id);
+let done = loadDone();
+const save = () => { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(done)); } catch (e) { /* storage full */ } };
+$('today').innerHTML = `${icon('calendar')} Today, ${new Date().toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}`;
 
-// Collect the trackable items for one step: a Piscine's exercises or a track's projects.
-function itemsFor(idx, kind, path) {
-  const name = path.split('/').pop();
-  if (kind === 'piscine') {
-    const p = idx.piscines.find(x => 'piscine-' + x.slug === name);
-    if (!p) return [];
-    return p.quests.flatMap(q => q.exercises.map(e => ({ n: e.name, p: e.path, grp: q.title })));
-  }
-  const t = idx.tracks.find(x => x.slug === name);
-  if (!t) return [];
-  // Reference documents are not work to complete, so they are not trackable.
-  return t.projects.filter(pr => !pr.reference).map(pr => ({ n: pr.name, p: pr.path, grp: null }));
+let PATH, COMP = null;
+const href = p => '../' + p.split('/').map(encodeURIComponent).join('/');
+
+function stat(label, value, total, sub, pct) {
+  return `<section class="card stat"><div class="label">${esc(label)}</div>
+    <div class="value">${value}${total !== '' ? ` <small>/ ${total}</small>` : ''}</div>
+    ${sub ? `<div class="sub">${esc(sub)}</div>` : ''}${pct !== undefined ? `<div class="progress"><i style="width:${pct}%"></i></div>` : ''}</section>`;
 }
 
-function stepEl(s, items, label, tags) {
-  const d = document.createElement('details');
-  d.className = 'step';
-  const c = items.filter(i => done[i.p]).length;
-  if (items.length && c === items.length) d.classList.add('done');
+function renderTop() {
+  const rp = requiredProgress(PATH, done);
+  const ex = PATH.idx.piscines.flatMap(p => p.quests.flatMap(q => q.exercises)).filter(e => done[e.path]).length;
+  const pj = PATH.idx.tracks.flatMap(t => t.projects).filter(p => !p.reference && done[p.path]).length;
+  let comp = '…';
+  if (COMP) comp = COMP.map.competencies.filter(c => ['practised', 'demonstrated'].includes(assess(COMP.spec, COMP.lib, c, done).level)).length;
+  $('stats').innerHTML = stat('Learning Progress', `${rp.pct}%`, '', `${rp.c} of ${rp.n} required items`, rp.pct)
+    + stat('Exercises', ex, PATH.idx.counts.piscine_exercises, 'Piscine exercises ticked')
+    + stat('Projects', pj, PATH.idx.counts.track_projects, 'Track projects ticked')
+    + stat('Competencies', comp, COMP ? COMP.map.competencies.length : 14, 'Practised or demonstrated');
+
+  const nx = nextUp(PATH, done);
+  $('continue').innerHTML = nx ? `<div class="cont"><span class="ic">${icon(nx.step.kind === 'piscine' ? 'waves' : 'code')}</span>
+      <div style="min-width:0"><span class="badge">${esc(nx.step.label)}</span><div class="t">${esc(nx.item.n)}</div>
+        <div class="muted" style="font-size:0.82rem">${esc(nx.item.grp || nx.item.unit)}</div>
+        <div class="btns">${PATH.testable.has(nx.item.p) ? `<a class="btn primary sm" href="${esc(itemHref(PATH, nx.item.p))}">${icon('code')}Open in Workspace</a>` : ''}
+          <a class="btn sm" href="${esc(href(nx.item.p))}">View statement and guide</a></div></div></div>`
+    : '<p class="muted">Every step is ticked. Showcase your work in the <a href="./portfolio.html">portfolio</a>.</p>';
+
+  const ev = recentActivity(6);
+  $('activity').innerHTML = ev.length ? ev.map(e => `<li>${icon(e.kind === 'gh' ? 'github' : e.kind === 'ok' ? 'checkCircle' : 'users', e.kind === 'gh' ? 'gh' : '')}
+      <span class="grow">${e.href ? `<a href="${esc(e.href)}"${/^https:/.test(e.href) ? ' target="_blank" rel="noopener"' : ''} style="color:inherit;text-decoration:none">${esc(e.text)}</a>` : esc(e.text)}</span>
+      <span class="when">${esc(timeAgo(e.at))}</span></li>`).join('')
+    : '<li class="empty" style="display:block">Nothing yet. Passing official tests, saving to GitHub and recording audits show up here.</li>';
+
+  const cur = nx && PATH.core.includes(nx.step) ? nx.step : null;
+  $('journey').innerHTML = PATH.core.map(s => {
+    if (s.unmapped) return `<li><span class="st todo">${icon('circle')}</span><span class="nm">${esc(s.label)}<small>Set aside: no track in this repository</small></span><span class="state">—</span></li>`;
+    const st = stepState(s, done);
+    const label = st.status === 'done' ? 'Completed' : st.status === 'active' ? `In progress (${st.c}/${st.n})` : s === cur ? 'Next' : s.optional ? 'Optional' : 'Not started';
+    const ic = st.status === 'done' ? 'check' : st.status === 'active' ? 'dotCircle' : 'circle';
+    const cls = st.status === 'done' ? 'done' : st.status === 'active' ? 'active' : 'todo';
+    return `<li class="${s === cur ? 'cur' : ''}"><span class="st ${cls}">${icon(ic)}</span>
+      <span class="nm">${esc(s.label)}<small>${s.kind === 'piscine' ? 'Piscine' : 'Track'} · ${st.n} items</small></span><span class="state">${esc(label)}</span></li>`;
+  }).join('');
+
+  for (const d of document.querySelectorAll('details.step[data-k]')) {
+    const step = stepByKey.get(d.dataset.k), st = stepState(step, done);
+    d.classList.toggle('done', st.status === 'done');
+    d.querySelector('.cnt').textContent = `${st.c}/${st.n}`;
+    d.querySelector('.pct .progress i').style.width = (st.n ? Math.round(100 * st.c / st.n) : 0) + '%';
+  }
+}
+
+const stepByKey = new Map();
+function stepHtml(key, num, step, tag) {
+  stepByKey.set(key, step);
   let grp = null, rows = '';
-  for (const i of items) {
+  for (const i of step.items) {
     if (i.grp && i.grp !== grp) { grp = i.grp; rows += `<div class="grp">${esc(grp)}</div>`; }
     const on = !!done[i.p];
-    rows += `<div class="it ${on ? 'on' : ''}"><input type="checkbox" id="${esc(i.p)}" data-p="${esc(i.p)}" ${on ? 'checked' : ''}>`
-      + `<label for="${esc(i.p)}">${esc(i.n)}</label>`
-      + `<span class="lk">${WS.has(i.p) ? `<a href="./workspace.html?p=${encodeURIComponent(i.p)}" title="${WS.get(i.p).mode === 'node' ? 'write it here; its tests run locally' : 'write it and run the official tests'}">code</a> ` : ''}`
-      + `<a href="../${esc(i.p)}" title="open statement">open</a></span></div>`;
+    rows += `<div class="it ${on ? 'on' : ''}"><input type="checkbox" id="c-${esc(i.p)}" data-p="${esc(i.p)}" ${on ? 'checked' : ''}>
+      <label for="c-${esc(i.p)}">${esc(i.n)}</label><span class="lk">${PATH.testable.has(i.p) ? `<a href="./workspace.html?p=${encodeURIComponent(i.p)}">code</a>` : ''}<a href="${esc(href(i.p))}">open</a></span></div>`;
   }
-  d.innerHTML = `<summary><span class="sn">${esc(s)}</span>`
-    + `<span class="nm">${esc(label)}${tags}<small>${items.length} items</small></span>`
-    + `<span class="pct"><span class="cnt">${c}/${items.length}</span><span class="bar" style="width:5.5rem"><i style="width:${pct(c, items.length)}%"></i></span></span>`
-    + `</summary><div class="items">${rows || '<p style="color:var(--muted);font-size:0.84rem;margin:0">Nothing trackable here.</p>'}`
-    + `<div class="rowbtns"><button class="mini" data-all="1">Mark all</button><button class="mini" data-none="1">Clear</button></div></div>`;
-  return d;
+  return `<details class="step" data-k="${esc(key)}"><summary><span class="sn">${esc(num)}</span>
+      <span class="nm">${esc(step.label)} ${tag}<small>${step.items.length} items</small></span>
+      <span class="pct"><span class="cnt"></span><span class="progress"><i></i></span></span></summary>
+    <div class="items">${rows || '<p class="muted" style="margin:0">Nothing trackable here.</p>'}
+      <div class="rowbtns"><button class="btn sm" data-all>Mark all</button><button class="btn sm" data-none>Clear</button></div></div></details>`;
 }
 
-function render(idx, lp) {
-  const core = document.getElementById('core'), spec = document.getElementById('spec');
-  const reg = []; // [{el, items, required}]
+function renderSteps() {
+  $('core').innerHTML = PATH.core.map((s, i) => s.unmapped
+    ? `<div class="step"><div style="display:grid;grid-template-columns:2rem 1fr;gap:12px;padding:12px 14px;align-items:center"><span class="sn" style="width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);font-size:0.78rem;font-weight:700">${s.step}</span>
+        <span class="nm">${esc(s.label)} <span class="badge warn">set aside</span><small style="color:var(--muted);font-size:0.78rem;margin-left:6px">no track in this repository</small></span></div></div>`
+    : stepHtml(`c${i}`, s.step, s, s.optional ? '<span class="badge mute">optional</span>' : '<span class="badge">required</span>')).join('');
+  $('spec').innerHTML = PATH.specs.map((s, i) => stepHtml(`s${i}`, '★', s, s.hasPiscine ? '' : '<span class="badge mute">no Piscine</span>')).join('');
+}
 
-  for (const s of lp.core_sequence) {
-    if (s.kind === 'unmapped') {
-      const d = document.createElement('div');
-      d.className = 'step';
-      d.innerHTML = `<div style="padding:0.7rem 0.9rem;display:grid;grid-template-columns:1.8rem 1fr;gap:0.7rem">`
-        + `<span class="sn">${s.step}</span><span class="nm">${esc(s.label)}`
-        + `<span class="tag park">set aside</span><small>no track in this repository</small></span></div>`;
-      core.appendChild(d);
-      continue;
-    }
-    const items = itemsFor(idx, s.kind, s.path);
-    const tags = s.optional ? '<span class="tag">optional</span>' : '<span class="tag req">required</span>';
-    const d = stepEl(s.step, items, s.label, tags);
-    core.appendChild(d);
-    reg.push({ el: d, items, required: !s.optional });
-  }
-
-  for (const sp of lp.specialisation_stage.specialisations) {
-    const items = (sp.piscine ? itemsFor(idx, 'piscine', sp.piscine) : [])
-      .concat(itemsFor(idx, 'track', sp.track));
-    const tags = sp.piscine ? '' : '<span class="tag park">no Piscine</span>';
-    const d = stepEl('—', items, sp.label, tags);
-    spec.appendChild(d);
-    reg.push({ el: d, items, required: false });
-  }
-
-  document.body.addEventListener('change', e => {
-    const cb = e.target.closest('input[type=checkbox][data-p]');
-    if (!cb) return;
+document.addEventListener('change', e => {
+  const cb = e.target.closest('input[type=checkbox][data-p]');
+  if (!cb) return;
+  if (cb.checked) done[cb.dataset.p] = true; else delete done[cb.dataset.p];
+  cb.closest('.it').classList.toggle('on', cb.checked);
+  save(); renderTop();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-all], button[data-none]');
+  if (!b) return;
+  for (const cb of b.closest('.step').querySelectorAll('input[data-p]')) {
+    cb.checked = b.hasAttribute('data-all');
     if (cb.checked) done[cb.dataset.p] = true; else delete done[cb.dataset.p];
     cb.closest('.it').classList.toggle('on', cb.checked);
-    save(); refresh();
-  });
-  document.body.addEventListener('click', e => {
-    const b = e.target.closest('button.mini[data-all], button.mini[data-none]');
-    if (!b) return;
-    const box = b.closest('.step');
-    box.querySelectorAll('input[data-p]').forEach(cb => {
-      cb.checked = b.hasAttribute('data-all');
-      if (cb.checked) done[cb.dataset.p] = true; else delete done[cb.dataset.p];
-      cb.closest('.it').classList.toggle('on', cb.checked);
-    });
-    save(); refresh();
-  });
-
-  window.__reg = reg; window.__lp = lp;
-  refresh();
-  document.getElementById('foot').innerHTML =
-    `<button class="mini" id="reset">Reset all progress</button>`
-    + `Progress lives in this browser's local storage only — it is not uploaded, not shared between devices, `
-    + `and clearing site data erases it. The recommended order is the repository owner's; it is not official `
-    + `Galaxy unlock metadata.`;
-  document.getElementById('reset').addEventListener('click', () => {
-    done = {};
-    save();
-    document.querySelectorAll('input[data-p]').forEach(cb => { cb.checked = false; cb.closest('.it').classList.remove('on'); });
-    refresh();
-  });
-}
-
-function refresh() {
-  const reg = window.__reg || [];
-  let rd = 0, rt = 0, ad = 0, at = 0, next = null;
-  for (const g of reg) {
-    const c = g.items.filter(i => done[i.p]).length;
-    ad += c; at += g.items.length;
-    if (g.required) { rd += c; rt += g.items.length; }
-    if (!next && g.required && g.items.length && c < g.items.length) next = { g, c };
-    const cnt = g.el.querySelector('.cnt'), bar = g.el.querySelector('.bar i');
-    if (cnt) cnt.textContent = `${c}/${g.items.length}`;
-    if (bar) bar.style.width = pct(c, g.items.length) + '%';
-    g.el.classList.toggle('done', !!g.items.length && c === g.items.length);
   }
-  document.getElementById('summary').innerHTML =
-    card(pct(rd, rt) + '%', 'required line complete', pct(rd, rt))
-    + card(`${rd}/${rt}`, 'required items')
-    + card(`${ad}/${at}`, 'all items incl. optional')
-    + card(reg.filter(g => g.required && g.items.length && g.items.filter(i => done[i.p]).length === g.items.length).length
-        + '/' + reg.filter(g => g.required && g.items.length).length, 'required steps finished');
-  const n = document.getElementById('next');
-  if (next) {
-    const lbl = next.g.el.querySelector('.nm').childNodes[0].textContent.trim();
-    const left = next.g.items.length - next.c;
-    n.innerHTML = `<h2>Next up</h2><p><strong>${esc(lbl)}</strong> — ${left} item${left === 1 ? '' : 's'} remaining.</p>`;
-  } else {
-    n.innerHTML = `<h2>Required line complete</h2><p>Every required step is finished. Any specialisation can be taken now.</p>`;
-  }
-}
-const card = (v, k, bar) => `<div class="card"><b>${v}</b><span>${k}</span>`
-  + (bar === undefined ? '' : `<span class="bar"><i style="width:${bar}%"></i></span>`) + `</div>`;
+  save(); renderTop();
+});
+$('reset').onclick = () => {
+  if (!confirm('Untick every item? This cannot be undone.')) return;
+  done = {}; save(); renderSteps(); renderTop();
+};
+
+loadPath().then(p => {
+  PATH = p; renderSteps(); renderTop();
+  loadData(['competencies', 'competency-map', 'library']).then(([spec, map, lib]) => { COMP = { spec, map, lib }; renderTop(); }).catch(() => {});
+}).catch(err => { $('continue').innerHTML = `<p class="muted">Could not load the path (${esc(err.message)}). Serve the repository root over http.</p>`; });
 </script>
 <script type="module" src="./js/sync.js"></script>
+</body>
+</html>
